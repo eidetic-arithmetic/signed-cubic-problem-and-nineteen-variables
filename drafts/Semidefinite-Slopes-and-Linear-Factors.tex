@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=.98in]{geometry}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\rk}{\operatorname{rank}}
+\title{Semidefinite slopes and linear factors of a cubic}
+\author{Jason Gray\thanks{Assisted by AI.}}\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For an integral cubic in at least eighteen variables with radical-free leading form, the three-base reduction leaves a smaller exceptional family. If the leading cubic has no rational linear factor, integer feasibility is decidable. For a leading cubic $LQ$ the same holds unless, up to sign, $Q$ is nondegenerate of signature $(n-1,1)$ and its restriction to $\ker L$ is positive semidefinite. We exchange a base and a fibre coordinate, use an odd cubic target after fixing the slope coordinate, and bound one of a pair of Vieta roots on a semidefinite quadratic cone. Inside the Lorentzian family a bounded quotient and a divisibility test also decide the scalar affine pencils for both types of hyperplane section.
+\end{abstract}
+
+\section{Statement and coordinates}
+\begin{theorem}\label{main}
+Let $F\in\Z[X_1,\ldots,X_n]$, $n\ge18$, have degree three and top homogeneous part with trivial rational translation radical. An algorithm either decides signed integer solubility, or returns a rational factorization $F_3=LQ$ with $L$ linear and, up to sign, $Q$ a nondegenerate quadratic form of signature $(n-1,1)$ whose restriction to $\ker L$ is positive semidefinite. In particular it decides all inputs outside this explicit family. The result holds in specified full-rank lattice cosets.
+\end{theorem}
+Use the Watson--Pleasants congruence theorem as summarized by Browning--Heath-Brown, \emph{Integral points on cubic hypersurfaces}, introduction, for $h(F_3)\ge4$ and $n\ge18$. Reducible inputs are independently decidable by linear or quadratic decision, and irreducible but geometrically reducible cubic polynomials have conjugate linear factors, reducing rational zeros to linear algebra. For other inputs dovetail integer zeros, insoluble prime-power congruences, and rational decompositions of $F_3$ into at most three linear-times-quadratic terms. The classical theorem guarantees an outcome. In the last case let $k\le3$ be the number of independent linear coordinates. Saturate their rational span and take integral coordinates such that
+\[
+ F=w^t A(t)w+2B(t)^tw+C(t),\qquad m=\dim w=n-k .
+\]
+A full-rank lattice coset can be parametrized before starting, preserving the hypotheses under rational change of leading coordinates.
+
+By Theorem 6 of \emph{Integral fibres of cubic quadric pencils}, an indefinite homogeneous slope matrix gives a decision. Lemma 2 there gives maximum slope rank at least five. A space of symmetric forms without an indefinite member has dimension at most one: orient two members to be positive semidefinite and compare their ratios where the denominator is positive. Varying ratios give an indefinite difference, constant ratios give proportionality. Absorb a scalar and take primitive base coordinates $(t,\tau)$ so that $A=A_0+tQ_0$, $Q_0\ge0$, after adjusting signs. Write $B_2,C_3$ for the indicated homogeneous parts.
+
+\section{Exchanging a base coordinate with a fibre coordinate}
+If $B_2$ does not vanish identically at $t=0$, choose a rational tangential direction $e$ with $b=B_2(e)\ne0$. Write $s$ for its coordinate, retaining $k-1$ base coordinates $\rho$, including $t$. On $\rho=0$ the complete top part is
+\[
+ F_3=s^2 z,\qquad z=2b^tw+C_3(e)s .
+\]
+Use $(\rho,z)$ as the new base. Choose $u$ with $2b^tu=1$ and write $w=w'+(z-C_3(e)s)u$, $w'\in\ker b^t$. Since $F_3$ vanishes at the new base zero for all $s,w'$, the new fibre degree is at most two. Its $z$-slope is exactly $s^2$. The $t$-slope restricted to $s=0$ and $w'\in\ker b^t$ is $Q_0|_{\ker b^t}$: terms involving two old base coordinates cannot contribute to this coefficient. This restriction is nonzero by the rank bound. Thus two independent slopes yield an indefinite member. Apply the existing decision theorem, keeping lattice congruences.
+
+Otherwise $B_2=tB'_1$ for a homogeneous linear vector. At any fixed $t$, the fibre-linear coefficient is affine in $\tau$. Put $P_3(\tau)=C_3(0,\tau)$. If $P_3=0$ then $t$ divides the entire top cubic and Section 4 applies. Consider $P_3\ne0$, which requires $k\ge2$. On $\ker Q_0$ the map $v\mapsto B_2^tv$ is injective by radical-freeness and takes values in $t$ times a linear form on the $k$ base coordinates. Hence $\rk Q_0\ge m-k\ge12$.
+
+\section{An odd cubic target on a fixed slope level}
+\begin{lemma}\label{fixed}
+Fix an integer $t$ where $A_t$ has a rational definite ternary subspace, and assume $P_3\ne0$, $B_2=tB'_1$. If at every finite prime $F(t,\tau,w)=0$ has an integral local point smooth in $w$, this equation has an integer zero.
+\end{lemma}
+\begin{proof}
+Expose a definite ternary block $D$ with a saturated integral lattice basis, and change the sign for positivity. Write $v$ for the remaining fibre coordinates. Complete the square and clear fixed denominators. The resulting fixed ternary form has a lattice coset depending on $\tau,v$ modulo a fixed modulus, with target $T(\tau,v)$. For every fixed integral $v$ the degree-three part in $\tau$ is a nonzero scalar times $P_3$: coefficients linear in the three chosen variables are affine in $\tau$. At the primes of 2, the determinant, congruences and denominators, move local witnesses so that the ternary derivative and $T$ are nonzero. The fixed-$t$ total hypersurface is geometrically integral, by quadratic rank at least three over $\bar\Q(\tau)$ and primitivity from a nonzero constant quadratic coefficient. Smooth neighborhoods are Zariski dense. Local representation, the coset and the valuations of $T$ can now be frozen in boxes in $\tau,v$.
+
+Choose one integral $v$ meeting these boxes. In the prescribed progression for $\tau$ take an affine integral line whose direction makes the cubic leading target positive. The resulting cubic has an odd-multiplicity nonconstant factor. Schur's theorem supplies a fresh odd prime of this factor away from coefficient denominators, discriminants and resultants of its distinct factors, and the prime support of the finitely many exceptional square classes of the fixed ternary coset. Lift a simple root of the factor to exact valuation one, then let the parameter increase on that progression. Outside the fixed bad primes the unimodular ternary form contains an integral hyperbolic plane and represents every target. The bounded valuations at anisotropic places, escape from the exceptional square classes and eventual positivity give representation for all sufficiently large such targets by the definite ternary lattice-coset theorem (Kane--Kim, as used in \emph{Ternary blocks on the singular locus of a cubic}). An effective size cutoff is unnecessary for this existence inference.
+\end{proof}
+
+It remains to choose one such $t$. A definite ternary block exists for all sufficiently large $|t|$ by taking three positive directions of $Q_0$. All other coordinates can initially vary independently at the finite primes; the lemma supplies the eventual real sign.
+
+The common roots of the $3$-minors of $A_0+tQ_0$ consist of at most one point over $\bar\Q$: two rank-at-most-two points would force rank at most four on the whole line. A unique root is rational. With no root the minors have a nonzero integral Bézout constant. Include its primes, 2, congruence primes and denominators in $S$. Test at $S$ for smooth integral points of the original cubic. If one test fails use the singular-local decision (Lemma 25 of \emph{What Forces Eid?}). Otherwise move the local points to open boxes where the fibre derivative in $w$ is nonzero and the matrix has generic rank. The total hypersurface is geometrically integral by generic quadratic rank and primitivity: any vertical content divisor must lie where $A_t=0$, and $P_3$ still occurs there. At other primes rank at least three gives a smooth residue solution for any lower coefficients and hence an integral local lift. Thus CRT gives arbitrarily large $|t|$ suitable for Lemma~\ref{fixed}.
+
+Suppose the exceptional root has primitive equation $l=b+at=0$ with $a>0$. The minors have a Bézout multiple $Ml^j$ after clearing denominators. Include the primes of $2aM$, denominators and congruences in $S$. Put $A_H=A_{-b/a}$, $s=\rk A_H\le2$, and $K=\ker A_H$. If the fibre-linear coefficient at $l=0$ is generically nonzero on $K$, choose rational $\tau_*,w_*$ there solving the equation with nonzero $w$ derivative, using the nonzero linear coefficient. Include their denominators and primes of one derivative in $S$. Run the smooth local tests and choose arbitrarily large $t$ close to their bases. At new primes dividing $l$ reduce $\tau_*,w_*$: the smooth residue solution lifts for this fixed $t$. Other primes are good by the minors.
+
+Otherwise $B|_{l=0}$ lies identically in the image of $A_H$. Take integral fibre coordinates $(z,y)$ with $y$ ranging over $K$, $\dim z=s$. Over $\Q$ one has
+\[
+ F=f(\tau,z)+l\bigl(y^tQy+2\beta(t,\tau,z)^ty+G(t,\tau,z)\bigr),
+ \quad f=F(-b/a,\tau,z,0).
+\]
+The degree-three part of $f$ in $\tau$ is $P_3\ne0$. The constant $Q$ is proportional to $Q_0|_K$ and has rank at least $\rk Q_0-2s\ge8$. Include in $S$ the primes of a nonzero $3$-minor of $Q$ and the exceptions below. At any good prime dividing $l$ once, a residue root of $f$ suffices: lift $\tau,z$, divide by $l$, and solve the resulting integral quadratic smoothly in $y$ by rank at least three.
+
+We recall the finite test from \emph{Integral fibres of cubic quadric pencils}, Section 5. Stratify the reduced zero set of $f$ into disjoint smooth geometrically integral strata over $\bar\Q$, permuted by the Galois group of an effective finite Galois field $E$. Repeatedly take smooth opens of components away from their intersections. The allowed Frobenius elements form the union $\mathcal C$ of their stabilizers. Outside an effective finite exceptional set every residue root requires an element of $\mathcal C$, by spreading out the partition and its permutations (elimination gives denominator exclusions). Conversely sufficiently large primes of these types have a root by Lang--Weil. Let $E_0$ be the maximal abelian subfield of $E$ and $H$ the subgroup on $E_0$ generated by restrictions of $\mathcal C$. Choose a conductor multiple $N$ with $E_0\subset\Q(\zeta_N)$ and include its primes in $S$.
+
+For each sign $\epsilon$ seek local integral zeros at $S$ with $l_p\ne0$ and nonzero derivative in $y$. Write $e_p=v_p(l_p)$. Require that the CRT unit with components
+\[
+ \epsilon\,p^{-e_p}l_p\prod_{q\in S,\,q\ne p}q^{-e_q}
+       \pmod {p^{v_p(N)}}\quad(p\mid N)
+\]
+act on $E_0$ through $H$. Enumerate unit parts modulo $p^{\max(1,v_p(N))}$ and valuations modulo a common multiple of the exponents of these unit groups. These are effective finite unions of local power classes, so their occurrence together with the equation and derivative condition is decidable by $p$-adic quantifier elimination.
+
+Necessity for $l\ne0$ follows by factoring the positive outside-$S$ part of $|l|$. A vanishing $y$ derivative can be made nonzero at the same local base by adding a small isotropic vector in a nondegenerate subform of $Q$, which exists over every $\Q_p$ in rank at least five. If an integral point exists at $l=0$, its rational zero of $f$ lies on a Galois-stable stratum, so $H$ is the entire abelian quotient. All $y$ are free there. Choose integral $y$ making the normal derivative nonzero (its quadratic part is proportional to $Q$), solve locally for $t$ and move $\tau,z$ off $f=0$. This gives $l_p\ne0$ at each prime, with a nonzero $y$ derivative after the preceding adjustment. Thus the zero level cannot give a false rejection.
+
+Conversely choose successful local witnesses and put $D_S=\prod p^{e_p}$. At any higher precision supported on $S$ with modulus $N'$ divisible by $N$, the residues realized by products of distinct arbitrarily large root primes are precisely the inverse image of $H$. Indeed $E\cap\Q(\zeta_{N'})=E_0$, and Chebotarev realizes the compatible pairs of cyclotomic residues and elements of $\mathcal C$. The identity is allowed, and finite group generation can use positive products. Choose a positive squarefree such product $h$ close to $\epsilon l_p/D_S$ at $S$ and increase it as necessary using completely split primes congruent to one. Then $l=\epsilon D_S h$ gives an integer $t=(l-b)/a$ in the local boxes with large $|t|$. A prime of $h$ has a residue root and occurs once, so the preceding division gives a smooth local solution. Other primes outside $S$ have rank at least three. Lemma~\ref{fixed} gives a global point. This completes the decision when $P_3\ne0$.
+
+\section{When the cubic has a linear factor}
+Write $F_3=tQ(t,w)$ with $t$ a primitive integral coordinate. An indefinite restriction $Q|_{t=0}$ is covered by the indefinite-slope theorem. Otherwise orient $Q|_{t=0}$ to be positive semidefinite. If $Q$ itself is positive definite, $Q(x)\ge\delta\|x\|^2$ and the quadratic growth of the lower terms bound $|t|$ effectively at every integer zero outside the unit ball. Each of the finitely many fixed $t$ gives one signed quadratic on the lattice.
+
+If $Q$ is positive semidefinite and singular, its radical has dimension at most one and misses $t=0$ outside the origin: any vector in the intersection would be a translation radical of $F_3$. Thus $Q|_{t=0}$ is positive definite and a rational shear along the radical, fixing $t$, brings $Q$ to $q(w)$ positive definite. Clear fixed denominators and retain all lattice congruences. The full equation is
+\[
+ a t^2+P(w)t+H(w)=0
+\]
+with $a$ integral constant, $P$ having positive definite quadratic part and $\deg H\le2$. Outside an effective ball, $P(w)>0$ and $|H(w)|/P(w)$ is bounded effectively. For $a=0$ this bounds $|t|$. For $a\ne0$ an integer root $t$ has other root $t'=-P(w)/a-t\in a^{-1}\Z$. The larger absolute root is at least $P(w)/(2|a|)$ by their sum. Their product is $H(w)/a$. Hence the smaller absolute root is at most $2|H(w)|/P(w)$. Enumerate its finitely many possible values $\rho\in a^{-1}\Z$. Impose the quadratic $a\rho^2+P(w)\rho+H(w)=0$ and test either $t=\rho$ or $t=-P(w)/a-\rho$ for integrality and the original congruences. These last conditions on $w$ are finite unions of classes modulo a fixed modulus. For bounded $w$ solve the univariate equation directly. All fixed quadratics are decidable by Grunewald--Segal.
+
+Finally a form positive semidefinite on a hyperplane has negative index at most one. If the full form is indefinite and the restriction is positive definite, the scalar Schur complement is negative, giving nonsingularity. If the restriction is singular, its nullity is at most one by radical-freeness: two null vectors would give a nonzero combination pairing trivially with the transverse coordinate. Its null line must pair nontrivially with that coordinate, giving a nondegenerate hyperbolic plane in addition to a positive definite block of dimension $n-2$. The residual form therefore has signature $(n-1,1)$ in both cases. This proves Theorem~\ref{main}. The linear coordinate in the exceptional family can cut the quadratic cone in a definite or a degenerate hyperplane section. Section 5 treats subfamilies of both types.
+
+\section{An arithmetic cutoff inside the Lorentzian family}
+\begin{theorem}\label{scalar}
+Let $t\in\Z$, $w\in\Z^m$ and
+\[
+ F=(at+b)q(w)+2B(t)^tw+C(t),\qquad a\ne0,
+\]
+where $q$ is positive definite, $\deg B\le2$ and $\deg C\le3$. Integer solubility is decidable, including arbitrary fixed lattice congruences, for every $m$. In particular the exceptional input of Theorem~\ref{main} is decidable if $Q|_{\ker L}$ is definite and the restriction of $F_2$ to $\ker L$ is proportional to it.
+\end{theorem}
+\begin{proof}
+On $|t|$ sufficiently large one has $|at+b|\ge |at|/2$. At any zero divide by $at+b$ and use $q(w)\ge\delta\|w\|^2$ for a computable rational $\delta>0$. The coefficient bounds give
+\[
+ \delta\|w\|^2\le K(1+|t|)\|w\|+K(1+|t|)^2 .
+\]
+Consequently $\|w\|\le K'(1+|t|)$ with effective constants. Polynomial division in $t$ gives
+\[
+ 2B(t)^tw+C(t)=(at+b)V(t,w)+U(w),
+\]
+where $V$ has total degree at most two and $U=2B(-b/a)^tw+C(-b/a)$ is affine linear. Choose a fixed integer $N$ clearing all coefficients in $q,V,U$. On a solution the quotient
+\[
+ m_0=\frac{U(w)}{at+b}=-q(w)-V(t,w)\in N^{-1}\Z
+\]
+lies in a computably bounded interval. For each possible $m_0$ solve the linear equation $U(w)=m_0(at+b)$ with its input lattice conditions by Smith form, then decide the single quadratic $q(w)+V(t,w)+m_0=0$ on the resulting affine integer lattice. One can include all $t$ in these subproblems because every solution gives a zero of $F$ by the division identity, even when $at+b=0$. The initially bounded $t$ are covered separately by finitely many quadratics. For the intrinsic criterion take primitive $t=L$ up to rational scaling. The quadratic coefficient in $w$ is $tQ|_{\ker L}+F_2|_{\ker L}$, giving the claimed presentation after rescaling.
+\end{proof}
+For example, $F=(2t+1)\sum_i w_i^2-2t^3+2t^2w_1+3w_2+1$ has a Lorentzian top quadratic cofactor with a definite section and a nonconstant affine remainder. In this case $U(w)=w_1/2+3w_2+5/4$. The quotient enumeration works irrespective of its divisibility in any particular residue class. In the general timelike case, a quadratic remainder can instead grow like $t^2$ on the same linear height bound. Its quotient may grow with $t$, so this argument gives no finite enumeration there.
+
+\subsection*{The tangent hyperplane}
+Suppose now that the Lorentzian quadric cuts $t=0$ in a singular semidefinite form. Let $e$ generate its rational null line, $z$ be the corresponding coordinate, and $w$ the other $n-2$ fibre coordinates. If $F_2(e,\ker t)=0$ for the polar form, the entire equation reads
+\[
+ P(t)z+H(t,w)=0,\qquad
+ H(t,w)=w^tA(t)w+2B(t)^tw+C(t),
+\]
+where $P$ is quadratic with nonzero leading coefficient since $e$ pairs nontrivially with a transverse vector in $Q$. All denominators and lattice conditions can be retained using a finite collection of scalar residue classes.
+\begin{lemma}\label{linearcoordinate}
+In such an equation each zero of $P$ is a separately decidable quadratic fibre. The nonzero levels are decidable if $P$ and the $3$-by-$3$ minors of $A$ have no common complex zero.
+\end{lemma}
+\begin{proof}
+After denominators are cleared their integral ideal contains a nonzero integer. Include its primes, 2, denominators and all input congruence primes in $S$. At $S$ test for integral solutions in the specified residue boxes with $P(t_p)\ne0$. These are finite $p$-adic decisions. At each successful place the nonzero $z$ derivative gives an open base box lifting integrally. Take one integral $t$ in all boxes, avoiding $P(t)=0$. At any prime $q\notin S$ dividing $P(t)$ the quadratic part has rank at least three over $\mathbb F_q$. Thus $H(t,w)=0$ has a smooth residue solution and lifts through every power of $q$. At all other unassigned primes $z$ is freely determined integrally. For this fixed $t$, solve by CRT for $w$, with precision at $S$ sufficient to retain integrality and the residue conditions on $z=-H(t,w)/P(t)$. Only $S$ and the prime divisors of $P(t)$ impose conditions. The tests are also necessary. If $P(t)=0$ identically on an individual integer base point, solve $H(t,w)=0$ directly there.
+\end{proof}
+In particular \emph{all} scalar affine pencils $A(t)=\ell(t)A_*$ in this tangent case with $F_2(e,\ker t)=0$ are decidable when $A_*$ is nondegenerate of rank at least three and $\ell$ is nonconstant linear. Lemma~\ref{linearcoordinate} handles $\gcd(P,\ell)=1$. If $\ell\mid P$, write $t_0$ for its root and reduce $F$ modulo $\ell$: the remainder is $U(w)=2B(t_0)^tw+C(t_0)$. If $U=0$, the full polynomial factors as $\ell$ times a polynomial of degree at most two. If $U$ is a nonzero constant, $\ell(t)$ divides a fixed nonzero integer after clearing fixed denominators with primitive integral $\ell$, so finitely many $t$ suffice. If $U$ is nonconstant choose a rational root $w_0$ with a nonzero derivative. Add to $S$ the denominators and primes of a chosen derivative, the leading coefficient of $\ell$, and the primes of one nonzero $3$-minor of $A_*$. At every new prime dividing $\ell(t)$ the smooth root $w_0$ lifts through all powers of that prime for $H(t,w)=0$; at new primes dividing $P(t)$ but not $\ell(t)$ use rank at least three. The same local-box and CRT proof then applies. Thus proportionality of $F_2|_{\ker L}$ to $Q|_{\ker L}$ gives a decision for \emph{both} types of Lorentzian hyperplane section. The minor test also handles nonscalar tangent pencils. For example the coefficient of $z$ can be $t^2+1$ and $A(t)=tI+\operatorname{diag}(1,\ldots,n-2)$: its rank at either complex root is full.
+
+\paragraph{Sources and verification.}
+T. D. Browning and D. R. Heath-Brown, \href{https://arxiv.org/abs/math/0611086}{\emph{Integral points on cubic hypersurfaces}}, introduction. B. Kane and D. Kim, \href{https://arxiv.org/abs/2211.03987}{\emph{Theta series of ternary quadratic lattice cosets}}. We use the fixed-coset arithmetic consequence given in \emph{Ternary blocks on the singular locus of a cubic}, the finite-prime procedures of \emph{Integral fibres of cubic quadric pencils} and \emph{What Forces Eid?}, Lemma 25. The accompanying calculation checks the coordinate exchange, the fixed-slope target degree and the bounded Vieta root and affine remainder on examples. The uniform claims have written proofs.
+\end{document}

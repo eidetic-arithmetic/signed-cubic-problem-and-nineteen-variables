@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=.96in]{geometry}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\title{Three linear conditions on a unimodular matrix}
+\author{Jason Gray\thanks{Assisted by AI.}}\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Integral feasibility on a rational six-dimensional affine subspace of $3$-by-$3$ matrices with determinant one is decidable, allowing prescribed lattice congruences. When two rows are coordinates, the discriminant of the affine ternary quadric over the third row is a square minus its quadratic determinant. Scaling the row produces a prime where the integral spinor evaluation varies. The complementary matrix spaces either contain a rational plane of rank-one directions or are equivalent over the rationals to symmetric matrices. Both cases admit effective decisions. Further general affine restrictions on the row give decidable subfamilies in dimensions five and four.
+\end{abstract}
+\begin{theorem}\label{main}
+Given at most three rational affine linear equations on $X\in M_3(\Z)$ and fixed linear congruences on its entries, there is an algorithm to decide $\det X=1$. In particular this decides determinant one on the image of any integral affine pencil of intrinsic dimension at least six.
+\end{theorem}
+Intrinsic dimension means the rational rank of the coefficient matrices of the pencil. Smith form describes its actual lattice inside this rational span. Throughout the proof a rational coordinate change is accompanied by its lattice condition: after multiplying by fixed common denominators a full-rank affine lattice is a finite union of scalar residue classes. An inconsistent affine system is detected by linear algebra. Section 2 of \emph{Two linear conditions on a unimodular matrix and the joint norm covers of the fifth cubic} decides every slice having a rational two-dimensional space consisting of matrices of rank at most one, including a shared polynomial factor in the two cofactors. That result is used in the original determinant-one coordinates. The same companion treats codimension at most two. The new case has three independent linear conditions.
+
+\section{What the discriminant measures}
+Write $[a,b,c]=\det(a\ b\ c)$ for column vectors. For a quadratic equation $y^tAy+2B^ty+C=0$ with $d=\det A\ne0$, translation by $A^{-1}B$ gives the level $m=B^tA^{-1}B-C$. The discriminant relevant to the ternary spinor obstruction is
+\[
+ \Delta=-m d=\det\begin{pmatrix}A&B\\B^t&C\end{pmatrix}.
+\]
+At an odd prime where $A$ is unimodular and $B,C$ integral, an odd valuation of $\Delta$ gives two integral evaluations. Indeed the translated ternary lattice has a unimodular hyperbolic plane (lift a smooth isotropic residue vector and split off its partner). In product coordinates $ab$ on this plane, use vectors $(1,m,0)$ and $(u,m/u,0)$ with $u$ a nonsquare unit. The determinant-one isometry scaling these two coordinates inversely has spinor norm $u$ modulo squares, as one sees by composing two reflections in the plane. This unit is not a norm from the ramified quadratic extension defined by $\Delta$. The same argument works on a nonunimodular ternary lattice if it splits an integral unimodular hyperbolic plane and the coset has been integrally centred. When integral local points exist everywhere, the real form is indefinite and $\Delta\ne0$, these two values allow the total Brauer parity to be set to zero. The integral approximation theorem of Colliot-Thélène and Xu, Theorem 6.3 and Sections 5.6--5.8, then supplies a global integral solution, including finitely many prescribed open local conditions. Equivalently one clears the translation denominators and uses the resulting lattice cosets.
+
+The proposed test based on $d$ alone already fails on the cyclic perturbation of the discriminant-$49$ field. Fix its third row $(i,j,k)$ and write $v=j+w$, $t=k+j-2w$. In the coordinates $(w,a,b)$ for the remaining entries its matrix of quadratic coefficients is
+\[
+ A=\begin{pmatrix}
+ i+2j-k&(i-k)/2&i/2+j\\
+ (i-k)/2&0&i/2\\i/2+j&i/2&0
+ \end{pmatrix},\qquad d=-ijk/2 .
+\]
+At $R=(5,1,1)$ the augmented determinant for level one is $481/16$, a unit square in $\Q_5$, whereas $v_5(d)=1$. The discriminant character there is trivial. On a nonzero coordinate-plane row the displayed form has a null direction in its radical; its signature is not that of a nondegenerate ternary form. Even for a general quadratic, residue rank two may leave an anisotropic binary form at level zero, which has only a singular zero in its binary variables. The previous companion gives a direct polynomial section for the field specimen; the next sections concern arbitrary slices.
+
+\section{A slice with two independent rows as coordinates}
+Suppose the first and third rows $y^t,R^t$ are free rational coordinates on the affine six-plane. The intervening row then has the form $(Ty+s(R))^t$ for a rational matrix $T$ and an affine vector $s(R)$. The fixed determinant equation is
+\[
+ [y,Ty+s(R),R]=\kappa,\qquad \kappa\in\Q^\times .
+\]
+Constants and lattice restrictions caused by coordinate changes are allowed. Say $T$ is cyclic when its minimal polynomial has degree three. If it is not cyclic, some rational eigenvalue has eigenspace of dimension at least two. Indeed a repeated eigenvalue causing a noncyclic block decomposition in dimension three must be rational. The variations $(y,\lambda y,0)$ in its eigenspace give a rational rank-one plane. In this case return to the original matrix coordinates and use the two-direction theorem.
+
+\begin{lemma}\label{deltas}
+For cyclic $T$ set $d(R)=\det A(R)$, with $y^tA(R)y=[y,Ty,R]$, and $J(R)=[R,TR,s(R)]$. Then
+\[
+ d(R)=-\tfrac14[R,TR,T^2R],\qquad
+ \Delta(R)=J(R)^2/16-\kappa d(R).
+\]
+The fixed-row quadratic part is indefinite wherever $d(R)\ne0$ over $\R$. The exceptional base set $E_T=\{R:R\wedge TR=0\}$ has affine codimension at least two.
+\end{lemma}
+\begin{proof}
+For $R=e_3$, the quadratic part is
+$y_1(Ty)_2-y_2(Ty)_1$ and the linear part is $s_2y_1-s_1y_2$. Taking the two determinants gives the displayed formulas. For a general nonzero $R$ use an invertible change in the three vector coordinates sending $e_3$ to $R$. If its matrix is $g$, the bracket scales by $\det g$; the change of quadratic variables contributes $(\det g)^2$ to both Gram determinants before scalar normalization. Equivalently the zero-level augmented determinant scales as the square of the bracket $[R,TR,s]$, and the ternary determinant scales as $[R,TR,T^2R]$. Subtracting $\kappa$ from the bottom-right entry subtracts $\kappa d$. The identities at zero follow by polynomiality. Cyclicity gives a cyclic vector and $d\not\equiv0$. Every real $T$ of odd size has a real eigenvector, a nonzero isotropic vector of the quadratic part for every row. A nondegenerate such form is indefinite. Over the algebraic closure a cyclic $T$ has a one-dimensional eigenspace for each eigenvalue, so $E_T$ is a finite union of lines.
+\end{proof}
+
+\paragraph{Uniform local solubility outside $E_T$.}
+Work at an odd prime of good coefficients where $\kappa$ is a unit. For $R\notin E_T$ modulo this prime, the map
+\[
+ y\longmapsto (\bar y,\overline{Ty})\in
+ (\mathbb F_p^3/\langle R\rangle)^2
+\]
+is injective. Its kernel would require $y$ and $Ty$ both to be multiples of $R$. The affine image after adding $s$ is therefore a hyperplane in a $2$-by-$2$ determinant space, with determinant scaled by a nonzero scalar depending on the quotient basis. If the restricted quadratic part has rank three, a smooth zero exists at any completed level over the finite field. If the restriction is degenerate, its direction hyperplane is tangent to the split determinant cone: the dual normal is an isotropic nonzero two-by-two matrix, hence of rank one. This follows directly by identifying the polar dual of the determinant with the adjugate linear involution on two-by-two matrices. In suitable left and right bases the affine hyperplane fixes the upper left entry $b$. On it the determinant is $bh-uv$, which has a smooth solution at any nonzero target. Its quadratic part modulo $p$ contains a split binary plane. Thus every such base has a smooth integral local lift; no nonsplitting rank-two residue form has been assumed universal.
+
+\begin{lemma}\label{fresh}
+Outside any assigned finite list of primes one can find an odd prime and an open integral base box there, with $d\Delta\ne0$ on the box, in which the integral spinor evaluation takes both values on each fixed fibre.
+\end{lemma}
+\begin{proof}
+First suppose $J\not\equiv0$. Choose an integral vector $r$ with $d(r)\ne0$ on which $J(tr)=t^2(j_2+t j_3)$ is nonzero as a polynomial. Along this ray
+\[
+ \Delta(tr)=t^3\left(t(j_2+t j_3)^2/16-\kappa d(r)\right).
+\]
+The parenthesis has degree one or three and nonzero constant term. Some irreducible factor has odd multiplicity. Exclude primes of coefficients, discriminants of the distinct factors, pairwise resultants, and the nonzero constants so that a root is simple on its factor and $t,d(r)$ are units. Schur's prime-divisor theorem gives an additional allowed prime where that factor has a root. Lifting the parameter to have valuation exactly one on the factor gives an odd valuation on $\Delta$ and a unit $d(tr)$ there. All these properties persist in a sufficiently small base box in three variables. The unimodular argument of Section 1 applies.
+
+If $J\equiv0$, take an irreducible factor of odd multiplicity of the nonzero homogeneous cubic $d$. On a generic rational affine line all distinct factors of $d$ restrict to separable, pairwise coprime polynomials of their respective total degrees. Choose such an integral line also missing $E_T$ over $\bar\Q$. This is possible by characteristic-zero generic transversality and the codimension of $E_T$; equivalently exclude the leading coefficients, discriminants and resultants on line parameters and the closure of lines meeting the finite eigenlines. The restricted equations of $E_T$ have a nonzero integral Bézout constant. Avoid its primes as well. Apply Schur and lift as above to force odd valuation of $d$ outside $E_T\bmod p$; then $\Delta=-\kappa d$ has odd valuation. Because $R,TR$ are independent modulo $p$, the identity $J=0$ writes $s=\lambda R+\mu TR$ with $\lambda,\mu\in\Z_p$. At $y_0=-\mu R$ both top rows are multiples of $R$, so translation by $y_0$ centres the fibre integrally to $y^tA(R)y=\kappa$. The direction hyperplane in the quotient is tangent modulo $p$ as above. The split binary subform there lifts to a unimodular hyperbolic plane over $\Z_p$ by lifting a zero in that binary summand, which is itself nondegenerate. Hence a nonsquare unit flips the evaluation on integral points in this case too. Again fix an open box preserving the conditions.
+\end{proof}
+
+\paragraph{Selecting one global row.}
+Record all fixed denominators, lattice congruence primes, primes of $\kappa$ and 2 in a finite set $S$. One can partition into fixed scalar residue classes on $R,y$ before the argument. Take an integral reference row $g$ outside $E_T$ and enlarge $S$ by the primes of the gcd of the components of $g\wedge Tg$ after denominators are cleared. At $S$ test by $p$-adic decision for smooth integral points of the total cubic in the class. If this fails at some prime, the singular-local algorithm of \emph{What Forces Eid?}, Lemma 25, decides the class including possible singular integer zeros. In that algorithm chords of integral singular zeros lie on the cubic; if every local zero is singular, its integral zero set is the integral part of its affine span, which can be recovered by $p$-adic quantifier elimination and linear algebra.
+
+Otherwise the smooth local points may be perturbed in their boxes to fibres with $d\Delta\ne0$ and a nonzero fibre derivative. Indeed the equation is geometrically integral. Its quadratic over $\bar\Q(R)$ is irreducible by rank three. A vertical content divisor would divide every entry of $A$ and hence lie inside $E_T$: a three-dimensional subspace of the split four-dimensional determinant space cannot be totally isotropic. Here one may equivalently argue before reduction in characteristic zero. Since $E_T$ has codimension two there is no such divisor. A smooth local open set is Zariski dense. The implicit function theorem now gives open base boxes at $S$ with integral lifts. Add the box of Lemma~\ref{fresh} at its new prime.
+
+Choose an integer $R_1$ meeting these boxes such that the line $R=g+u(R_1-g)$ misses $E_T$ geometrically and is not contained in $d\Delta=0$. The bad directions through $g$ are in a proper closed subset by dimension. CRT classes are Zariski dense. Along this line the components of $R\wedge TR$ generate an ideal containing a nonzero integer $M$ after denominators are cleared. Set $u\equiv1$ with sufficient precision at the assigned boxes and $u\equiv0\bmod p$ at every additional prime of $M$. At additional primes of $M$ the reference row is good; at all other unassigned primes Bézout makes the row good. Take any such $u$ outside the finite zero set of $d\Delta$. Solubility is now integral locally everywhere. The real fibre is indefinite, and the fresh prime absorbs the Brauer parity. The fixed-fibre theorem gives integral matrices in the original class. This proves the graph case.
+
+\section{Which six-planes admit that projection?}
+Let $V$ be the rational direction space and $C_1,C_2,C_3$ independent normal matrices for the entry pairing. Form the linear matrix
+\[
+ D(u)=(C_1^t u\mid C_2^t u\mid C_3^t u).
+\]
+If $\det D(u)$ is not the zero polynomial, choose a primitive integral $u$ with $D(u)$ invertible. The projection of $V$ onto two independent row combinations annihilating $u$ is injective: its kernel consists of matrices $uv^t$ and would give $v^tD(u)=0$. Both spaces have dimension six, so the projection is an isomorphism over $\Q$. Choose integral row bases, solve for the remaining row and apply Section 2, keeping the actual lattice.
+
+Suppose now $\det D\equiv0$. The following elementary reduction is included to avoid assuming any rational form of a classification over the algebraic closure. A common left kernel vector $v$ of $D$ gives $C_i v=0$ for all $i$ and a full rank-one ruling in $V$. A common right kernel is impossible by independence of the normals. If the generic rank of $D$ is at most one, every member of its linear image has rank at most one. Such a space has common image line or common row line, since independent left and right factors make a rank-two sum. Either case gives a common left or right kernel. We may thus take generic rank two and neither common kernel.
+
+Over the UFD $\Q[u_1,u_2,u_3]$, the nonzero rank-one adjugate admits a factorization $h f g^t$ with $f,g$ primitive homogeneous polynomial vectors. Indeed divide any nonzero column by its polynomial gcd; all other columns are polynomial multiples of this primitive vector by unique factorization, and remove their scalar gcd. Both vector degrees must be positive by the absence of a common kernel on either side, while the adjugate has degree two. Thus $h$ is constant and $f=Su$ is linear of rank at least two by primitivity. The polynomial identity $D(u)Su=0$ now has just two cases.
+
+If $\rk S=2$, change coefficient and variable bases so that $f=(u_1,u_2,0)^t$. Then the first two columns of $D$ are $u_2 a,-u_1 a$ for one constant vector $a$, by the coprime linear syzygy. In the original coordinates this means that two independent normal combinations have the shape $b_1 a^t,b_2 a^t$. Choose a nonzero rational $u$ orthogonal to $b_1,b_2$. Only the third normal constrains $uv^t$, giving a rational plane of rank-one directions.
+
+If $S$ is invertible, $(x,z)\mapsto D(S^{-1}x)z$ is alternating by polarization. It factors through $\bigwedge^2\Q^3$, and the resulting map onto $\Q^3$ is invertible because there is no common left kernel. Hence $D(u)=P[Su]_\times$ for an invertible rational $P$, where $[a]_\times z=a\times z$. The rank-one matrices $uv^t$ with $v=P^{-t}Su$ all belong to $V$. They span a space rationally equivalent by a fixed right transformation to symmetric matrices: the $uu^t$ span all symmetric matrices by polarization. Its dimension is six, hence this is exactly $V$. Every step uses rational linear algebra and polynomial factorization.
+
+\section{Symmetric directions with an affine translate}
+After rational matrix transformations and clearing a fixed denominator, the equation is $\det(S+K)=\kappa$ with $S$ symmetric integral, $K$ fixed skew-symmetric integral, $\kappa$ a nonzero integer and a finite union of congruence classes on the six entries. Indeed absorb the symmetric part of the translation into the variable lattice, and clear the denominator of its skew part as well. If $K\ne0$, congruence by an integral unimodular basis puts its primitive kernel on coordinate three, leaving just $K_{12}=-K_{21}=h\ne0$. Write the matrix as
+\[
+ \begin{pmatrix} a&b+h&u\\ b-h&c&v\\u&v&t\end{pmatrix}.
+\]
+An exact identity for each $t\ne0$ is
+\[
+ (ta-u^2)(tc-v^2)-(tb-uv)^2=t(\kappa-h^2t).
+\]
+Take $S_0$ containing 2 and the primes of $\kappa,h$ and all prescribed congruences. At these primes use the same smooth local tests, with the same singular fallback. Smooth witnesses may be moved to base boxes in $t,u,v$ with $t(\kappa-h^2t)\ne0$. The generic fibre is an irreducible ternary quadric; a vertical divisor would have to divide $t$, while the original equation at $t=0$ has constant term $-\kappa$ at $u=v=0$ and is not identically zero. Thus the density argument applies.
+
+At a fresh odd prime $p$ outside $S_0$ require $v_p(\kappa-h^2t)=1$; $t$ is then a unit. Choose a single integer $t$ by CRT in this progression and the base boxes. At every additional prime of $t$, choose $u\equiv1\bmod q$ and, for example, $v\equiv0\bmod q$, while preserving the boxes for $u,v$ at $S_0$. At such a prime the original determinant equation reduces to a linear equation with unit coefficient in $c$, and lifts smoothly. Away from $t$ the transformed form $AC-B^2$ is split ternary with arbitrary entries at good primes. At the fresh prime the level has odd valuation, so its integral evaluation can flip. At the real place this form is indefinite. The integral ternary theorem with the finitely many lattice conditions now gives global $a,b,c$.
+
+For $K=0$ the problem is to realize one of finitely many residues by a symmetric matrix of fixed nonzero determinant. Here is an effective finiteness argument. Every nondegenerate integral symmetric matrix of size $r$ and determinant $k$ is integrally congruent to one of a computable finite set. To prove this, replace the eigenvalues by their absolute values in a real orthonormal diagonalization. The resulting positive form has determinant $|k|$ and dominates the absolute value of the original quadratic form. Minkowski's convex body theorem gives a primitive integer vector with absolute original value $|a|\le c_r |k|^{1/r}$, for an explicit constant (for example any $c_r$ with unit Euclidean ball volume times $c_r^{r/2}>2^r$). Extend it to a basis. For $a\ne0$ the bottom Schur numerator $D=aC-bb^t$ is integral with determinant $a^{r-2}k$ for $r\ge2$. Reduce it recursively, then reduce $b\bmod |a|$ by adding multiples of the first basis vector to the other vectors. This leaves $D$ invariant and bounds $C=(D+bb^t)/a$. For $a=0$, put the first row in the shape $(0,d,0,\ldots,0)$ by operations on the other vectors. Then $k=-d^2\det E$ for the remaining $(r-2)$-square block $E$ (use determinant one for the empty block). Reduce $E$ recursively, reduce the second diagonal entry modulo $2d$, and reduce its pairings with the remaining vectors modulo $d$, using additions of the isotropic first vector. This gives explicit finite lists, starting with sizes zero and one. For every representative of determinant $\kappa$ enumerate the image of $\mathrm{GL}_3(\Z)$ modulo the fixed modulus using elementary generators, permutations and a sign change. Test the congruences on this finite orbit. This completes Theorem~\ref{main}.
+
+\section{Further restrictions on the row}
+There is a consequence below dimension six. Keep the three fibre variables $y$ free in a cyclic graph and restrict the rational row $R$ to an affine space $P$ of dimension $b=1$ or $2$, with its induced lattice coset. Use subscript $P$ for restriction of a polynomial to this space.
+\begin{theorem}\label{subcuts}
+Suppose $P\cap E_T$ has codimension at least two in $P$ (is empty for $b=1$) and $d_P\not\equiv0$. Either of the following effective conditions suffices for decidability:
+\begin{enumerate}
+\item $\Delta_P$ has a nonconstant irreducible factor of odd multiplicity which does not divide $d_P$.
+\item $J_P\equiv0$ and $d_P$ has a nonconstant irreducible factor of odd multiplicity.
+\end{enumerate}
+In each fixed cyclic graph, a general rational affine row plane and a general rational affine row line satisfy these tests. They give families of decidable slices of intrinsic dimension five and four.
+\end{theorem}
+\begin{proof}
+Parametrize the affine row space integrally after solving the input lattice conditions. To find the auxiliary prime, restrict to a generic line in $P$ meeting the chosen factor transversely, missing $E_T$, and avoiding the intersections of the chosen factor with the other distinct factors and, in case (1), with $d_P=0$. In the one-dimensional base use $P$ itself; the requirement in case (1) concerns the roots of the chosen factor, not avoidance of all zeros of $d_P$ along the line. The line-selection requirements in dimension two likewise mean that these intersections of divisors are avoided. Schur and exact valuation lifting give the two evaluations by Section 2. The same reference-row and CRT proof works inside $P$, since the remaining exceptional base set has codimension at least two there. If the affine row space has no points in its prescribed lattice, reject it at the initial linear step.
+
+For genericity when $J\ne0$, the radial calculation proves that $\Delta$ has an odd divisor away from $d$ already in $\Q[R]$. Otherwise off $d=0$ it would be a constant times a square times factors of $d$, and on a generic radial line those factors have no nonzero roots. This contradicts the odd root multiplicity of the displayed nonconstant parenthesis. A general affine line meets the odd component transversely in nonzero degree, away from the other components and from $d=0$. In characteristic zero the separability and resultant tests exclude only a proper closed set in the parameters. The same reasoning on a general affine plane, or on a general line in that plane, preserves an odd divisor. If $J=0$, apply this argument to an odd factor of $d$. Finally a general affine plane meets the finitely many eigenlines in at most finitely many points, and a general affine line misses them. The genericity statement here varies the row restriction on the specified graph. General four- and five-dimensional matrix spaces need not have this presentation.
+\end{proof}
+
+
+\paragraph{The general five-dimensional input.}
+There is a geometric distinction between these row subfamilies and a general five-plane. Its four-dimensional normal space generically contains no nonzero rank-one matrix, even over $\bar\Q$. Indeed the incidence of such spaces through a rank-one point has dimension at most $4+\dim\mathrm{Gr}(3,8)=19$, whereas $\dim\mathrm{Gr}(4,9)=20$. Thus every nonzero row projection on a general five-plane is surjective: a missing scalar coordinate would give a rank-one normal. Fixing a row then leaves only two fibre variables. For their two top-row variations $(a_1,b_1),(a_2,b_2)$ the coefficients of the binary quadratic part are the three pairings of $R$ with
+\[
+ a_1\times b_1,\qquad a_1\times b_2+a_2\times b_1,\qquad a_2\times b_2 .
+\]
+These may be independent. The choices $(a_1,b_1)=(e_1,e_2)$, $(a_2,b_2)=(e_2,e_3)$ give $R_3y_1^2-R_2y_1y_2+R_1y_2^2$. Independence is open, and after a rational base change the discriminant in this case has the form $\beta^2-4\alpha\gamma$. The smooth nonzero-level binary fibre is a conic with a torus as its connected group of rotations. The rank-three spinor specialization above does not apply to this fibre. This exhibits the change in the arithmetic question at the next dimension without making a hardness claim.
+
+\section{Scope}
+The intrinsic dimension still requiring investigation for a general determinant-one pencil is at most five. The known three-dimensional presentation of Benchmark 5 lies below this bound. Neither the present argument nor the joint norm-cover test decides its global point. One column in the earlier work was proved to have positive rank; the infinite progression of columns was proved everywhere locally integral. The conjecture that all smooth affine cubic surfaces with a nonempty integral Brauer--Manin set have an integral point is already false. Loughran and Mitankin's Theorem 1.5 proves infinitely many counterexamples among Markoff surfaces, a distinct boundary geometry. An individual solution of Benchmark 5 would settle that benchmark. The conditioned Eisenstein sieve is separate. The companion \emph{Semidefinite slopes and linear factors of a cubic} reduces the radical-free high-dimensional case to particular Lorentzian quadratic cofactors.
+
+\paragraph{Sources and reproducibility.}
+J.-L. Colliot-Thélène and F. Xu, \href{https://doi.org/10.1112/S0010437X0800376X}{\emph{Brauer--Manin obstruction for integral points of homogeneous spaces and representation by integral quadratic forms}}, especially Sections 5.6--5.8 and Theorem 6.3. D. Loughran and V. Mitankin, \href{https://arxiv.org/abs/1807.10223}{\emph{Integral Hasse principle and strong approximation for Markoff surfaces}}, Theorem 1.5. The two-direction decision is Theorem 2 of \emph{Two linear conditions on a unimodular matrix and the joint norm covers of the fifth cubic}. The singular-local decision is Lemma 25 of \emph{What Forces Eid?}. The companion Python program checks the determinant identities, affine discriminant example, finite-field lifting premise, and reduction identities. The general result is a written proof.
+\end{document}

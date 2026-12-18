@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[margin=.94in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!50!black,linkcolor=black]{hyperref}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\Ocal}{\mathcal O}\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parindent}{1em}\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Cubic reciprocity for a quadratic divisor}\\[5pt]
+{\large Integral obstructions, simultaneous cube tests, and full-lattice norms}\\[8pt]
+Jason Gray\footnote{Assisted by AI.}\qquad December 6, 2026
+\end{center}
+Put $D(x)=27x(x+1)+7$. For nonzero integer inputs $c_1,\ldots,c_r$, ask whether one integer $x$ makes each $c_i$ a cube modulo $D(x)$. Each congruence is a cubic equation $w_iD(x)=y_i^3-c_i$. We determine the answer for all inputs supported on seven specified primes. We also decide simultaneous fixed-polynomial tests on arbitrary full lattice cosets of a quadratic order. The distinction between a line and a full lattice is essential to these proofs.
+\section{The integral obstruction}
+\begin{theorem}
+Everywhere locally over the integers, the surface $U_2:wD(x)=y^3-2$ has a smooth point. It has no integer point.
+\end{theorem}
+\begin{proof}
+$D(0)=7$ and $D(1)=61$ are coprime. At each prime choose one of these two unit denominators and take $y=0$, $w=-2/D(x)$. The $w$-derivative is a unit. Either rational point also suffices over $\mathbb R$.
+
+Write $K=\Q(\omega)$, $\omega^2+\omega+1=0$, and put
+\[
+ \alpha(x)=(-3x-1)+(-6x-3)\omega=A+B\omega.
+\]
+Then $N\alpha=D$, $2A-B=1$, and $\alpha\equiv-1\pmod{3}$. No inert rational prime divides $D$, since it would divide both coefficients. Also $D\equiv1\pmod3$. Thus every prime dividing $D$ splits in $K$ and is $1\bmod3$. By cubic reciprocity for primary Eisenstein integers [1],
+\[
+ (2/\alpha)_3=(\alpha/2)_3=\alpha\bmod 2
+ =\begin{cases}\omega^2&x\text{ even},\\ \omega&x\text{ odd}.\end{cases}
+\]
+Here the reduction identifies $\mu_3$ with $\F_4^\times$. If $2$ were a cube modulo $D$, it would be a cube at every prime of $(\alpha)$, forcing the product symbol to be one. This is impossible.
+\end{proof}
+The same proof excludes $\pm2^a m^3$ when $3\nmid a$ and $m$ is coprime to every $D(x)$. The coprimality matters. For instance $2\cdot7^3$ is a cube modulo $D(0)=7$. For $c=2^a$ solubility is equivalent to $3\mid a$. A fixed denominator $7$ would already recognize this last restricted predicate. The feature of $D(x)$ is that the obstruction survives all choices of $x$ while every local test passes.
+
+\section{The Brauer class and its local values}
+Over $K$ take the symbol $(2,\alpha(x))_\omega$. Its only possible affine divisorial residue is along $\alpha=0$. There $y^3=2$ in the residue field, so the residue vanishes. The surface is smooth in characteristic zero: at $D=0$ its $y$-derivative is nonzero. Purity extends the symbol to $U_{2,K}$. Corestriction gives $\beta\in\Br_1(U_2)[3]$, since over an algebraic closure the first entry is a cube.
+
+At $p\ne2,3$, a unit second entry has zero local invariant. If the second entry vanishes modulo a prime over $p$ at an integral point, then $y^3\equiv2\pmod p$, and Hensel lifting makes $2$ a local cube. This also handles an actual zero of $\alpha$. Thus every such $p$ contributes zero. At the unique prime over $2$ the tame symbol is, up to orientation, the reduction of $\alpha$ in $\F_4^\times$. Its values at the two parities are inverse generators. The invariant after corestriction is the invariant over the local extension. In particular the two values are $1/3$ and $2/3$.
+
+For clarity, the possible wild term at $3$ can be computed without a supplementary formula. Specialize first at any ordinary integer $x=n$. In the global product of norm-residue symbols over $K$, the tame factors at primes dividing $\alpha(n)$ multiply to $(2/\alpha(n))_3$. The factor at $2$ is $(\alpha(n)/2)_3^{-1}$, with one consistent choice of convention. All other factors away from $3$ are one. Cubic reciprocity makes the displayed factors cancel. There is just one place over $3$, so its factor is one. Local constancy and density of $\Z$ in $\Z_3$ give the same conclusion for every $x\in\Z_3$; $\alpha(x)$ is always a unit there. The archimedean contribution is zero. Both parities occur in $U_2(\Z_2)$ since $D(x)$ is odd. Thus the total invariant ranges over $\{1/3,2/3\}$, excluding zero. Its variation shows that $\beta$ has order three even modulo constants. This computes one obstructing class, without requiring a computation of the whole Brauer group.
+
+\section{What the cubic recognizes on prime powers}
+Write $v(c)=(v_q(|c|)\bmod3)_{q\in S}$ for a nonzero integer supported on $S$. Signs are cubes. In the case $S=\{2,3\}$, the following three prime moduli suffice. The last column is the unique $j$ for which $3^{(p-1)/3}\equiv (2^{(p-1)/3})^j\pmod p$.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule $x$&$p=D(x)$&$j$\\\midrule
+0&7&2\\1&61&0\\3&331&1\\\bottomrule
+\end{tabular}
+\end{center}
+For $c=2^a3^b$, the character at this prime vanishes exactly when $a+jb=0$ in $\F_3$. When $3\nmid b$ one of the three primes works for every $a$. When $3\mid b$, Theorem 1 excludes the two nonzero classes of $a$, and the remaining input is a cube. For example $(x,y,w)=(1,4,1)$ realizes $c=3$, and $(0,3,3)$ realizes $c=6$.
+
+\begin{theorem}
+Let $S=(2,3,5,11,17,23,29)$ and $e_2=(1,0,0,0,0,0,0)$. For any finite list of nonzero signed integers supported on $S$, the following are equivalent:
+\[
+ \exists x\in\Z\ \forall i\ \exists y_i\in\Z:\quad D(x)\mid y_i^3-c_i,
+ \qquad e_2\notin\operatorname{span}_{\F_3}\{v(c_i)\}.
+\]
+If feasible, one may take $0\le x\le 51192$ and $D(x)$ prime.
+\end{theorem}
+\begin{proof}
+All inputs are units at every $D(x)$. Reduction into the multiplicative units modulo cubes is a homomorphism from their exponent space; the image of $e_2$ is nonzero by Theorem 1. This proves necessity. For sufficiency let $W$ be the indicated span. If $e_2\notin W$, a linear functional annihilates $W$ and takes value $1$ at $e_2$. There are exactly $3^6=729$ normalized functionals. The accompanying certificate realizes every one by an actual prime $p=D(x)$. At each listed $x$ it checks primality by trial division and, for the coefficient $j_q$ of each other prime, the equality
+\[
+ q^{(p-1)/3}\equiv\big(2^{(p-1)/3}\big)^{j_q}\pmod p.
+\]
+The nontrivial element on the right before exponentiation generates $\mu_3(\F_p)$. Since $\F_p^\times$ is cyclic, the inputs annihilated by this functional are precisely the cubes in the indicated subgroup modulo $p$. All inputs therefore have roots at this same $p$. The largest modulus in the certificate is $70{,}758{,}145{,}519$. The verification uses only integer arithmetic and a prime sieve through its square root.
+\end{proof}
+For example $3$ and $6$ pass individually, but cannot pass together: their quotient would make $2$ a cube. Local integral witnesses still exist simultaneously at every place by the coprime denominators used above. An input zero, if present, may simply be omitted. For a single nonzero $S$-supported input the rejected exponent vectors are exactly $e_2$ and $2e_2$.
+
+\section{What changes with unrestricted inputs}
+\begin{proposition}
+For every modulus $M\ge1$ and every residue $a\bmod M$, there is an accepted integer $c\equiv a\pmod M$. No finite list of choices of $x$ witnesses all accepted integers $c$.
+\end{proposition}
+\begin{proof}
+Choose $z$ such that $\gcd(D(z),M)=1$ by avoiding the roots of $D$ at all primes dividing $M$. The polynomial has no root at $2,3$ and at most two at any other prime. By CRT impose $c\equiv a\pmod M$ and $c\equiv1\pmod{D(z)}$. Then $y=1$ works. For any finite list $x_j$ take $M=\prod_j D(x_j)$ and $a=2$. Every listed choice fails by Theorem 1, and the constructed $z$ succeeds.
+\end{proof}
+In particular no decision based only on $c\bmod M$ for one fixed $M$ is exact, since $c=2$ is rejected. This leaves room for algorithms depending on the factorization of the input. Further, a trivial product symbol can mask nontrivial local factors. At $x=5$, $D=817=19\cdot43$ and $c=6$ gives opposite nontrivial cubic symbols at the two primes of $\alpha$. In the reductions of $\omega$ determined by $\alpha$, the character exponents are respectively $2,1$. Neither prime allows a cube root. Finally, $\operatorname{Tr}_{K/\Q}\alpha(x)=1$ confines its values to a line. Chebotarev in $K$ does not select prime generators on that line. These considerations identify the missing implication in the proposed decision for every $c$.
+
+There is also a short exact count behind the attachment's inert-prime tables. For $q\equiv2\pmod3$, the images of $\alpha(x)$ for $x\in\F_q$ give one representative of each direction in $\F_{q^2}$ except the direction of the slope. Indeed the determinant of the constant and linear coefficient vectors is $-3$. The cubic character is trivial on $\F_q^\times$ and each of its values occurs on $(q+1)/3$ directions. The missing slope is $-3(1+2\omega)$, whose square lies in $\F_q^\times$; its direction has order at most two and is a cube in the direction group. The trivial character therefore occurs $(q-2)/3$ times, and each nontrivial character $(q+1)/3$ times. This is a count of product symbols.
+
+\section{A decision theorem when the norm ranges over a full lattice}
+\begin{theorem}
+Let $K$ be a quadratic number field, $\Lambda\subset\Ocal_K$ a rank-two additive lattice and $\gamma_0\in\Ocal_K$. Given nonconstant $f_1,\ldots,f_r\in\Z[T]$, one can decide whether some $\gamma\in\gamma_0+\Lambda$ and integers $y_i,w_i$ satisfy $w_iN(\gamma)=f_i(y_i)$ for all $i$. In particular this decides simultaneous fixed Kummer tests $f_i(T)=T^3-c_i$ on a common full-lattice norm. The test allows real quadratic fields and nonmaximal orders embedded in $\Ocal_K$.
+\end{theorem}
+\begin{proof}
+Handle $\gamma=0$ separately using integer roots. Choose a positive integer $m$ with $m\Ocal_K\subseteq\Lambda$. Enlarge it so the rational primes $S_0$ dividing $m$ include those of bad reduction of the polynomials: contents and leading coefficients, discriminants of the distinct squarefree parts and any bad denominators in the factorization. Include the ramified primes of the fields in use before passing to the ray field (its new ramification is supported on the modulus). Membership in the coset is a finite test modulo $m\Ocal_K$. All norms below may be taken in absolute value for divisibility.
+
+Let $A$ be the ray class group modulo $m\Ocal_K$ with no infinite conditions, $H$ its ray field, and $L$ the splitting field over $K$ of all the $f_i$. In $\Gal(HL/K)$ retain those elements whose action fixes some root of each $f_i$. Project them to $A=\Gal(H/K)$ and let $J$ be the subgroup generated by this image. These are effective finite field and group computations. Chebotarev realizes each retained projection at infinitely many primes of $K$ of absolute residue degree one, avoiding any finite set [2]. Indeed the higher-degree primes have density zero. Consequently every class in $J$ is a product of such primes with pairwise distinct underlying rational primes. Positive powers suffice since $A$ is finite. Modulo each of those rational primes every $f_i$ has an ordinary rational residue root.
+
+Conversely, if $N(\gamma)\mid f_i(y_i)$ for all $i$, every prime ideal of $(\gamma)$ outside $S_0$ has Frobenius fixing a root of each $f_i$. An ordinary residue root still lies in the residue field of a higher-degree ideal. Good reduction identifies these fixed points with roots of the squarefree part. It follows that the class of the outside part $(\gamma)^{S_0}$ belongs to $J$. Here $I^{S_0}$ deletes from an ideal $I$ all factors above $S_0$.
+
+We describe a finite test at the omitted primes. For each $\mathfrak p$ over $S_0$ choose an integral element $\pi_{\mathfrak p}$ with valuation one there and zero at all the other omitted primes, by CRT. Let $u$ range over integral representatives of the units modulo $m\Ocal_K$. Given nonnegative exponents $k_{\mathfrak p}$ put $b=u\prod\pi_{\mathfrak p}^{k_{\mathfrak p}}$. Test the following three requirements:
+\[
+ b\in\gamma_0+\Lambda,\qquad [(b)^{S_0}]\in J,\qquad
+ \forall p\in S_0,\ i:\ f_i\text{ has a root modulo }p^{\sum_{\mathfrak p\mid p} f_{\mathfrak p}k_{\mathfrak p}},
+\]
+where $f_{\mathfrak p}$ is the residue degree. For the first two requirements each $\pi_{\mathfrak p}$ acts in the finite monoid
+$(\Ocal_K/m\Ocal_K,\cdot)\times A$ by its residue and its outside ideal class. Its powers are eventually periodic. Reduce each exponent to the first occurrence of the same state. This only decreases the prime-power exponents in the third test, which preserves solubility. Thus one need only check a finite list, by direct residue enumeration if necessary.
+
+A solution $\gamma\ne0$ gives such a state: take its actual omitted valuations and choose $u$ congruent at the modulus to the local unit $\gamma/\prod\pi_{\mathfrak p}^{k_{\mathfrak p}}$. Then $\gamma/b$ has valuation zero at the omitted primes and is one modulo the ray, so their outside ideal classes agree. Conversely, for a passing $b$, choose a product $I$ of fresh degree-one primes of distinct rational norm representing $[(b)^{S_0}]$, as above. The ratio $I/(b)^{S_0}$ has a generator $t\equiv1\bmod m$ in the ray sense. The element $\gamma=bt$ is integral, lies in the prescribed coset, and has exactly the omitted valuations of $b$ and outside part $I$. Its norm outside $S_0$ is squarefree. Combine all chosen roots, independently for each polynomial, by CRT. This constructs the required integer quotients.
+\end{proof}
+For one irreducible cubic with group $S_3$ over $K$, the identity and a transposition each fix a root and represent both elements of the abelianization. The intersection $L\cap H$ therefore imposes no restriction on the individual good ray classes. For an irreducible cyclic cubic only the identity fixes a root. For several independent cyclic cubics the primes must split in their compositum; the intersection of that compositum with $H$ controls the good classes. The theorem above also supplies the omitted-prime tests. A general quadratic with irreducible binary leading part need not be an affine norm: the rank-three homogenization of $x_1^2+x_2^2+1$ cannot be the product of two affine linear forms after scalar extension.
+
+\section{Moving right-hand sides and the manuscript}
+There is a separate easy decision for a homogeneous moving target. In integral centered coordinates let $D(v)$ be a nonzero homogeneous quadratic and $H(v,y)$ a homogeneous cubic, with $(v,y)$ in a full-rank lattice coset specified modulo $m$. On $D(v)\ne0$, solvability of $wD(v)=H(v,y)$ is equivalent to the existence, for each $p\mid m$, of a local integral pair with $D\ne0$, integral quotient, and the congruences of some single permitted residue class modulo $m$. Enumerate the finite residue classes first. Necessity is immediate. For sufficiency approximate these local pairs by one integer pair preserving the valuations and congruences; the quotient is then integral at every $p\mid m$. Multiply all its input coordinates by an integer $t\equiv1\pmod m$ divisible by the reduced denominator of the quotient. Homogeneity multiplies the quotient by $t$, producing the required integer. If $m=1$ start with any integral pair with $D\ne0$. The local tests are effective by decidability of the $p$-adic field. For a quadratic field norm on its two coordinates the zero fibre is $v=0$ and can be handled separately when the residual equation there is decidable; the argument stated here concerns the nonzero fibre. For a general inhomogeneous $H(v,y)$ the coefficient data can vary with the chosen generator, so the fixed splitting field in the preceding theorem requires additional justification.
+
+Sections 159--163 of \emph{What Forces Eid?} already distinguish several statements conflated in the attachment [3]. The anisotropic degree identity follows from the top homogeneous parts over any infinite field and is already in section 159. Section 160 exhibits a terminal-elimination plane on which the proposed collision cannot occur. It obtains infinitely many false acceptances for any affine first weight with a specified last pair. Section 163 proves exact checking for an arbitrary-length tower under one-sided bounds. The universal failure of all affine weight triples in four visible coordinates remains unproved there. Section 162 states a signed nondegenerate rank-four decision threshold and identifies the unresolved common-linear-factor case: coefficients $st,su$ have gcd $s$, yet no nonzero constant linear combination is affine. Section 161 has a separate sufficient boundary-lifting theorem. The example $c=2$ illustrates what can happen outside its hypotheses. The present arguments leave the unrestricted univariate input $c$, a general moving inhomogeneous polynomial, and unrestricted cubic Diophantine feasibility unresolved.
+
+\small\paragraph{Sources and computational evidence.} [1] Z.-H. Sun, \emph{On the theory of cubic residues and nonresidues}, Acta Arith. 84 (1998), 291--335, especially (1.3).
+[2] A. Sutherland, \emph{18.785 Number Theory I}, \href{https://math.mit.edu/classes/18.785/2018fa/LectureNotes28.pdf}{lecture on global class field theory and Chebotarev density}. For the local invariant and reciprocity formalism see J. S. Milne, \emph{Class Field Theory}.
+[3] J. Gray, \emph{What Forces Eid?}, sections 159--163, repository revision \texttt{b261d8e085be}.
+The companion \texttt{verify\_eisenstein.py} contains the complete 729-entry certificate and its deterministic verifier. Run with Python 3. The finite computation enters only the seven-prime sufficiency argument.
+\end{document}

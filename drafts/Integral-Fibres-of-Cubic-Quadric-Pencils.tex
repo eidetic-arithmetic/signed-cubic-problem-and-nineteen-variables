@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\rk}{\operatorname{rank}}\newcommand{\codim}{\operatorname{codim}}
+\title{Integral fibres of cubic quadric pencils}
+\author{Jason Gray\thanks{Assisted by AI.}}\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A real indefinite fibre can lie strictly between consecutive integer bases even when the cubic has smooth integral points at every prime. A condition on the direction pencil repairs the specialization argument. It gives an integral decision theorem in generic fibre rank four and allows rank-two divisors with a nonzero completed level. For a radical-free cubic expressed as quadrics over at most three linear base coordinates, generic rank at most four forces at most seventeen total variables. In rank at least five a divisorial rank-drop locus is a single rational affine hyperplane. Dividing by its normal parameter disposes of every generic rank-two divisor in the high-dimensional indefinite-direction case. On the remaining divisors a finite Frobenius test and a separate completely split prime decide solubility, accounting for genuine quadratic-character obstructions. Thus in at least eighteen variables every such radical-free pencil with an indefinite homogeneous direction is decidable. We deduce decidability for every lower-degree perturbation of the diagonal family with distinct slopes.
+\end{abstract}
+\section{Which real fibres can be used?}
+Write an integral cubic, after multiplication by a common denominator if necessary, as
+\[
+ F(t,w)=w^t A(t)w+2B(t)^t w+C(t),\qquad
+ A(t)=A_0+A_\infty(t),\quad A_\infty(t)=\sum_{j=1}^k t_j A_j .
+\]
+Here the matrices are symmetric, $t\in\Z^k$, $w\in\Z^m$, $\deg B\le2$ and $\deg C\le3$. An indefinite form takes both a positive and a negative value. Geometric codimensions are over $\bar\Q$.
+
+For $a,b\ge3$ let $S=\sum_{i=1}^a s_i^2$, $R=\sum_{j=1}^b r_j^2$ and take
+\[
+ (4t-1)S+(4t-3)R+(2t-1)=0 .
+\]
+Every integer $t\le0$ makes the left side strictly negative, and every $t\ge1$ makes it strictly positive. The interval $(1/4,3/4)$ gives indefinite fibres, generic rank is $a+b$, and no complex fibre has rank below three. At $t=0$ there is a smooth integral local point at every finite prime. At odd primes the first ternary sum represents $-1$ smoothly modulo $p$. At 2 take two unit entries equal to one in $R$, and one entry $\sqrt{-7}\in\Z_2$ in $S$. Smoothness at 2 is over $\Q_2$. This disproves the proposed local-to-global implication in arbitrarily high dimension. The example itself is decidable; it leaves the general decision claim with only a bounded real indefinite window unproved. Watson's earlier example also separates congruence solubility from integer solubility for high-dimensional cubics.
+
+\section{Specializing a quadric}
+Put $r=\rk_{\Q(t)} A$ and form
+\[
+ J=(A\mid B),\qquad E=\begin{pmatrix}A&B\\B^t&C\end{pmatrix},\qquad
+ D=\{\rk J\le1\}\cup\{\rk E\le2\}.
+\]
+Thus $D\subseteq\{\rk A\le2\}$.
+\begin{theorem}\label{spec}
+Suppose $r\ge4$, $\codim D\ge2$ (including $D=\varnothing$), and some $A_\infty(d)$ is indefinite over $\R$. Signed integer solubility of $F=0$ is decidable, also in each fixed lattice residue class. On the branch with smooth integral local points at the finite set of primes in the proof, infinitely many distinct integer bases give solutions.
+\end{theorem}
+\begin{proof}
+Over any finite field of odd order the fibre has a smooth point whenever $\rk J\ge2$ and $\rk E\ge3$. A linear term nonzero on the radical solves the equation with a unit derivative. Otherwise complete the square on the nondegenerate part. A form of rank at least three over this field contains a hyperbolic plane, which represents every value at a nonzero vector. In rank two the augmented rank condition forces a nonzero level, and a nondegenerate binary form represents every nonzero value, by the split product or the finite-field norm. Rank at most one with linear term zero on the radical would have $\rk J\le1$.
+
+Define $D$ by the list $I$ of all products of a $2$-minor of $J$ and a $3$-minor of $E$. Choose an integer $g$ at which some member is nonzero. Put 2 and all primes dividing the gcd of the evaluated list in $S$, with all denominator and congruence primes. At each $p\in S$ test by $p$-adic decision for a smooth integral local zero of the total equation. On failure use Lemma 25 of \emph{What Forces Eid?}: if all integral local zeros are singular, their chords lie in the cubic and the local integral zero set is the integral part of its affine span. One finds a linear description over $\overline\Q\cap\Q_p$ by enumeration and quantifier elimination, then expands its coefficients to solve over $\Z$. An empty local set is an immediate rejection.
+
+Suppose the tests pass. The total hypersurface is geometrically integral: the generic quadric is geometrically irreducible by rank, and a vertical content divisor would have $A,B,C$ zero there, contrary to $\codim D\ge2$. A smooth local neighborhood is Zariski dense. Within it we can therefore reach the generic rank locus with a nonzero fibre derivative, as on a dense open set of the generic quadric. The implicit function theorem gives a whole local base box with smooth integral fibre points.
+
+Choose an integral $t_1$ in those boxes such that the line $g+u(t_1-g)$ misses $D$ over $\bar\Q$, meets the generic rank locus and its direction has indefinite homogeneous form. The directions from $g\notin D$ meeting $D$ lie in a proper algebraic subset of projective direction space by dimension. Lines contained in the nongeneric rank locus likewise impose a proper algebraic exclusion. The indefinite directions contain a nonempty open cone. A full-rank lattice coset meets this cone outside the exclusions, by taking dilates of a small box there. With one base variable $D$ is empty. These tests are effective by elimination and real algebra.
+
+The restrictions of $I$ to the line have a nonzero integral Bézout constant $M$. At $S$ require $u\equiv1$ to sufficient precision. At the additional primes of $M$ require $u\equiv0\bmod p$. The resulting fibres are locally soluble at $S$, good by the choice of $g$ at the additional primes of $M$, and good by Bézout at all other primes. For large positive $u$ the selected fibre is indefinite by the two strict signs in its leading direction, and has rank $r$.
+
+Fix such an integral base. Split the saturated integral radical of $A(t)$ by a unimodular change, leaving a nondegenerate block of rank $r$ and kernel coordinates $y$. Now include in a finite set every prime dividing twice the block determinant, as well as $S$ and the congruence primes. At these places the full fibre has smooth integral points. Their neighborhoods are dense in the Zariski topology of that geometrically integral fibre; one may take a nonzero derivative in the nondegenerate block. Freeze a single integral $y$ close to all their kernel coordinates by CRT. The block equation retains smooth integral local points at these places. Everywhere else the block is unimodular of rank at least four and has a smooth point for this choice of $y$. The real form remains indefinite.
+
+Completing the square leaves $q(v)=a$ on a lattice coset. For $a\ne0$ clear denominators and apply Kneser's integral representation theorem in the strong approximation form of Colliot-Thélène--Xu, Theorem 6.1. The omitted place is real and the rank difference from the unary target is $r-1\ge3$. Density gives the required coset at its finitely many primes. For $a=0$ there are smooth local isotropic vectors everywhere, hence a rational one by Hasse--Minkowski. The smooth punctured cone is rational and satisfies weak approximation. Take a rational vector close to the integral cosets at their primes. Its denominators are prime to their modulus. A multiple clearing these denominators and congruent to one modulo that modulus gives the integral vector. Thus no nonzero-target theorem has been applied to a zero target.
+
+For fixed residue classes first substitute $t=t_0+Nt',\ w=w_0+Nw'$. These are invertible affine changes in characteristic zero, preserving the two determinantal rank conditions and indefiniteness at infinity.
+\end{proof}
+The real hypothesis can also be replaced by a nonempty open set of directions $d$ for which $A(g+ud)$ is eventually indefinite as $u\to+\infty$. In particular for $A_\infty=L(t)Q$ check the signatures of $A_0+vQ$ at the ends of the rational $v$-line. If neither ends in an indefinite chamber, the indefinite intervals are bounded. Enumerate the finitely many attainable levels of the primitive integral linear coordinate within them and their endpoints. At each fixed level $A$ is constant, so the fibre-coordinate subspace lies in the singular locus of the new leading cubic. Its indefinite levels of rank at least three are decidable by the ternary singular-block theorem (or quadratic decision if the cubic vanishes). This settles their contribution, while definite tails require a separate argument.
+
+For $A(t)=\operatorname{diag}(1,1,t,-t)$, $B=0$, $C=1+t^3$, the augmented rank at $t=0$ is three. Here $D$ is empty even though the rank-two locus is a divisor, and generic rank is only four.
+
+\section{High dimension and the slope matrices}
+For $k$ independent linear base coordinates, saturate their rational span and take primitive coordinates. Write the top part as
+\[
+ F_3(t,w)=w^t A_\infty(t)w+2B_2(t)^tw+C_3(t).
+\]
+Assume its rational translation radical is zero.
+\begin{lemma}\label{smallrank}
+Let $h_0$ be the maximum rank in $\langle A_1,\ldots,A_k\rangle$. Then
+\[
+ n=m+k\le k+h_0+(k-1)\lfloor h_0/2\rfloor+\binom{k+1}{2}.
+\]
+\end{lemma}
+\begin{proof}
+If $h_0>0$ choose a rational member of rank $h_0$ and split it as $\operatorname{diag}(P,0)$ with $P$ invertible. For another member $B$, the Schur complement of $P+uB_{11}$ in the pencil vanishes in $\Q(u)$ by maximality of rank. Its first two coefficients give $B_{22}=0$ and $B_{12}^tP^{-1}B_{12}=0$. The image of $B_{12}$ is totally isotropic and has dimension at most $\lfloor h_0/2\rfloor$. On the kernel of the chosen member intersect the kernels of at most $k-1$ such maps. Hence the common kernel $K$ has dimension at least $m-h_0-(k-1)\lfloor h_0/2\rfloor$. The map $v\mapsto B_2(t)^t v$ on $K$ is injective: a vector it kills is a translation radical direction of $F_3$. Its target has dimension $\binom{k+1}{2}$. At $h_0=0$ the injection suffices directly.
+\end{proof}
+When $k\le3$ and $h_0\le4$ this bound is at most $17$. In $n\ge18$ the slope pencil, hence also the affine pencil, has generic rank at least five. A nonzero slope minor is the leading term of the corresponding affine minor on its ray.
+
+\begin{lemma}\label{divisor}
+In generic affine rank at least five, if $Z_2=\{\rk A\le2\}$ contains a hypersurface, then as a reduced geometric set it is a single rational affine hyperplane.
+\end{lemma}
+\begin{proof}
+Every affine line joining two distinct rank-at-most-two matrices has rank at most four along its length. A nonlinear irreducible affine hypersurface has dense secants: a general projective line cuts its closure transversely in its degree many distinct affine points. Two distinct hyperplanes likewise have dense joining lines. Either outcome contradicts generic rank at least five. The unique hyperplane is Galois stable and hence rational. A point of $Z_2$ outside it would also fill a dense set by joining lines. For base dimension one, two distinct bad points already give rank at most four everywhere.
+\end{proof}
+If no member of a real linear space of symmetric forms is indefinite, its dimension is at most one. Orient two nonzero members to be positive semidefinite. The ratios of their values where the second is positive either vary, producing an indefinite difference, or are constant on this open set, giving proportionality. This puts no proportionality constraint on the constant matrix $A_0$. It also puts none on $B_2,C_3$: for example $t_1\sum w_i^2+t_2^3$ is irreducible (primitive and linear in $t_1$), although the slope span is one-dimensional.
+\begin{corollary}
+For a radical-free top part in $n\ge18$ with a supplied decomposition over at most three linear base variables, failure of the hypotheses of Theorem~\ref{spec} requires a semidefinite one-dimensional slope span or a unique rational affine hyperplane on which generically $\rk J\le1$ or $\rk E\le2$.
+\end{corollary}
+These are effective exclusions for a proof, not a characterization of hard instances. For absolutely irreducible cubics with nondegenerate leading part the introduction of Browning--Heath-Brown summarizes the congruence theorem of Watson and Pleasants in $n\ge18$, $h(F_3)\ge4$. Dovetail integer witnesses, insoluble prime-power congruences and rational decompositions of length at most three. The last outcome supplies precisely the data used above.
+
+\paragraph{A rational reference point on the exceptional hyperplane.}
+Suppose $Z_2=H$ is a rational hyperplane and the slope pencil has an indefinite direction. If at some rational $g\in H$ the fibre has a rational point $w_*$ with nonzero fibre derivative, the decision proof still works. With a supplied point the test is effective. If there is vertical content it has only the hyperplane as a possible irreducible factor. Separate its linear equation from the remaining factor of degree at most two. Otherwise use the smooth local tests above with $S$ containing 2, the denominator primes of $g,w_*$, congruence primes and primes where a chosen nonzero fibre derivative is not a unit. Choose an integer $t_1$ in the good local boxes with direction $t_1-g$ indefinite, transverse to $H$ and meeting the generic rank locus. On the line $t(u)=g+u(t_1-g)$ the common zeros of the $3$-minors of $A$ occur only at zero, so their ideal contains $M u^j$ for some nonzero integer $M$ after clearing denominators. Take $u\equiv1$ sufficiently precisely at $S$, also ensuring integrality of $t(u)$ there. At additional primes of $M$ take $u\equiv0$. At every prime outside $S$ dividing $u$ the smooth residue point $w_*$ works. All remaining good primes have rank at least three. The fixed-fibre argument finishes. A split binary zero-level fibre with a rational smooth point may therefore suffice. Merely prescribing the value of the hyperplane coordinate near a finite list of local bases fails to control its new prime factors.
+
+\section{Dividing out the normal parameter}
+Here is a further way through the exceptional hyperplane. Assume $Z_2=H$, where $H$ has rational affine equation $L(t)=0$, and that the direction condition of Theorem~\ref{spec} holds. Write $\ell$ for the homogeneous part of $L$. Let $s\le2$ be the generic rank of $A$ on $H$. Suppose that the generic augmented rank on $H$ also equals $s$. Then a dense open part of $H$ has a rational affine family of fibre centres
+\[
+ {\cal C}_t=\{w:A(t)w+B(t)=0\},\qquad F(t,w)=0 \quad(w\in{\cal C}_t).
+\]
+Indeed solve a nonsingular $s$-minor on $H$ and complete the square. Choose a generic rational $g$ in this open set, a rational $w_0\in{\cal C}_g$ and a rational basis matrix $T$ of $K=\ker A(g)$. Choose a rational normal $b$ with $\ell(b)=1$.
+\begin{theorem}\label{normal}
+If $\rk(T^tA_\infty(b)T)\ge3$, signed integral solubility on this hyperplane branch and its complement together is decidable. For a radical-free cubic in $n\ge18$ over at most three base coordinates the displayed rank condition is automatic.
+\end{theorem}
+\begin{proof}
+On the generic open chart, solving for the centre provides rational maps $w(t,Y)$ on $H$ with $w(g,Y)=w_0+TY$. Differentiate $F(t,w(t,Y))=0$ along $H$. The fibre derivative vanishes on the centre, so $\partial_dF(g,w_0+TY)=0$ for every tangent $d$. Therefore for all $d$
+\[
+ \partial_d F(g,w_0+TY)=\ell(d)J_0(Y),\qquad
+ J_0(Y)=\partial_b F(g,w_0+TY).
+\]
+The quadratic part of $J_0$ is exactly $T^t A_\infty(b)T$.
+
+Handle content first as in the preceding hyperplane argument. Choose an initial finite set $S$ containing 2, all fixed denominators and congruence primes, and the primes of a nonzero $3$-minor of this normal quadratic part. Run the usual smooth local tests there and choose $t_1$ meeting their boxes, with $d=t_1-g$ transverse and indefinite in the required direction and the line meeting the generic rank locus. Put $\alpha=\ell(d)\ne0$. In the integral local rings outside $S$ the polynomial identity is
+\[
+ F(g+ud,w_0+TY)=u\alpha J_0(Y)+u^2 R(u,Y).
+\]
+The coefficients of $R$ are integral there since $t_1$ is integral. As before the restricted minors of $A$ have a Bézout multiple $M u^j$. Put $u\equiv1$ sufficiently deeply at $S$. At every additional prime dividing $M$ or the numerator of $\alpha$ require $v_p(u)>v_p(\alpha)$. At any remaining prime dividing $u$ the latter inequality already holds. For nonzero $u$ at any of these primes, divide by $u\alpha$. The quotient has integral coefficients there and reduces to $J_0$, a quadratic of rank at least three. Lift a smooth residue zero of $J_0$ to obtain a local integral point of the original fixed fibre. Its fibre derivative is nonzero over $\Q_p$ since its derivative in $Y$ after division is nonzero. The other primes are covered by the local boxes or the minors as before. Large $u$ in this CRT progression gives an indefinite fixed fibre, and the end of the proof of Theorem~\ref{spec} applies.
+
+For the dimension assertion let $j=\rk(T^tA_\infty(b)T)$. Choose complementary coordinates to $K$ in which $A(g)=\operatorname{diag}(P,0)$ with $P$ of size $s$. Each of the $k-1$ independent tangent slopes, in a pencil with $A(g)$ contained in the rank-$\le s$ locus on $H$, vanishes on $K\times K$ by the Schur complement. Its off-diagonal map from $K$ has rank at most $\lfloor s/2\rfloor$ by the same isotropy calculation as in Lemma~\ref{smallrank}. The normal slope maps $K$ with rank at most $s+j$. The common kernel of all slope matrices has dimension at least
+\[
+ m-s-(k-1)\lfloor s/2\rfloor-(s+j).
+\]
+Inject it into the quadratic base forms as before. If $j\le2$, $s\le2$, $k\le3$, this gives
+$n\le k+2s+(k-1)\lfloor s/2\rfloor+2+\binom{k+1}{2}\le17$.
+For $s=0$ the tangent slopes vanish and the calculation holds directly.
+\end{proof}
+
+In particular, for $n\ge18$, radical-free top part and an indefinite slope direction, the entire divisor of generic rank two is now covered. If the generic augmented rank on it is at least three, the bad set $D$ has codimension at least two. Otherwise Theorem~\ref{normal} applies, including when the rank-two part on $H$ is anisotropic. A generic rank-one divisor with zero completed level is covered by the same argument. If the linear term is nonzero on the radical, a rational smooth fibre reference point on the divisor suffices. What survives this test on a divisor is therefore a generic rank-one equation with nonzero unary level, or generic rank zero with a nonzero constant fibre equation. Rational points on smaller strata may still help.
+
+\paragraph{A rank-one obstruction and its exact residue law.}
+Take $d$ a squarefree integer different from zero and one, let $K'=\Q(\sqrt d)$ have discriminant $\Delta$, and take $a>0$ divisible by $|\Delta|$ and all primes of $2d$. Assume $\gcd(a,b)=1$. In any number of additional variables let
+\[
+ (at+b)\bigl(y^2+uv+\textstyle\sum z_i^2\bigr)+y^2-d=0 .
+\]
+The slope form is nondegenerate and indefinite; the leading cubic is radical-free. At each finite prime one may choose $t$ so $at+b$ is a unit, then $u=1$ solves the fibre linearly in $v$. At the rank-one hyperplane the residual equation is $y^2=d$. Write $\chi$ for the primitive quadratic character of $K'$. There is a global integral zero exactly when
+\[
+ \chi(b)\in\{1,\chi(-1)\}.
+\]
+Indeed all prime factors of a nonzero $at+b$ must split in $K'$ and are unramified, and the sign of $at+b$ gives the stated condition. The factor cannot be zero since $a>1$ and $\gcd(a,b)=1$. Conversely choose a sign $\epsilon$ with $\chi(\epsilon b)=1$. Dirichlet's theorem supplies a prime $p\equiv\epsilon b\bmod a$; it splits in $K'$. Set $at+b=\epsilon p$, choose a square root of $d$ modulo $p$ for $y$, and use $u=1$ to absorb the integral quotient in $v$. For $(a,b,d)=(8,3,2)$ the condition fails despite smooth local points at every prime and indefinite fibres arbitrarily far out. Thus fixing a nonzero value of the linear factor in a finite set of local boxes is insufficient even on this radical-free high-dimensional family.
+
+\section{Prime support on the last hyperplanes}
+\begin{theorem}\label{high}
+Let $n\ge18$, let $F_3$ be radical-free, and suppose a decomposition over $k\le3$ linear base coordinates is supplied. If some homogeneous slope matrix is indefinite, signed integer feasibility is decidable, including in specified lattice residue classes. No condition on the rank-drop locus is required.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{spec} and Lemmas~\ref{smallrank} and~\ref{divisor} leave a rational affine hyperplane $H$. Theorem~\ref{normal} disposes of generic rank two there. Write $s\in\{0,1\}$ for the remaining generic rank on $H$. If $B$ is generically nonzero on the radical along $H$, a rational fibre-smooth point exists on a generic rational fibre of $H$, since one variable enters linearly with nonzero constant coefficient. Apply the rational-reference-point argument. Assume therefore that $B$ lies in the image of $A$ generically along $H$.
+
+Take primitive integral coordinates on the base with an integral equation $l=b+mt$ for $H$, $m>0$, and write $\tau$ for the other $k-1$ coordinates. On $H$ the matrices are multiples of a single fixed rational rank-one symmetric matrix when $s=1$. Indeed their linear span has upper rank one (homogenize the affine family), and two independent symmetric rank-one matrices with different images would have a sum of rank two. Thus they have a fixed rational common radical $K_0$ of codimension $s$; for $s=0$ take the full fibre space. Use a saturated integral basis to write the fibre coordinates as $(z,w)$, where $z$ has $s$ entries and $w$ ranges over $K_0$. The cross terms with $w$ and its linear coefficients vanish identically on $H$, by the hypothesis on $B$. Hence over $\Q$
+\[
+ F=f(\tau,z)+l\,G(t,\tau,z,w),\qquad
+ G=w^tQw+2\beta(t,\tau,z)^tw+G_0(t,\tau,z).
+\]
+Here $f=F(-b/m,\tau,z,0)$ and $Q$ is a constant rational symmetric matrix. For $s=1$, $f$ is generically quadratic in $z$; for $s=0$ it depends only on $\tau$.
+
+In fact $j=\rk Q\ge m_f-2s-k\ge10$, where $m_f=n-k$ is the number of fibre variables. To see this, on $K_0$ all tangential slopes vanish as maps into the full fibre dual. The normal slope maps $K_0$ with rank at most $s+j$. The common slope kernel within $K_0$ therefore has dimension at least $m_f-2s-j$. On that kernel $v\mapsto B_2^tv$ is injective by radical-freeness, and its values are divisible by the homogeneous part of $l$, since $B^tv$ vanishes on $H$. The space of such quadratics has dimension $k$. In particular $Q$ has a nondegenerate subform of rank at least five and is isotropic on this subform over every $\Q_p$, including $\Q_2$.
+
+If $f=0$, factor off $l$ and test the linear and quadratic factors separately. If $f$ is a nonzero constant, there is a fixed nonzero integer $c$ divisible by every nonzero integer $l$ occurring in a solution, by clearing the above identity's denominators. This case has $s=0$. At each of the finitely many possible levels the fibre matrix is constant of rank at least three, so the ternary-block or quadratic decision applies. The zero level is impossible in this case. Assume henceforth $f$ is nonconstant. When $s=1$ and the completed level vanishes identically the preceding normal-parameter theorem already applies.
+
+We give the arithmetic test explicitly. Stratify $f=0$ over $\bar\Q$ by finitely many disjoint smooth geometrically integral locally closed strata permuted by a finite Galois group $\Gamma=\operatorname{Gal}(E/\Q)$. Take the smooth open parts of irreducible components away from their intersections, then iterate on the reduced remainder. Let $C$ be the union of the stabilizers of the strata. Outside an effective finite set, a residue root of $f$ at $p$ implies $\mathrm{Frob}_p\in C$. Spread out the covering, disjointness and permutation identities; exceptional primes can be bounded by elimination on affine charts. Conversely sufficiently large primes in these conjugacy classes have roots, by Lang--Weil on the fixed stratum, including the zero-dimensional case. Details of the effective necessary direction are given in Section 2 of \emph{Two linear conditions on a unimodular matrix and the joint norm covers of the fifth cubic}.
+
+Let $E_0$ be the maximal abelian subextension of $E$, and $G_0'$ the subgroup of its Galois group generated by the restrictions of $C$. Choose $M$ with $E_0\subseteq\Q(\zeta_M)$. The finite set $S$ contains the above exceptions, all primes of $2mM$, coefficient denominators, prescribed indices, and primes of a numerator of a fixed nonzero $3$-minor of $Q$. Outside $S$ the form $Q$ has rank at least three in the residue field. For any $S$-supported modulus $N$ divisible by $M$, the subgroup of unit residues modulo $N$ generated by arbitrarily large root primes of $f$ is exactly the inverse image of $G_0'$. Indeed $E\cap\Q(\zeta_N)=E_0$. Chebotarev realizes all compatible pairs of cyclotomic residues and elements of $C$. The identity is in $C$, and the finite group permits inverses to be expressed as positive products. Every such residue can thus be represented by a positive squarefree product of distinct root primes outside $S$.
+
+Test both signs $\epsilon$ for $l$. At $p\in S$ seek an integral local solution with $l_p=b+mt_p\ne0$ and a nonzero derivative in the $w$ variables. Put $e_p=v_p(l_p)$. Require that the unit residue modulo $M$ with components
+\[
+ \epsilon\,(p^{-e_p}l_p)\prod_{\substack{q\in S\\q\ne p}}q^{-e_q}
+       \pmod {p^{v_p(M)}} \qquad (p\mid M)
+\]
+restrict to $G_0'$ on $E_0$. This is a finite effective test. Enumerate the unit parts modulo $p^{\max(1,v_p(M))}$ and valuations modulo a common multiple of the exponents of these finite unit groups. Each valuation/unit class is an effective finite union of local power classes (the corresponding open subgroup contains all sufficiently divisible powers). Use $p$-adic quantifier elimination to test each class jointly with the equation and derivative conditions. For a global point with $l\ne0$ the unit residue is that of the positive part of $|l|$ supported away from $S$; every prime there must divide a value with $f\equiv0$. The local derivative condition costs nothing: if it vanishes, add a small nonzero local isotropic vector in a nondegenerate subform of $Q$ to $w$ at the fixed base. The quadratic identity preserves the equation and gives a nonzero derivative. Thus the test is necessary.
+
+For sufficiency choose witnesses at $S$, their actual $e_p$, and put $D_S=\prod_{p\in S}p^{e_p}$. Keep their base boxes small enough for local integral solubility to persist. Prescribe an outside factor $h$ close to $\epsilon l_p/D_S$ in all these boxes, using an $S$-supported modulus $N$ divisible by $M$. The subgroup condition gives a fixed squarefree product $h_0$ in the prescribed class, with a root of $f$ at each prime of $h_0$. Then $l=\epsilon D_S h_0 p$ stays in the boxes for any prime $p\equiv1\bmod N$ outside the finite exclusions. We specify $p$ and $\tau$ next.
+
+If $s=0$, $A(t,\tau)=l A'$ for a constant matrix $A'$, indefinite by hypothesis. Take $p$ completely split in $E\Q(\zeta_N)$ and sufficiently large, so $f$ has a root there. Choose the integer $\tau$ by CRT in its boxes at $S$ and at a residue root of $f$ at every prime of $h_0p$. There is no real restriction on $\tau$.
+
+For $s=1$ choose a rational vector $d$ such that $A_\infty(1/m,d)$ is indefinite. Such directions exist: start in the open indefinite cone with nonzero normal coordinate, and rescale by a scalar of either sign. Take $d$ with denominators supported on $S$ by density. Seek $\tau=\tau_*+d l$. By weak approximation in $\Z[S^{-1}]$ choose $\tau_*$ close to $\tau_p-d l_p$ at $S$. At each prime of $h_0$, prescribe its reduction to be the $\tau$-coordinates of a chosen residue root $(\tau,z)$ of $f$. Ensure $f(\tau_*,z)$ has nonzero quadratic coefficient, by avoiding a proper algebraic subset; hence this fixed polynomial has an algebraic root. For $k=1$ there are no $\tau$ variables and this last condition already holds. Increase the precision of $N$ at the outset if needed for the fixed denominators of $d$ (choose $d$ before choosing $N,h_0$). Take $p\equiv1\bmod N$ arbitrarily large and completely split in the normal closure of a field containing that root, excluding all new denominators and primes of $h_0$. Then $f(\tau_*,z)$ has a residue root at $p$. The resulting $\tau$ is integral everywhere and meets its boxes. Since $\tau=\tau_*+d l$, large $p$ puts the fibre in the indefinite chamber for either sign of $l$. The rank of the fibre is at least $j$ because its restriction to $K_0$ is $lQ$. This last padding prime is needed to control the real direction without assuming that a CRT choice for the base lies in a narrow real sector.
+
+At every prime $q\mid h_0p$ fix the residue $z$ at a root (with no $z$ when $s=0$). Then $v_q(l)=1$ and $q\mid f(\tau,z)$, so $F/l$ is an integral quadratic in $w$ of residue rank at least three. It has a smooth local zero for a fixed integral lift of $z$. Elsewhere outside $S$ where $l$ is a unit the same argument applies without a residue condition on $z$. The boxes handle $S$. The fixed fibre has indefinite form of rank at least five, so the block-freezing and strong approximation argument of Theorem~\ref{spec} produces an integral point.
+
+Finally an integral point on $l=0$ cannot escape this test. Its coordinates give a rational root of $f$. The unique stratum containing this point is fixed by all of $\Gamma$, so $G_0'$ is the entire abelian quotient. All $w$ are free on that fibre. At each $p\in S$ choose an integral $w$ there so the derivative normal to $H$ is nonzero: as a polynomial in $w$ it has a nonzero quadratic part proportional to $Q$. This gives a smooth local point. Since $f\ne0$ the hypersurface has no $l$-component; its smooth neighborhood contains points off $H$. Equivalently solve for $t$ locally and vary $(\tau,z)$ so $f\ne0$. Use local isotropy of $Q$ as above to make the $w$ derivative nonzero. The subgroup condition is then automatic. Thus the same finite test decides the union of the zero and nonzero levels, without a separate integer-point oracle for the possibly complicated variety $f=0$.
+\end{proof}
+
+The output is a decision theorem on an indefinite-direction class. In the radical-free Watson--Pleasants range any supplied decomposition not covered by this theorem has a one-dimensional semidefinite slope span. This assertion leaves the constant matrix, the lower coefficients and all cubics outside the stated classical or radical-free hypotheses in their proper scope. The rank-one character example above exhibits the finite arithmetic obstruction that replaces a naive local-to-global principle.
+
+\section{All lower-degree perturbations of the diagonal example}
+Fix distinct rational $\lambda_i$, $m\ge5$, and the top cubic
+\[
+ x^3+y^3+\sum_{i=1}^m(x+\lambda_i y)z_i^2.
+\]
+After adding any rational polynomial of degree at most two and clearing denominators, the fibre matrix is, up to a scalar, $A_0+xI+y\operatorname{diag}(\lambda_i)$ with arbitrary symmetric $A_0$. At infinity in the projective base $[x:y:u]$ the homogenized matrix has rank at least $m-1$. Its projective rank-at-most-two locus therefore misses the line at infinity and must be finite or empty, since every positive-dimensional projective closed set meets a hyperplane. Choose $-x/y$ strictly between two slopes for indefiniteness. Theorem~\ref{spec} decides the full inhomogeneous family and every specified residue class.
+
+\paragraph{Sources.}
+T. D. Browning and D. R. Heath-Brown, \href{https://arxiv.org/abs/math/0611086}{\emph{Integral points on cubic hypersurfaces}}, introduction. J.-L. Colliot-Thélène and F. Xu, \href{https://doi.org/10.1112/S0010437X0800376X}{\emph{Brauer--Manin obstruction for integral points of homogeneous spaces and representation by integral quadratic forms}}, Theorem 6.1. See also \emph{What Forces Eid?}, Lemma 25, and \emph{Ternary Blocks on the Singular Locus of a Cubic}, Theorem 1. The companion program checks the finite-field representations and the displayed counterexample; the general results have written proofs.
+\end{document}

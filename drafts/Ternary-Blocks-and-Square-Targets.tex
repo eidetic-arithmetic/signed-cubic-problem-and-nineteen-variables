@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,hyperref}
+\usepackage[margin=.95in]{geometry}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\setlength{\emergencystretch}{2em}
+\title{Ternary blocks on the singular locus of a cubic}
+\author{Jason Gray\thanks{Assisted by AI.}}\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+An integral cubic with a supplied rational linear subspace in the singular locus of its leading form is decidable over the signed lattice if the quadratic part restricted there has rank at least three, in either signature. For the fixed-square-class exception to the usual ternary specialization argument, normalize to one affine quadric and absorb the denominators of a strong approximation point by moving the base. A finite test retains its possible Brauer parity even when the denominator polynomial is a norm from the discriminant field. Separately, we exhibit infinitely many everywhere locally integral genus-one columns on the fifth signed cubic and an explicit column of positive Mordell--Weil rank. These tests leave the global integral point problem on the surface open.
+\end{abstract}
+\section{The main reduction}
+\begin{theorem}\label{t:main}
+Let $G\in\Z[X_1,\ldots,X_n]$ have degree three. Given a rational vector space $L$ with $\nabla G_3|_L=0$ and $\mathrm{rank}(G_2|_L)\ge3$, integral solubility is decidable. Its attainable residue vectors at each prescribed modulus are computable. The assertion is for signed, unrestricted integer variables.
+\end{theorem}
+Select a rational nondegenerate ternary subspace of $L$ by linear algebra. The saturated lattice in it extends to a unimodular basis. Polarizing $\nabla G_3|_L=0$ kills every cubic term with at least two of the selected coordinates. After constant clearing we get
+\[
+ G=q(x)+2B(s)^t x+H(s),\quad q(x)=x^t A x,\qquad
+ \deg B\le2,\quad\deg H\le3 .
+\]
+With $D=\det A$, $u=\operatorname{adj}(A)B$, we must solve
+\[
+ q(v)=T(s)=q(u(s))-D^2H(s),\qquad v\equiv u(s)\pmod {|D|}.
+\]
+Then $x=(v-u)/D$. A rational change of coordinates can alternatively be handled by finitely many lattice cosets. Input residue classes can be substituted at the outset: translating the variables adds a polar of $G_3$ to the quadratic part, zero on the selected block, and scaling preserves its rank. If a subspace is promised but not exhibited, one can enumerate rational bases until one passes the polynomial tests. This does not decide absence of every such subspace.
+
+A constant target, including zero, is a single signed quadratic equation for each attainable residue $u(s)\bmod D$; enumerate the bases modulo $D$. For nonconstant $T$ factor over $\Q$ and split into the following cases.
+\section{An odd-multiplicity factor}
+If $B$ is affine, the ternary block belongs to the translation radical of the leading cubic. Theorems 37 and 41 of \emph{What Forces Eid?} apply, or use the signed quadratic decision in degree at most two. Otherwise $B_2\ne0$. For a definite form choose its positive sign. Then $T_4=q(\operatorname{adj}(A)B_2)$ is positive on a nonempty open cone. Indefinite forms require no leading-sign condition.
+
+Suppose some irreducible factor of $T$ has odd multiplicity. Run integer-point enumeration in parallel with search for a prime without a smooth integral zero. In the latter event Lemma 25 of \emph{What Forces Eid?} decides the original problem, including singular integer zeros. Briefly, if all integral local zeros are singular their affine chord has two double roots and lies on the cubic. The local zero set is the integral part of its affine linear span. A defining linear system over $\overline\Q\cap\Q_p$ is found by enumeration and $p$-adic quantifier elimination; expanding coefficients reduces the integer problem to linear algebra over $\Z$.
+
+If smooth integral points exist everywhere, fix the finitely many bad primes of the lattice and cosets, including $2D$. Near each smooth point we can arrange $v\ne0$ and $T\ne0$. Indeed the hypersurface $q(v)-T(s)$ is geometrically integral (its ternary quadratic part has rank three over the function field). Neither locus contains a smooth open piece; a nonzero $v$ gives a nonzero fibre derivative. Thus the projection contains an open base box of local representations in the required coset. Freeze those boxes, the coset, and the finite valuations by CRT. At odd good primes a unimodular ternary lattice contains a hyperbolic plane and represents every integral target primitively. Choose an integral affine line in the base progression on which the chosen factor specializes separably and remains coprime to the other factors. To see this, avoid the top vanishing directions of all factors, taking positive quartic leading coefficient when required. In the generic transverse translate Gauss's lemma and characteristic zero give nonzero discriminants and resultants; specialize off their zeros in the progression. Schur's prime-divisor theorem on the chosen specialized factor gives a simple root at a fresh prime outside any given finite list. Lift it to exact valuation one for the factor. The resulting progression has odd target valuation there.
+
+In the definite case omit the prime supports of the exceptional square classes for the fixed ternary coset. The ternary lattice-coset theorem of Kane--Kim gives representations of the resulting sufficiently large targets (bounded divisibility at anisotropic places). Unknown numerical cutoffs do not enter the dovetail. In the indefinite case the nonzero level is a rational affine quadric by Hasse--Minkowski. Its possible Brauer generator is controlled by $-T\det A$. At the fresh prime this class has odd valuation. In a local hyperbolic plane use coordinates $(e,T/e,0)$ with $e$ a square or nonsquare unit. Scaling those coordinates by a unit and its inverse has that unit as spinor norm; the ramified quadratic extension distinguishes the two unit classes. Hence one can secure Brauer orthogonality while keeping the bad cosets. Strong approximation off the isotropic real place, as in Colliot-Th\'el\`ene--Xu, Theorem 6.3, supplies an integral point satisfying the bad congruences. This proves termination in both signatures for the nonsquare branch.
+
+\section{Normalizing a moving square}
+Write $T=cP^2$ with $P\in\Z[s]$ nonconstant of degree at most two, $c\in\Q^\times$ (constant factors can be cleared). On $P=0$ there are two independent signed quadratics, $P(s)=0$ and $q(v)=0$, after enumerating residue classes modulo $D$ and imposing the required coset. Apply the single-quadratic algorithm to each separately. On $P\ne0$ necessarily $r=v/P(s)$ belongs to $X:q(r)=c$. Rational solubility of $X$ is decidable by Hasse--Minkowski; if soluble find $r_0\in X(\Q)$ by enumeration. For positive definite $q$ and nonzero quartic top part there is even an explicit rational point by evaluating $u_2/P_2$ at a rational base where $P_2\ne0$. Rational representation alone does not impose the coset.
+
+Put $\Delta=-c\det A$, $K=\Q(\sqrt\Delta)$, allowing the split quadratic algebra. Use the normalized evaluation $\epsilon_p:X(\Q_p)\to\Z/2$ that is zero at $r_0$. In the nonsplit case this is the spinor norm of any rotation taking $r_0$ to $r$, taken modulo local norms from $K$. It vanishes everywhere in the split case. The real place has the analogous evaluation. Here are the precise strong approximation facts used below (Colliot-Th\'el\`ene--Xu, Sections 5.6--5.8, Theorem 6.3 and its split-discriminant case):
+\begin{itemize}
+\item An adelic family is Brauer orthogonal precisely when the normalized evaluations sum to zero. At good finite primes every integral point has zero evaluation.
+\item Away from a single place $l$ where $q$ is isotropic, a Brauer-orthogonal adelic family can be approximated by a rational point, integral outside the finitely specified places and $l$. This includes a finite $l$ even if $q$ is definite at infinity. Rational denominators at the finitely specified places are permitted: one can scale the model by a fixed integer clearing them before applying the integral formulation.
+\end{itemize}
+For effectivity take $S$ to contain $2$, all primes of $D$, coefficient denominators, primes where $c$ or $\det A$ is not a unit, and denominators of $r_0$. Enlarge it at the finitely many bad reductions in the next lemma. Outside $S$, integral vectors of norm $c$ are in one integral special orthogonal orbit: over the odd unimodular lattice split off the unit vector and identify the two unimodular binary complements of the same determinant, by reduction over the finite field and lifting. Integral rotations have unit spinor norm (equivalently use the good integral spin model). Units are norms for an unramified quadratic extension. These observations justify the good-prime assertion with an effective $S$.
+
+\begin{lemma}\label{l:primes}
+For a nonconstant integral polynomial $P$ of degree at most two we can distinguish, outside an effective finite set, the primes at which $P$ can vanish modulo $p$. Each such prime has an actual zero of $P$ in $\Z_p^m$. The set is either all good primes or the primes splitting in a specified quadratic field $E$.
+\end{lemma}
+\begin{proof}Ignore multiplicities. A rational linear factor supplies a zero. An absolutely irreducible rational quadratic supplies a smooth affine point for all sufficiently large primes, hence a lift. One elementary effective bound comes by restricting to a rational affine two-plane on which the projective conic is smooth: the homogenization has rank at least three, so a generic plane section is nondegenerate, with nonzero quadratic leading part. Exclude primes dividing these certificates. A smooth conic over $\F_p$ has $p+1$ points with at most two at infinity. An absolutely irreducible univariate quadratic does not occur. In the remaining case there are two conjugate affine hyperplanes over $E$. Write one form as $U+\sqrt e\,V$ for rational affine $U,V$. If $U=V=0$ is consistent over $\Q$, the rational common zero works everywhere good. Otherwise exclude primes where the linear-system ranks change and those at denominators and ramification. At inert primes a residue zero would force the inconsistent common system. At split primes either nonconstant linear component gives a $p$-adic zero. All excluded primes can be found by factoring rational integers. \end{proof}
+
+\begin{theorem}\label{t:square}
+The nonzero branch $q(v)=cP(s)^2$, $v\equiv u(s)\bmod D$, is decidable in both signatures. The degree bound in Lemma \ref{l:primes} is on the denominator polynomial; the proof allows arbitrary integral polynomial shifts $u$.
+\end{theorem}
+\begin{proof}Call a good prime \emph{available} if it belongs to the set in Lemma \ref{l:primes}. Choose one available $l$. When $K$ is a field and an available prime inert in $K$ exists outside $S$, choose such an $l$. This alternative is effective: it occurs for all-good availability or for split-$E$ availability with $E\ne K$, by Chebotarev in the compositum. Otherwise every available good prime splits in $K$ (or $K$ itself is split). Search for the required prime by residue tests. The unimodular ternary form is isotropic there.
+
+At each $p\in S$ compute the possible signs of $\epsilon_p(r)$ subject to
+\[
+ s_p\in\Z_p^m,\quad P(s_p)\ne0,\quad r\in X(\Q_p),\qquad
+ P(s_p)r-u(s_p)\in D\Z_p^3.
+\]
+At infinity take the signs on $X(\mathbb R)$. Empty sign sets reject. This is a finite decision: quantify over a rotation given as a product of an even number of reflections (bounded by Cartan--Dieudonn\'e in dimension three); the product of their nonzero norms tests the local norm class by a quadratic norm equation. The valuation ring and all constraints are first-order over the effective $p$-adic or real field. The sign at $l$ can be either value in the inert alternative, since $q$ contains a hyperbolic plane and its diagonal rotation by $(l,l^{-1})$ has spinor norm $l$, a nonnorm from an unramified quadratic extension. Otherwise its only value is zero. Accept if the listed signs can sum to zero.
+
+For necessity, a global point supplies $r=v/P(s)$. At any good unavailable prime $P(s)$ is a unit, so $r$ is integral there. If all available primes split, their evaluations vanish even at nonintegral $r$. In the inert alternative the free sign at $l$ can account for the entire sum outside $S$ and infinity. Reciprocity now proves necessity.
+
+For sufficiency choose local witnesses and a point at $l$ with the balancing sign, and take $r_0$ at the remaining finite places. Approximate the resulting orthogonal family off $l$. The rational point $r$ obtained is integral outside $S\cup\{l\}$. It is close enough at $S$ that the indicated congruences will hold throughout sufficiently small neighborhoods of the chosen bases. Only now let $j\ge0$ clear the $l$-denominators of $r$ by $l^j$. Availability supplies a $p$-adic base at $p=l$ with $P=0$, hence an integral residue neighborhood where $P(s)\equiv0\bmod l^j$. CRT intersects this condition with the base neighborhoods at $S$. Choose an integer base in the progression off $P=0$, by Zariski density. Then $v=P(s)r$ is integral at $l$, integral at every other good prime, and integral with exactly the required shift at $S$. This is a global witness. The congruence at $l$ costs no restriction modulo $D$ since $l\nmid D$. This proves Theorems \ref{t:square} and \ref{t:main}. \end{proof}
+For example the quadratic map $(s_1^2-s_2^2,2s_1s_2,0)$ has squared length $(s_1^2+s_2^2)^2$ and the argument permits nontrivial cosets. A more diagnostic case for the prime selection is $q=x_1^2+x_2^2+x_3^2$, $c=1$, $P(t)=t^2+1$. Here $K=E=\Q(i)$ and every available odd prime splits. Assuming an adjustable Brauer sign at such a prime would invalidate the algorithm. The finite parity test in the proof is essential to the reasoning.
+
+\paragraph{A univariate extension in every degree.}
+For a nonconstant $P(t)\in\Z[t]$ of arbitrary degree the same decision
+procedure works on $P(t)\ne0$, and the zero branch has only finitely many
+integer bases. Write $F_i=\Q[t]/(f_i)$ for the fields of the distinct
+irreducible factors. Outside primes dividing the content, leading coefficients,
+discriminants of the squarefree factors, or their pairwise resultants,
+a prime is available precisely when one factor has a simple residue root.
+It then has a $p$-adic root. For nonsplit $K$, an available good prime inert
+in $K$ exists if and only if $K$ fails to embed in at least one $F_i$.
+Indeed pass to a common Galois closure containing $K$. The stabilizer of a
+root fixes $F_i$. It contains an element acting nontrivially on $K$
+precisely when $K\not\subseteq F_i$ in this closure. Chebotarev realizes
+that conjugacy class at good primes; conversely every good prime with a root
+has a Frobenius fixing a conjugate root. Since $K/\Q$ is normal the test is
+independent of the chosen root. A completely split prime is always available.
+Quadratic subfield membership is effective by factoring $X^2-\Delta$ over
+each $F_i$. The rest of the proof of Theorem~\ref{t:square} is unchanged.
+For example, with $K=\Q(i)$ the quartic $t^4+1$ permits only split good
+denominator primes, whereas $t^4-2$ permits inert ones: the real root field
+$\Q(\sqrt[4]2)$ cannot contain $i$. This extension concerns the single
+normalized ternary equation, independently of its degree before normalization.
+
+\section{Two directions in a compiler}
+Let $F$ be the corrected Gram polynomial for a quadratic circuit on the signed lattice, with the residuals and correction leaving exactly two independent symmetric directions unread. If the correction is at most affine in the scalar report $z$, then these two directions together with $z$ give a ternary singular block. On this subspace the cubic part and its first derivatives vanish: the Gram interaction is $-2v^tYv$, residual squares have degree at most two, and the cubic correction is made from visible variables with at most one $z$. The restricted quadratic form consists of the positive unread norm and $z^2$ from $G$, plus the nonnegative $z^2$ contribution from residual squares. Hence it is nondegenerate. More generally the same proof permits a constant multiple of $z^2$ in the correction provided the resulting $z^2$ coefficient is nonzero. Theorem \ref{t:main} decides each output in this class. Consequently no effective compiler into this class can preserve the integer existence verdict for all quadratic circuits. This is a decision obstruction to universality, not a false-report theorem for every correction on one prescribed input. Cubic $z$-dependence and $z^2$ with variable coefficients require other arguments. With just one unread direction, the displayed block supplies only two dimensions even for affine scalar dependence.
+\section{A reduction from recession rank six}
+Suppose the rational polyhedron has a rational lineality direction $e\ne0$ with $\nabla G_3(e)=0$. A primitive integral choice extends to unimodular coordinates, and the feasible set is $\Z\times(P'\cap\Z^{n-1})$ with recession rank reduced by one. Then
+\[
+ G(x,s)=a x^2+\beta(s)x+H(s),\qquad a\in\Q,\quad \deg\beta\le2 .
+\]
+Clear denominators by a positive scalar. If the base is empty return infeasibility. Negative $a$ gives unboundedness below. For $a=0$, any feasible base with $\beta\ne0$ gives unboundedness; otherwise optimize $H$. To test the polynomial at feasible bases, take saturated coordinates along the rational recession span of $P'$; the complementary projection is bounded and has finitely many integer values. At each integer-feasible slice, translating an integer point by nonnegative multiples of independent integral recession vectors gives a Zariski-dense set in the recession span. Polynomial identity on the slice is therefore an exact test.
+
+For $a>0$, partition further by the residues of $s$ modulo $2a$. Write $\rho$ for a least absolute representative of $\beta(s)$ modulo $2a$ there. The attained minimum in $x$ satisfies
+\[
+ 4a\min_x G=\rho^2+4aH(s)-\beta(s)^2.
+\]
+If the quadratic part of the restricted $\beta$ on the recession slice is nonzero, choose an integral recession ray in its relative interior where that part is nonzero, scaling to preserve residues. The negative quartic leading coefficient proves unboundedness. Otherwise the right side is cubic or lower, on a rational polyhedron of recession rank at most the original rank minus one, with congruences removed by affine lattice substitution. Once a minimizing base is found, $x=(\rho-\beta(s))/(2a)$ recovers a minimizer. Thus the existing rank-five algorithm gives exact optimization for every such rank-six input. The same proof can be iterated where the hypotheses persist. The free-line hypothesis is used when minimizing in $x$; clipping to a one-sided ray can introduce a quadratic condition on the base. This reduction neither settles all pointed rank-six cones nor supplies a Lean port.
+
+\section{A rational and everywhere locally integral elliptic column}
+Use the exhaustive norm coordinates from \emph{Cubic-Wall-Interfaces}, with rows $(a,b),(c,d)$ of determinant one, $x=a^2-2b^2,\ y=ac-2bd,\ k=c^2-2d^2$, $y^2=xk+2$. The unresolved equation is $z^2=x^2-3y^2+k$. For $(b,d)=(5,2)$ take $a=3+5t,\ c=1+2t$. Then
+\[
+ z^2=F(t)=325t^4+840t^3-489t^2-1334t+807 .
+\]
+There is a rational point $t=-31/30,\ z=5989/180$ with surface coordinates $x=-1631/36$, $y=-796/45$. Both signs of $z$ give distinct rational points. The smooth projective curve with either as origin is an elliptic curve. Its point counts at the good primes 7 and 11 are 9 and 11 (include the points at infinity). Prime-to-residue-characteristic torsion injects under good reduction, so there is no rational torsion, including at 7 or 11 by using the other reduction. The difference of the two rational points has infinite order. The projective Brauer--Manin set is consequently nonempty, and the fibre has positive rational rank. Neither conclusion settles affine integrality.
+
+It has integral points at every finite place, including choices that pass the ambient two Brauer classes for either real component. At two take $t=3$, with $F(t)\equiv1\bmod8$, $x\equiv2\bmod16$. At 3, $t=z=0$ modulo 3 is simple in $t$. At 5, 7, 11, 13 take respectively $(t,z)=(1,2),(0,3),(0,2),(0,1)$ modulo the prime. At 53 take $(2,10)$ or $(1,19)$ according to positive or negative real sign, giving $x=13$ or $14$ modulo 53. At 128663 and 1070981 take $(0,1190)$ and $(1,157530)$. These cover the primes of $2\cdot325\cdot\operatorname{disc} F$; the discriminant is $2^4 3^3 5^2\cdot128663\cdot1070981$. At all remaining primes $p\ge17$ good reduction and Hasse's bound leave a smooth affine point after removing the at most two points at infinity. The negative rational point and the positive real tail give both signs.
+
+Indeed infinitely many distinct, nonisotrivially varying columns survive ordinary local tests. Put
+\[
+ a=3+h+(5+2h)t,\quad b=5+2h,\quad c=1+2t,\quad d=2
+\]
+and let $F_h=x^2-3y^2+k=At^4+Bt^3+Ct^2+Dt+E$ in this paragraph. Define
+\[
+ L=8A^2D-4ABC+B^3,\qquad M=64A^3E-(4AC-B^2)^2 .
+\]
+Both vanish on scalar multiples of squares of quadratic polynomials, including lower degrees; the reversed coefficient tests $L',M'$ do also. Direct calculation yields
+\[
+ |\operatorname{Res}_h(L/b^3,M/b^3)|=2^{112}3^{20}8101^2,\qquad
+ L'(-5/2)=127/4.
+\]
+Thus for every prime outside $\{2,3,127,8101\}$, uniformly in $h$, $F_h$ cannot be a scalar times a square in $\overline{\F}_p[t]$. For $p\ge17$ the quadratic character sum bound $|\sum_t\chi(F_h(t))|\le3\sqrt p$ leaves a nonzero square value since $p-4>3\sqrt p$. Choose $h$ divisible by $16\cdot3\cdot5\cdot7\cdot11\cdot13\cdot53\cdot127\cdot8101$. At the specified odd primes take the smooth solutions at $h=0$ modulo $p$ and lift; 127 and 8101 are good for the exhibited fixed column. Keep the dyadic square-unit test and the 53-adic sign choices. For sufficiently large positive $h$ the leading coefficient is positive, providing the positive real component. The columns have odd $b$, even $d$ and coprime entries. Their quartics are all smooth by the discriminant-modulo-32 theorem in the companion. Their elliptic $j$-invariant is nonconstant: $I^3/\operatorname{disc}_t F_h$, $I=12AE-3BD+C^2$, differs at $h=0,1$, as checked in the script. Thus every fixed-prime-power sieve, even applied separately at all primes to each of these columns, leaves infinitely many survivors.
+
+There are also infinitely many admissible columns with a rational point and local integrality. Start with the rational determinant-one matrix at $t=-31/30$ in the first example. Multiply both rows, as elements of $\Q(\sqrt2)$, by powers of the unit $3+2\sqrt2$ congruent to one to arbitrarily high fixed precision at $2,3,5$ (use the finite residue rings). The common norm and cross product keep the same rational surface point. The new second columns are integral, primitive and retain their parities: outside $2,3,5$ the whole matrix is unimodular integral, and at those three primes the column is as close as desired to $(5,2)$. At the three bad denominator primes the original smooth local points persist for nearby columns, choosing a companion first column continuously by the unit pivot in the determinant equation and applying the implicit function theorem (at two the square-unit condition suffices). At all other primes the fixed rational matrix supplies the integral local lift. The second columns grow unboundedly by the two real embeddings of the unit. This last family repeats a rational surface point across columns; it need not be the preceding arithmetic progression. No uniform obstruction that eliminates all these columns by projective rational insolubility is possible. An integral Brauer class or integral descent could still exclude global integral points.
+
+For point height $X$ and the smallest affine plane coefficient height $\mu$, the companion bounds
+\[
+ (X/4\,000\,000)^{1/8}\le\mu\le\lceil(4X)^{1/3}\rceil+1 .
+\]
+A bound $\mu\le C X^\theta$ on genuine points for any effective $\theta<1/8$ would give $X^{1-8\theta}\le 4\,000\,000 C^8$ and hence termination. Fixed-modulus near misses of exponent $1/4$ defeat this inference from the first quadric and local tests alone. The infinite surviving quartic columns above provide a separate obstruction to terminating by rejecting all but finitely many columns by ordinary local tests.
+
+The two quadratic-order descriptions can be imposed simultaneously without losing an integrality condition. Substitute $x,y,k$ above into $d_-=2x-3k-2z$, $d_+=2x-3k+2z$ and into the ideal lattices $I,\mathfrak p_3^2 I^{-1}$ over $\Q(\sqrt{-53})$ from the companion, imposing $\alpha\beta=9k-2+2\sqrt{-53}$ and their two signed norm constraints. Every integral surface point lifts by the two individual factorizations. Every such joint lift returns an integral point by the determinant-one and quartic identities. This exact conjunction still has unbounded integer variables. In fact the progression of columns above survives the joint ordinary local test on all six assigned branches. Here are the extra checks needed for that conclusion.
+
+Write $H=\sqrt{-53}$, $\mathfrak p=(3,H-1)$ and $I=(m,H-r)$ as in the fixed-trace factorization. The representatives have $m=2,3,3$ on the positive component and $m=1,6,6$ on the negative component. With $\epsilon$ the assigned real sign, a lift requires elements $A\in I$, $B\in\mathfrak p^2 I^{-1}$ with $AB=9k-2+2H$, $N(A)=m\epsilon d_-$, $N(B)=9\epsilon d_+/m$. At a split prime distribute the two factor valuations of $(9k-2+2H)/\mathfrak p^2$ (as a fractional ideal) according to the valuations of $d_-$ and $d_+$, then adjust the first generator by a unit of prescribed norm. At an unramified inert prime both signed divisors are units since the coefficient of $H$ is 2, and every unit is a norm. This includes all odd primes except 53, with the fixed factor $\mathfrak p^2$ removed at the split prime 3. These arguments apply to the actual local point in the specified column.
+
+At 2 the integral column lift has $x\equiv2\bmod16$, $k\equiv1\bmod8$ and $z$ odd, hence $d_-\equiv3\bmod4$. For $m=2$ the unit $2d_-/N(1+H)=d_-/27$ is 1 modulo 4; for $m=1$ on the negative branch so is $-d_-$. Every such unit is a norm: 1 modulo 8 is a square and $N(1+2H)=213\equiv5\bmod8$. The ratios $3/2$ and 6 are norms of $(1+H)/6$ and $(1+H)/3$, respectively. At 53 the positive choice $(t,z)\equiv(2,10)$ gives $d_-\equiv8$, so $2d_-\equiv16$ is a square unit. The negative choice $(1,19)$ gives $d_-\equiv40$, so $-d_-\equiv13\equiv15^2$ is a square unit. Use the same norm ratios for the other representatives. At either ramified prime the norm valuation fixes the ideal valuation, yielding membership in both local lattices. All these conditions persist on the stated progression in $h$. At the real place the positive tail gives two positive signed factors; on the negative component take $t=-1/2$, so $a=1/2,c=0$, $x=1/4-2b^2$, $y=-4b$, $k=-8$. For $b\ge5$, $x^2-48b^2-8>0$ and $2x-3k<0$. The positive product of $d_-,d_+$ then gives both negative. Complex norms lift in either case. Thus even testing every fixed-trace ideal class together with the variable elliptic column over every completion leaves infinitely many columns. Brauer orthogonality on the joint covers and a global integral lift are separate questions.
+
+\section{The prescribed-trace family and the rank ledger}
+For the Delian field $K_0=\Q(\sqrt[3]2)$ define $a(h)$ to count integral ideals of norm $h$ not divisible by any ideal $(q)$ of a rational prime. Unique factorization of ideals gives their Dirichlet series $\zeta_{K_0}(s)/\zeta(3s)$: remove the maximal rational integer factor of an ideal. For $h=D(x)/p^e$ coprime to $6p$, $D(x)=27x^2+27x+7$, all its primes are $1\bmod3$. At a good prime the field splits completely; for $j\ge1$ the number of triples of nonnegative exponents with sum $j$ and minimum zero is $3j$. At a bad prime the field is inert; the only primitive ideal supported there is the unit ideal. Hence exactly
+\[
+ a(h)=
+ \begin{cases}3^{\omega(h)}\prod_{q^j\parallel h} j,&\text{all primes of }h\text{ good},\\
+ 0,&\text{otherwise}.\end{cases}
+\]
+Since this field has class number one (and $-1$ reverses the norm sign), positivity produces a primitive element of norm $h$. This gives a nonnegative detector for arbitrary cofactors, including repeated primes, extending the factor-weighted criterion on squarefree almost primes. The primitive norm problem asks for positivity at least once on each prescribed quadratic progression, with its shared-prime valuation. An average over unrestricted ideals is insufficient. The ternary block theorem cannot be applied to the Delian cubic norm: its ternary expression has degree three in the norm coordinates. Nor can one freely clear a denominator and retain the prescribed affine trace. No proof of such positivity for every eligible $p$ is given here.
+
+Browning--Heath-Brown, Theorem 1, requires the congruence condition, nondegeneracy of the leading form, and $n\ge11+s(G_3)$, where $s$ is projective singular dimension. Failure of the dimensional inequality gives codimension at most nine in projective space. It does not exhibit a rational linear space there. On each exhibited rational space Theorem \ref{t:main} now leaves quadratic rank at most two for a still unresolved equation. On the linear kernel the existing coprime-coefficient and degree-two-common-factor reductions still apply; a common linear factor with varying unit parts remains a separate problem. One-sided optimization transfers to levels at the recession ranks where the optimization algorithm is proved. Polynomial-band finiteness through rank six and the rational-radical reduction on cones over cubic surfaces do not exhaust all rank-six optimization inputs. Pole-order bounds do not give a terminating list of moving heights.
+
+The Drive extension contains six Lean sources, including the arithmetic budgets. Its integration README records a static audit and pending local build, lists five sources and omits the budgets in its build command. The witness theorem explicitly concludes $x\ge3^{3^m-2}$; the singleton, anchor and budget files contain the indicated algebraic lemmas. The displayed single-exponential budget lemma assumes individual component bounds; the DDH padding lemma lifts any ternary threshold to five variables. Neither statement alone is a kernel verification of the whole runtime or hardness reduction. Safe-prime DDH gives a conditional barrier to polynomial time; the exact-rank SAT hardness argument is separate. The book-spine ledger records 12 of its original 14 panels accepted. These are source-status checks; we did not recompile either Lean workspace. None of the new decision proofs assumes an open spine panel or an exact classification of the three suggested rank-six pockets.
+
+\paragraph{Sources and verification.}
+Colliot-Th\'el\`ene and Xu, \emph{Brauer--Manin obstruction for integral points of homogeneous spaces and representation by integral quadratic forms}, Compositio Math.\ 145 (2009), especially Theorem 6.3, doi:10.1112/S0010437X0800376X.
+Kane and Kim, \emph{Theta series of ternary quadratic lattice cosets}, arXiv:2211.03987.
+Grunewald and Segal, \emph{How to solve a quadratic equation in integers}.
+Browning and Heath-Brown, \emph{Integral points on cubic hypersurfaces}, arXiv:math/0611086.
+For the source reductions see \emph{What Forces Eid?}, Sections 28, 44--49 and 162, and \emph{Unread product tables and fixed-trace norm equations}. The companion \texttt{check\_ternary\_blocks.py} verifies the explicit identities and arithmetic certificates. The general algorithms use the named external theorems; they are not machine-checked Lean implementations.
+\end{document}

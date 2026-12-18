@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\title{Gram corrections, secant histories, and the prescribed-trace sieve}
+\author{Jason Gray\thanks{Assisted by AI.}}\date{December 7, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The nineteen-variable reduction yields two restrictions on cubic compilers. A signed cubic in at least twenty variables is decidable under the promise that its integer zero set contains no affine lattice line. A directional-derivative test also covers many full-matrix corrections and many observers with one or two unread directions, without any promise on false reports. For the two-counter secant instructions, we determine the order of the number of inequivalent finite word summaries, including their composition. For the prescribed-trace divisor, we compute a genuinely conditioned small-factor first moment and the fraction of its weight that survives a longer sieve. The estimate leaves open the conditioning on almost-prime cofactors.
+\end{abstract}
+
+\section{A pointwise condition on a signed compiler}
+We use two specific conclusions of \emph{Nineteen variables for the signed cubic problem} and its dependencies. A cubic whose top form has essential dimension at least eighteen admits a decision. In the translation radical of the top form, quadratic rank at least three admits a decision; an isotropic direction gives a variable with an affine coefficient. A nonconstant coefficient is decided by Corollary 39 of \emph{What Forces Eid?}, and a nonzero constant coefficient by a finite congruence test. An identically zero coefficient gives an integer translation preserving the entire polynomial. These are written decision results. The arguments about secants and the sieve below are independent of them.
+
+\begin{thm}
+There is a decision procedure in ambient dimension $N\ge20$ on the promise that the integer zero set of a single cubic contains no whole lattice line $x+\Z d$, $d\ne0$.
+\end{thm}
+\begin{proof}
+Handle degrees at most two by quadratic decision. Compute the space of translation directions of the full polynomial by equating coefficients of $\partial_d F$ to zero. If it is nontrivial, clear denominators in one direction. Every integral zero then lies on a whole lattice line, so on this promise return no. Otherwise if the top essential dimension is at least eighteen use the preceding decision. If it is at most seventeen, the top radical has dimension at least three. Its quadratic restriction either has rank at least three or has a nonzero rational kernel vector. Along the latter vector the cubic is affine with a coefficient of total degree at most one. The identically zero case has already been tested. The remaining cases are decided as above.
+\end{proof}
+
+\begin{cor}
+For $n\ge5$, suppose a signed cubic in precisely the inputs $v\in\Z^n$, the free symmetric entries $Y$, and $z$ has every integer zero on the honest graph $(Y,z)=(vv^t,v^tv)$. Feasibility on this promised family is decidable, for arbitrary dependence on every report entry. This also holds if every zero lies in $z\ge v^t v$, $Y\succeq0$.
+\end{cor}
+Indeed $N=n+n(n+1)/2+1\ge21$. On a line in the latter region the quadratic growth of $v^t v$ forces the input direction to vanish. The scalar $z$ must then be constant since it is bounded below in both directions. For every rational $u$ the affine function $u^tYu$ must stay nonnegative in both directions, so every directional quadratic reading of $Y$ is constant. Polarization forces the matrix direction to vanish. The honest graph is in this region. The promise concerns zeros of the polynomial on the entire signed lattice. For an existential compiler preserving only the decision, a yes-instance can have many inconsistent auxiliary tables. Extra free coordinates also change the line test. No individual false-acceptance conclusion on an unsatisfiable circuit follows from this argument.
+
+\section{Two computable tests on the actual cubic coefficients}
+Let $C$ denote the cubic homogeneous part of a corrected Gram score. Write $V$ for the input space and $E$ for all report coordinates, including $z$. Its term of degree two in $v$ and one in $e$ is $T(e)[v,v]$, with $T:E\to\mathrm{Sym}^2(V^*)$. Put $t=\operatorname{rank}T$ and $s=\operatorname{codim}_V\bigcap_{e\in E}\ker T(e)$. Essential dimension is the codimension of $\{d:\partial_d C=0\}$.
+\begin{thm}
+The essential dimension is at least $t$. If the pure input cubic is zero, it is at least $t+s$. In particular, with at least five inputs, arbitrary cubic corrections to the ordinary Gram score whose cubic monomials contain at most one input factor give a decidable signed family, even with full matrix observation and arbitrary quadratic corrections.
+\end{thm}
+\begin{proof}
+The derivatives in pure report directions, projected onto quadratic polynomials in $v$ alone, span the image of $T$. If the pure input cubic vanishes, every direction $(h,e)$ in the translation radical must have $T(e)=0$ by the same projection. Within the radical with $e=0$, the component of $\partial_h C$ linear in both an input and a report forces $T(r)h=0$ for every $r$. The radical therefore has dimension at most $(\dim E-t)+(\dim V-s)$. For the stated Gram family $T(Y,z)=-2Y$, so $t=n(n+1)/2$ and $s=n$. Affine circuit residuals squared do not change the leading form. At $n=5$ this gives twenty essential variables, enough to apply the preceding manuscript.
+\end{proof}
+
+For jointly unread symmetric directions $K$ of dimension $k$, a different estimate also permits pure input cubes and arbitrary nonlinear dependence on all visible variables. Set $s_K=\operatorname{codim}\bigcap_{U\in K}\ker U$. Then
+\[
+                     \operatorname{essdim} C\ \ge\ k+s_K.
+\]
+Indeed $\partial_U C=-2v^t Uv$ is injective on $K$. If $(h,e)$ is in the translation radical of $C$, commute its derivative past $\partial_U$; this gives $Uh=0$. Modulo the radical, the input projection onto $V/(\bigcap\ker U)$ is surjective and its kernel contains the $k$ independent classes of $K$. Thus one unread matrix of rank at least seventeen suffices for signed decision; two unread directions whose common kernel has codimension at least sixteen suffice. Both statements allow arbitrary cubic dependence on the scalar height. The earlier ternary singular-block test deals with two unread directions of any support under its scalar hypothesis. The low-support, verdict-only problem with general mixed corrections remains open.
+
+\section{What information a supplied secant word retains}
+Use the six instructions on encoded heights $5\cdot2^a3^b$ of \emph{What Forces Eid?}, Section 155: an increment, positive decrement and zero test for each counter. Each is a bounded-length secant operation, with two allowed alternative words for the second zero test. Charge one step per instruction; legality means that an implementation can execute. At this level the full transformation of each supplied word has a short exact description.
+
+\begin{thm}
+The number of distinct partial transformations induced by instruction words of length at most $T$ is $\Theta((T+1)^4)$. An exact compositional word summary therefore requires $4\log_2(T+1)+O(1)$ bits in the worst case. With arbitrary nonnegative starts the number of distinct cut states observed only by executability of continuations of length at most $T$ is exactly $(T+1)^2$.
+\end{thm}
+\begin{proof}
+For one counter, let $d_j$ be the running displacement. Nonnegativity requires $a\ge m=\max_j(-d_j)$, including $d_0=0$. A zero test at step $j$ requires $a=-d_{j-1}$. Intersect these constraints. The domain $I$ is empty, a ray or a singleton, and the output is $a+\delta$, $\delta=d_{\rm end}$. Each nonempty domain has one endpoint in $[0,T]$ and $|\delta|\le T$. The two counters impose independent conditions. Concatenating summaries $(I,\delta)$ then $(J,\eta)$ gives $(I\cap(J-\delta),\delta+\eta)$ separately on both counters. The unique empty transformation may always be collapsed. The resulting count is $O((T+1)^4)$. The words that decrement each counter $m_i$ times and subsequently increment it $n_i$ times have domain thresholds $m_i$ and displacements $n_i-m_i$. Independently taking these four counts from $0$ through $\lfloor T/4\rfloor$ gives distinct transformations. Two different nonempty transformations are distinguishable by a start and an executable suffix: when both are defined there and their outputs differ, use repeated decrements on a differing counter. Thus the same lower bound applies to a compositional executability summary tested in arbitrary such contexts.
+
+At a cut, the pair $(\min(a,T),\min(b,T))$ is sufficient. A starting counter $\ge T$ can meet no zero test in a word of length $T$ and can pay all requested decrements. Two different truncated pairs are distinguished by decrementing the smaller differing coordinate once more than its value, at cost at most $T$. This proves the exact count.
+\end{proof}
+With the two implementations of the second zero test individually observable, testing $5\,2^a3^b\equiv1$ or $2\bmod3$ additionally imposes one parity on $a$ at the test when $b=0$. Transport it back by the running displacement. A single extra parity field suffices, so the word-summary order is unchanged in that alphabet. The exact cut-state count above uses the six instructions. A fixed finite automaton on the chosen alphabet contributes a constant-size transition map. Arbitrary raw center words and partial instruction prefixes are different observation problems. This is an exact splice calculation on a given word. It gives no bound on the length of an accepted word, and constructs no signed cubic enforcing existence of such a word.
+
+\section{A conditioned statistic on the trace progression}
+Fix a progression from Section 12 of the guide with $x=x_0+Mt$, $H(t)=D(x)/P$, $D(x)=27x^2+27x+7$, where $P$ is the fixed forced prefix including the shared prime power. Omit primes dividing $6MP$. At an unramified prime $q\equiv1\bmod3$ the polynomial $D$ has two simple roots. The good split primes have rational prime density $1/6$, the bad three-cycle primes have density $1/3$. The Hecke coefficient is $a_f(q)=2$ and $-1$ respectively. Write $S_X(W)$ for $1\le t\le X$ whose cofactor has no bad divisor $q\le W$, and
+\[
+ V(W)=\prod_{q\le W,\;q\ {\rm bad}}(1-2/q),\qquad
+ L_z(t)=\sum_{q\le z,\ q\mid H(t)}a_f(q)\log q
+\]
+with all omissions understood. Other good-characteristic primes cannot divide $H(t)$.
+
+\begin{thm}
+Take $0<\alpha<\beta<1$, $z=\exp((\log X)^\alpha)$, $Z=\exp((\log X)^\beta)$. For either $W=z$ or $W=Z$ one has
+\[
+ |S_X(W)|\sim X V(W),\qquad
+ \sum_{t\in S_X(W)} L_z(t)\sim \tfrac23 X V(W)\log z.
+\]
+Consequently the fraction of the positive $L_z$-weight of $S_X(z)$ surviving in $S_X(Z)$ is asymptotic to $(\log X)^{-2(\beta-\alpha)/3}$.
+\end{thm}
+\begin{proof}
+For squarefree products $d$ of bad primes the exact CRT remainder in the sieve count is $O(2^{\omega(d)})$ about $2^{\omega(d)}X/d$. If one additionally imposes $q\mid H(t)$ at any good $q\le z$, there are twice as many residue classes modulo $qd$. The new main term is $(2X/q)2^{\omega(d)}/d$ with error $O(2^{1+\omega(d)})$, uniformly in $q$. Use sieve level $D_0=X^{1/3}$. The summed absolute remainders are $O(D_0\log D_0)$, negligible compared with $(X/q)V(W)$ uniformly for $q\le z=X^{o(1)}$. Chebotarev--Mertens supplies the dimension-$2/3$ product condition and $V(W)\sim c(\log W)^{-2/3}$. The fundamental lemma gives relative error $o(1)$ since $\log D_0/\log W\to\infty$, also uniformly for the added good prime. On both survivor sets $L_z$ includes only good divisors. Sum $2\log q$ times the counts for their two roots and use $\sum_{q\le z,\;q\ {\rm good}}\log(q)/q\sim(1/6)\log z$ by Chebotarev and partial summation. This gives the asserted coefficient. Division gives the last formula.
+\end{proof}
+This conditional first moment is strictly positive, yet asymptotically almost all of its weight is lost even before testing primes above $Z$. The open almost-prime estimate concerns the complementary factor on the support $\Omega(H)\le2$ with trivial total character. These survivor estimates establish no lower bound there. Shute's beta sieve addresses rational points using binary forms; a denominator-one specialization requires additional arithmetic.
+
+For an exact finite check take $x=98t$ with $1\le t\le30{,}000$. The 7-part of $D$ has valuation one; the root at 7 and the parity agree with $x=0$, $D(0)=7$. Thus $h=D(x)/7$ has trivial total character. Factoring every cofactor gives 8,094 all-good squarefree $P_2$ cases (including 4,877 primes) and 7,865 squarefree bad--bad cases. Across all multiplicities there are 8,915 all-good cases. The small-prime survivor counts at $100,1000,10000$ are respectively 18,722, 14,601 and 12,035. This experiment uses one eligible prime and a finite interval.
+
+\section{Domain and scope in the earlier proposals}
+The two-branch tropical tie $f_0=f_1$ is exactly one difference polynomial on its specified domain. Over $\mathbb N^n$ it gives the nonnegative-variable problem. Replacing a signed variable by the difference of two natural variables proves a reduction in one direction. It does not transfer an arbitrary orthant constraint back to one degree-three equation over $\Z$. In the three-label active reduction, take the raw branches $0,B,z-v^tv$: the first two are equal and minimal precisely on $B=0$, $z\ge v^tv$. The latter forces the honest table and the circuit equations by the Gram identity. A common coefficient shift preserves all comparisons. The separate triangle theorem supplies the all-branch construction with the stated proper-face and local promises. These statements resolve the three-label endpoint without resolving the two-label signed problem.
+
+For the other proposed paths, a fixed discriminant-49 norm can force divisibility of valuations by three at inert primes. The projection computation in the guide already decides its stated progression test. Encoding a sequence of legal instructions with a new input-dependent divisor is a further requirement. The general six-dimensional determinant decision in \emph{Three linear conditions on a unimodular matrix} covers the skew-group congruences; its binary fibres on five-dimensional direction spaces give no general five-dimensional decision. The collar calculation bounds height off the leading zero cone, and bounds an integral normal coordinate where a rational linear factor is transverse. A bound on a real normal displacement on a curved sheet supplies no integer slicing coordinate.
+
+Rank-six optimization, in contrast, asks for an actual minimum or proof of unboundedness on a polyhedron. The free-line reduction and the last-height bounds on the stated shifted septic and nonic frames are scoped results. Neither the dimension bound for signed equations nor the pole order on a supplied genus-two terminal proves termination for every rank-six polyhedron. The period identity program still needs a complete supply of certified zero identities for its proposed encoding, and an Arakelov pairing on the fifth benchmark has not been constructed here. The four dynamic-information manuscripts give different results on destructive choices, causal approximation, memory and shared randomness. Only the secant calculation above transfers a specific memory observable here; no conclusion about static cubic feasibility is deduced from stochastic undecidability.
+
+\paragraph{Dependencies and reproduction.}
+The Gram consequences use the written nineteen-variable argument. The memory theorem uses the explicit secant words of Section 155. The sieve uses the fundamental lemma in fixed dimension (Friedlander--Iwaniec, \emph{Opera de Cribro}) and \href{https://arxiv.org/abs/2103.14747}{Arango-Pi\~neros, Keliher and Keyes, \emph{Mertens' theorem for Chebotarev sets}}. Compare \href{https://arxiv.org/abs/2209.08949}{Shute, \emph{Polynomials represented by norm forms via the beta sieve}}. The source check \path{check_sieve_and_secants.py} exhausts short instruction words and factors the entire stated interval.
+\end{document}

@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=.98in]{geometry}\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\Br}{\operatorname{Br}}\newcommand{\Pic}{\operatorname{Pic}}
+\setlength{\emergencystretch}{2em}
+\title{Lines, norms and a boundary search on the third cubic}
+\author{Jason Gray\thanks{Assisted by AI.}}\date{December 7, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We independently reconstruct the affine Picard lattice and its Galois action for $yz(y+z)=6t^3+t^2+1$. All six Smith factors are one. We give the correct scalar of the eighteen graph lines, the primitive ideal factorization of the affine norm line, and an explicit bound for the base height in terms of one tangent-plane coordinate. A complete search excludes $|t|\le10^7$; separate offset searches test six rational directions. Every rational affine plane section has an effectively enumerable finite set of integral points. A four-variable Vieta example has constant Brauer group and fails the integral Hasse principle. We characterize the attainable real directions of a seeded divisor equation with lattice congruences.
+\end{abstract}
+
+\section{The integer norm line}
+Put $P(t)=6t^3+t^2+1$, $\xi^3+\xi+6=0$, and $\beta=(\xi^2-\xi+2)/2$. Then
+\[
+ \beta^3-2\beta^2-3\beta-2=0,\quad \xi=2+2\beta-\beta^2,\quad
+ N_{L/\Q}(1-t\xi)=P(t),\quad L=\Q(\beta).
+\]
+The discriminant of the $\beta$ basis is $-244$; its only possible proper index is two, which would give the impossible discriminant $-61\equiv3\bmod4$. The signature is $(1,1)$. Minkowski's bound is below five. At 2 the factors are $\beta(\beta+1)^2$ modulo 2, and $\beta$ and $1+\beta$ have norm 2 at the two distinct primes. At 3 the factorization is $(\beta-1)(\beta^2-\beta-1)$, and $1+\beta+\beta^2$ has norm 3 at the degree-one prime. Norm-four ideals factor into the primes just considered (there is no degree-two prime above 2). Thus the class number is one. These data agree with LMFDB field \href{https://www.lmfdb.org/NumberField/3.1.244.1}{3.1.244.1}.
+
+The unit $\epsilon=1+2\beta+2\beta^2$ has norm one and is fundamental. Indeed $3<\beta<3.2$ in the real embedding, so $1<\sqrt\epsilon<5.4$. A proper positive root unit $\eta$ of $\epsilon$ can be taken in $(1,\sqrt\epsilon]$, with complex conjugates of modulus $\eta^{-1/2}$. Its polynomial $X^3-aX^2+bX-1$ has $-2\le a\le8$, $-9\le b\le9$ by the absolute-value bounds for its elementary symmetric functions. In this finite box no negative discriminant $a^2b^2-4b^3-4a^3-27+18ab$ is $-244$ times a square. Since any such $\eta$ generates $L$, this rules it out.
+
+Let $g=\gcd(y,z)>0$, $Y=y/g$, $Z=z/g$ at an integer solution. For every prime dividing $P(t)$, exactly one prime ideal divides $1-t\xi$ above it, with residue degree one. For odd primes this follows because $\Z[\xi]$ is maximal away from 2, $t$ is a unit at the prime, and $\xi\equiv t^{-1}$ forces the unique linear factor, including at ramified primes. At 2, $t$ must be odd if $2\mid P(t)$ and $1-t\xi\equiv1+\beta^2\bmod2$ selects only $\beta+1$. The coordinates of $1-t\xi$ in the $\beta$ basis are primitive. Allocating valuations to $g^3,Y,Z,Y+Z$ at the unique ideals and principalizing gives
+\[
+ 1-t\xi=\varepsilon\,\delta^3 a_1a_2a_3,\qquad
+ N(\delta)=g,\quad N(a_1)=Y,\quad N(a_2)=Z,\quad N(a_3)=Y+Z .
+\]
+Signs can be assigned by the norm of $-1$ and $\varepsilon$ is a unit. This factorization has a genuine cube, even when $g$ shares prime factors with the primitive triple. Its norm-sum constraint and the requirement that the product be on the specified affine line both remain.
+
+The splitting field $F$ of $P$ is the unramified cyclic cubic extension of $k=\Q(\sqrt{-61})$. Indeed the quadratic discriminant and the cubic field discriminant are both $-244$, and the conductor--discriminant formula for the induced $S_3$ representation gives conductor one over $k$. The six reduced forms of discriminant $-244$ are $(1,0,61),(2,2,31),(5,\pm4,13),(7,\pm6,10)$. Thus the Hilbert class field has degree six over $k$, and $F$ is its degree-three subextension. For $s=y,z$ the cyclic symbol $(F/k,s)$ is unramified over the affine surface over $k$ by its norm divisor. Conjugation sends the character to its negative while fixing $s$. Its corestriction to $\Q$ restricts back to zero; restriction is injective on 3-torsion for a quadratic extension. Thus the proposed corestriction is already zero as a class.
+
+\section{A reproducible Picard calculation}
+Let $X$ be the projective closure $YZ(Y+Z)=6T^3+T^2W+W^3$, $E$ its section at $W=0$, and $U=X\setminus E$. Both binary cubics have simple factors, so their gradients in their respective binary coordinates can vanish simultaneously on $X$ only at the excluded zero vector. The same criterion, or the plane gradient, gives smoothness of $E$. On $X_{\overline\Q}$ the boundary class is the primitive hyperplane class $H$.
+
+The nine grid lines set one of $Y,Z,Y+Z$ and one of $T-\theta_iW$ to zero. For the eighteen other lines put $d_i=\theta_{i+1}-\theta_{i+2}$ cyclically, $\delta=\prod d_i$, and $u_i=d_i(T-\theta_iW)$. Their sum is zero. Set $(Y,Z,-Y-Z)=\lambda(u_{\pi(1)},u_{\pi(2)},u_{\pi(3)})$. Direct multiplication requires
+\[
+              \lambda^3=-6/\delta,\qquad
+              \delta^2=-61/81,\qquad (3\lambda\delta)^3=122.
+\]
+The leading coefficient 6 matters. The two splitting fields are $F$ and the splitting field of $X^3-122$. They both have group $S_3$, with distinct quadratic subfields $k$ and $\Q(\zeta_3)$; their intersection is trivial by the normal quotients of $S_3$. Their product acts faithfully: the first group permutes the three root labels, and its signs on $\delta$ and the $d_i$ cancel. The second permutes the three scalar choices. This proves the degree 36 independently of any single split prime.
+
+\begin{thm}
+$\Br(U)/\operatorname{im}\Br(\Q)=0$ and $\pi_1^{\mathrm{\acute et}}(U_{\overline\Q})=1$.
+\end{thm}
+\begin{proof}
+At 31 the roots are $6,7,23$, and one can take $\lambda=12$, $\omega=5$ in this labeling. Enumerate the 32 projective points on each line. Each line meets ten others; smooth specialization preserves the incidences and gives the geometric graph, since each geometric line meets ten others. The signed intersection matrix has rank seven. Choose six skew exceptional classes $e_j$ and a line $B$ meeting exactly two of them. In the blowdown basis $h=B+e_i+e_j,e_1,\ldots,e_6$, a line with intersections $m_j$ has coefficient vector $((1+\sum m_j)/3,-m_1,\ldots,-m_6)$. Mod out by $3h-\sum e_j$ by eliminating $e_6$ integrally. Apply the two permutation actions to these coordinates. The companion program checks the images of all 27 lines under all 36 matrices. It yields
+\[
+ \sum_g M_g=0,\qquad
+ \operatorname{SNF}\big(\operatorname{stack}_g(M_g-I)\big)
+             =\operatorname{diag}(1,1,1,1,1,1)
+\]
+with zero rows suppressed. For the quotient lattice $M$, averaging kills positive cohomology of $M_{\Q}$. Thus $H^1(G,M)$ is the group of rational vectors fixed modulo $M$, modulo $M$ and rational invariant vectors. The Smith factors and the vanishing invariant space give zero. Inflation to the absolute Galois group does not add classes since a profinite group has no continuous homomorphism to a free integral lattice. The boundary divisor sequence gives constant geometric units and this same affine Picard lattice. Hochschild--Serre gives the asserted algebraic vanishing. This confirms the result already reported in \emph{What Forces Eid?}, Sections 135--136. The lattice $\Z^3/\Z(1,1,1)$ must not be identified integrally with the augmentation kernel.
+
+Geometric purity embeds $\Br(\bar U)$ in $H^1(\bar E,\Q/\Z)$ since $\bar X$ is rational. The boundary has Weierstrass model $y^2=x^3+576$. An invariant of prime order $p$ would give a Galois-equivariant quotient $E[p]\to\mathbb F_p$, or by Weil duality an inclusion $\mu_p\to E[p]$. The good point counts at 5 and 7 are 6 and 9. Each auxiliary prime different from $p$ forces divisibility by $p$; 5 and 7 are themselves excluded by the other count. Only $p=3$ remains. Its division polynomial is $3x(x^3+2304)$; thus only $x=0$ can give a rational line of order three, and it gives rational points, not a cyclotomic line. This proves vanishing of the invariant geometric part and hence of the full quotient.
+
+Finally the complex cubic surface is simply connected and the smooth boundary is connected. In its complement a meridian normally generates the fundamental group, by making disks bounding loops transverse to the divisor. A projective line on $X_{\mathbb C}$ intersects $E$ once transversely, and that meridian contracts in the line minus the one point. Hence the whole group is trivial and comparison gives the étale assertion. Vanishing of homology alone would not give this last implication.
+\end{proof}
+
+\section{A computable tangent-plane height}
+The boundary model scales to $v^2=u^3+9$ by $(X,Y)=(4u,8v)$. The \href{https://github.com/JohnCremona/ecdata/blob/master/allgens/allgens.00000-09999}{Cremona generator table}, entry 972c1, gives rank one, torsion of order three, free generator $(3,6)$ and torsion generator $(0,3)$. For comparison the two solved surfaces with leading coefficients $1$ and $3$ have boundary models respectively $v^2+v=u^3$ and $v^2+v=u^3+2$. The changes of coordinates from $Y^2=X^3+16$ and $Y^2=X^3+144$ are both $X=4u$, $Y=8v+4$. The same table, entries \href{https://www.lmfdb.org/EllipticCurve/Q/27a3/}{27a3} and \href{https://www.lmfdb.org/EllipticCurve/Q/243b1/}{243b1}, gives rank zero and torsion of order three in both cases. Their three rational boundary points already lie on $T=0$. Thus neither known large witness on those two surfaces can be attributed to a finite-slope rational point of its boundary. On the third surface the point $(-2,1)$ is the negative of the sum of the free generator and the stated torsion generator and hence generates the free quotient. On the original model it is $(-8,8)$, giving $[2:1:1]$. This positive rank on the boundary is compatible with the absence of marked rational sections of the moving elliptic curve proved in \emph{Definite pencils and marked cubic twists}.
+
+Put $y=2t+u,z=t+v$. The correct equation is
+\[
+ dt^2+Bt+C=0,\quad d=5u+8v-1,\quad
+ B=u^2+6uv+2v^2,\quad C=uv(u+v)-1 .
+\]
+In particular $d=5y+8z-18t-1$ is the integral coordinate normal to the tangent plane. Write $u=-3(d+1)+8k$, $v=2(d+1)-5k$, which covers all offsets. On $d=0$, $B=-126k^2+98k-19$ and $C=-120k^3+133k^2-49k+5$. Their resultant is $-2008614$. Integrality would require $B\mid2008614$, forcing $|k|\le130$. None of those values divides the resultant. Hence the whole tangent plane contains no integral point.
+
+\begin{thm}
+Every integral point on $U$ satisfies
+\[
+                |t|\le 2\cdot10^9(1+|5y+8z-18t-1|)^5 .
+\]
+In particular every plane parallel to this tangent plane has an effective finite search.
+\end{thm}
+\begin{proof}
+Take $d\ne0$, $D=1+|d|$. Complete the discriminant as $B^2-4dC=S(k)^2+R(k)$, with $S=-126k^2+mk+n$, where
+\[
+ m=2(1009d+1029)/21,\qquad
+ n=-(509984d^2+1038261d+527877)/27783 .
+\]
+Here $R=ak+b$ with
+\[
+ \begin{aligned}
+ a&=-40d(2287d^2-3087)/583443,\\
+ b&=d(44964737d^3+47066460d^2-55235691d+3030402942)/771895089.
+ \end{aligned}
+\]
+All identities follow by expansion. The denominators of $S(k)$ divide 27783. The bounds $|m|\le100D$, $|n|\le100D^2$, $D^3/160\le |a|\le D^3$, and $|b|\le5D^4$ follow directly (separate $|d|=1$ for the lower bound). If $R(k)=0$, then $|k|\le800D$. If $|k|>1000D^3$, then $|S|>125k^2$ and $0<|R|<|S|/27783$ whenever $R\ne0$. The discriminant cannot be an integer square: its square root in absolute value would differ from $|S|$ by at least $1/27783$. Thus $|k|\le1000D^3$. Now $|u|,|v|\le8003D^3$, $|B|\le9(8003D^3)^2$ and $|C|\le2(8003D^3)^3+1$. At a real root, $|t|\le |B/d|+\sqrt{|C/d|}$, giving the stated constant since $|d|\ge D/2$. This is a bound in one normal coordinate, which is itself free to grow.
+\end{proof}
+
+\begin{thm}
+Let $[a:b:c]$ be any rational point of the boundary with $c\ne0$. Every rational affine plane parallel to the tangent plane of $X$ at this point contains an effectively computable finite set of integral points of $U$.
+\end{thm}
+\begin{proof}
+Take primitive integer coordinates, so $ab(a+b)=6c^3$. Set $u=cy-at$, $v=cz-bt$. Multiplying the equation by $c^3$ gives $At^2+Bt+C=0$, where
+\[
+ A=b(2a+b)u+a(a+2b)v-c^3,\quad
+ B=bu^2+2(a+b)uv+av^2,\quad C=uv(u+v)-c^3 .
+\]
+The tangent plane is $A=0$, by differentiating the homogeneous surface equation. The other planes under consideration fix $A$. If the linear equation for $u,v$ has integer solutions, parametrize them by a single integer $k$. We may impose the remaining divisibilities by $c$ at the end. On a tangent vector $(p,q)=(a(a+2b),-b(2a+b))$, the leading value of $B$ is
+\[
+ bp^2+2(a+b)pq+aq^2=-3ab(a+b)(a^2+ab+b^2)\ne0 .
+\]
+Consequently $B(k)$ is exactly quadratic and $C(k)$ has degree at most three. The surface contains no rational line: the nine grid lines have orbits of size three, and all eighteen remaining lines form one orbit.
+
+For $A\ne0$, complete $B^2-4AC=S^2+R$ with $S\in\Q[k]$ quadratic and $\deg R\le1$, matching the three highest coefficients. If $R$ vanished identically, both roots in $t$ would be polynomials in $k$. Their sum has degree two and their product degree at most three, so at least one root would be affine-linear, producing a rational line. Thus $R\ne0$. Clear one fixed denominator of $S$. For all effectively sufficiently large $|k|$, one has $0<|R(k)|<|S(k)|/\operatorname{den}(S)$ and the discriminant cannot be an integer square. For $A=0$, divide $C(k)$ by $B(k)$ over $\Q$. The remainder has degree at most one and is nonzero, again by the absence of a rational line. Clearing denominators shows $B(k)$ must divide a fixed integer multiple of this remainder. This is impossible for large $|k|$ outside its finite zero set. A common integer zero of $B,C$ would also produce a rational line. All bounds come from explicit univariate polynomials, completing the algorithm.
+\end{proof}
+
+\begin{thm}
+There is an algorithm which, given any rational affine plane in $(t,y,z)$, lists all of its integral points on $U$ and terminates.
+\end{thm}
+\begin{proof}
+If the plane misses the integer lattice the list is empty. Otherwise use an integral affine lattice basis for the plane. Its line at infinity meets the smooth plane cubic $E$ in a divisor of degree three. If the three intersection points are distinct, they are smooth on the plane section, since their intersections with this line have multiplicity one. An absolutely irreducible section then has either genus one, for which Baker--Coates compute the integral points, or genus zero with at least three geometric places at infinity, for which Poulakis gives an effective height bound. Singular points can also be tested directly. If the section is geometrically reducible, it must consist of three conjugate lines: any rational factorization or a line plus an irreducible conic gives a rational line on $X$, which the line action excludes. A rational point on conjugate lines must lie on all of them; linear algebra computes this finite intersection.
+
+If an intersection at infinity is repeated, the repeated point is unique and is rational by Galois invariance. The line at infinity is tangent to $E$ there, so the affine plane is parallel to the corresponding tangent plane of $X$. Points with $c\ne0$ are covered by the preceding theorem. The three points with $c=0$ give the three pencils obtained by fixing one of $y,z,-y-z$. The permutation symmetry reduces them all to $y=h$ for an integer $h$. For $h=0$ the cubic $P(t)$ has no rational root. For $h\ne0$ complete the square:
+\[
+                  (2hz+h^2)^2=h^4+4hP(t).
+\]
+A repeated root of the cubic on the right would be a zero of $P'(t)$, hence $0$ or $-1/9$. The corresponding conditions $h^3=-4$ and $h^3=-976/243$ have no integer solution. Each section therefore has genus one; apply the same effective integral-point theorem and check the divisibility for $z$. This covers every rational plane.
+\end{proof}
+Here the effective inputs are A.~Baker and J.~Coates, \href{https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/abs/integer-points-on-curves-of-genus-1/2E2195CEC3D50EA56836A7C0945603B3}{\emph{Integer points on curves of genus 1}}, and D.~Poulakis, \href{https://doi.org/10.1023/A:1017971406157}{\emph{Bounds for the size of integral points on curves of genus zero}}. Enumerating rational planes of coefficient height at most $H$ now gives a computable bound for all their integral points. The result supplies no upper bound on the least plane height required to contain a surface point.
+
+\section{What the searches exclude}
+The substitution $(y,z)\mapsto(y,z,-y-z)$ and simultaneous sign change reduce a fibre to $|P(t)|=ab(a+b)$ with $1\le a\le b$. Thus $2a^3\le|P(t)|$, $a\mid P(t)$, and $a^2+4|P(t)|/a$ must be a square with square root congruent to $a$ modulo two. These conditions are sufficient too. Enumerating the left side modulo 126 restricts $t$ to $5,7,25,43,61,77,95,113$ modulo 126. In the full interval $[-10^7,10^7]$ there are 1269842 such bases. Exact factorization and divisor enumeration give 297561 candidate pairs for $|t|\le250000$, another 6919661 through five million, and another 7807988 through ten million. None of the 15025210 pairs passes the square test. The largest absolute right side in the interval is $6000000100000000000001$.
+
+The offset search at $[2:1:1]$ tested all 144024001 pairs $|u|,|v|\le6000$ and 33974515 additional pairs with $|d|\le8$, $|k|\le10^6$. For $|d|\le8$ our proved limit is $|k|\le729000$ (the tangent plane $d=0$ was handled separately). Thus these scans exclude every integral point on all seventeen planes, at arbitrary height. Permuting $y,z,-y-z$ gives six distinct normals: the coefficients $5,8,0$ are distinct and the coefficient of $t$ stays $-18$. Consequently the computation excludes 102 distinct rational affine planes at all heights. Seven pairs in the box have square discriminant and nonzero $d$; none gives an integral root. At each of the second through sixth multiples of the boundary point the search tested $601^2$ offset pairs. In these five searches $(u,v)$ belongs to the rank-two lattice $bu-av\equiv0\bmod c$; a Gauss-reduced basis is centered near the point on $A=0$ closest to the origin. The square-discriminant counts with $A\ne0$ are respectively $9,3,0,0,0$. Both divisibility conditions $c\mid at+u,bt+v$ are checked. In total 179804521 offsets, counted by direction, yielded zero points. Only the divisor census excludes a full base interval. The existence of an integral point beyond it remains open.
+
+A separate test adapts the modular divisor search \href{https://mathoverflow.net/questions/509449/is-y2zz2y-x3x23x-1-solvable-in-integers/515647}{reported by Grechuk for Eisenberg's first witness}. As a positive control the code reconstructs the first witness at $t=16852584801875$ using only the five pairwise coprime moduli $4,11,541,6551,53407$ and an offset window of eight multiples of their product. For the third benchmark we selected the first 22 primes starting at 401 that admit a root of $P$; the last is 577. For every squarefree product $a$ of four through seven distinct primes in this set, assemble all roots $r\bmod a$ by CRT. Test $t=r+ja$ with $-63\le j\le62$, retaining the admissible residues modulo 126, $10^{10}\le|t|\le10^{20}$ and $2a^3\le|P(t)|$. These rules gave precisely 2972750 divisor tests and no witness. The largest positive base tested was $99999873956188638709$; the largest absolute negative base was $99999641841200765401$. This is a sparse search with a declared divisor family, disjoint from the exhaustive interval. The standard Python program \texttt{hunt\_third\_smooth\_divisors.py} reproduces it.
+
+The accompanying programs are \texttt{check\_third\_picard.py} and \texttt{check\_third\_arithmetic.py} (Python with SymPy), \texttt{check\_third\_benchmark\_census.py} (Python with GNU \texttt{factor}), \texttt{hunt\_third\_boundary.cpp} (C++17 with signed 128-bit integers), and \texttt{hunt\_third\_multiples.py} (standard Python). The census accepts its bound as a command-line argument and defaults to ten million. The two offset programs reproduce the ranges printed above. Grechuk's \href{https://arxiv.org/abs/2404.08518}{benchmark register} records the large witnesses on other surfaces. Those heights supply no lower bound for this one.
+\section{A four-variable Vieta comparison}
+There is a useful smaller test for the role of a moving fibre class. Keep just three fibre coordinates in the distinct-eigenvalue example of \emph{Definite pencils and marked cubic twists}. The resulting affine threefold also has constant Brauer group, although the generic affine quadric surface can have a nonconstant class. Write $a_i=499+2i$ and $A_i(t)=1000t+a_i$.
+\begin{prop}
+The smooth affine threefold
+\[
+       V:\quad \sum_{i=1}^3 A_i(t)w_i^2=t^2+2
+\]
+has integral local points at every finite place, a real point, no integral point, and $\Br V/\operatorname{im}\Br(\Q)=0$.
+\end{prop}
+\begin{proof}
+Take $t=0$ at every place. At odd primes the three pairwise coprime coefficients $501,503,505$ have at least two units, and a nondegenerate binary form over a finite field of odd order represents every nonzero value. A representation of $2$ lifts smoothly. At 2 take $w_2=2,w_3=1$ and $w_1^2=-2515/501\equiv1\bmod8$. The real ellipsoid is nonempty. In fact an infinite arithmetic progression of nonnegative bases has everywhere locally integral fibres. Outside the finite set consisting of 2 and the prime divisors of the leading coefficients and pairwise resultants of $A_1,A_2,A_3,t^2+2$, at most one of these four polynomials vanishes modulo $p$. If the target vanishes, the ternary form is nondegenerate and has a smooth isotropic vector; if a coefficient vanishes, a unit target is represented by the other two. At the exceptional primes impose $t$ sufficiently close to zero, retaining the fibre-smooth local points just constructed. CRT gives the progression. At a hypothetical integer point let $S=\sum w_i^2$. One has $S\ne0$. In the monic equation for $t$ the other integer root is $1000S-t$, and the product is $2-\sum a_iw_i^2<0$. The negative root is at most $-1$, where all three coefficients are negative and the target positive.
+
+For the Brauer computation let $K=\Q(t)$ and take the relative projective closure $Y$ in $\mathbb P^3\times\mathbb A^1$ by homogenizing in the $w_i$. Write $C$ for the relative conic at infinity. The four diagonal coefficients $A_1,A_2,A_3,-(t^2+2)$ have pairwise disjoint simple zeros. Each degenerate projective fibre has rank three; at its vertex the derivative in $t$ in the vanishing coefficient direction is nonzero. This proves smoothness of $Y$. Every affine fibre is geometrically integral of multiplicity one. At a zero of a coefficient $A_i$ the remaining binary quadratic equals a nonzero constant; at a zero of $t^2+2$ the remaining homogeneous ternary form has rank three.
+
+Put $D=-(t^2+2)A_1A_2A_3$ and $K'=K(\sqrt D)$. The two rulings of the projective generic fibre are defined as classes over $K'$. Its Picard lattice is $\Z^2$ geometrically, with action permuting the two factors; hence its first cohomology over $K$ vanishes. Its geometric Brauer group vanishes, so its Brauer classes come from $K$. On the generic affine fibre the geometric Picard group is the quotient by $(1,1)$, with trivial action over $K'$. Geometric purity for the removed smooth conic gives zero geometric Brauer group, and the only geometric units are constants. Hence every class on the generic affine fibre restricts over $K'$ to a constant from $K'$. These quadric facts also follow from Colliot-Thélène and Xu, \emph{Brauer--Manin obstruction for integral points of homogeneous spaces and representation by integral quadratic forms}, Section 5.
+
+Take a class on $V$. Its residue at the generic point of $C$ therefore becomes zero over $K'(C)$, so the only possible nonzero residue is the quadratic character $D$. At the closed base point $t^2+2=0$, $C$ is a smooth conic. In its function field $D$ has valuation one along this conic fibre. At that codimension-two point of $Y$, the second residue must vanish: all height-one residues except the one on $C$ already vanish because the class extends on $V$. Thus $D$ cannot occur. By purity on the proper generic fibre the original class comes from $K$. At each finite base point the affine fibre is geometrically integral of multiplicity one, so any base residue is detected there. All finite base residues vanish; the Brauer group of the affine line is constant. This proves the claim.
+\end{proof}
+This example concerns a cubic in four unknowns. Published three-variable examples where integral Brauer--Manin is insufficient also exist, including the affine equations in Y.~Harpaz, \href{https://doi.org/10.5802/aif.3132}{\emph{Geometry and arithmetic of certain log K3 surfaces}}, Section 4.2. Different boundary divisors give different arithmetic problems. Finding an integral point on either Grechuk benchmark would settle that individual equation.
+
+\section{Prescribing the direction in a divisor equation}
+The positive definite rank-drop calculation asks for an integer modulus $l$ for which $lb=f(z)$ and $z/l$ enters a specified open ellipsoid. The following result applies to each initial integral solution separately. All congruences below concern the individual coordinates of $(l,b,z)$.
+
+\begin{thm}
+Let $f\in\Z[z_1,\ldots,z_s]$ have degree $g\ge2$. Given an integral solution $l_0b_0=f(z_0)$ with $l_0\ne0$, a modulus $M\ge1$, and a nonempty open ball in $\mathbb R^s$, there exist solutions in the same residue classes modulo $M$, with the same sign of $l$, with $|l|\to\infty$, and with $z/l$ tending to a rational point of the ball. For any prescribed rational $d$ in the ball with $f_g(d)\ne0$, it can be arranged that $z/l=d+O(|l|^{-1+1/g})$.
+\end{thm}
+\begin{proof}
+Two polynomial automorphisms of the graph over $\Q$ are the interchange $J(l,b,z)=(b,l,z)$ and the shear
+\[
+ T_d(l,b,z)=\big(l,\ b+[f(z+ld)-f(z)]/l,\ z+ld\big).
+\]
+The difference quotient is a polynomial even at $l=0$, and $T_{-d}$ is the inverse. First enlarge the initial solution in its residue box to $(L,b_1,z_1)$ on the required sign with $z_1=O(|L|^{1/g})$. For completeness take an integral $a$ with $f_g(a)\ne0$. Put $z'=z_0+l_0Mh a$ with $l_0h$ large and positive and $b'=f(z')/l_0\ne0$. Then $z_1=z'+b'Mj a$, $L=f(z_1)/b'$, $b_1=b'$, with $b'j$ positive and large, gives the assertion, including the sign, by the leading homogeneous part.
+
+Choose $d$ as in the theorem. Apply $T_{-d}$ to the enlarged point, obtaining $(L,B,Z)$, where $B=f(z_1-Ld)/L\sim L^{g-1}f_g(-d)\ne0$. Apply $JT_{kd}J$. This fixes $B$ and gives $Z'=Z+kBd$, $L'=f(Z')/B$. As $|k|\to\infty$, $|L'|\asymp|k|^g$. If $g$ is odd choose the sign of $k$ to give the desired sign of $L'$. If $g$ is even the sign of $L'$ equals the sign of $f_g(d)/B$, which equals that of $L$. Finally apply $T_d$; the new numerator vector is $Z'+L'd$, as required. The composite is polynomial with rational coefficients in $k$ and gives the enlarged integral point at $k=0$. Taking $k$ in multiples of $M$ times a common denominator preserves integrality and all the prescribed congruences. No condition on prime factorization of $l$ enters the construction.
+\end{proof}
+
+For a nonconstant affine-linear $f(z)=a\cdot z+c$, the limiting directions in a residue box have a different exact description. Write $A=\gcd(a_1,\ldots,a_s)>0$. On a sequence with $z/l$ convergent the integer $b$ tends to $a\cdot d$, hence is eventually a constant $b=b_0+Mj$. The attainable limits are exactly the hyperplanes
+\[
+               a\cdot d=b,\qquad \gcd(A,b)\mid l_0j .
+\]
+Indeed put $l=l_0+Mh$, $z=z_0+Mv$; the required equation is $a\cdot v=l_0j+bh$. It admits an integer $v$ on an infinite arithmetic progression of $h$ precisely under the displayed condition. In each such fibre translate a solution by the full lattice $\ker(a)\cap\Z^s$. Its bounded covering radius in the real kernel allows $v$ to approximate $(ld-z_0)/M$ to $O(1)$; their $a$-values differ only by the fixed constant $c/M$. One can equivalently approximate after orthogonal projection to the affine solution space. Either sign of $l$ is possible. In a bounded ellipsoid only finitely many $b$ need be tested. For constant $f\ne0$, $l$ divides a fixed nonzero integer. For constant zero a seed with $l_0\ne0$ has $b_0=0$, and there is no directional constraint on $z/l$.
+
+For $g=2$, in the nonlinear construction $b=f(z)/l=O(|l|)$, which is lower order than a positive quadratic target of size $\asymp l^2$ on a compact ball inside the real chamber. Once the finite local and lattice conditions of a fixed-form representation theorem hold on the selected residue box, the usual large-target representation theorem applies there. This supplies the directional step in the proposed $A1$ argument for arbitrary integer moduli. Rational affine hyperplanes do not in general equidistribute on the full torus: $z_1=0\bmod p$ alone confines $z/p$ to a proper subtorus. Requiring $l$ to be prime is a different arithmetic problem. With several base parameters, a supplied polynomial divisor equation is covered in all numerator dimensions; a varying Vieta denominator or a varying represented form still requires its own reduction. The general written dimension reduction is in \emph{Nineteen variables for the signed cubic problem}.
+\end{document}

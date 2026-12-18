@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\setlength{\emergencystretch}{1.2em}
+\title{Plane heights and integral divisor fibres of cubic equations}
+\author{Jason Gray\thanks{Assisted by AI.}}\date{December 7, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a cubic of the form $l(q(y)+G(l,z))+f(z)$ with a fixed positive definite form of rank at least five we give an effective decision on the nonzero levels whenever the limiting divided target is positive in some direction and $2\le\deg f\le3$. Two polynomial changes of variables turn any compatible divisor-graph point into arbitrarily large locally represented targets. For a pencil in at least 25 fibre variables with at most three base coordinates, we deduce a decision when a rational level has fibre rank between one and twelve and the leading cubic has a negative value at slope coordinate one. The residual may be reducible and may depend on both tangential parameters. Independently, we certify the least affine plane heights of three known points in Grechuk's benchmarks and compute the real shell measures for the two unresolved examples.
+\end{abstract}
+\section{A decision on the nonzero levels}
+Let $q$ be a fixed integral positive definite quadratic form in at least five variables, $G\in\Z[l,z]$ of degree at most two and $f\in\Z[z]$ of degree two or three. Write $z\in\Z^s$ and denote the homogeneous parts of degrees two and three by $G_2,f_3$, respectively, with missing terms zero. Prescribed full-rank lattice cosets in the variables are allowed. They are finite unions of scalar residue boxes.
+\begin{theorem}
+Suppose the real open set
+\[
+             \{d\in\mathbb R^s:-G_2(1,d)-f_3(d)>0\}
+\]
+is nonempty. Integral solubility of $l(q(y)+G(l,z))+f(z)=0$ with $l\ne0$ is decidable using the cubic divisor-graph test of \emph{What Forces Eid?}, Theorem 38. Whenever this branch has a solution, it has solutions of unbounded $|l|$. The decision allows any number of numerator coordinates $z$.
+\end{theorem}
+\begin{proof}
+Write $lb=f(z)$ and $q(y)=-G(l,z)-b$. At every prime outside a fixed finite set the lattice for $q$ has a unimodular isotropic ternary block, hence represents every integral target. Include the primes dividing twice its determinant and the lattice modulus in the finite set. At each remaining prime the image of a prescribed lattice coset under $q$ is compact and open in $\Z_p$. Indeed every represented value has a nonsingular representative over $\Q_p$. Only zero at the origin requires attention, and a nondegenerate quadratic form in at least five variables is isotropic over $\Q_p$. A small nonzero multiple of an isotropic vector belongs to the same open coset as the origin. The local implicit function theorem gives openness. A suitable modulus and its represented residue classes are effective by enumerating prime powers and using $p$-adic quantifier elimination to test the proposed description. Thus all finite local representation conditions on $-G-b$, together with the initial congruences, give finitely many scalar residue boxes for $(l,b,z)$. By the fixed positive lattice-coset representation theorem of Chan and Oh, every sufficiently large positive locally represented target in that coset is globally represented. We need no effective threshold.
+ 
+In each box decide whether the divisor graph has a point. Theorem 38 treats the finite residue image of $lb=f(z)$, including composite factors. A point with $l=0,b\ne0$ can be replaced by one with $l\ne0$ by keeping $b$ fixed and replacing $z$ by $z+bMka$ where $M$ is the modulus and $f_g(a)\ne0$, $g=\deg f$. The quotient $f(z+bMka)/b$ stays in its original residue. At $l=b=0$ one can keep $b,z$ and take $l=M$. Consequently the nonzero requirement loses no accepted box. Enumerating integer points then supplies a seed $(l_0,b_0,z_0)$ with $l_0\ne0$.
+
+On this graph the rational polynomial automorphisms
+\[
+ J(l,b,z)=(b,l,z),\qquad
+ T_d(l,b,z)=(l,\ b+[f(z+ld)-f(z)]/l,\ z+ld)
+\]
+are defined even at $l=0$. The quotient is a polynomial and $T_{-d}$ inverts $T_d$. Choose a rational $d$ in the displayed open set with $f(z_0-l_0d)\ne0$; the excluded set is a proper hypersurface. Write $(L,B,Z)=T_{-d}(l_0,b_0,z_0)$, so $B\ne0$. Choose integral $a$ with $f_g(a)\ne0$. Apply $JT_{ka}J$ and then $T_d$. Immediately before $T_d$ the coordinates are
+\[
+       L'=f(Z+kBa)/B,\qquad B,\qquad Z'=Z+kBa.
+\]
+Thus $|L'|\asymp |k|^g$ and after the last shear the new $z$ satisfies $z/L'=d+O(|L'|^{-1+1/g})$. All coordinates of the composite are rational polynomials in $k$ and recover the original seed at $k=0$. On multiples of $M$ times a common coefficient denominator they are therefore integral and have the assigned residues. With $l=L'$ this gives
+\[
+ \frac{-G(l,z)-b}{l^2}=-\frac{G(l,z)}{l^2}-\frac{f(z)}{l^3}
+              \longrightarrow -G_2(1,d)-f_3(d)>0 .
+\]
+Every such target passes the local tests and all sufficiently large ones are represented. Conversely any integral solution supplies a seed in an accepted box.
+\end{proof}
+Any solution on $l=0$ gives a seed in an accepted box by taking $b=-G(0,z)-q(y)$. Thus the nonzero-level decision in Theorem~1 also decides full feasibility on these inputs. The theorem imposes no specified sign on the new levels. An empty positivity set requires analysis of smaller-order terms. For linear $f$, the integer $b=f(z)/l$ converges to the limiting linear value on every convergent-slope sequence, so only integer limiting linear values are possible. For example $2z+1=0$ has no integral root. A constant nonzero $f$ gives a finite divisor list.
+
+\begin{theorem}[A low-rank exceptional level with several base coordinates]
+Let $\tau\in\Z^{k-1}$, $k\le3$, and $w\in\Z^m$, $m\ge25$. Consider an integral cubic written with fibre matrix $tP+P_0$, $P>0$, fibre-linear term $2B(t,\tau)^tw$ and scalar term $C(t,\tau)$. Suppose a rational level $t_0$ has
+\[
+     1\le s_0=\operatorname{rank}(t_0P+P_0)\le12 ,
+\]
+and the homogeneous cubic part takes a negative value at some point with $t=1$. Then signed integral feasibility, including specified lattice cosets, is decidable. If a solution exists there are solutions of unbounded $|t|$. The conclusion also holds for $s_0=0$ whenever the residual defined below has degree at least two.
+\end{theorem}
+\begin{proof}
+Write $l=at-b$ with $a>0$ and $t_0=b/a$. In rational coordinates divide by $l$ to obtain $F=lH+h$, with $h=F(t_0,\tau,w)$ and $\deg H\le2$. The quadratic part in $w$ of $h$ is $R=t_0P+P_0$. On $\ker R$ the residual has only its linear term, given by pairing against $B(t_0,\tau)$. Its coefficient vectors span a space of dimension at most
+\[
+          \#\{\tau^\nu: |\nu|\le2\}=\binom{k+1}{2}\le6 .
+\]
+Intersect $\ker R$ with the kernels of these rational linear functionals. The resulting space $U$ has dimension at least $m-s_0-\binom{k+1}{2}\ge7$, and $h$ is invariant under translation by all of $U$. This estimate accounts also for constant terms and for a residual linear term that varies quadratically in two tangential parameters.
+
+Take fibre coordinates $(y,v)$ with $y$ spanning $U$ and put $z=(\tau,v)$. The residual is $f(z)$; it has degree at least two when $s_0\ge1$, since its quadratic part in $v$ still has rank $s_0$. In $H$ the quadratic part on $U$ is $P|_U/a>0$. Completing the square by a rational affine translation in $y$ leaves $H=q(y')+G(l,z)$ with $q$ fixed and positive on $U$. Clear fixed denominators, preserve the condition $l\equiv-b\pmod a$, and partition the image lattice into residue boxes. More explicitly one can use integral complementary coordinates first, multiply $y'$ by a common denominator, then multiply the whole equation by a positive integer; this keeps the same integral $l$ and its congruence.
+
+The negative leading value at $t=1$ persists on normalizing to the leading coordinate $l=1$, since the leading change is $l=at$ with $a>0$. The affine shift has an invertible linear part. Thus some $(y',d)$ satisfies $q(y')+G_2(1,d)+f_3(d)<0$, giving exactly the strict open condition of Theorem~1. Apply that theorem. If there is a solution at $l=0$, take its $z,y'$ and set $b'=-G(0,z)-q(y')$. Then $(0,b',z)$ is a seed in a locally accepted box, since $f(z)=0$. The zero-level argument in the proof of Theorem~1 produces a nonzero seed in that very box and hence solutions of unbounded level. This decides the entire input.
+\end{proof}
+For the extreme parameters $(m,k,s_0)=(25,3,12)$ the linear conditions can in fact cost six dimensions. Take $R=\operatorname{diag}(I_{12},0_{13})$ and let the coefficients of $1,\tau_1,\tau_2,\tau_1^2,\tau_1\tau_2,\tau_2^2$ in $B(0,\tau)$ select six distinct coordinates in the kernel. For $P=I_{25}$ and $C=-t^3$ the negative-leading-value test passes at $(t,\tau,w)=(1,0,0)$. The fixed positive block has dimension seven. This is a 28-variable test of the rank estimate.
+
+\paragraph{A linear residual can exclude every nonzero level.}
+Set $l=2t+1$ and $q(y)=\sum_{i=1}^m y_i^2$, $m\ge4$. Consider
+\[
+          l\big(q(y)+4(2z-l)^2-l^2\big)+z=0 .
+\]
+The positive chamber contains $z/l=1/2$, the exceptional level has quadratic rank zero, and the residual is the primitive linear polynomial $z$. Every fixed positive odd $l$ has a smooth real solution: take $z=l/2$ and $q(y)=l^2-1/2$. Every nonzero odd level has smooth integral points over each $\Z_p$ in the sense of a nonzero derivative over $\Q_p$. Take $z=0$, $y=lv$ and $q(v)=-3$, which is possible over $\Z_p$ by the four-square theorem modulo every $p^j$ and compactness. Some $v_i$ is nonzero. Nevertheless $l\mid z$ forces $z=lb$ with $b\in\Z$, and the equation becomes
+\[
+        q(y)+l^2(4(2b-1)^2-1)+b=0.
+\]
+For $b\ge0$ the last two terms sum to at least three. For $b<0$ they sum to at least $4(2b-1)^2-1+b>0$. Hence there is no integral solution in any dimension in this family. This isolates an archimedean restriction on the attainable integral quotient even when the root of the residual is rational, every positive level passes the local tests, and the number of positive variables is arbitrarily large.
+
+The cubic term $f_3(d)$ in the test has the same order as $G_2(1,d)$. The linear change $t'=t'_*+dl$ with fixed integral $d$ leaves a residual independent of $z$ congruent to the fixed integer $f(t'_*)$ modulo $l$. If this integer is nonzero there are only finitely many possible divisors. The moving offsets in the proof account for this difference. The construction includes $f$ reducible, nonprimitive, or with repeated roots. Factoring an isolated polynomial value and dividing by a squarefree cofactor does not imply exact valuations; already $f(z)=z^2$, $z=5$, $h=5$ gives $5\mid f(z)/h$. No exact valuation at that cofactor is required here. In $8u^3+16u+1$, the value at $17$ vanishes modulo $19$. On $u\equiv17\pmod{152}$ the quotient by $19$ is $3$ modulo $8$. In the translated cubic example the proposed point checks exactly:
+\[
+ 94^3+94^2-2\cdot94-1=839231=673\cdot1247,\quad
+ 96^2-1000(94-96)^2-1247=3969=63^2 .
+\]
+\section{The hypotheses in a general pencil}
+A variable $w$ appearing only as $wL(x)$ for nonconstant affine $L$ can be treated before making any pencil decomposition. In integral coordinates $L=at+b$ with $a>0$, put $u=at+b$ and expand $a^3H((u-b)/a,z)=B(z)+uK(u,z)$ with integral $B,K$. The equation $wL+H=0$ becomes
+\[
+ uv=B(z),\qquad u\equiv b\pmod a,\qquad v\equiv-K(u,z)\pmod{a^3}.
+\]
+Recover $w=-(v+K)/a^3$. This works also at $u=0$ and is Corollary 39 of \emph{What Forces Eid?}. It is independent of whether $L$ involves coordinates later chosen as base or fibre. A nonzero constant coefficient gives a finite congruence test.
+ 
+The split hypothesis of Theorem 1 requires independence of $y$ in the residual modulo $l$. For example $t_1\sum_i w_i^2+2t_2^2w_1-t_1^3$ has rank zero in its quadratic fibre matrix on $t_1=0$, yet its residual there still contains $2t_2^2w_1$. Moving $w_1$ into $z$ repairs this example at the price of one free positive coordinate. Thus the rank of the specialized quadratic matrix alone does not specify the residual or the dimension of the fixed form. The existing \emph{Nineteen variables for the signed cubic problem} uses a separate reduction to a fixed pair of quadrics, then in the low-rank case intersects the quadratic kernel with the kernel of the residual linear term. Its written bound is nineteen, with the dependencies listed there. The present split theorem supplies a complementary proof on its stated inputs. A pointwise moving-form minor-arc estimate does not follow from the number of unit elementary divisors modulo good primes. The earlier \emph{Definite pencils and marked cubic twists} gives a fixed-pair proof with explicit target and locality hypotheses. Similarly a Vieta swap with constant leading coefficient bounds a root when its linear coefficient dominates the constant term at large fibre norm. Extra coordinates in a kernel must be eliminated or controlled before applying that bound.
+\section{Exact affine plane heights}
+The least plane height of $p=(x,y,z)$ is the minimum of $\max(|A|,|B|,|C|,|H|)$ over nonzero integral $(A,B,C,H)$ with $Ax+By+Cz=H$. A minimizer is primitive. In the coordinate order of the supplied witnesses the following are the unique minimizers up to simultaneous sign.
+\[
+\begin{array}{c|r|rrrr}
+\text{Benchmark}&\text{height}& A&B&C&H\\\hline
+1&12906&6535&362&4121&12906\\
+2&8821&5052&6317&8821&-2973\\
+4&2551&2551&-405&1064&-2020
+\end{array}
+\]
+Here is an exact minimality certificate. The rows of $[I_3\mid p^t]$ (with $p^t$ the coordinate column) span the full relation lattice. Reduce this basis to a matrix $B$ over the integers and verify that its first three columns have determinant $\pm1$. For the rational right inverse $D=B^t(BB^t)^{-1}$, any relation $v=cB$ of height at most $h$ satisfies
+\[
+             |c_j|\le\left\lfloor h\sum_{i=1}^4 |D_{ij}|\right\rfloor .
+\]
+At the displayed heights the three coefficient boxes computed by the companion program have radii $(1,0,0),(1,1,0),(1,0,0)$ respectively. Exhausting these boxes gives the table, including uniqueness. The program checks the change of basis, the right inverse, and the original plane equations. Its correctness is independent of the quality of the LLL reduction.
+
+For comparison put $S=|x|+|y|+|z|+1$. The $(m+1)^4$ nonnegative quadruples in $[0,m]^4$ take at most $mS+1$ values under $Ax+By+Cz-H$. A collision gives a plane of height at most $m$. This proves an upper bound of cube-root order and gives no corresponding lower bound for any family of points. The cube roots of $1.685\cdot10^{13}$ and $7.04\cdot10^{10}$ are approximately $25640$ and $4130$. A ratio $y/x$ at an individual integer point is rational. The stronger reason finite-slope rational boundary rays fail on Benchmarks 1 and 2 is that both boundary curves have rank zero and only the three points with $T=0$, as documented in \emph{Lines, norms and boundary search on the third cubic}. A large minimum plane height excludes precisely the planes below that threshold. It says nothing about containment in a nonlinear space curve, or the distribution of later solutions.
+\section{What the real measures predict}
+For a regular level $H=N$, write $\int\delta(H-N)$ for real coarea measure, with density $1/|\nabla H|$ on the level. On $H(y,z)=yz(y+z)$ and $N\ne0$, scaling both coordinates by $|N|^{1/3}$ and changing both signs for $N<0$ gives exactly
+\[
+       \int_{\mathbb R^2}\delta(H-N)\,dy\,dz=C|N|^{-1/3}.
+\]
+The constant is positive and finite. In the chamber $0<y\le z$ at level one, write $a=y$. Its contribution is $\int_0^{2^{-1/3}} (a\sqrt{a^2+4/a})^{-1} da$, integrable at zero. Finitely many congruent chambers cover the level by permuting $y,z,-y-z$ and, as needed, changing all signs. Thus at $N=6t^3+t^2+1$ the real factor alone is of order $1/|t|$.
+ 
+The fifth benchmark gives the same real exponent. When the two coefficients have the same sign and the target has that sign, a change to polar coordinates yields
+\[
+ \int_{\mathbb R^2}\delta((3x-1)y^2+xz^2-(x^3-2))\,dy\,dz
+             =\frac{\pi}{\sqrt{|x(3x-1)|}} .
+\]
+The distinction between counting locally admissible bases and weighting their representation densities can be seen directly on this surface. Fix an odd prime $p$ and an integral base $x$ divisible by $p$. With the local density normalized by $p^{-j}$ at modulus $p^j$, the density is exactly $1+(2/p)$, where $(\cdot/p)$ is the Legendre symbol. Reduction forces $y^2=2$, leaves $z$ free, and every root is smooth in $y$. Similarly if $p\mid3x-1$ and $p\nmid 2\cdot3\cdot53$, the density is $1+(-53/p)$, since $z^2=-53/9$ and $y$ is free. Thus each of these tests can assign weight two where a binary admissibility indicator would assign weight one.
+ 
+The real formula holds on both large signed ends. On either surface the real factor accumulates logarithmically. The density of locally admissible bases and the sizes of their local representation densities are distinct inputs. For a nonnegative random count $Z$ supported on an event $A$, its mean is $\Pr(A)\mathbb E[Z\mid A]$; a density of admissible bases supplies only the first factor. Neither the real measure nor the three solved examples establish an integer-point asymptotic, independence between fibres, an intensity of $1/30$, a positive probability of emptiness for the fifth surface, or a first-hit interval for the third. A probabilistic statement about a family would also require specifying its measure. For a published comparison of heuristics and numerics see T.~Browning and F.~Wilsch, \href{https://doi.org/10.1007/s00029-025-01074-1}{\emph{Integral points on cubic surfaces: heuristics and numerics}}. The fixed-form input used above is W.~K. Chan and B.-K. Oh, \href{https://arxiv.org/abs/1208.6060}{\emph{Representations of integral quadratic polynomials}}, Theorem~4.9.
+\end{document}
