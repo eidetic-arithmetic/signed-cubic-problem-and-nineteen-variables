@@ -7,17 +7,189 @@
 \author{Jason Gray\thanks{Assisted by AI.}}\date{December 7, 2026}
 \begin{document}\maketitle
 \begin{abstract}
-We give a reduction of signed integer feasibility for one cubic, with unbounded input dimension, to the same problem in at most nineteen variables. The essential dimension of the top form is its number of variables after removal of the translation radical. At essential dimension at least eighteen the input admits a decision. The new step is a decision for a linear factor times a Lorentzian quadratic cofactor, with arbitrary lower terms. Introducing the value of the cofactor gives two fixed quadratic equations. High rational pencil rank admits the circle method. Low rank exposes a fixed positive form and a single quadratic equation on the remaining coordinates. Integral shears on that equation make the represented target large while preserving its local conditions. We use the preceding cubic-pencil manuscripts as dependencies. The bounded-dimensional decision problem remains open.
+Subject to the arithmetic inputs specified below, we give a reduction of signed integer feasibility for one cubic, with unbounded input dimension, to the same problem in at most nineteen variables. The essential dimension of the top form is its number of variables after removal of the translation radical. At essential dimension at least eighteen the input admits a decision. The new step is a decision for a linear factor times a Lorentzian quadratic cofactor, with arbitrary lower terms. Introducing the value of the cofactor gives two fixed quadratic equations. High rational pencil rank admits the circle method. Low rank exposes a fixed positive form and a single quadratic equation on the remaining coordinates. Integral shears on that equation make the represented target large while preserving its local conditions. We use the preceding cubic-pencil manuscripts as dependencies. The bounded-dimensional decision problem remains open.
 \end{abstract}
 \section{Statement and preliminary reductions}
-\begin{theorem}\label{main}
+\begin{theorem}[Assuming the inputs in the dependencies paragraph]\label{main}
 Given an integral polynomial $F$ of degree at most three on the signed integer lattice, one can decide its solubility if its cubic part has essential dimension at least eighteen. In general one can either decide the input or return an equivalent cubic input in at most nineteen variables. Specified full-rank lattice cosets are allowed. Thus unrestricted cubic feasibility and its restriction to nineteen variables are equivalent for decidability.
 \end{theorem}
 All rank and factor tests below are effective over the rationals. Fixed denominator conditions after a rational coordinate change are retained by clearing denominators and partitioning into finitely many scalar residue boxes. A full-rank input lattice may instead be parametrized at the outset. A finite disjunction of such tests is sufficient for a decision reduction. In the low-dimensional case below one can keep the original integral coordinates after deletion, giving a single reduced input. A decision itself can be encoded by a fixed yes or no polynomial.
 
 Linear and quadratic inputs are decidable. Rational factorization of a reducible cubic reduces it to such inputs. For an irreducible rational but absolutely reducible cubic the geometric factors must be one Galois orbit of three distinct affine linear polynomials. Normalize the same nonzero coefficient of each to one. The coefficient field of one has degree three, since its stabilizer fixes exactly the normalized factor. The product of the conjugates is its field norm. At a rational zero the element of this cubic field is zero; expanding in a field basis gives rational linear equations, decided integrally by Smith form.
 
-Compute $R=\{v:\partial_vF_3=0\}$ by linear algebra, and use a saturated lattice basis. All occurrences of its coordinates have total degree at most two. As in \emph{What Forces Eid?}, Theorem 41 decides quadratic rank at least three on $R$. A rational isotropic direction on $R$ gives a variable with affine coefficient: Corollary 39 there decides a nonconstant coefficient; a nonzero constant gives a finite residue test; an identically zero coefficient deletes the variable. Iterate deletions. The only remaining radical carries a nondegenerate rationally anisotropic form $q_R$ of dimension $r\le2$. Complete its square, retaining lattice classes. We have
+\subsection{Local and divisor tests}
+\begin{lemma}[Singular local test]\label{sing}
+If for some prime $p$ a cubic has no smooth zero in $\Z_p^n$,
+its integral feasibility is decidable. Smoothness means a gradient
+nonzero over $\Q_p$, even if zero modulo $p$.
+\end{lemma}
+\begin{proof}
+Test the hypothesis and emptiness by the first-order theory of
+$\Q_p$. For two distinct integral local zeros, restriction to the
+joining line has two double roots and degree at most three. Thus
+every integral parameter gives a zero. The Zariski closure of the
+integral local zeros is closed under all affine combinations of two
+points, by taking coefficients in the line parameter and using
+density in each argument. When nonempty this closure is an affine
+space (translate, scale, and take midpoints). Its intersection with
+the valuation ring in each coordinate is exactly the original set.
+
+The assertion that at most $n$ affine equations define this same set
+on the valuation ring is first order. Their coefficients may be
+taken in the algebraic part of $\Q_p$ by Macintyre quantifier
+elimination. Indeed that part is henselian with residue field
+$\mathbb F_p$ and value group $\Z$, and the power predicates
+restrict exactly by relative algebraic closedness. Enumerate
+primitive elements with isolating $p$-adic balls and matrices in
+their power bases, testing equivalence on the valuation ring.
+This terminates by the preceding existence statement. Expand
+the equations in a rational basis for integer unknowns and use
+Smith form.
+\end{proof}
+
+\begin{lemma}[Divisor test]\label{div}
+For integral $B(z)$ of degree at most three one can decide
+$uv=B(z)$ in any specified residue classes modulo $m>0$.
+\end{lemma}
+\begin{proof}
+For constant $B$ enumerate signed divisors or use the two axes
+when $B=0$. Call a prime admissible if $B$ has a zero modulo it.
+Outside an effective finite set admissibility is a Frobenius
+condition in a finite Galois extension $K/\Q$. Indeed an absolutely
+irreducible rational factor gives all sufficiently large primes by
+effective Lang--Weil (or linear elimination in one variable), with
+bad reductions excluded by elimination on factor coefficients.
+In this case take $K=\Q$. Otherwise the rational irreducible
+factors split into conjugate affine hyperplanes by the degree
+bound. In a common splitting field, mark a group element if some
+orbit of hyperplanes has nonempty affine intersection. Exclude
+ramification, denominators, collisions, and rank changes in all
+intersection systems. A rational residue point lies on a whole
+orbit, and a nonempty stable affine intersection descends to a
+soluble linear system over the residue field. This proves the test.
+
+Choose $M$ divisible by $m$, every excluded prime, and a conductor
+of the maximal abelian subfield of $K$ (compute the commutator
+fixed field and search cyclotomic fields). Let $S$ be its prime
+support. Let $A$ be the units modulo $M$ acting on that subfield
+as some marked element, and put $J=\langle A\rangle$.
+For every multiple $N$ of $M$ supported on $S$, the classes of
+admissible primes outside $S$ modulo $N$ are exactly the inverse
+image of $A$. Indeed $K\cap\Q(\zeta_N)$ is the same abelian
+subfield, so compatible actions extend to the compositum.
+Chebotarev supplies infinitely many primes per such class.
+The identity is marked. Thus every lift of an element of $J$
+is a squarefree product of admissible primes modulo $N$:
+write the element as a positive word in $A$ by finiteness,
+lift its factors, and absorb any kernel correction in one lift.
+
+Test first $u\ne0$. At $p\in S$ require integral local solutions
+in the given classes with $u_p=p^{e_p}\alpha_p\ne0$ and
+$\alpha_p$ a unit. For one common sign $\epsilon=\pm1$ require
+\[
+ \left(\epsilon\alpha_p\prod_{q\in S,\ q\ne p}q^{-e_q}
+       \bmod p^{h_p}\right)_{p\in S}\in J,\qquad h_p=v_p(M).
+\]
+This is finite. For a common multiple $E$ of the unit group
+exponents only $e_p\bmod E$ and $\alpha_p\bmod p^{h_p}$ matter.
+For a proposed remainder $r$, express $u_p=p^r d^E a$ with
+$d$ a nonzero integral local number and $a$ a unit of the
+proposed residue. The unit part of $d^E$ is trivial modulo
+$p^{h_p}$, so first-order local decision applies.
+
+Necessity follows by stripping the sign and $S$-part of $u$.
+Conversely set $U=\epsilon\prod_{p\in S}p^{e_p}$. Approximate
+$u_p/U$ by one squarefree product $n$ as above so $u=Un$
+agrees with $u_p$ to precision $p^{e_p+v_p(m)+1}$ at every
+$p\in S$. By CRT choose $z$ matching $z_p$ to these precisions
+and a root modulo each prime of $n$. Then $u\mid B(z)$ and
+$B(z)-uv_p$ has valuation at least $e_p+v_p(m)$, giving the
+required quotient residues. Interchange $u,v$ for the other
+test. A solution with both zero can replace $u$ by $m$.
+\end{proof}
+
+\paragraph{Affine elimination.}
+For $H(t,z)+(at+b)w$ with $a>0$ (Smith reduction of a
+nonconstant affine coefficient), expand
+\[
+ a^3H((u-b)/a,z)=B(z)+uK(u,z).
+\]
+Both polynomials are integral. Apply Lemma~\ref{div} to $uv=B(z)$
+with $u\equiv b\bmod a$ and $v\equiv-K(u,z)\bmod a^3$ by
+enumerating classes modulo $a^3$. Recover $t=(u-b)/a$ and
+$w=-(v+K)/a^3$. Conversely set $u=at+b$ and $v=-a^3w-K$.
+Neither implication divides by $u$, including at $u=0$.
+
+\subsection{The bound on passive variables}
+Compute $R=\{v:\partial_vF_3=0\}$ by linear algebra and extend a
+basis of its saturated lattice to unimodular coordinates. Terms
+involving its coordinates have total degree at most two.
+
+\paragraph{Rank at least three.}
+Choose a nondegenerate rational ternary subspace of the restricted
+quadratic form and again extend a saturated basis. After scaling,
+write $F=y^tAy+2l(x)^ty+H(x)$ with $A$ integral symmetric
+invertible of size three, $l$ integral affine, and $H$ cubic.
+For $D=|\det A|$, $u=DA^{-1}l$, and $q(v)=v^tAv$ the exact test is
+\[
+ q(v)=T(x)=q(u)-D^2H(x),\qquad v\in u(x)+D\Z^3.
+\]
+In particular $T$ still has degree three. Run a search for an
+integer zero in parallel with the prime search of Lemma~\ref{sing}.
+Here is why one terminates, assuming the following ternary inputs.
+
+Orient a definite $q$ positively. Use the representation statement
+in \href{https://arxiv.org/abs/2211.03987}{Kane and Kim, pp.~3--4}
+for the finitely many cosets: sufficiently large positive locally
+represented targets with bounded valuations at the bad primes are
+represented outside finitely many square classes. For indefinite
+$q$ use the integral approximation theorem of
+\href{https://www.imo.universite-paris-saclay.fr/~jean-louis.colliot-thelene/CTXuCompositio2009.pdf}{Colliot-Th\'el\`ene and Xu, Theorem 6.3 and Section 7}
+with the local evaluation described below.
+
+Suppose smooth integral local points exist everywhere. At the
+finitely many bad primes including divisors of $2D$, move to
+$v\ne0$ since the locus $v=0$ has dimension at most $\dim x$,
+whereas the smooth patch has dimension $\dim x+2$. Now a
+$y$-derivative is nonzero, giving an open base patch by implicit
+lifting. Avoid $T=0$ and fix congruences preserving local
+representation, coset, and valuation. Elsewhere a unimodular
+ternary form at an odd prime contains a hyperbolic plane and
+represents every target smoothly.
+
+Choose a line in the resulting base progression on which $T$
+is cubic with positive leading coefficient. Some irreducible
+factor occurs to odd multiplicity. By Schur's prime divisor
+theorem choose a prime outside the bad set, supports of exceptional
+square classes, contents, discriminants of distinct irreducible
+factors, and pairwise resultants, at which that factor has a root.
+Lift to a class modulo the prime squared giving valuation one
+for that factor. Thus the target has odd valuation there and grows
+without bound along the progression. This suffices in the definite case.
+
+In the indefinite case the nonzero target $n$ is represented over
+the reals and locally everywhere, hence rationally by
+Hasse--Minkowski and density on the smooth projective quadric.
+The discriminant class $-n\det A$ remains nonsquare at the chosen
+prime. In local coordinates $ab+\gamma c^2=n$ with $\gamma$
+a unit, take $c=0$, $b=n/a$, and vary $a$ between square and
+nonsquare units. The cited quaternion evaluation changes by
+the Hilbert symbol of a nonsquare unit against the odd-valuation
+discriminant, hence flips the invariant of the sole possible
+nonconstant generator. This prime has no coset restriction.
+One can therefore impose Brauer orthogonality and approximate
+at the primes dividing $D$ by an integral point, since the real
+form is isotropic. The parallel searches require no effective
+representation threshold.
+
+\paragraph{Rank at most two.}
+A rational isotropic direction in $R$ gives a primitive coordinate
+with affine coefficient. Use affine elimination for a nonconstant
+coefficient, a finite residue test for a nonzero constant, and
+delete the coordinate for a zero coefficient. Repeat after deletion.
+A degenerate restriction on a nonzero space always supplies such
+a direction, and binary isotropy is a rational square test.
+The only remaining radical carries a nondegenerate rationally anisotropic form $q_R$ of dimension $r\le2$. Complete its square, retaining lattice classes. We have
 \[
  F(x,y)=g(x)+q_R(y),\qquad x\in\Q^{n_0},\ y\in\Q^r ,
 \]
@@ -37,7 +209,7 @@ The $(t,v)$-block is split nondegenerate, and terms of the form $t$ times a fibr
 \paragraph{When every rational pencil member has rank greater than twelve.}
 For two quadratic forms the Dietmann--Schindler rational-pencil inequality is $R(R+1)(d-1)2^{d-1}=12$ with $R=d=2$. We spell out the use of its polynomial version. In a box of size $B$ the first Weyl difference of $a\cdot f(x)$ in direction $h$ is $2x^t M(a)h$ plus a phase independent of $x$. Taking absolute values gives exactly the same product of linear-sum bounds as for the two quadratic parts. Thus the rational approximation alternative (Schindler, Section 2) and the successive minor-arc pruning of Birch use the same pencil ranks, for every fixed affine lower part. The major arcs use the complete sums of the actual polynomials, whose squared-modulus difference likewise removes the affine terms. In the real integral the scaled phase uses $B^{-2}f(Bu)=f_2(u)+O(B^{-1})$ on a fixed box. On the final narrow arcs $|B^2\beta_i|\le B^\eta$ this replaces the integrand with error $O(B^{-1+\eta})$; take $\eta$ sufficiently small in the major-arc construction. This is the polynomial modification described after Theorem 1.2 of Browning--Heath-Brown, \emph{Forms in many variables and differing degrees}. Only the homogeneous Weyl alternative has been replaced by its rational-pencil version. The resulting count in a box is the product of the actual finite densities and the leading real density times $B^{n_0+r+1-4}$, with a power-saving error. Fixed residue classes may equally be substituted before differencing.
 
-For clarity the finite density product in this application is positive if there are smooth integral points everywhere. Even at a nonrational parameter the rank of $S-\lambda P$ is at least $\rk(P)/2$ since a distinct conjugate has the same rank and their difference is a nonzero multiple of $P$. Rational members passed the stronger test. Thus outside finitely many primes all nonzero members modulo $p$ have rank at least ten on the full space, by the minors and elimination on the projective parameter line. Orthogonality and the complete quadratic Gauss sum bound give $1+O(p^{2-10/2})$ for the normalized mod-$p$ count. More generally at a primitive frequency modulo $p^j$, diagonalizing a unit block of size ten gives normalized complete sum of absolute value at most $p^{-5j}$ (odd good primes). Summing over at most $p^{2j}$ primitive frequencies gives the same $1+O(p^{-3})$ for the limiting density. Smooth points at the finitely many other primes give positive densities by Hensel lifting. The leading real intersection has a smooth point: choose a nonzero isotropic $x$ of the Lorentzian $Q$ with $t(x)\ne0$ (the real cone spans), and solve uniquely for $v$. Its $v$-derivative $t$ is nonzero and $dQ\ne0$. Scale into a small box there. Dovetail integer witnesses with primes lacking a smooth integral zero of the original cubic. Smoothness of the graph is exactly smoothness of this cubic. Lemma 25 of \emph{What Forces Eid?} decides the singular-only local case, and otherwise the asymptotic supplies witnesses.
+For clarity the finite density product in this application is positive if there are smooth integral points everywhere. Even at a nonrational parameter the rank of $S-\lambda P$ is at least $\rk(P)/2$ since a distinct conjugate has the same rank and their difference is a nonzero multiple of $P$. Rational members passed the stronger test. Thus outside finitely many primes all nonzero members modulo $p$ have rank at least ten on the full space, by the minors and elimination on the projective parameter line. Orthogonality and the complete quadratic Gauss sum bound give $1+O(p^{2-10/2})$ for the normalized mod-$p$ count. More generally at a primitive frequency modulo $p^j$, diagonalizing a unit block of size ten gives normalized complete sum of absolute value at most $p^{-5j}$ (odd good primes). Summing over at most $p^{2j}$ primitive frequencies gives the same $1+O(p^{-3})$ for the limiting density. Smooth points at the finitely many other primes give positive densities by Hensel lifting. The leading real intersection has a smooth point: choose a nonzero isotropic $x$ of the Lorentzian $Q$ with $t(x)\ne0$ (the real cone spans), and solve uniquely for $v$. Its $v$-derivative $t$ is nonzero and $dQ\ne0$. Scale into a small box there. Dovetail integer witnesses with primes lacking a smooth integral zero of the original cubic. Smoothness of the graph is exactly smoothness of this cubic. Lemma~\ref{sing} decides the singular-only local case, and otherwise the asymptotic supplies witnesses.
 
 \paragraph{When a rational member has rank at most twelve.}
 Set $l=t+\lambda$ if the fibre rank drop is at $t=-\lambda$, using the sign of $\lambda$ corresponding to $S-\lambda P$. Divide the original equation in $t$:
@@ -70,7 +242,7 @@ Consequently $|l|\to\infty$, $z/l\to d$ after the final shear, and $b=O(|l|)$. T
 We give the remaining steps to Theorem~\ref{main}. Keeping $q_R$ matters: deciding each specialization at a specified $y$ would not, by itself, decide the existential union. The reductions below use $y$ in the equations unless a simultaneous local specialization is justified explicitly.
 
 \paragraph{Large $h$ or a decomposition.}
-The $h$-invariant and all small decompositions can be tested by witness search on the active leading form. If $h\ge4$ this form is absolutely irreducible: a rational linear factor gives $h=1$, and three conjugate linear factors use at most three essential variables. For sufficiently large primes its reduction is absolutely irreducible of degree three. This implies absolute irreducibility of every specialization of the full polynomial in $x$ at fixed $y\bmod p$, since the leading form is unchanged. Uniform Lang--Weil for fixed degree and ambient dimension, subtracting the singular locus of codimension at least one on this hypersurface, gives smooth residue points in $x$ for every $y$ at every sufficiently large prime. At the remaining finitely many primes any smooth local witness for $F$ can be moved within its box to one with a nonzero $x$ derivative: the full geometrically integral hypersurface cannot be contained in the vanishing of a nonzero $x$ derivative of smaller degree. A smooth local open is Zariski dense. The implicit function theorem and CRT now allow a single integral $y$ to be frozen at the finite set, preserving smooth local solutions everywhere. Apply the Watson--Pleasants theorem to the active polynomial at this $y$. Thus the three parallel searches for a witness, a prime without a smooth integral zero, or an active decomposition of length at most three terminate. A failed smooth test uses the singular-local decision. In the decomposition case take $k\le3$ independent active base variables; passive coordinates are additional fibre variables with zero slope and a constant quadratic block.
+Enumerate rational decompositions of the active leading form into at most three products of a linear and a quadratic form. This search certifies $h\le3$ only. No decision of $h\ge4$ by failed search is used. If $h\ge4$ this form is absolutely irreducible: a rational linear factor gives $h=1$, and three conjugate linear factors use at most three essential variables. For sufficiently large primes its reduction is absolutely irreducible of degree three. This implies absolute irreducibility of every specialization of the full polynomial in $x$ at fixed $y\bmod p$, since the leading form is unchanged. Uniform Lang--Weil for fixed degree and ambient dimension, subtracting the singular locus of codimension at least one on this hypersurface, gives smooth residue points in $x$ for every $y$ at every sufficiently large prime. At the remaining finitely many primes any smooth local witness for $F$ can be moved within its box to one with a nonzero $x$ derivative: the full geometrically integral hypersurface cannot be contained in the vanishing of a nonzero $x$ derivative of smaller degree. A smooth local open is Zariski dense. The implicit function theorem and CRT now allow a single integral $y$ to be frozen at the finite set, preserving smooth local solutions everywhere. Apply the Watson--Pleasants theorem to the active polynomial at this $y$. Thus the three parallel searches for a witness, a prime without a smooth integral zero, or an active decomposition of length at most three terminate. A failed smooth test uses the singular-local decision. In the decomposition case take $k\le3$ independent active base variables; passive coordinates are additional fibre variables with zero slope and a constant quadratic block.
 
 \paragraph{Indefinite slopes and nonfactor top forms.}
 Here are the dimension checks needed to use the proofs of \emph{Integral fibres of cubic quadric pencils} and \emph{Semidefinite slopes and linear factors of a cubic} with these extra variables. For a common slope-kernel fibre vector $v$, the map $v\mapsto B_2^t v$ into quadratic base forms has kernel precisely the translation radical within that fibre space. Consequently the dimension estimates in the first companion hold with the number $m_f$ of all fibre variables replaced on their lower-bound side by $m_0=n_0-k$. More explicitly, its Lemma 2 gives maximum slope rank at least five by restricting to active coordinates. In its Theorem 5, with exceptional rank $s\le2$ and normal restricted rank $j$, the common slope kernel has dimension at least $m_f-2s-(k-1)\lfloor s/2\rfloor-j$. Passing to its quadratic base forms loses at most $r$, since their kernel lies in $R$. Thus $j\le2$ would still imply $n_0\le17$. In Theorem 6 there the coefficient on the common kernel is divisible by the normal linear form, giving the same estimate $j\ge m_0-2s-k\ge10$ for $s\le1$. All other steps use the resulting ranks, the actual affine coefficients, and the geometry of the boundary polynomial, whose variables are retained. In particular an indefinite homogeneous slope gives a decision in the enlarged fibre space.
@@ -105,7 +277,7 @@ The coefficient $Pv_0+b_2$ is nonzero because the completed sphere has strictly 
 For comparison, an ellipsoid of radius of order $t$ and energy of order $t^3$ has the real shell-density scale $t^{m-3}$. This says nothing by itself about a particular integer level or residue coset. For homogeneous fixed-fibre forms of coefficient size $t$ and determinant of order $t^m$, Browning--Dietmann's Theorem 5 under strong local solubility gives the scale $t^{4m/(m-3)+\varepsilon}$, already larger than $t^3$. Theorem 4 under weak local solubility gives $t^{4m/(m-4)+\varepsilon}$. Translating a general inhomogeneous form also changes the lattice. Nor does nonproportionality make the largest elementary divisor of order $t^m$: $\operatorname{diag}(tI_a,(t+1)I_b)$ has largest elementary divisor $t(t+1)$ for positive $t$ and $a,b\ge1$. The lifted counting argument is for one fixed system while $t$ varies, and entails no point-count assertion on each prescribed large fibre.
 
 \paragraph{Dependencies.}
-The internal prior results used above are Theorems 26, 37--41 and Lemma 25 of \emph{What Forces Eid?}; Theorems 1, 5 and 6 of \emph{Integral fibres of cubic quadric pencils}; and Sections 2--5 of \emph{Semidefinite slopes and linear factors of a cubic}. External sources include
+The local, divisor, and passive-variable arguments above expand Lemma 25 and Theorems 37--41 of \emph{What Forces Eid?}. We assume the ternary inputs stated above, the coprime linear-block decision of Theorem 26 there (for $H(x)+\sum A_i(x)y_i$ of total degree at most three with nonzero coefficients $A_i$ of polynomial gcd one), Theorems 1, 5 and 6 of \emph{Integral fibres of cubic quadric pencils}, and Sections 2--5 of \emph{Semidefinite slopes and linear factors of a cubic}. External sources include
 \href{https://arxiv.org/abs/1403.7156}{D. Schindler, \emph{A variant of Weyl's inequality for systems of forms and applications}},
 \href{https://arxiv.org/abs/1208.1968}{R. Dietmann, \emph{Weyl's inequality and systems of forms}},
 \href{https://arxiv.org/abs/1403.5937}{T. D. Browning and D. R. Heath-Brown, \emph{Forms in many variables and differing degrees}},
