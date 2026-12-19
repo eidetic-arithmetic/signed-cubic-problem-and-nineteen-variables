@@ -546,6 +546,67 @@ The split cover also gives a finite quotient which retains the direction lost un
 
 The integral model matters here. Every integral solution of the original equation would map into $U^\circ(\Q)$: $x=0$ forces $y^2=2$, and $1/3,\sqrt[3]2$ are not integers. Yet the principal-open integral model has no $\Z$-points, since no integer $x$ makes $xaN$ a unit. Fixing the primes $S$ of $xaN$ gives an effective finite search for original integral points in that part: $3x$ and $-(3x-1)$ are $S\cup\{3\}$-units adding to one. The effective two-variable $S$-unit equation bounds $x$. For each resulting nonzero integral $x$ the fixed binary quadratic has definite sign and enumerably bounded coordinates. No fixed support $S$ is known to include all candidates. Theorem~\ref{thm:punctured-fifth} shows where attempts using a single unipotent surface group or one extending quintic Brauer character lose information, even before this integral-model problem.
 
+\paragraph{Local points and the two quintic values used below.}
+Here are the details for the original integral model at $x=-686$.
+Write $q=14674039$, $n=322828858=2\cdot11q$ and
+$(a,b)=(2059,686)=(29\cdot71,2\cdot7^3)$, so the fibre is
+$ay^2+bz^2=n$. At $7,29,71,11,q$, respectively, the pairs
+\[
+ (3,0),\quad(0,6),\quad(0,12),\quad(3,1),\quad(532026,1)
+\]
+solve the congruence with a nonzero partial derivative. At two,
+fix $z=9$ and start at $y=2$. The error has valuation eight and
+the derivative valuation two, so strict Hensel lifting applies.
+At every other odd prime the binary form is nonsingular and
+represents the nonzero target smoothly modulo the prime, by
+the split product or the finite-field norm. Lift these solutions
+and use positivity at infinity to obtain an integral adele.
+
+For the obstruction put $\omega^2=-28826$, $K=\Q(\omega)$.
+The ring of integers is $\Z[\omega]$ of discriminant $-115304$.
+Use forms $[A,B,C]$ for ideals $(A,\omega-B/2)$.
+Let $g=[5,4,5766]$, $e=[2,0,14413]$, $f=[7,0,4118]$.
+The following finite computation specifies the character completely.
+Enumerate $1\le A\le\sqrt{115304/3}$ and $-A<B\le A$,
+retaining integral $C=(B^2+115304)/(4A)\ge A$ with
+$\gcd(A,B,C)=1$ and $B\ge0$ if $A=C$. There are 240 forms.
+The reduced products $g^k e^i f^j$ for $0\le k<60$ and
+$0\le i,j<2$ are all distinct, and $g^{60}=e^2=f^2=1$.
+To reproduce this, multiply pairs of ideal bases, take the
+integer span of their four products and divide out the common
+integer content. For the resulting basis $(A,\omega+r)$ use
+$B=-2r$ and the above formula for $C$. Translate $B$ modulo
+$2A$ into $(-A,A]$, recompute $C$, and swap
+$[A,B,C]\mapsto[C,-B,A]$ when $C<A$, repeating to reduction
+and enforcing the boundary sign. For $(p,\omega-r)$ one gets
+\[
+\begin{array}{c|r|c|c}
+p&r&\text{reduced form}&(k,i,j)\\ \hline
+11&4 &[11,8,2622]&(38,1,1)\\
+q&2826490 &[135,-16,214]&(46,1,0)
+\end{array}
+\]
+The other root gives the inverse class. The accompanying
+\texttt{verify\_fibre\_quintic.py} reproduces the enumeration
+and the local tests using integer arithmetic.
+
+By unramified class field theory take the character $\chi$
+of $K$ given by $g^ke^if^j\mapsto k/5\bmod\Z$.
+The function $w=2059y+7\omega z$ has norm $2059n$ and is
+therefore a unit on the affine generic fibre after base change.
+Corestrict the cyclic algebra $(\chi,w)$ to the rational fibre.
+By the local invariant formula for an unramified character and
+compatibility with corestriction, each finite invariant is the
+sum of the component valuations of $w$ times the corresponding
+prime character values. Outside $2,29,71,11,q$ all valuations
+are zero. The first three primes ramify and their ideal classes
+have order dividing two, so their contributions vanish as well.
+At infinity $K$ is complex. At each of $11,q$ the two valuations
+are nonnegative and sum to one. The table gives respectively
+$\{\pm2/5\}$ and $\{\pm1/5\}$, both signs occurring by conjugation
+($z\mapsto-z$). No sum is zero. This calculation uses only the
+fibre, independently of the ambient residue analysis.
+
 \paragraph{Testing the quintic cover on the obstructed fibre.}
 At $x=-686$ let $K=\Q(\sqrt{-xa})$, $T=R^1_{K/\Q}\mathbb G_m$, and $h=v/\bar v=v^2/(aN)$. Pull back $[5]:T\to T$ by $h$ on the original conic. No integral adele lifts to any single rational twist of this $T[5]$-torsor. Indeed $H^1(\Q,T)=\Q^\times/NK^\times$ has exponent at most two, so all twists come from $\lambda\in T(\Q)/5T(\Q)$. A lift would give $h_v=\lambda z_v^5$ locally everywhere. Apply the unramified quintic ideal-class character $\chi$ of the quintic fibre paper to the resulting fractional ideals over $K$. The rational element $\lambda$ gives a principal ideal and fifth powers give zero. On the other hand conjugation of ideal classes in a quadratic field is inversion, hence the character sum for $h$ equals twice that for $v$. Up to overall sign the latter is $(2\epsilon_{11}+\epsilon_{14674039})/5$, with each sign $\pm1$, by the fibre computation; changing the convention for $s$ exchanges conjugates. It is never zero. This tests the quintic stage of the dihedral construction after fixing the quadratic splitting field of this fibre. Uniform control of twists as $x$ varies remains open.
 \begin{thm}[Finite twist test at each integral base]
@@ -607,7 +668,7 @@ defines a morphism $D\to T$. The kernel of cubing on $T$ is the constant cyclic 
 \]
 where $(\chi,v)$ denotes the cyclic algebra. The pullback has fibre residue $2\chi$, since the second summand uses $-\chi$ and $aN/v$. Thus $\mathcal C$ generates the relative group.
 
-At $x=-686$ one has $x\equiv7\bmod11$, $v_{11}(aN)=1$, and $u^2=1/x-3\equiv5\bmod11$. Choose the splitting with $u\equiv4$. In the norm-one group of order twelve over $\mathbb F_{11}$ one has $h=3-\delta$ and $h^4=5+5\delta\ne1$. The integral torus is unramified here and cubing is étale, so the specialized unramified character takes nonzero value on Frobenius. On the fibre $\mathcal C$ evaluates as $(\chi,v^2/(aN))$. For integral $y,z$, both $v$ and $aN/v$ are integral. Hence $v_{11}(v)$ is zero or one. Both occur by choosing $v=1$ or $v=11$ in the inverse formulas for $y,z$, whose denominators are units at eleven. The local invariant is $(2v_{11}(v)-1)\chi(\mathrm{Frob}_{11})$, which gives the asserted pair of values. This gives an extending class of order three on the same fibre as the nonextending quintic class. The global comparison can be made at the second prime $p=14674039$. This prime also divides $aN$ exactly once. In $\mathbb F_p$ take $u=1169039$, $\delta=3665976$; then $h=9636194$ and $h^{(p-1)/3}=9170007\ne1$. The same integral inverse formulas again give the evaluation set $\{\pm1/3\}$. The sums of the two local sets exhaust $\tfrac13\Z/\Z$. Start with any integral adele on this fibre, whose existence is proved in \href{https://github.com/Jason1649/Math/blob/main/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/what-forces-eid/fifth-cubic-brauer/Fifth-Cubic-Quintic-Fibre.tex}{\emph{A quintic Brauer obstruction on a fibre of the fifth cubic}}. Its evaluations outside these two primes are a finite sum since $x,a,N$ are fixed nonzero rational numbers and the points are integral. Adjusting only the two displayed local points makes the total zero. Every base class specializes to a rational constant. Together with Theorem~\ref{thm:punctured-fifth}, this proves that the entire odd-primary Brauer group of the punctured surface has a common orthogonal integral adele on this fibre. The nonextending quintic class evaluates to $\{\pm2/5\}$ and $\{\pm1/5\}$ at precisely the same two primes and to zero elsewhere, so its obstruction survives every choice. The difference can thus be read in the two local value sets.
+At $x=-686$ one has $x\equiv7\bmod11$, $v_{11}(aN)=1$, and $u^2=1/x-3\equiv5\bmod11$. Choose the splitting with $u\equiv4$. In the norm-one group of order twelve over $\mathbb F_{11}$ one has $h=3-\delta$ and $h^4=5+5\delta\ne1$. The integral torus is unramified here and cubing is étale, so the specialized unramified character takes nonzero value on Frobenius. On the fibre $\mathcal C$ evaluates as $(\chi,v^2/(aN))$. For integral $y,z$, both $v$ and $aN/v$ are integral. Hence $v_{11}(v)$ is zero or one. Both occur by choosing $v=1$ or $v=11$ in the inverse formulas for $y,z$, whose denominators are units at eleven. The local invariant is $(2v_{11}(v)-1)\chi(\mathrm{Frob}_{11})$, which gives the asserted pair of values. This gives an extending class of order three on the same fibre as the nonextending quintic class. The global comparison can be made at the second prime $p=14674039$. This prime also divides $aN$ exactly once. In $\mathbb F_p$ take $u=1169039$, $\delta=3665976$; then $h=9636194$ and $h^{(p-1)/3}=9170007\ne1$. The same integral inverse formulas again give the evaluation set $\{\pm1/3\}$. The sums of the two local sets exhaust $\tfrac13\Z/\Z$. Start with the integral adele constructed above. Its evaluations outside these two primes are a finite sum since $x,a,N$ are fixed nonzero rational numbers and the points are integral. Adjusting only the two displayed local points makes the total zero. Every base class specializes to a rational constant. Together with Theorem~\ref{thm:punctured-fifth}, this proves that the entire odd-primary Brauer group of the punctured surface has a common orthogonal integral adele on this fibre. The nonextending quintic class evaluates to $\{\pm2/5\}$ and $\{\pm1/5\}$ at precisely the same two primes and to zero elsewhere, so its obstruction survives every choice. The difference can thus be read in the two local value sets.
 
 \paragraph{Variation over the base.}
 Outside a set of integer bases of natural density zero, every everywhere locally integral fibre admits an integral adele orthogonal to the entire odd-primary group from $U^\circ$. The density here is taken among all integers $x$.
@@ -958,7 +1019,7 @@ Run \texttt{check\_dimension\_collapse.py} for the original examples, identities
 \bibitem{descent} J. E. Cremona, T. A. Fisher, C. O'Neil, D. Simon and M. Stoll, \href{https://www.dpmms.cam.ac.uk/~taf1000/papers/n-descent.html}{\emph{Explicit $n$-descent on elliptic curves}}, I and III, especially the worked algorithms for $n=3$.
 \bibitem{jones} J. P. Jones, \href{https://doi.org/10.2307/2273588}{\emph{Universal Diophantine equation}}, J. Symbolic Logic 47 (1982), 549--571.
 \bibitem{nineteen} J. Gray, \emph{Nineteen variables for the signed cubic problem}, Theorem 1, \href{https://github.com/Jason1649/Math/commit/e262fe600d7fe1ea8a22284b1e454dede457ccda}{repository manuscript}.
-\bibitem{eid} J. Gray, \emph{What Forces Eid?}, Lemma 25, Theorems 38 and 41, Corollary 39; and \emph{Ternary blocks and square targets}, Theorem 1.
+\bibitem{eid} J. Gray, \emph{What Forces Eid?}, Lemma 25, Theorems 26, 38 and 41, Corollary 39. For the proof of Theorem 26 see \emph{Nineteen variables for the signed cubic problem}, section \emph{Proof of the coprime linear-block test}. See also and \emph{Ternary blocks and square targets}, Theorem 1.
 \bibitem{split} J. Gray, \emph{Plane heights and integral divisor fibres of cubic equations}, \href{https://github.com/Jason1649/Math/commit/787feb1372fe5dd5beeccd7a09415773c0639f7c}{source, Theorems 1 and 2}; \emph{Definite pencils and marked cubic twists}; \emph{Integral fibres of cubic quadric pencils}.
 \bibitem{HB} D. R. Heath-Brown, \emph{Cubic forms in 14 variables}, Invent. Math. 170 (2007), 199--230, \href{https://ora.ox.ac.uk/objects/uuid:3f95ec95-3e87-4a7e-8f61-1705d494199c}{Theorem 1}.
 \bibitem{CTX} J.-L. Colliot-Thélène and F. Xu, \emph{Brauer--Manin obstruction for integral points of homogeneous spaces and representation by integral quadratic forms}, Compos. Math. 145 (2009), 309--363, \href{https://doi.org/10.1112/S0010437X0800376X}{Theorem 6.3 and Section 7}.

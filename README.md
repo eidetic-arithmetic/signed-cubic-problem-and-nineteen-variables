@@ -10,7 +10,11 @@ The essential dimension counts variables of the top form after removing its tran
 
 The branch with at least eighteen essential variables also uses [Integral fibres of cubic quadric pencils](drafts/Integral-Fibres-of-Cubic-Quadric-Pencils.pdf) and [Semidefinite slopes and linear factors of a cubic](drafts/Semidefinite-Slopes-and-Linear-Factors.pdf). Searching for short decompositions certifies their existence only. The paper explains the parallel searches needed for termination.
 
-The ternary representation and approximation inputs, the coprime linear-block decision, and the applications of the pencil and circle-method results still require independent review. No eight-variable bound or completeness claim for every rank at least nine follows from this argument. There is no Lean verification.
+The ternary representation and approximation inputs and the applications of the pencil and circle-method results still require independent review. No eight-variable bound or completeness claim for every rank at least nine follows from this argument. There is no Lean verification.
+
+The final section of the nineteen-variable paper proves the coprime linear-block test (Theorem 26 of *What Forces Eid?*). [Semidefinite cubic quadric pencils](drafts/Semidefinite-Pencils-and-Dimension-Collapse.pdf) includes the local points and quintic calculation at x = −686.
+
+The individual TeX files and PDFs are the current texts. The source ZIP preserves an earlier edition.
 
 ## Checks
 
@@ -18,6 +22,7 @@ With Python 3 and SymPy, run the following from the repository root.
 
 ~~~sh
 python3 checks/test_reductions.py
+python3 drafts/verify_fibre_quintic.py
 python3 drafts/check_cubic_lift.py
 python3 drafts/check_quadric_pencils.py
 python3 drafts/check_semidefinite_slopes.py

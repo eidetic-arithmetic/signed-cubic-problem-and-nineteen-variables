@@ -276,8 +276,64 @@ The coefficient $Pv_0+b_2$ is nonzero because the completed sphere has strictly 
 
 For comparison, an ellipsoid of radius of order $t$ and energy of order $t^3$ has the real shell-density scale $t^{m-3}$. This says nothing by itself about a particular integer level or residue coset. For homogeneous fixed-fibre forms of coefficient size $t$ and determinant of order $t^m$, Browning--Dietmann's Theorem 5 under strong local solubility gives the scale $t^{4m/(m-3)+\varepsilon}$, already larger than $t^3$. Theorem 4 under weak local solubility gives $t^{4m/(m-4)+\varepsilon}$. Translating a general inhomogeneous form also changes the lattice. Nor does nonproportionality make the largest elementary divisor of order $t^m$: $\operatorname{diag}(tI_a,(t+1)I_b)$ has largest elementary divisor $t(t+1)$ for positive $t$ and $a,b\ge1$. The lifted counting argument is for one fixed system while $t$ varies, and entails no point-count assertion on each prescribed large fibre.
 
+\section*{Proof of the coprime linear-block test}
+This is Theorem 26 of \emph{What Forces Eid?}. Consider
+\[
+ G(x,y)=H(x)+\sum_{j=1}^m A_j(x)y_j,\qquad x\in\Z^n,\quad y\in\Z^m,
+\]
+integral of total degree at most three with a nonempty list of
+nonzero coefficients $A_j$ of gcd one over $\Q[x]$. Here is a
+decision including the local-to-global step used in the pencil
+applications. Prescribed scalar residue classes can be substituted
+first, since invertible affine base changes over $\Q$ and constant
+rescalings preserve the gcd condition.
+
+With no base variables use the ordinary integer gcd test. Otherwise
+choose an integral $x_0$ with some $A_j(x_0)\ne0$ by enumeration.
+Let $S$ consist of primes dividing the positive gcd of the values
+at $x_0$. At each $p\in S$ test for an integral local zero with
+some $A_j(x)\ne0$ in $\Q_p$ by the decidable theory of $\Q_p$
+with its valuation ring.
+
+If a test fails, every integral local zero there is singular.
+Indeed the common zero set $Z$ of the coefficients over an
+algebraic closure is empty or has codimension at least two.
+A common absolute irreducible divisor, normalized at a nonzero
+coefficient, would give a common rational divisor by multiplying
+its distinct conjugates. The locus above $Z$ has dimension at
+most $n+m-2$. A smooth integral local zero gives an open
+$p$-adic patch projecting onto an open set in $n+m-1$ coordinates
+by the implicit function theorem. Such a patch cannot lie above
+$Z$, since a nonempty open box is Zariski dense in its coordinate
+space. Thus Lemma~\ref{sing} decides this branch, including
+solutions with all coefficients zero.
+
+Suppose all tests pass. At chosen witnesses $(x_p,y_p)$ put
+$h_p=\min_j v_p(A_j(x_p))<\infty$. Then $v_p(H(x_p))\ge h_p$.
+Choose $x_1\in\Z^n$ congruent to $x_p$ modulo $p^{h_p+1}$ for
+each $p\in S$, with the additional condition that
+$x(t)=x_0+t(x_1-x_0)$ misses $Z$ over the algebraic closure.
+Indeed the bad endpoints lie in the closure of
+$\{x_0+\lambda(z-x_0):z\in Z\}$, of dimension at most $n-1$.
+The prescribed residue lattice is Zariski dense. Searching
+its points and testing univariate gcd therefore terminates.
+The local witnesses need only be known to the indicated finite
+precision, obtainable by enumerating valuations and residue
+boxes and testing local existence.
+
+Clear denominators in the univariate B\'ezout identity to get
+$\sum_j B_j(t)A_j(x(t))=M\ne0$ with $B_j\in\Z[t]$ and
+$M\in\Z$. Choose $t\equiv1\bmod p^{h_p+1}$ for $p\in S$
+and $t\equiv0\bmod p$ for primes dividing $M$ outside $S$.
+At the former primes the value gcd has valuation exactly $h_p$
+and $H(x(t))$ has at least that valuation. At the latter some
+coefficient is a unit by the choice of $x_0$. No other prime
+can divide the gcd since it divides $M$. Hence this gcd divides
+$H(x(t))$, and integer B\'ezout coefficients give the required
+$y$. This proves sufficiency and finishes the decision.
+
 \paragraph{Dependencies.}
-The local, divisor, and passive-variable arguments above expand Lemma 25 and Theorems 37--41 of \emph{What Forces Eid?}. We assume the ternary inputs stated above, the coprime linear-block decision of Theorem 26 there (for $H(x)+\sum A_i(x)y_i$ of total degree at most three with nonzero coefficients $A_i$ of polynomial gcd one), Theorems 1, 5 and 6 of \emph{Integral fibres of cubic quadric pencils}, and Sections 2--5 of \emph{Semidefinite slopes and linear factors of a cubic}. External sources include
+The local, divisor, and passive-variable arguments above expand Lemma 25 and Theorems 37--41 of \emph{What Forces Eid?}. We assume the ternary inputs stated above, Theorems 1, 5 and 6 of \emph{Integral fibres of cubic quadric pencils}, and Sections 2--5 of \emph{Semidefinite slopes and linear factors of a cubic}. External sources include
 \href{https://arxiv.org/abs/1403.7156}{D. Schindler, \emph{A variant of Weyl's inequality for systems of forms and applications}},
 \href{https://arxiv.org/abs/1208.1968}{R. Dietmann, \emph{Weyl's inequality and systems of forms}},
 \href{https://arxiv.org/abs/1403.5937}{T. D. Browning and D. R. Heath-Brown, \emph{Forms in many variables and differing degrees}},
