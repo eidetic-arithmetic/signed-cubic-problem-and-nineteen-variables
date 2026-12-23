@@ -1,0 +1,213 @@
+\subsection*{The prime estimate and its uniformity}
+
+We verify the input independently of the numbering of
+\cite{bbgw}. Fix $\ell$ and exclude $p=\ell$. All singular
+supports and perversity arguments below are geometric, over
+$k=\overline{\mathbb F}_p$, with \emph{finite} coefficients.
+Let $E=\Q_\ell(\mu_p)$, $\mathcal O$ its integer ring,
+$\varpi$ a uniformizer and $\Lambda$ its residue field.
+The additive character with complex value $\e_p(1)$ at one
+(after choosing an identification of roots of unity) reduces
+to a nontrivial character $\bar\psi$ in $\Lambda$ since
+$p\ne\ell$. Use Artin--Schreier sheaves with the geometric
+Frobenius trace convention. The extension $E$ need not be
+uniform in $p$.
+
+\paragraph{Perversity and Fourier normalization.}
+Put $V=\mathbb A^9$, $Y=\{C=0\}$, $i:Y\hookrightarrow V$,
+$K=i_*\Lambda_Y[8]$. We use middle perversity. For clarity
+the affine vanishing theorem \cite[4.1.1]{bbd} gives
+$Rf_!({}^pD^{\ge0})\subset{}^pD^{\ge0}$ for affine maps,
+by duality from the upper bound for $Rf_*$. All schemes here
+are of finite type over $k$ and $\ell$ is invertible.
+For the principal open immersion $u:V\setminus Y\to V$,
+$u_!\Lambda[9]$ is therefore perverse: the other half follows
+from the stalk support condition. In the localization triangle
+its map to $\Lambda_V[9]$ is surjective in the perverse heart
+since the cone $i_*\Lambda_Y[9]$ lies in ${}^pD^{\le-1}$ by
+$\dim Y=8$. The kernel is $K$, by the
+triangle. In particular no smoothness of $Y$ was used.
+
+On $V\times V^*$ with projections $\pi_i$ set
+\[
+ P=R\pi_{2!}\big(\pi_1^*K\otimes
+ \mathcal L_{\bar\psi(\langle x,v\rangle)}\big)[9].
+\]
+This normalization is perverse exact \cite{laumon}. Indeed
+smooth pullback shifted by nine and rank-one lisse tensor
+are perverse exact. The affine projection gives the lower
+bound above, and the same holds for the inverse. To see
+inversion, compose with the opposite character. Integration
+in the middle variable vanishes off the diagonal, since the
+compact cohomology of a nontrivial linear character on the
+line vanishes (split the Artin--Schreier cover into characters;
+translations act trivially on the top compact cohomology
+of the covering affine line). On the diagonal it gives
+$\Lambda(-9)[-18]$, cancelling the shifts up to a Tate twist.
+This proves the assertion over the finite coefficient field.
+The cohomology sheaves of $K$ are constant or zero on each
+scaling orbit, hence tame there, including the fixed point.
+By \cite[Definition 2.1 and Corollary 4.2]{zhou} singular
+support is exchanged by Fourier transform, identifying
+$(x,v)$ with $(v,-x)$ up to the harmless sign on a conic fibre.
+
+\paragraph{One incidence for all sufficiently large primes.}
+Write $X=\mathbb P(Y)$. First work over $\Q$. The constant
+complex on $X$ is built by triangles from proper direct
+images of constants on smooth projective sources. Indeed
+resolve a reduced projective variety by a projective map
+$f:D\to X$ isomorphic over a dense smooth open, taking the
+components separately. If $B$ is the closed complement and
+$A=f^{-1}B$, the triangle has terms
+\[
+ \Lambda_X\longrightarrow Rf_*\Lambda_D\oplus\Lambda_B
+       \longrightarrow R(f|_A)_*\Lambda_A\longrightarrow
+       \Lambda_X[1]
+\]
+with closed extensions understood and difference of restrictions
+in the middle. This follows on stalks by proper base change.
+Both $A$ and $B$ have smaller dimension and reductions suffice.
+Use characteristic-zero resolution only to choose this finite
+diagram. Spread out its projective maps, smooth sources, open
+isomorphisms and closed complements over a localization of
+$\Z$. The same stalk proof applies in every remaining fibre.
+Reductions in the construction suffice since the closed sets
+agree up to nilpotents after further localization.
+
+In using \cite{beil} one may forget from $\Lambda$ to
+$\mathbb F_\ell$: a test pair is acyclic exactly when it is
+so after this faithful restriction of scalars, since the
+specialization maps are unchanged on underlying vector spaces.
+Thus the same micro-support bounds apply.
+For each composite $g:D\to\mathbb P^8$ from a smooth source,
+take the image of covectors annihilating $dg$. Beilinson
+\cite[Lemmas 2.1(iii),(iv) and 2.2(ii)]{beil} bounds the
+singular support of the projective constant complex extended
+by zero by the union of these images: constants have zero-section
+bound and each map is proper. In characteristic zero partition
+each source by smooth pieces mapping smoothly onto smooth
+locally closed images, by generic smoothness and induction.
+A covector killing the full differential kills the tangent
+of the corresponding image. Use the closures of the resulting
+projectivized conormals, including also that of the smooth
+locus of $X$. One can take the strata over $\Q$ or include
+all conjugates. The containment persists after deleting
+finitely many primes: projectivize the differential kernels
+and apply constructibility to the locus outside the chosen
+closed union. Its image misses the generic point of the
+one-dimensional base. This does not presume that singular
+support commutes with specialization.
+
+Off the vertex $K$ is, up to shift, the smooth pullback along
+$V\setminus0\to\mathbb P^8$ of that extended complex.
+Lemma 2.2(i) of \cite{beil} applies since this map is smooth.
+A nonzero pulled-back covector annihilates the radial line
+and projectivizes to the corresponding hyperplane through
+$[x]$. Hence for nonzero $v$ of level $j$ the fibre of
+$\operatorname{SS}(P)$ at $v$ has dimension at most $j$:
+the nonzero part has one radial parameter over the projective
+contact fibre, and the old vertex contributes at most the
+zero covector. An empty projective fibre is allowed.
+
+\paragraph{From a fibre bound to a stalk bound.}
+Let $d=9-j$. Choose a $d$-space of linear differentials
+meeting the singular-support fibre only at zero. This follows
+by projective dimension over $k$, with no rational flag needed.
+The resulting linear projection to $\mathbb A^d$ is transversal
+on an open neighbourhood $U$ of $v$ by \cite[Lemma 1.2]{beil}.
+The test pair consisting of the open immersion and this
+projection is transversal, so $P|_U$ is universally locally
+acyclic over $\mathbb A^d$ by \cite[Lemma 2.1(ii)]{beil}.
+
+Apply Hansen--Scholze \cite[Theorem 1.9]{hs} in setting (B).
+The projection from $U$ is separated of finite presentation,
+the base regular equidimensional of dimension $d$, and
+$\Lambda$ a regular finite field of characteristic $\ell$.
+Bounded constructible complexes here are perfect-constructible.
+The inclusion of universally locally acyclic objects followed
+by shift $[d]$ is perverse exact from relative to absolute
+perversity. It is conservative, so reflects membership in
+the heart by commuting with perverse cohomology. Consequently
+$P|_U[-d]$ is relatively perverse. Its restriction to the
+geometric fibre through $v$ is perverse, with ordinary stalk
+cohomology zero in positive degrees. Thus $H^a(P_v)=0$ for
+$a>j-9$. Compact-support base change, with total shift
+$8+9=17$, gives
+\[
+ H_c^m(Y_k,\mathcal L_{\bar\psi(v\cdot x)})=0
+                    \qquad(m>8+j).
+\]
+
+\paragraph{Lifting, weights and uniformity.}
+For $v$ rational over $\mathbb F_p$ use the finite \'etale
+cover $t^p-t=v\cdot x$ of $Y$. Its character idempotents
+are integral over $\mathcal O$ since $p$ is a unit.
+Filter the character sheaf modulo $\varpi^r$ by powers
+of $\varpi$. Every successive quotient is the character
+sheaf over $\Lambda$ above, so the same vanishing follows
+by induction from the long exact sequences. The cohomology
+groups at each finite stage are finite \cite[Tag 0GLH]{stacks}.
+Thus the inverse systems satisfy Mittag--Leffler, with no
+derived-limit term, and the vanishing holds over $\mathcal O$
+and $E$.
+No reduction assertion about rational singular support is
+required. By \cite[Theorem 3.3.1]{weil} applied to the constant
+sheaf on this separated finite-type cover, each eigenvalue
+in degree $m$ has absolute value at most $p^{m/2}$, also on
+our summand. Thus the exponent is at most $4+j/2$.
+
+Here are two checks on uniformity. Write $b(T)$ for total
+geometric Betti number with $E$ coefficients. The trace formula
+and constructibility used below are \cite[Tags 03V2 and 0GL0]{stacks}.
+For the character summand over $E$ use the ordinary point formula on the twists
+$t^p-t=v\cdot x+b$ for $b\in\mathbb F_p$: after translation
+over $k$ their Frobenius actions differ by deck translations.
+Over extensions use $b$ in the extension field with prescribed
+field trace. Indeed for $c^p-c=b$ we have
+$c^{p^a}-c=\operatorname{Tr}(b)$. A base point with phase
+trace $s$ has $p$ lifts exactly at twist trace $-s$ and none
+otherwise. Averaging the twisted counts against
+$\psi(-\operatorname{Tr}(b))$ thus gives the phase sum and
+on cohomology selects the corresponding character idempotent.
+
+For every extension $q'=p^a$ the alternating trace on that
+summand equals, by the trace formula and radial summation,
+\[
+ 1+q'\#(X\cap H_v)(\mathbb F_{q'})-\#X(\mathbb F_{q'}),
+ \qquad H_v=\{v\cdot x=0\}.
+\]
+Indeed the character composed with field trace stays
+nontrivial. A projective point contributes $q'-1$ on
+the hyperplane and $-1$ otherwise. The two projective
+families over $\Z[1/\ell]$ and the dual projective space
+over it are proper. Constructibility and proper base change
+for fixed $\mathbb F_\ell$ coefficients bound the sum of
+their fibre Betti numbers uniformly, hence also the rational
+Betti numbers by the following argument.
+The inverse limit of finite compact cohomology groups with
+$\Z/\ell^r$ coefficients is compact, and its quotient by
+$\ell$ injects into the mod-$\ell$ group by the multiplication
+triangle. Lifts of a basis of that quotient generate: successive
+approximation converges since $\ell^r$ kills the $r$th stage. Extension
+of scalars to $E$ does not change ranks. The right side
+is therefore a signed power sum of bounded total multiplicity,
+with the factor $q'$ multiplying the corresponding eigenvalues
+by $p$. Equality for every $a\ge1$ identifies signed
+multiplicities of nonzero eigenvalues by Vandermonde inversion.
+After cancellation the trace at $a=1$ is $O(p^{4+j/2})$
+uniformly. 
+Alternatively the entire compact Betti number of the twisted
+cone is at most $1+b(X)+b(X\cap H_v)$. Indeed apply proper
+excision at the vertex to the tautological line bundle on $X$
+mapping to $Y$ (a closed incidence in $X\times Y$), pulling
+back the character sheaf. The exceptional fibre is $X$. On
+integrating along the bundle with compact supports the result
+vanishes off $X\cap H_v$ by character orthogonality on a line
+as above. On the section locus it is the constant sheaf with
+twist $(-1)$ and shift $[-2]$ by bundle trivializations and
+the canonical trace on the affine line. Base change for
+compact supports and localization give the asserted bound
+from the long exact sequence.
+
+Multiplication by $p$ proves \eqref{eq:level}
+at exponent one for nonzero reduction.

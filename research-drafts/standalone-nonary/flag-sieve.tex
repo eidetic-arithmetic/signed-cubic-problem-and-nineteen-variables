@@ -1,0 +1,130 @@
+\subsection*{A simultaneous progression sieve}
+
+We give a direct variant of the stratified sieve of \cite{bbgw}.
+The gain from the extra equations will come from the same
+coordinate count as the geometric savings. In particular we
+will never need to assume that the two savings are independent.
+
+Write $\rho=\rho_J$. Omit groups with $b_k\le\rho$ from the
+count using the fixed-vector divisor bound, retaining their
+prices in \eqref{eq:cost}. For the remaining groups proceed as
+follows.
+Let $U$ be the rational closure of dimension at most $n=9-\rho$,
+and write $V_k$ for the fixed closed reduction locus of dimension
+at most $8-b_k$. The points being counted belong to $U$ and
+avoid all $V_k$ in characteristic zero. Empty loci can be removed
+after excluding finitely many primes.
+
+Use finitely many fixed integral linear coordinate systems, each
+invertible over $\Q$, with the following properties. Projection to
+the first $n$ coordinates is finite on $U$. For each $k$, projection
+to the first $8-b_k$ coordinates is finite on $V_k$, and the first
+$9-b_k$ coordinates of the particular point being counted lie
+outside the closure of the corresponding projection of $V_k$.
+Indeed the first two requirements are simultaneous generic linear
+Noether normalizations. Indeed for a cone of dimension at
+most $a$ the common kernel of $a$ general linear forms misses
+its projectivization by dimension. Modulo these forms the
+graded coordinate ring is finite-dimensional: the radical of
+their ideal contains the positive-degree ideal by the
+Nullstellensatz. Lifting a homogeneous basis of that quotient
+and inducting on degree gives finite generation as a module
+over the selected forms. This proves finiteness, including
+for reducible cones. For a fixed point
+outside $V_k$, a general affine fibre of codimension $9-b_k$
+through it misses $V_k$: projectivize the directions from that
+point to $V_k$, of dimension at most $8-b_k$, and avoid their
+closure with the kernel. Adding another coordinate to a finite projection preserves
+finiteness, hence the larger projection has closed image.
+All requirements thus hold on a nonempty open of flags, with
+rational choices dense. The opens of points separated by each
+such fixed flag cover the indicated locally closed set and admit
+a finite subcover by Noetherianity. Clear denominators and discard
+finitely many primes so the defining equations and monic integral
+dependence relations specialize. Alternatively primes in this
+fixed finite set can be deleted from each squarefree product at
+bounded cost.
+
+Write $M$ for a chosen coordinate matrix and $w=Mz$.
+The image box lies in a box of radius $O(Y)$ and we can ignore
+the sublattice condition for an upper bound. Work in the order
+$w_1,\ldots,w_n$. The corresponding coordinates of $v$ are
+$(Mv_1)_i+mw_i$. The last $9-n$ coordinates have boundedly
+many completions by finiteness, uniformly in the first $n$.
+At primes of $Q_0$ dividing $\det M$ drop the equations at
+bounded cost (the product so dropped divides a fixed integer).
+At every other prime of $Q_0$ row reduce the three equations
+in $w$ with columns ordered from last to first. A pivot in
+column $i$ now prescribes $w_i$ in terms of earlier coordinates.
+Let $q_i$ be the product of primes using that pivot, including
+pivots in columns beyond $n$. Thus
+\[
+ \prod_{i=1}^9q_i\asymp Q_0^3,\qquad q_i\mid Q_0.
+\]
+
+For each retained group, immediately after coordinate $9-b_k$
+(which is at most $n$), enumerate $r_k$ among divisors of
+a nonzero value of a defining polynomial of the projected
+closure evaluated on the chosen prefix of $Mv$. Use a fixed
+finite list of integral equations and take the first nonzero
+one. If all vanish this flag need not count the point.
+The polynomial values have size $P_0^{O(1)}$, so the branching
+cost is $\lll 1$. For each subsequent coordinate a monic
+relation over the first $8-b_k$ coordinates gives boundedly
+many residues modulo each prime of $r_k$. Multiplication by
+$m$ is invertible at these primes. Thus the cost of coordinate
+$i\le n$ by CRT is
+\[
+ \lll \max(1,Y/A_i),\qquad
+ A_i=q_i\prod_{k:\,9-b_k<i}R_k .
+\]
+Indeed the $r_k$ are pairwise coprime and prime to $Q_0$,
+and the bounded number of roots per prime costs $\lll1$.
+Here and above the divisor estimates follow by bounding
+$a+1$ by $p^{\eps a}$ for sufficiently large $p$ and absorbing
+the finite remaining primes into constants, with $\eps$
+rescaled for the bounded number of steps.
+
+Let $I\subseteq\{1,\ldots,n\}$ consist of coordinates for which
+$Y/A_i\ge1$, and put $t=9-|I|$. The set need not be an initial
+segment. At most $t$ pivots per prime can be lost and at least
+$(b_k-t)_+$ of the last $b_k$ coordinates remain in $I$.
+Here $x_+=\max(x,0)$. In particular a prime may spend all
+its pivots outside $I$ only if $t\ge3$. Multiplication and division by $Y^9$
+give the following bound for the tuple count $N$ on this flag:
+\begin{equation}\label{eq:geo}
+  N/Y^9\lll Y^{-t} Q_0^{-(3-t)_+}
+       \prod_k R_k^{-(b_k-t)_+},\qquad \rho\le t\le9 .
+\end{equation}
+Omitted groups have exponent zero. This also covers an empty
+group list and the case of no remaining free coordinates.
+
+\subsection*{Paying the local prices}
+
+Put $s=\min(t,13/2)$. As $Y\ge1$,
+$Y^{-t}\le D^{-s/3}Z^{-s/3}$. For every group of level $i$
+and exponent $e$, its saving per power of $d_k$ after
+\eqref{eq:cost} is at least
+\[
+ \frac{s}{3}+\frac{(b_k-t)_+}{e}-(i/2-1)
+ \ \ge\ \frac{\min(b_k,13/2)}{3}-(i/2-1)
+ \ \ge\ \frac16 .
+\]
+The first inequality uses $e\le2$ if $t<13/2$, and otherwise
+uses just the cap. The six $b_k$ values in order are
+$0,1,2,4,5,7$. When $J>0$, the residual saving on $D_*$
+is at least $\min(\rho_J,13/2)/3-J/2\ge1/6$ by the rational
+table. When $J=0$ the residual modulus has price one before
+the square saving $D_{\rm sq}^{-1/2}$. Consequently the saving
+on $E$ is at least $E^{-1/6}$ throughout. The unused factor is
+\[
+ Z^{-s/3}Q_0^{-(3-t)_+}
+ \le\begin{cases}
+ Z^{-13/6}&Z\le1,\\
+ H_0^{-1}&Z\ge1,
+ \end{cases}
+\]
+since $s/3+(3-t)_+\ge1$. Summing the bounded number of flag
+and coordinate choices and the logarithmic subdivisions proves
+the result.
+\end{proof}
