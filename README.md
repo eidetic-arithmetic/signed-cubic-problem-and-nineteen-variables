@@ -12,6 +12,11 @@ Jason Gray.
 
 [Read the standalone 28-page nonary review edition](research-drafts/standalone-nonary/README.md). This separate manuscript expands the proof of the proposed local-global criterion for homogeneous nine-variable cubic forms, including singular forms, with exact arithmetic regression scripts. It is an audited research draft pending independent specialist review; no Lean certification is claimed. The earlier public eight-variable package remains unchanged.
 
+## Further arithmetic and geometry research drafts
+
+- [Finite translation dissections in any dimension](research-drafts/finite-translation-dissections/README.md): terminating precision bound for bounded semialgebraic sets and supplied arithmetic translation groups, with exact finite fixtures. Written proof pending specialist review.
+- [Locally indistinguishable integral cubic models](research-drafts/locally-isomorphic-integral-models/README.md): the prescribed singleton/empty pair, globally distinct locally isomorphic models, and a decision under the invariant larger-lattice condition, with proof sources and finite checks.
+
 ## Where nineteen comes from
 
 The essential dimension counts variables of the top form after removing its translation radical. The preliminary reductions treat singular local zeros, divisor constraints, and ternary quadratic blocks. Subject to the stated arithmetic inputs, at most two passive variables remain. For essential dimension at most seventeen this gives the bound directly.

@@ -1,6 +1,6 @@
 3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6  ./.gitattributes
 fa75dbed7547bcf07a36fcd63bea43b4ae760245b2d76faff4dff589da3e013f  ./.gitignore
-3c2c899d59eb99f4374ad298daf31837a6708bbcbc4e4eb1938df5dc88a0e313  ./README.md
+5d40297a2d059e0f4d279541dafded9d86246d99fc49229c30481861001e618c  ./README.md
 08d4f2db5cca9677ae9cd0c4ed51977bcfeb09f0e2db7f8ae996f5f6454858c8  ./checks/test_reductions.py
 a75ff945a6b8bca5dba9fa7957bd00e58158221cfdd7026e8fcc5c797f37b137  ./drafts/Cubic-Wall-Interfaces.pdf
 cebe37edf3d174f8cedb93eab7979ebc581573fcabd5e81390356b5015fe07cf  ./drafts/Cubic-Wall-Interfaces.tex

@@ -1,0 +1,85 @@
+\subsection{Algebraic lattices and finite groups of linear motions}
+\label{sec:finitepointgroups}
+
+The translation theorem extends to a supplied algebraic lattice together
+with finitely many linear symmetries.  This enlargement permits specified
+irrational algebraic translation directions and finite rotation groups.
+It does not enumerate all possible lattices or all real algebraic motions.
+
+\begin{theorem}[Finite-point-group scissors are decidable]
+\label{th:finitepointscissors}
+Let $\mathbb A=\overline{\mathbb Q}\cap\mathbb R$, let
+$\Lambda=A\mathbb Z^d$ for a supplied $A\in\mathrm{GL}_d(\mathbb A)$,
+and let $H\subset\mathrm{GL}_d(\mathbb A)$ be a supplied finite group
+preserving $\Lambda$.  Fix a decidable set $\mathscr P$ of permitted
+primes and put
+\[
+ G=\Lambda[\mathscr P^{-1}]\rtimes H.
+\]
+Finite $G$-equidecomposability modulo null sets of bounded semialgebraic
+sets over $\mathbb A$ is decidable.  Positive answers construct finite
+semialgebraic pieces.  The existence answer is unchanged if arbitrary
+measurable pieces are permitted.
+
+More precisely, conjugate by $A^{-1}$, write
+$f={\bf1}_{A^{-1}S}-{\bf1}_{A^{-1}T}$, and set
+\[
+ \widetilde H=A^{-1}HA\subset\mathrm{GL}_d(\mathbb Z),\qquad
+ F=\sum_{h\in\widetilde H}h\cdot f,
+ \quad (h\cdot f)(x)=f(h^{-1}x).
+\]
+The denominator $B(F)$ of Theorem~\ref{th:semialgebraicprecision}
+is sufficient: the answer is positive precisely when $P_{B(F)}F=0$.
+\end{theorem}
+\begin{proof}
+Every element of $H$ has determinant of absolute value one, since it
+has finite order.  Conjugation by $A^{-1}$ preserves the dissection
+question and semialgebraicity.  The lattice-preservation condition gives
+$\widetilde H\subset\mathrm{GL}_d(\mathbb Z)$ exactly.
+
+Fix a permitted $m$.  On the torus
+$\mathbb R^d/(m^{-1}\mathbb Z^d)$ write $n_f=P_mf$.
+The finite group $\widetilde H$ acts on this torus and
+\[
+ P_mF(r)=\sum_{h\in\widetilde H}n_f(h^{-1}r)
+       =|\operatorname{Stab}_{\widetilde H}(r)|
+          \sum_{s\in\widetilde H r}n_f(s).                 \tag{FO}
+\]
+The stabilizer multiplicity is a positive integer.  Consequently
+$P_mF=0$ says exactly that each finite torus orbit receives the same
+total number of points from $S$ and $T$, almost everywhere in the
+fundamental cube.  This assertion uses the displayed orbit counts,
+not injectivity of a norm map on arbitrary coinvariants.
+
+For sufficiency choose the lexicographically least representative of
+each finite orbit in the half-open fundamental cube.  All orbit maps,
+representatives, occupied lattice indices and duplicate-removal tests
+are semialgebraic.  There are only finitely many relevant lattice
+indices because the sets are bounded.  Order the source and target
+points over each representative by their finite labels and match
+them in that order.  Equality of the counts makes the matching total.
+Every matched pair is related by an element of
+$m^{-1}\mathbb Z^d\rtimes\widetilde H$.  The finitely many label patterns
+give the required semialgebraic pieces.
+
+Conversely every finite matching by this group preserves the torus
+orbit, so equality of its orbit counts is necessary, including for
+measurable pieces.  A finite matching under the full group uses one
+permitted common denominator $m$.  We have therefore proved
+\[
+ S\sim_G T\quad\Longleftrightarrow\quad
+       \exists\text{ permitted }m:\ P_mF=0.
+\]
+The semialgebraic translation precision theorem decides the last
+condition at $B(F)$ and the preceding construction supplies the pieces.
+\end{proof}
+
+The point group is part of the input.  In particular the theorem applies
+to a supplied finite subgroup of orientation-preserving Euclidean
+motions fixing a point and preserving the supplied lattice.  It also
+applies to finite nonorthogonal affine linear groups after conjugation.
+It asserts no denominator bound for the union over all algebraic
+lattices or for an infinite rotation group.  A finite rotation group
+need not preserve a full-rank lattice: a planar rotation of order five
+is already outside the stated hypothesis, since its trace
+$2\cos(2\pi/5)=(\sqrt5-1)/2$ is not an integer.

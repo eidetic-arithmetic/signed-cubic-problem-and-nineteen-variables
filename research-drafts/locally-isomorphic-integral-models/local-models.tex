@@ -1,0 +1,30 @@
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=7.55in,paperheight=10.1in,top=.93in,bottom=.93in,left=.84in,right=.84in,headheight=15pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,array,longtable}
+\usepackage{lmodern,microtype,xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{water}{HTML}{116967}
+\definecolor{rust}{HTML}{9D4B2D}
+\usepackage[colorlinks=true,linkcolor=water,urlcolor=water,citecolor=water,bookmarksnumbered=true,pdfauthor={Jason Gray},pdftitle={Recovery, Realization, and the Cost of Distinction}]{hyperref}
+\usepackage{xurl}
+\urlstyle{same}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}\newcommand{\C}{\mathbb C}
+\newcommand{\src}[2]{\href{https://github.com/Jason1649/Math/blob/6b676e7c52a4defaed09ac2bbbd269d8af646b61/#1}{#2}}
+\newcommand{\volsrc}[2]{\href{https://github.com/Jason1649/Math/blob/main/research/incident-recovery/volume-ii/#1}{#2}}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\title{One surface, incompatible integral coordinates\\\large Research draft extracted from Recovery, Realization, and the Cost of Distinction}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\noindent Research draft. Chapter 6 of the source is reproduced here. The source's references to earlier private work preserve provenance, and the public split cubic paper provides the earlier context. The Lean references concern earlier finite arithmetic, not the full scheme isomorphism or Brauer arguments. No claim of independent review is made.
+\setcounter{chapter}{5}
+\input{integral}
+\end{document}

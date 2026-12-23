@@ -1,0 +1,61 @@
+We work modulo Lebesgue-null sets and take bounded semialgebraic
+pieces over the real algebraic numbers. For a group $G$ of
+volume-preserving affine transformations, write $S\sim_G T$ if
+finitely many such pieces of $S$ can be carried by elements of $G$
+onto a partition of $T$ modulo null sets. 
+
+\subsection{Exact translation coinvariants and their norm}
+Let $\mathcal C_d$ be the abelian group of bounded-support integer-valued semialgebraic step functions, identified modulo null sets. Equivalently use finite integer sums of bounded semialgebraic indicators. Translations act by pullback on functions. The degree-zero group homology
+\[
+ H_0(G,\mathcal C_d)=\mathcal C_d/
+       \langle f-gf:g\in G,\ f\in\mathcal C_d\rangle
+\]
+is the group-completed scissors group for the specified translations. For general actions a stable relation in this group need not be identified without proof with an actual finite partition. For rational lattice translations the following gives exactly that identification.
+
+\begin{theorem}[Complete finite-lattice obstruction]\label{th:latticecoinvariant}
+For $h>0$ rational, put $G_h=h\Z^d$ and define the periodization
+\[
+ N_h f(r)=\sum_{k\in\Z^d}f(r+hk),\qquad r\in[0,h)^d .
+\]
+It induces an isomorphism from $H_0(G_h,\mathcal C_d)$ onto the integer-valued semialgebraic step functions on the fundamental cube, modulo null sets. In particular two indicators represent the same coinvariant class if and only if an actual finite semialgebraic $G_h$-dissection exists. For this fixed group the minimum total unmatched mass in any partial matching is
+\[
+ D_h(S,T)=\int_{[0,h)^d}|N_h{\bf1}_S-N_h{\bf1}_T|\,dr,
+\]
+and a finite semialgebraic matching attains it. Finite equivalence is decidable by real quantifier elimination, even if the competing finite matching were allowed arbitrary measurable pieces.
+\end{theorem}
+\begin{proof}
+Periodization kills every translation difference. Conversely split $f$ into its finitely many restrictions to the translates of the half-open fundamental cube. Each restriction is translated into the fundamental cube, so $f$ is congruent modulo translation differences to the extension by zero of $N_h f$. This proves the group isomorphism and surjectivity. For indicators, at each residue $r$ the finite sets of occupied indices in the two solids can be matched in lexicographic order up to the smaller cardinality. The patterns of occupied indices are finite semialgebraic conditions. They give actual finite pieces and translations. Any partial matching, even with measurable pieces, preserves residue and cannot match more than the pointwise minimum of the two counts. Integrating proves the optimum formula and the equivalence. The condition that the disagreement set have dimension less than $d$ is a real algebraic decision.
+\end{proof}
+
+Let $\mathscr P$ be a set of allowed primes (in particular a finite specified set, the singleton $\{2\}$, or all primes), and let $G_{\mathscr P}=\Z[\mathscr P^{-1}]^d$. The group is the directed union of $h\Z^d$ with $h=1/m$ and $m$ supported on the allowed primes. Every finite dissection uses one such precision. Coinvariants commute with this directed union, by the finite support of each relation. The transition map from the $1/m$-torus to the $1/n$-torus for $m\mid n$ is fiberwise summation of periodizations. Consequently the exact obstruction is
+\[
+ H_0(G_{\mathscr P},\mathcal C_d)
+  =\varinjlim_{m}\{\text{integer semialgebraic step functions on }[0,1/m)^d\}.
+\]
+Two indicators are actually finitely equivalent precisely when their classes agree in this direct limit. Theorem~\ref{th:semialgebraicprecision} below supplies a terminating precision bound for every bounded semialgebraic input, turning this obstruction into an exact decision algorithm for the stated arithmetic translation groups.
+
+\subsection{A finite precision bound for every algebraic polytope}
+\begin{theorem}[Translation precision stabilizes on polytopes]\label{th:polytopescissorsprecision}
+Let $S,T$ be bounded polyhedral sets with real algebraic vertices, given by finite triangulations up to null sets. Fix a real number field $F$ containing all vertex coordinates and a rational basis of $F$ containing $1$. Express every vertex coordinate in this basis. Let $D$ be the least common multiple of the denominators of their rational coefficients on the basis element $1$, and let $D_{\mathscr P}$ be the part of $D$ supported on the permitted primes. Then the following are equivalent:
+\begin{enumerate}
+\item there is a finite dissection using translations in $G_{\mathscr P}$, even with arbitrary measurable pieces;
+\item the periodizations at the single precision $h=1/D_{\mathscr P}$ agree almost everywhere;
+\item there is an explicit finite semialgebraic dissection at that precision.
+\end{enumerate}
+Thus finite rational-translation and finite dyadic-translation scissors congruence are decidable on all algebraic polytopes. If vertices are rational, $D$ is simply their common denominator. For rational-coordinate dyadic translations it suffices to retain its power of two.
+\end{theorem}
+\begin{proof}
+Only necessity of the prescribed precision requires proof. Put $f={\bf1}_S-{\bf1}_T$. For a nonzero integer vector $\xi$, push forward Lebesgue measure with density $f$ under $x\mapsto\xi\cdot x$. Its density is a compactly supported piecewise polynomial of degree at most $d-1$, with possible breaks at the numbers $b=\xi\cdot v$ for vertices $v$ of the triangulations. Indeed each simplex section between successive vertex heights has fixed face structure, with vertices affine in the height. A pulling triangulation of its section uses those vertices with fixed combinatorics, and its oriented determinants give polynomial section volumes there, divided by the fixed length $|\xi|$ in the pushforward. The one-dimensional case gives a piecewise constant density. Summing simplices proves the assertion.
+
+Repeated integration by parts therefore gives, for $\lambda\ne0$,
+\[
+ \widehat f(\lambda\xi)=
+       \sum_b e^{2\pi i\lambda b}
+                 \sum_{j=1}^d C_{b,j}\lambda^{-j}.
+\]
+Signs of the Fourier convention can be reversed throughout. The $C_{b,j}$ are independent of $\lambda$; their actual values need not be computed. They are determined by jumps of the derivatives of the polynomial pieces.
+
+Suppose a finite dissection exists. By Theorem~\ref{th:latticecoinvariant}, for some allowed denominator $m$ the Fourier coefficients $\widehat f(m\xi)$ vanish for every integer $\xi$, including zero. Put $N=D_{\mathscr P}$ and $L=\operatorname{lcm}(m,N)$. For every integer $n\ge1$, $\widehat f(nL\xi)=0$. The equivalence relation among the vertex heights given by $e^{2\pi i Lb}=e^{2\pi i Lb'}$ is exactly that given by $e^{2\pi i Nb}=e^{2\pi i Nb'}$. To see this, equality at $L$ implies $b-b'\in\Q$ with denominator supported on the allowed primes. Since $\xi$ is integral, the rational-coordinate expansion shows that the denominator of any rational difference $b-b'$ divides $D$. Thus it divides $N$. The converse follows from $N\mid L$.
+
+Multiply the vanishing Fourier sum at $nL$ by $(nL)^d$ and group equal exponentials. The result is an identity for all positive integers $n$ of the form $\sum_\lambda P_\lambda(n)\lambda^n=0$, with distinct nonzero $\lambda$ and polynomials $P_\lambda$. Such sequences are linearly independent: apply powers of the shift operator minus each of the other roots to isolate one root, noting that on a different exponential-polynomial component that operator is invertible, while on its own it lowers polynomial degree. Thus each polynomial is zero. The sums of $C_{b,j}$ over each phase class vanish for every $j$. The classes are unchanged at $N$, proving $\widehat f(N\xi)=0$. The zero frequency also vanishes. Fourier uniqueness for integrable functions on the fundamental torus gives $N_{1/N}f=0$ almost everywhere. Theorem~\ref{th:latticecoinvariant} now constructs the dissection. All input operations needed for the actual algorithm are finite number-field arithmetic and the semialgebraic count test, not numerical Fourier equality.
+\end{proof}

@@ -1,0 +1,24 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amsthm,amssymb,booktabs,hyperref}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\R}{\mathbb{R}}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\K}{\overline{\mathbb Q}}
+\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\SL}{SL}
+\title{Deciding finite dissections by translations in any dimension\\\large Research draft extracted from From Integer Coefficients to Period Geometry}
+\author{Jason Anthony Gray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\noindent Research draft. The proof is extracted from Chapter 30 of the source manuscript; formal verification and independent specialist review are pending. Exact fixtures check instances of the arithmetic and geometric mechanisms, not the full decision algorithm.
+\setcounter{section}{29}
+\section{Finite arithmetic translation scissors}
+\input{finite-lattice}
+\input{finite-translation-precision}
+\setcounter{theorem}{12}
+\input{finite-point-group}
+\end{document}

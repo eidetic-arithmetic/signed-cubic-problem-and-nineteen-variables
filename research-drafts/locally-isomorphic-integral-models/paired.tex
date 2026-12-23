@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathbb A}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Res}{Res}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Two cubic models with identical local value counts and different integral points\\\large Research draft extracted from Rigidity of integral descent on two cubic surfaces}
+\author{Research notes by OpenAI Codex for Jason Gray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\noindent Research draft. Sections 13--14 of the source are reproduced here, with their input concerning the six integral points and smoothness of the underlying cubic reproduced below. The proof is a written argument, not a Lean verification. The cohomological and topological arguments require specialist review. The source's reference to meridian normal generation uses that a smooth complex projective cubic is simply connected and that a loop in its complement can be filled by a general-position disc meeting the boundary transversely in its smooth strata. Removing the finitely many intersection points from the disc gives the meridians.
+\begin{lemma}[Underlying cubic]\label{singleton}
+The integral solutions of $u^2+v^2+w^2-4uvw=1$ are the six signed coordinate vectors. Its projective closure is smooth.
+\end{lemma}
+\begin{proof}
+First solve
+\[
+                     u^2+v^2+w^2-4uvw=1 .
+\]
+If the product is nonzero it must be positive. Take absolute
+values and order them $1\le u\le v\le w$. The polynomial of
+the last variable has value $u^2+v^2-1>0$ at zero and
+$u^2-1+(2-4u)v^2<0$ at $v$. Its other root $4uv-w$ is
+therefore an integer strictly between zero and $v$, contradicting
+minimality of the sum for a smallest such triple. The six signed
+coordinate vectors are all that remain. The affine critical
+points have left side zero or $1/4$, and at the vertices of
+the triangle at infinity the homogenizing derivative is nonzero.
+Thus the projective closure is smooth.
+\end{proof}
+\setcounter{section}{12}
+\input{triangles}
+\begin{thebibliography}{9}
+\bibitem{moves} \emph{Two divisor exchanges that return to the original lattice}, companion notes (private source, December 2026).
+\bibitem{series} \emph{Witness fibers, multiplicity, and assembly presentations}, companion notes (private source, December 2026).
+\bibitem{brbook} J.-L. Colliot-Th\'el\`ene and A.~N. Skorobogatov, \emph{The Brauer--Grothendieck Group}, Springer, 2021.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,261 @@
+\subsection{Finite precision for every semialgebraic translation problem}
+\label{sec:semialgebraicprecision}
+
+The polyhedral precision theorem has a counterpart for arbitrary
+semialgebraic boundaries.  The induction is on the number of translation
+directions, rather than on the degree of a defining polynomial.  A curved
+boundary either has no rational translation direction, or its remaining
+jump calculation takes place along a rational cylinder of strictly smaller
+dimension.  Parameters are retained during that calculation.
+
+Write $\mathbb A=\overline{\mathbb Q}\cap\mathbb R$ and fix a set
+$\mathscr P$ of permitted primes for which membership is decidable; the
+principal cases are all primes, a specified finite set, and $\{2\}$.
+An integer is \emph{permitted} if all its prime divisors lie in
+$\mathscr P$.  For a step function $f$ on $\mathbb R^d$, set
+\[
+  P_m f(x)=\sum_{a\in\mathbb Z^d}f(x+a/m),\qquad m\geq1.
+\]
+This is the periodic extension of the earlier $N_{1/m}f$.  All equalities
+of step functions in this subsection are almost-everywhere equalities.
+
+\begin{theorem}[Effective semialgebraic translation precision]
+\label{th:semialgebraicprecision}
+From a bounded-support integer-valued semialgebraic step function
+$f:\mathbb R^d\to\mathbb Z$ over $\mathbb A$ one can compute a permitted
+integer $B(f)$ such that
+\[
+ \bigl(\exists\hbox{ permitted }m:\ P_m f=0\bigr)
+       \quad\Longleftrightarrow\quad P_{B(f)}f=0.             \tag{TP}
+\]
+The construction terminates after at most $d$ successive reductions of
+the translation rank.  It uses exact algebraic arithmetic, polynomial
+factorization, linear algebra, and semialgebraic quantifier elimination
+\cite{bpr,tragerfactor}.
+In particular it does not require a numerical volume-equality oracle.
+\end{theorem}
+
+The recursion uses a parameter version of the assertion.  An admissible
+parameter domain $C$ is a semialgebraic open subset of the nonsingular real
+locus of an irreducible algebraic variety $X$ over $\mathbb A$, with
+$\dim C=\dim X$.  A function on $C\times\mathbb R^k$ has finitely many
+integer values and has support in $C\times[-R,R]^k$ for a supplied
+rational $R$.  Only the last $k$ coordinates are translated.
+Almost everywhere means relative to smooth volume on $C$ and Lebesgue
+measure in the translated coordinates; equivalently, the semialgebraic
+exceptional set has dimension smaller than $\dim X+k$.
+Finite decompositions into such parameter domains are allowed, with a
+common denominator obtained by taking the least common multiple.  The
+case $X=\operatorname{Spec}\mathbb A$ gives the theorem.
+
+\begin{lemma}[Computable rational translation cosets]
+\label{lem:rationaltranslationcosets}
+Let $K=\mathbb A(X)$, and let $p,q\in K[y_1,\ldots,y_k]$ be nonconstant
+irreducible polynomials, normalized by making their first nonzero
+coefficient in the highest homogeneous part equal to one.  Their rational
+translation stabilizer and their rational translator set are effectively
+computable.  More precisely,
+\[
+ W_p=\{v\in\mathbb Q^k:\ \textstyle\sum_i v_i\partial_i p=0\}
+\]
+is a rational vector space of dimension less than $k$, and
+\[
+ T_{pq}=\{t\in\mathbb Q^k:q(y+t)=p(y)\}
+\]
+is either empty or an effectively given rational affine coset of $W_q$.
+One can decide whether $T_{pq}$ meets
+$\mathbb Z[\mathscr P^{-1}]^k$, and if it does, produce a translator
+in that group.
+\end{lemma}
+\begin{proof}
+If $p(y+v)=p(y)$, the polynomial $s\mapsto p(y+sv)$ is periodic with
+period one and is therefore constant.  Thus the stabilizer over any
+characteristic-zero extension of $K$ is the linear kernel
+$\sum v_i\partial_i p=0$.  The converse follows from the finite Taylor
+formula.  Comparison of coefficients computes that kernel; imposing
+that the $v_i$ be rational is finite rational linear algebra.  Indeed,
+clear denominators in $K$, reduce numerators modulo the defining prime
+ideal of $X$, and expand the finitely many algebraic coefficients in a
+rational basis of their number field.  Equality of the resulting
+polynomial coefficients gives a finite system over $\mathbb Q$.
+
+The equations for $q(y+t)=p(y)$ are a finite polynomial system in $t$.
+Over an algebraic closure of $K$, its solution set is either empty or
+a translate of the linear stabilizer of $q$.  Effective elimination
+and radical computation therefore return either the unit ideal or
+affine linear equations for that set.  Intersecting those affine
+equations with $\mathbb Q^k$ uses the same coefficient expansion.
+Consequently $T_{pq}$ is empty or a computable coset $t_0+W_q$.
+
+The lattice $W_q\cap\mathbb Z^k$ is primitive: if $nv$ belongs to it
+for an integer vector $v$ and a nonzero integer $n$, then $v\in W_q$.
+Smith or Hermite normal form therefore extends a basis of this lattice
+to a unimodular basis of $\mathbb Z^k$.  In the resulting coordinates,
+$W_q=\mathbb Q^w\times0$.  The last $k-w$ coordinates of a translator
+are uniquely determined, and the first $w$ can be chosen to be zero.
+Membership in the permitted localization is exactly the denominator
+test on those last coordinates.  Finally $w<k$, since otherwise every
+partial derivative of $p$ would vanish.
+\end{proof}
+
+The effective algebra in this lemma takes place in finitely generated
+characteristic-zero function fields.  Such a field has an effective
+presentation as a finite algebraic extension of a rational function
+field; the usual factorization and elimination algorithms apply.
+Only finitely many algebraic constants occur in any calculation.
+The lemma asks for rational points only on an explicitly affine linear
+space.  It invokes no general rational-point algorithm.
+
+\begin{lemma}[Boundary reduction along rational cylinders]
+\label{lem:boundarycylinderreduction}
+Let $f$ be a step function on an admissible $C\times\mathbb R^k$,
+with $k>0$.  One can effectively construct a permitted integer $N_0$
+and a finite list of step functions
+\[
+       j_\alpha:C_\alpha\times\mathbb R^{w_\alpha}\longrightarrow
+       \mathbb Z,\qquad 0\leq w_\alpha<k,                 \tag{BJ}
+\]
+on admissible parameter domains, with bounded support in their
+translated coordinates, having the following properties.
+If $m$ is permitted and divisible by $N_0$, then $P_m f=0$ implies
+$P_mj_\alpha=0$ for every $\alpha$.  Conversely, if
+$P_mj_\alpha=0$ for every $\alpha$, the function $P_mf$ is constant
+in the translated coordinates for almost every parameter in $C$.
+\end{lemma}
+\begin{proof}
+Remove a proper algebraic subset of the parameter variety on which
+coefficients have poles, leading coefficients vanish, or a generic
+factorization degenerates.  Its product with $\mathbb R^k$ is null
+for the present assertion.  Factor the polynomials in a quantifier-free
+description of the level sets of $f$ over $K=\mathbb A(X)$.  Factors
+independent of $y$ carry no vertical boundary away from their parameter
+zero sets; their signs are retained in the description of $f$.  Retain
+the distinct normalized irreducible factors $p_1,\ldots,p_s$ with
+positive $y$-degree whose zero sets can carry a vertical boundary jump.
+The remaining exceptional sets, including singular loci and
+intersections of distinct supporting hypersurfaces, have codimension
+at least two in the vertical boundary calculation.  They contribute
+no distributional derivative of a step function.
+
+At a regular point of $p_i=0$, away from the other boundary supports,
+let $j_i$ be the value on the $p_i>0$ side minus the value on the
+$p_i<0$ side.  It is an integer-valued semialgebraic function.  It can
+be computed by the two one-sided limits along $\nabla_y p_i$;
+these limits are first-order semialgebraic conditions because $f$
+has a finite set of values.  Define it arbitrarily, say as zero, on
+the lower-dimensional exceptional locus.  The vertical distributional
+derivative of $f$ is the sum of these jumps times the corresponding
+oriented normal measures.  This follows by subdivision into smooth
+semialgebraic cells and integration by parts.  The bounded fibers
+have finite boundary measure, and lower-dimensional strata contribute
+zero.  Equivalently the same calculation can be made fiberwise for
+almost every parameter.
+
+Group the supporting polynomials into their translation orbits under
+$\mathbb Z[\mathscr P^{-1}]^k$, using
+Lemma~\ref{lem:rationaltranslationcosets}.  In each orbit choose a
+representative $p$ and permitted rational translations aligning the
+other polynomials with it.  Let $N_0$ clear all the denominators of
+these finitely many translations.  The normalization of leading
+coefficients makes equality after translation an equality of
+polynomials, so it also identifies their coorientations.
+
+For this representative let $W_p$ have dimension $w$, and apply the
+unimodular coordinate change of the preceding lemma, writing
+$y=(z,u)$ with $z\in\mathbb R^w$.  The polynomial $p$ is independent
+of $z$.  Let
+\[
+       Y=\{(x,u):p(x,u)=0\}.
+\]
+Take its nonsingular real locus with $x\in C$ and
+$\nabla_u p\ne0$ as the new parameter domain, separating its finitely
+many algebraic components if necessary.  Algebraically the relevant
+variety is the closure after clearing denominators and saturating
+away their zero sets.  Its function field and real semialgebraic
+domains are effective.  Parts of smaller real dimension can be
+discarded.  Pull all the aligned $j_i$ into these coordinates and
+add them.  This gives the function $j_\alpha$ in (BJ) on $Y$ times
+$\mathbb R^w$.  Its support in $z$ remains bounded, since the original
+support was bounded and only fixed rational affine changes were used.
+
+Here is the cancellation that makes this construction useful.  In a
+lattice periodization with $N_0\mid m$, all the chosen alignment
+translations are present.  Distinct quotient translations of $p$
+give distinct algebraic hypersurfaces: equality of two would supply
+a rational stabilizer direction outside $W_p$.  Distinct supporting
+hypersurfaces intersect in lower dimension, so their normal measures
+cannot cancel one another.  On any one translated copy of $Y$ times
+$\mathbb R^w$, all contributions from the chosen orbit have precisely
+the scalar jump $P_mj_\alpha$; the nonzero normal factor is independent
+of $z$.  Thus a zero periodization has $P_mj_\alpha=0$ on every orbit.
+Conversely those equalities kill every vertical jump of $P_mf$.
+
+Only finitely many translates of the actual compact boundary patches
+meet any compact region.  Hence this argument is valid locally even
+when an entire algebraic supporting hypersurface is unbounded.  Any
+additional coincidence confined to a proper algebraic parameter locus
+is null.  This assertion is made for each fixed lattice precision:
+on a compact patch only finitely many translates are relevant.  We do
+not require one proper algebraic exceptional locus that works for
+all rational translations simultaneously, and make no assertion
+about every exceptional fiber.
+With all jumps zero the vertical distributional derivative vanishes.
+On the connected space $\mathbb R^k$ a locally integrable function
+with zero gradient is constant almost everywhere.  Apply this
+fiberwise to obtain the second assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:semialgebraicprecision}]
+Prove the parameter version by induction on $k$.  For $k=0$ put
+$B(f)=1$.  For positive $k$, use the boundary reduction and recursively
+compute $B(j_\alpha)$.  Define
+\[
+       B(f)=\operatorname{lcm}
+          \bigl(N_0,B(j_1),\ldots,B(j_s)\bigr).             \tag{TB}
+\]
+Every recursive translation rank is strictly smaller than $k$, so
+this is a finite computation.  Algebraic parameter dimensions can
+increase; that does not affect the descending rank.
+
+Suppose $P_mf=0$ for a permitted $m$.  Replacing $m$ by
+$\operatorname{lcm}(m,N_0)$ preserves the zero periodization, because
+periodization at a finer lattice is a finite sum of translates of
+the coarser one.  The boundary lemma then gives $P_mj_\alpha=0$.
+Induction yields $P_{B(j_\alpha)}j_\alpha=0$, hence also
+$P_{B(f)}j_\alpha=0$.  Thus $P_{B(f)}f$ is a constant $c(x)$ in
+the translated coordinates for almost every parameter $x$.
+
+Put $L=\operatorname{lcm}(m,B(f))$.  Refinement of the zero
+$P_mf$ gives $P_Lf=0$.  Refinement of the constant
+$P_{B(f)}f=c(x)$ gives
+\[
+             P_Lf=(L/B(f))^k c(x).
+\]
+It follows that $c(x)=0$ almost everywhere.  This proves the forward
+implication in (TP); the reverse implication is immediate.  The final
+test $P_{B(f)}f=0$ is a semialgebraic dimension test on one fundamental
+cube, involving finitely many translates because the support is bounded.
+No integral is evaluated anywhere in the construction.
+\end{proof}
+
+\begin{corollary}[Decidable finite rational and dyadic scissors]
+\label{cor:semialgebraictranslationscissors}
+For arbitrary bounded semialgebraic sets $S,T\subset\mathbb R^d$
+over $\mathbb A$, finite equidecomposability modulo null sets by
+translations in $\mathbb Z[\mathscr P^{-1}]^d$ is decidable.
+If it holds, a finite semialgebraic dissection is effectively
+constructible, and the least successful integer denominator is
+computable.  The answer is unchanged if the pieces in the
+existence question are allowed to be arbitrary measurable sets.
+\end{corollary}
+\begin{proof}
+Apply the theorem to $f={\bf1}_S-{\bf1}_T$ and then the
+finite-lattice classification at $h=1/B(f)$.  Any finite collection
+of permitted translations has one permitted common denominator.
+The periodization obstruction is necessary even for measurable
+pieces; its vanishing constructs semialgebraic pieces by the
+residue-pattern matching of Theorem~\ref{th:latticecoinvariant}.
+On a positive input, test the permitted integers $m\le B(f)$ by
+that finite-lattice test and retain the first successful one.
+This minimizes the common integer denominator, not the number of pieces.
+\end{proof}

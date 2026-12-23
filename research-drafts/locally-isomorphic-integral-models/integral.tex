@@ -1,0 +1,638 @@
+\chapter{One surface, incompatible integral coordinates}\label{ch:integral}
+
+Even the isomorphism type over \emph{each} $\Z_p$, together with the
+rational surface, can lose the answer to an integral existence question.
+The following examples quantify the loss. For $k$ specified primes one
+can make independent binary choices of coordinates, all locally
+interchangeable. Only a single simultaneous change is available over
+$\Q$. In one family of smooth affine cubics this gives $2^{k-1}$
+pairwise nonisomorphic integral schemes of which exactly one has an
+integral point. We will also construct examples using plane divisors of
+every positive genus. The surfaces remain rational. The genus belongs to
+the curve removed in their construction.
+
+\section{The inherited cubic and what was checked}
+
+The example predates the incident. The
+\src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/what-forces-eid/What-Forces-Eid.tex}{original proof in
+\emph{What Forces Eid?}, \S153}
+appeared in \href{https://github.com/Jason1649/Math/commit/427e994d27fac758c354cd6f21fea5a0df5ef08f}{427e994d}.
+The \src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/unified-symmetric-reciprocity-architecture/Unified-Symmetric-Architecture-and-Embodied-Reciprocity.tex}{unified account}
+later compressed several distinct assertions into one step. The
+\src{organization/Eidetic-Attribution-and-Salvage-2026-12-10.md}{salvage review,
+row 27} restored the omitted argument. The
+\src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/eidetics-and-langlands/Eidetics-and-the-Langlands-Programme.tex}{replacement account,
+\emph{Eidetics and the Langlands Programme}, \S10}
+already proves the scalar congruence criterion below for the original
+surface. We use it as a starting point.
+
+Write $f=X^2+Y^2-1$, $g=X+Y-1$, $U=\{fz=g\}_{\Q}$. Put
+\[
+ {\cal U}_{m,c}:\quad f(c_1+mx,c_2+my)z=g(c_1+mx,c_2+my),
+ \qquad m\ge1,\quad c\in\Z^2.
+\]
+Call this presentation admissible if $\gcd(f(c),m)=1$. Substitution and
+$(X,Y)\mapsto ((X-c_1)/m,(Y-c_2)/m)$ give inverse maps of coordinate
+algebras after inverting $m$. This proves the generic isomorphism. The
+standard integral equation is smooth at all primes. At two, the
+$X$-derivative is $-1$. Elsewhere a singular point would have $f=g=0$,
+where the gradients of $f,g$ have determinant $\pm2$. At primes
+dividing $m$, the substituted $z$-derivative is the nonzero constant
+$f(c)$ in the fibre. These calculations give a relative Jacobian cover
+of the whole scheme and thus smoothness and flatness. Real and
+$p$-adic integral points away from $m$ come from $(1,0,0)$, and at
+$p\mid m$ one can take $(x,y,z)=(0,0,g(c)/f(c))$.
+
+The old example takes $m=4$, $c=(-2,-2)$, giving $z=-5/7$ at two.
+Here $g\ne0$ and $|X|,|Y|\ge2$ at integer inputs. Consequently
+\[
+ f-|g|\ge X^2-|X|+Y^2-|Y|-2\ge2.
+\]
+No integer $z$ works. In contrast, the standard model contains $(1,0,z)$
+for arbitrary $z$. The same exclusion works at $m=2^r$, $r\ge2$, for
+both $c=(2,2)$ and $c=(2^{r-1},2^{r-1})$. Both are even, so $g$ is odd.
+The first family is row 27's extension, the second is Remark 10.5 of
+the replacement account. At $r=2$ translations reconcile both with
+the original.
+
+\begin{proposition}[Inherited coset criterion and its lattice version]\label{prop:cosetfull}
+The projections of standard integral points are precisely the integer
+points on $g=0$ and the set
+\[
+ \begin{split}
+ \Sigma=\{&(-2,-1),(-2,0),(-1,-2),(-1,-1),(-1,1),\\
+           &(0,-2),(0,0),(1,-1),(1,1)\}.
+ \end{split}
+\]
+For a full-rank integer matrix $M$ of size two and $v=(1,1)$, the
+presentation $(X,Y)^t=c+M(x,y)^t$ has an integral point precisely when
+\[
+   \gcd((vM)_1,(vM)_2)\mid 1-vc
+   \quad\text{or}\quad M^{-1}(s-c)\in\Z^2\ \text{for some }s\in\Sigma .
+\]
+This statement requires no smoothness hypothesis.
+\end{proposition}
+\begin{proof}
+On $g=0$ take $z=0$. Otherwise $0<|f|\le |g|$ is necessary. The
+preceding inequality excludes $\max(|X|,|Y|)\ge3$. For $X=-2,-1,0,1,2$,
+testing $f\ne0$ and $f\mid g\ne0$ in the five remaining columns gives
+respectively $Y$ in $\{-1,0\},\{-2,-1,1\},\{-2,0\},\{-1,1\},\varnothing$.
+The displayed tests now follow by B\'ezout and linear inversion.
+\end{proof}
+
+The \src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/unified-symmetric-reciprocity-architecture/EmbodiedReciprocityLanglands.lean}{earlier Lean file}
+has a set equivalence on rational points, nonvanishing of explicit
+Jacobian expressions over every field, and genuine statements over
+$\R,\Z$ and every Mathlib $\Z_p$. The
+\src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/eidetics-and-langlands/EideticsLanglands.lean}{later file}
+gives \texttt{classification}, \texttt{coset\_model\_solvable\_iff}
+for integer $m,c_1,c_2$, and \texttt{pow\_two\_family\_empty} for the
+second family. These are inspections of quantified types. The scheme
+isomorphisms, purity, topology and extensions in this chapter are
+paper arguments. The displayed projective cubic closure is singular
+at $[0:0:1:0]$. The smooth-projective-closure problem is separate.
+
+\section{Every residue, and the cost of making it disappear}
+
+Use the cohomological Brauer group and continuous characters with
+discrete values. In this section $f,g$ are general polynomials over
+$\Q$. Let $T=(f=0)\subset\mathbb A^2$ be a smooth geometrically integral
+curve, and suppose $f=g=0$ consists scheme-theoretically of distinct
+rational points $B_1,\ldots,B_s$, with $s>0$ and transverse intersection.
+Put $U(f,g)=(fz=g)$.
+
+\begin{theorem}[Exact evaluation formula]\label{thm:integral-residue}
+The surface is smooth, geometrically simply connected and has only
+constant geometric units. There is a natural isomorphism
+\[
+ \frac{\operatorname{Br}U(f,g)}{\operatorname{Br}\Q}
+   \ \simeq\
+ \ker\!\left[H^1(T,\Q/\Z)
+     \xrightarrow{(\operatorname{ev}_{B_i})}
+       H^1(\Q,\Q/\Z)^s\right].
+\]
+In particular, injectivity of joint evaluation is necessary and sufficient.
+\end{theorem}
+\begin{proof}
+Over $V=\mathbb A^2\setminus T$ the surface is a graph. Its complement
+consists of affine lines $L_i$ over $B_i$. The coordinates $f,g$ are
+local parameters on the plane at $B_i$, so $f,z$ give \'etale local
+coordinates on the surface along $L_i$. In particular each line occurs
+with multiplicity one in the divisor of $f$. A geometric unit restricts
+to a constant times a power of $f$ on $V$, and its order on $L_1$ forces
+that power to vanish. On complex points any loop on the surface moves
+off the lines by transversality. A loop in $V$ bounds a disk in the
+plane transverse to $T$ and so is a product of conjugate meridians
+and their inverses. Connectedness identifies the meridians up to
+conjugacy. The disk in $g=0,z=0$ transverse to $T$ at $B_1$ fills one
+such meridian on the surface. Comparison of finite covers gives
+$\pi_1^{\rm et}(U(f,g)_{\overline{\Q}})=1$.
+
+For every $n>0$ the localization sequence with purity contains
+\[
+ H^2(V,\mu_n)\longrightarrow H^1(T,\Z/n)
+   \longrightarrow H^3(\mathbb A^2,\mu_n)
+   \longrightarrow H^3(V,\mu_n).
+\]
+The last map is injective by homotopy invariance and a rational point
+of $V$. Hence the first map is onto. Kummer theory identifies its
+source with $\operatorname{Br}(V)[n]$, since $V$ has factorial coordinate
+ring and trivial Picard group. Taking all orders gives every character
+as a residue. The kernel consists of the constants by purity on the
+plane and $\operatorname{Br}(\mathbb A^2)=\operatorname{Br}\Q$.
+A rational point splits off these constants.
+
+Under pullback the residue along $L_i$ is $\chi(B_i)$ restricted to
+$\Q(z)$, since the multiplicity is one. Restriction to this purely
+transcendental extension is injective. Conversely, vanishing on all
+these lines suffices for extension by purity on the smooth surface.
+This proves both inclusions. For the external purity and residue
+theorems see Colliot-Th\'el\`ene and Skorobogatov,
+\href{https://doi.org/10.1007/978-3-030-74248-5}{\emph{The Brauer--Grothendieck Group}},
+\S\S2.3 and 3.7, especially Theorems 3.7.1 and 3.7.4.
+\end{proof}
+
+Thus, once the kernel vanishes, every integral adelic point is
+orthogonal to the Brauer group by reciprocity for constants. Finite
+\'etale descent on the generic fibre adds no condition either. Every
+finite torsor is pulled back from the base field by geometric simple
+connectedness and has a twist with a section. These conclusions concern
+the specified tests. They do not supply a global integral point.
+
+\begin{proposition}[Finite test for a given divisor]\label{prop:int-finite}
+Let $J$ be the generalized Jacobian of the smooth completion of $T$
+with its reduced boundary as modulus, and $j:T\to J$ based at $B_1$.
+Choose two distinct primes $p,q$ of good reduction for this pair. Put
+$N=\#J(\F_p)\#J(\F_q)$, using the reductions, and let
+$A=J[N](\overline\Q)_{G_{\Q}}$ denote coinvariants. For each $i$
+choose $NQ_i=j(B_i)$ and let $H_i$ be the image in $A$ of
+$\sigma\mapsto\sigma Q_i-Q_i$. The group in
+Theorem~\ref{thm:integral-residue} is the character group of
+$A/\sum_i H_i$.
+\end{proposition}
+\begin{proof}
+Evaluation at $B_1$ removes the constant part. The rational base point
+splits the fundamental group sequence. Hence characters normalized
+there are exactly the characters of the coinvariants of the geometric
+abelian fundamental group. The generalized Abel--Jacobi identification
+gives this last fundamental group before coinvariants as the full Tate
+module $\prod_\ell T_\ell J$, compatibly with Kummer maps. See Carlson
+and Stix, \href{https://arxiv.org/abs/2410.22474}{\emph{The \'etale topos
+reconstructs varieties over sub-$p$-adic fields}}, discussion of the
+generalized Abel--Jacobi map.
+
+For $\ell\ne p$ the $\ell$-adic coinvariants are a quotient of the
+cokernel of $\operatorname{Frob}_p-1$ on $T_\ell J$, with arithmetic
+Frobenius. This cokernel has order the $\ell$-part of $\#J(\F_p)$.
+Indeed the kernel on $T_\ell J\otimes\Q_\ell/\Z_\ell$ consists of
+precisely the rational $\ell$-power torsion over $\F_p$, hence is
+finite, and the assertion follows by Smith reduction. This uses
+good reduction of the abelian and toric parts, so prime-to-$p$
+torsion specializes isomorphically. Use $q$ for $\ell=p$. Thus $N$
+annihilates the coinvariants, and reduction to $J[N]$ loses nothing.
+Pulling back the multiplication cover $[N]$ gives the stated formula
+for evaluation. Changing a division point adds a coboundary, zero in
+coinvariants. All the computations factor through the finite splitting
+field of the torsion and the displayed division fibres.
+\end{proof}
+
+This gives a test using finite algebraic data for each fixed input.
+There is no bound here on the computational cost of constructing those
+fields. In particular a small separating set of points can require
+characters ramified at many primes.
+\section{Norm conics and the equivalence of cubic models}
+
+For each squarefree positive integer $D$ write
+\[
+ f_D=X^2+DY^2-1,\qquad g=X+Y-1,\qquad U_D=U(f_D,g).
+\]
+The conic $T_D$ is the norm-one torus of $K=\Q(\sqrt{-D})$.
+Its intersections with $g=0$ are
+\[
+ P=(1,0),\qquad Q_D=\left(\frac{D-1}{D+1},\frac{2}{D+1}\right).
+\]
+The determinant of the two gradients there is respectively $2,-2$.
+
+\begin{theorem}[A uniform pair of evaluations]\label{thm:integral-norm}
+Every $U_D$ has constant arithmetic Brauer group. More generally, for
+a transverse rational intersection set on $T_D$ containing $P$, joint
+evaluation is injective if and only if for each prime $\ell$ dividing
+$w=\#\mu(K)$ some intersection point is outside $\ell T_D(\Q)$, in
+additive group notation.
+\end{theorem}
+\begin{proof}
+The geometric abelian fundamental group is procyclic. An invariant
+character of order $d$ identifies $T_D[d]$ with a constant cyclic
+group. This is possible exactly for $d\mid w$, because rational torsion
+is the group of roots of unity in $K$ and all have norm one.
+For each such $d$ the multiplication cover of degree $d$ realizes
+a normalized character of that order. Consequently the characters
+normalized at $P$ form a cyclic group of order $w$. Its subgroup of
+order $\ell$ tests whether the corresponding multiplication fibre
+has a rational point. Every nonzero subgroup contains one of prime
+order, proving the criterion.
+
+For our pair, squaring a norm-one element $a+b\sqrt{-D}$ to obtain
+$Q_D$ would require $a^2=D/(D+1)$. Consecutive positive integers cannot
+both be squares, and they are coprime. This excludes order two in the
+kernel. The sole additional prime occurs at $D=3$, where $Q_D$ has
+order six. A cube root would itself be torsion, impossible in the
+group of order six. Now apply Theorem~\ref{thm:integral-residue}.
+\end{proof}
+
+For $D=1$ this recovers the order-two obstruction to taking the square
+root of $i$. In contrast, the line $Y=0$ meets $T_1$ at $1,-1$.
+The latter is a square of a rational torus point and is not a fourth
+power there. The resulting surface has Brauer quotient of order two.
+Thus changing only the positions of the intersections can change the
+answer. In both cases the geometric Brauer group is $\Q/\Z$, by the
+same residue calculation over $\overline\Q$.
+
+The standard equation for $D$ is smooth over $\Z$. At an odd prime
+the substitution $Y=1-X$ gives
+$(X-1)((1+D)X+1-D)$ with only simple roots, including when $1+D=0$
+in the residue field. The derivative at two is as before. Write
+$\mathcal U^{D}_{m,c}$ for the corresponding scalar presentation, now
+with $\gcd(f_D(c),m)=1$. The earlier local proof applies unchanged,
+using $P$. So does the growth bound off $g=0$. It gives a finite
+criterion by replacing $\Sigma$ in Proposition~\ref{prop:cosetfull} by
+the pairs in $[-2,2]^2$ with $f_D\ne0$ and $f_D\mid g\ne0$.
+In fact one may use the same 25 candidate pairs for all $D$.
+
+\begin{theorem}[Rigidity of integral presentations]\label{thm:integral-rigid}
+The $U_D$ are pairwise nonisomorphic over $\Q$, and
+$\operatorname{Aut}_{\Q}U_D$ consists of the identity and the reflection
+\[
+ R_D=\frac1{D+1}
+ \begin{pmatrix}D-1&2D\\2&1-D\end{pmatrix}
+\]
+on the plane, fixing $z$. Two admissible scalar models are isomorphic
+as $\Z$-schemes exactly when $D$ and $m$ agree and their offsets
+are congruent modulo $m$, allowing an additional global interchange
+of coordinates only for $D=1$. For isomorphisms respecting the given
+generic identification, even that interchange is omitted.
+\end{theorem}
+\begin{proof}
+First recover the coordinate $z$ up to scale. A nonconstant polynomial
+map $\mathbb A^1_{\Q}\to U_D$ with nonconstant plane projection has
+$\deg f_D=2\max(\deg X,\deg Y)$ by positive definiteness. It follows
+that $z=0$ and $g=0$. With constant projection its image must lie over
+$P$ or $Q_D$. Thus exactly three curves occur as closures of these
+images. Only $z=0$ meets both others. It is a reduced principal divisor,
+since its quotient ring is $\Q[X,Y]/(g)$. The constant-unit assertion
+in Theorem~\ref{thm:integral-residue} now forces any isomorphism to
+pull back the new $z$ to $a z$ for some $a\in\Q^\times$.
+
+For $z\ne0$ put $u=2zX-1$, $v=2zY-1/D$. Then
+\[
+ u^2+Dv^2=\Delta_D(z)=4z^2-4z+1+1/D.
+\]
+The two geometrically reducible fibres at nonzero $z$ are exactly
+the roots of $\Delta_D$. Their sum is one, so $a=1$. Their product
+determines $D$.
+
+For an automorphism extend scalars to $\C$ and put
+$w_\pm=u\pm\sqrt{-D}\,v$. The geometric generic fibre over $\C(z)$
+has Laurent coordinate $w_+$ with $w_+w_-=\Delta_D(z)$. The units
+of the Laurent polynomial ring show that the image of $w_+$ is
+$h(z)w_+$ or $h(z)w_-$ for $h\in\C(z)^\times$, and the other
+coordinate transforms by the reciprocal multiplier. Neither $w_+$
+nor $w_-$ vanishes identically on any whole fibre. At a reducible
+fibre each is nonzero on one component, and at zero both are nonzero
+constants. Regularity of the two images rules out a finite pole of
+$h$ or $h^{-1}$. Thus $h$ is constant and its value in either case
+is forced by $z=0$. There are at most two possibilities. The displayed
+matrix preserves $X^2+DY^2$ and $X+Y$ and exchanges $P,Q_D$, so both
+occur.
+
+Finally, in the integral coordinate ring the only rational affine
+linear expressions in $x,y$ that are regular are integral affine
+linear expressions. Indeed, for every prime the equation has positive
+$z$-degree after reduction, so $\F_p[x,y]$ injects into the coordinate
+ring modulo $p$. Clearing a minimal denominator and reducing at any
+prime dividing it proves the assertion. An isomorphism between the
+presentations at $(m,c)$ and $(n,d)$ must therefore have
+\[
+    (x',y')^t=(m/n)R(x,y)^t+(Rc-d)/n,\qquad R=I\ \text{or}\ R_D ,
+\]
+with integral coefficients and integral inverse. The determinant
+forces $m=n$, then $R$ integral and $Rc\equiv d\bmod m$. The entry
+$2/(D+1)$ rules out the reflection unless $D=1$. The converse follows
+by substitution.
+\end{proof}
+
+In particular both powers-of-two families consist of pairwise
+nonisomorphic schemes, and the two lists meet only at $m=4$. No
+assertion about the integral points by itself would distinguish
+the empty members.
+
+\section{Local isomorphisms, global orientation}
+
+\begin{theorem}[A family inside one local isomorphism class]\label{thm:int-genus}
+Fix $k\ge1$ distinct primes $p_i\ge7$ and $m=\prod_i p_i$. For $D=1$,
+choose $c\bmod p_i$ independently to be either $s=(-2,-1)$ or
+its swap. The resulting smooth models are pairwise isomorphic over
+every $\Z_p$ and over $\Q$, and form exactly $2^{k-1}$ global
+isomorphism classes. Exactly one of these classes has an integral
+point. The integral \'etale Brauer--Manin set on every model is nonempty.
+\end{theorem}
+\begin{proof}
+Here $f(s)=4$ and $g(s)=-4$. At $p_i$, use the identity or a swap
+followed by the integral translation $(Rc-d)/m\in\Z_{p_i}^2$ in the
+presentation coordinates. Away from $m$ all models are standard.
+Theorem~\ref{thm:integral-rigid} divides the $2^k$ choices by one
+simultaneous swap. The line test fails at every chosen prime.
+Reduction modulo any $p_i$ is injective on $\Sigma$, so an integral
+solution would force the same member of $\Sigma$ at every prime.
+Constant choices work with $z=-1$. The local points and the two
+cohomological assertions proved above conclude the argument.
+\end{proof}
+
+For example at $m=77$ one can compare $(-2,-1)$ with $(54,20)$.
+The latter reduces to $(-2,-1)$ at seven and $(-1,-2)$ at eleven.
+Neither orientation of the sporadic point works globally.
+
+\begin{corollary}[Cost with specified comparisons]\label{cor:int-comparisons}
+On this promise family suppose that one query compares two labelled
+primes and reports whether their orientations agree. Adaptive exact
+decision has worst-case cost $k-1$ comparisons. Exact identification
+up to integral isomorphism also costs $k-1$.
+\end{corollary}
+\begin{proof}
+A spanning tree suffices, since a bit at one root determines all
+others from the answers. On the transcript of all agreements a
+disconnected query graph allows flipping one component. This changes
+solubility and leaves all answers intact. Identification also has
+the counting lower bound $\log_2 2^{k-1}$.
+\end{proof}
+
+The possible comparison tables are precisely those whose disagreement
+bits sum to zero on each cycle, by propagating choices on a spanning
+forest. Thus even a consistent table can describe a model with no
+integral point. All unmarked local isomorphism invariants together fail
+to decide existence. The comparisons require additional identifications
+between places. A fixed finite number of unbounded arithmetic predicates
+on the marked presentation does suffice, by
+Proposition~\ref{prop:cosetfull}.
+
+There is a different sharp cost when the permitted observations are
+the low binary digits of the ordered offset for known $m=2^r$.
+Depth $r$ suffices. Depth $r-1$ cannot distinguish $c=(0,0)$, with
+point $(0,0,1)$, from $c=(2^{r-1},2^{r-1})$ for $r\ge2$.
+Indeed the two equations and their marked coordinate maps coincide
+modulo $2^{r-1}$. Even the entire \emph{unmarked} compatible reductions
+at two are isomorphic. For each modulus $2^n$ the substituted $f$
+is a unit in the polynomial ring, being odd constant modulo two
+with nilpotent error. Both equations are graphs over the plane,
+compatibly in $n$. Such compatible formal graphs need not give an
+algebraic isomorphism over $\Z_2$. In this case the rigidity proof
+works over $\Q_2$ since $-1$ is nonsquare there, and the integral
+coefficient argument applies over $\Z_2$. It excludes that isomorphism.
+The family in Theorem~\ref{thm:int-genus} survives even the stronger
+test with algebraic local isomorphisms.
+\section{Two evaluations in arbitrarily high genus}
+
+The torus proof used cyclicity. It leaves open whether a small number
+of rational evaluations could succeed for curves with many independent
+characters. Here two points still suffice when the geometric space
+of quadratic characters has arbitrarily large dimension.
+
+\begin{theorem}[Divisors in every positive genus]\label{thm:integral-high}
+For every $h\ge1$ one can construct a monic polynomial
+$H(X)=\prod_{i=1}^n(X-r_i)$ with $n=2h+2$, distinct integer roots and
+$r_1=0$, such that on
+\[
+ T:\quad Y^2+H(X)=0,\qquad B_i=(r_i,0),
+\]
+the evaluations at $B_1,B_2$ are jointly injective on $H^1(T,\Q/\Z)$.
+A single rational evaluation never suffices for these curves.
+The smooth completion has genus $h$. The surfaces
+\[
+        W_H:\quad (Y^2+H(X))z=Y
+\]
+have constant arithmetic Brauer group and trivial geometric fundamental
+group. Each admits arbitrarily large finite families of pairwise
+nonisomorphic smooth integral models all isomorphic over every $\Z_p$,
+exactly one member of each family having an integral point.
+\end{theorem}
+
+\begin{proof}
+\emph{Constructing the roots.}
+Choose two distinct odd primes $q>n$ and, separately, a distinct
+prime $p_{ij}>n$ for every edge of the complete bipartite graph
+on $\{1,2\}$ and $\{3,\ldots,n\}$. Use disjoint sets of primes.
+At each of the two primes $q$ impose
+\[
+ r_i\equiv q(i-1)\pmod{q^2}\quad(i<n),\qquad r_n\equiv 1\pmod{q^2}.
+\]
+At $p_{ij}$ require the single collision $r_i\equiv r_j\bmod p_{ij}$,
+with $v_{p_{ij}}(r_i-r_j)=1$ and every other pair distinct modulo
+$p_{ij}$. This is possible by choosing the residues first, then
+separating the repeated residue at the next digit. Always assign
+$r_1=0$. The Chinese remainder theorem supplies simultaneous roots.
+Take positive lifts in increasing order after $0$, with
+$r_n>2r_{n-1}$, so the set admits no reflection. The affine curve
+is smooth and geometrically integral. Its double cover of the projective
+line branches at the $n$ roots, giving genus $h$ by Riemann--Hurwitz.
+Its two points at infinity have field $\Q(i)$.
+
+\emph{Excluding odd characters.}
+An element of prime order $\ell$ vanishing at $B_1$ injects by
+restriction into $H^1(\overline T,\Z/\ell)^{G_\Q}$.
+For odd $\ell$ a geometric invariant has zero residues at infinity.
+Indeed the targets there are copies of $\Z/\ell(-1)$ permuted by
+Galois, and even the stabilizer $G_{\Q(i)}$ has no invariants,
+since $\mu_\ell\not\subset\Q(i)$. Localization therefore puts the
+class in the cohomology of the smooth completion, equivariantly.
+
+Choose one of our two primes $q$ different from $\ell$. With $X=qt$
+and $V=Y/q^{(n-2)/2}$ the equation becomes
+\[
+  V^2=q\,B(t),\qquad
+  B(t)=-(qt-r_n)\prod_{i<n}(t-r_i/q).
+\]
+The curve $v^2=B(t)$ has good reduction at $q$. In homogeneous degree
+$n$ its branch form reduces to $n-1$ simple finite factors and one
+simple factor at infinity. In the two standard charts the double
+cover uses $v$ and $v/t^{n/2}$ and is smooth by the simple-root
+criterion, proper because finite over the projective line.
+Smooth proper base change makes inertia act trivially on its geometric
+$H^1$ with coefficients $\Z/\ell$. The original curve is its ramified
+quadratic twist by $q$. An inertia element changing the sign of
+$\sqrt q$ acts by the hyperelliptic involution on this cohomology.
+That involution acts by $-1$, since every point plus its conjugate
+is linearly equivalent to twice a fixed branch point, so it induces
+negation on the Jacobian. Equivalently use Kummer theory on the
+geometric curve. Thus there is no invariant of odd prime order.
+The second prime is needed here to cover the residue characteristic
+of the first.
+
+\emph{Separating quadratic characters.}
+On $\overline T$ the squareclasses of $X-r_i$ give unramified
+quadratic characters, since each zero is double and the poles are
+removed. They have just the one relation given by their product.
+Indeed a rational function in $\overline\Q(X)$ that becomes a square
+in its quadratic extension by $\sqrt{-H}$ was already a square or
+$-H$ times one, by squaring $a+b\sqrt{-H}$. Simple-root valuations
+then give the assertion. Their span has dimension $n-1=2h+1$,
+the full dimension of $H^1$ of a genus-$h$ curve with two punctures
+by comparison. Every generator is defined over $\Q$. A quadratic
+character on $T$ consequently differs by a constant from one represented
+by $\prod_j(X-r_j)^{e_j}$ with $e_j\in\F_2$.
+
+At $B_i$ use the squareclass of $r_i-r_j$ for $j\ne i$. For $j=i$
+the correct value is the class of
+\[
+      -1\Big/\prod_{a\ne i}(r_i-r_a),
+\]
+obtained by dividing $X-r_i$ by the square of the local parameter $Y$.
+For an edge $(i,j)$ the $p_{ij}$-valuation parity at $B_i$ of the
+product is therefore $e_i+e_j$. At the \emph{other} one of $B_1,B_2$
+it is zero. Equality of the two squareclasses forces $e_i=e_j$ on
+every edge. Connectivity makes the product geometrically constant.
+A constant vanishing at $B_1$ is zero. This also explains why a
+single evaluation fails: subtracting the value at that point from
+any generator gives a nonzero character in its kernel. Every nonzero
+torsion group contains an element of prime order, so the joint
+kernel vanishes. Notice that the cost of the two evaluations includes
+the arithmetic of their values. A spanning tree of the chosen edge
+primes already supplies $n-1$ independent parity tests, optimal for
+separating this many binary dimensions by binary linear observations.
+
+\emph{Integral models.}
+The intersection with $Y=0$ is transverse at all $B_i$ over $\Q$.
+Theorem~\ref{thm:integral-residue} gives the stated geometric and
+Brauer conclusions. Choose $m>r_n$ divisible by every prime dividing
+$2\prod_{i<j}(r_i-r_j)$ and as many new primes as desired. At two
+take exponent at least two. For each prime power exactly dividing
+$m$ choose a sign independently, and take $b$ congruent to this
+sign at that prime power. Set
+\[
+           X=mx,\qquad Y=b+my .
+\]
+At every $p\mid m$, including all primes of branch collision, the
+$z$-derivative reduces to $1$, and $x=y=0,\ z=1/b$ is an integral
+local point. Away from $m$ the substitution is invertible and the
+roots remain distinct, so the relative Jacobian criterion applies
+and the point $B_1,z=0$ works. This point also works over $\R$.
+At each $p\mid m$ any two models are isomorphic by an appropriate
+choice of $(Y,z)\mapsto(\pm Y,\pm z)$ with the same sign in both
+coordinates, followed in the presentation coordinates by an integral
+translation. At other primes use the identity on the generic surface.
+
+For any integer multiple $X$ of $m$ one has $H(X)\ge0$ because $X=0$
+or $X$ is outside the interval of roots. An integral solution has
+$Y\ne0$ and hence
+\[
+   |Y|\ge Y^2+H(X)\ge Y^2 .
+\]
+It follows that $Y=\pm1$, which forces every local sign to agree.
+Either constant sign works at $X=0$ with $z=Y$.
+
+\emph{Counting isomorphism classes.}
+We prove that the only rational automorphisms of $W_H$ are the two
+just used. As in Theorem~\ref{thm:integral-rigid}, polynomial curves
+over $\Q$ give exactly the $n$ vertical lines and the central line
+$Y=z=0$. Indeed $Y^2$ and $H(X)$ cannot cancel leading terms at
+equal positive degree. The central line meets all the others, so
+$z$ pulls back to $\lambda z$, $\lambda\in\Q^\times$.
+Over $\Q(z)$ put $w=2zY-1$. The generic affine curve is
+\[
+                    w^2=1-4z^2 H(X).
+\]
+Its isomorphism with the curve at $\lambda z$ extends to the smooth
+completions and preserves the pair of points removed at infinity.
+The functions with poles at most simple there and no other poles
+span $1,X$. To see this, write such a function as $A(X)+wB(X)$.
+A nonzero polynomial $B$ gives pole order at least $n/2$ at one
+of the two points since the leading signs of $w$ are opposite.
+Thus $X$ pulls back to $aX+d$, $a\ne0$, over $\Q(z)$.
+Comparing the simple branch loci and leading coefficients gives
+\[
+  1-4\lambda^2 z^2 H(aX+d)
+          =\lambda^2 a^n (1-4z^2H(X)).
+\]
+Differentiation shows $aX+d$ permutes the roots of $H'$. There
+are $n-1$ distinct real roots by interlacing, so $a,d$ are constants.
+Comparing powers of $z$ then shows the affine map preserves the root
+set of $H$. It is the identity since an order-reversing affine
+permutation would reflect the endpoints and $r_n>2r_{n-1}$.
+Thus $\lambda=\pm1$ and $w$ pulls back to $\pm w$. Its value $-1$
+along $z=0$ fixes the latter sign. This proves the automorphism claim.
+
+The integral coefficient argument of
+Theorem~\ref{thm:integral-rigid} now identifies exactly the two
+simultaneously reversed sign lists. With $k$ distinct prime factors
+of $m$ we obtain $2^{k-1}$ isomorphism classes, one soluble.
+\end{proof}
+
+\begin{example}[Small quartics, one failure and one success]
+With roots $-2,-1,1,2$ the nonconstant geometric squareclass of
+$(X+1)(X-1)$ has evaluation representatives $3,12,12,3$ in that
+order. All represent $3$. Dividing the character's defining function
+by $3$ gives a nonzero class in the joint kernel even if all four
+branch points are used.
+
+Instead take
+\[
+ H=X(X-1)(X-2)(X-4),\qquad m=12,\quad X=12x,\quad Y=12y+b .
+\]
+At $5$ and $7$ the smooth completion has respectively $8$ and $4$
+points. Indeed each of the four branch points contributes one,
+the other affine inputs contribute respectively two and zero in
+total, and infinity contributes respectively two and zero.
+The completion is its own elliptic Jacobian after choosing a branch
+point as origin. The torus in the generalized Jacobian is the
+quotient of the two puncture factors by the diagonal, of orders
+$4$ and $8$ respectively on these finite fields. Thus both generalized
+Jacobian point counts divide $32$, excluding odd characters by
+Proposition~\ref{prop:int-finite}. Comparing the evaluations at $0,4$
+of the three generators from $0,1,2$ gives respective squareclasses
+of $32,-3,-4$, independent by the valuations at $2,3$ and the real
+sign. The order-two kernel is trivial and so is the full kernel.
+Only $2,3$ divide root differences. The choices $b=1$ and $b=5$
+give locally isomorphic smooth models, since $5\equiv1\bmod4$
+and $5\equiv-1\bmod3$. The first contains $(x,y,z)=(0,0,1)$,
+while for the second $|Y|\ge5$ and $H(12x)\ge0$ exclude all
+integral points. This example uses good reduction in place of the
+two twists in the general proof.
+\end{example}
+
+\section{Scope and a further test}
+
+Harpaz, \href{https://doi.org/10.5802/aif.3132}{\emph{Geometry and
+arithmetic of certain log K3 surfaces}}, \S4.2, had already exhibited
+failure of integral Brauer--Manin sufficiency using
+$((11x+5)y+3)z=3x+1$. Affine modifications and their topology are
+classical, see Kaliman and Zaidenberg,
+\href{https://arxiv.org/abs/math/9801076}{\emph{Affine modifications
+and affine hypersurfaces with a very transitive automorphism group}}.
+Our question concerns how many inequivalent choices of integral
+coordinates can remain invisible even after the local schemes are
+supplied. The answer depends on which comparisons are retained.
+The result precludes deciding existence by data factoring through
+the generic fibre and the separate unmarked local isomorphism types.
+No implication for a correspondence retaining additional integral
+or global comparison data follows. No assertion about an undefined
+spectral functor is required.
+
+Compare \href{https://github.com/Jason1649/Math/blob/e06b252ae4a36a4d1e49e4f7309f192baff952cf/research/incident-recovery/volume-i/genus.tex}{Volume I, Corollary 5.4}.
+Its $3^k$ cubic orders in a prescribed field share a local isomorphism
+class and only one has generator index one. Here the elementary switch
+has order two and simultaneous reversal is an actual rational
+automorphism. The proof of rigidity determines the quotient by that
+automorphism. The cubic order count alone gives neither the quotient
+nor the integral point test for these surfaces.
+
+For fixed $H$, even the positive-genus construction admits a finite
+exclusion test on general marked plane lattices. Besides $Y=0$ and
+the points with $H(X)=0$, $|Y|=1$, one need only check $0<X<r_n$
+with $Y^2-|Y|\le -H(X)$ and $Y\ne0$, testing divisibility by the
+nonzero denominator. The case $Y=0$ is one linear equation.
+What remains open here is a classification of the \emph{entire}
+collection of integral forms locally isomorphic to a given model,
+beyond the displayed presentations. One first test is to compute
+the additional automorphisms over split completions where the
+anisotropic degree argument breaks down. Counting our constructed
+models provides a lower bound on that collection, without asserting
+exhaustion.
