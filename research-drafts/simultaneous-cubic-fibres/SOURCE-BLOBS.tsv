@@ -1,0 +1,5 @@
+published_path	Math_path	Math_commit	original_git_blob
+Simultaneous-Cubic-Fibres.tex	research/incident-recovery/volume-ii/Simultaneous-Cubic-Fibres.tex	840bb7d1093a154592e9a469f0d84f9c0b94d78c	8bcd3350afae8ac8a827a8b652e825dd000299ea
+checks/simultaneous.py	research/incident-recovery/volume-ii/checks/simultaneous.py	840bb7d1093a154592e9a469f0d84f9c0b94d78c	4d5a5a9dbb5310c7e19914aed65e190511f59de4
+inputs/moving.tex	research/incident-recovery/volume-ii/parts/moving.tex	d0bdb585667535e1436597062198442591df7a7b	9c5b280596acb02139623089b4b4db84e72d4a41
+checks/moving.py	research/incident-recovery/volume-ii/checks/moving.py	d0bdb585667535e1436597062198442591df7a7b	c16e98e352f63375ced269b204abb690f7be8714

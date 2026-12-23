@@ -1,0 +1,9 @@
+f46920f4ee23aea9ffa4220348a3c5ca6dc1f42265f68ca84bfcea3380ba6e16  ./build.sh
+85378d099f40affd4e96201528fdcab469d6aece06640aaf6bd3d953a97b3315  ./checks/moving.py
+c40ac8d0d4b24674c5edd5c4c9384b3616dc7ea5db0e703ff7d070b751703973  ./checks/simultaneous.py
+8a2fb0837c2253a799c1315f115af94f1dcefc9fec8ad70c5a0e672fd3a59b69  ./inputs/moving.tex
+56ba67f0154e3e1bb4277a6095ef71aafcc6a221f50c6b38d79791c6caf5214e  ./README.md
+1a2fc15d0eb4a4cb1feb198665701d32f8d25a723cf4f3fdecbe412a0bbd03bd  ./Simultaneous-Cubic-Fibres.pdf
+c3baa6a3c69e30323ded597a6e290f6e258dcec2aef6981b77fb77ed2d8cc3e9  ./Simultaneous-Cubic-Fibres.tex
+03b3c16a4508e35f610a5c80f336e7ac56ac2913e3541f002791c984a3698896  ./SOURCE-BLOBS.tsv
+4328d25e67049fd2189297f2d304a85845e748788f7d03b2244951a1764fa9da  ./VERIFICATION.md

@@ -1,0 +1,600 @@
+\chapter{Which primes really move?}\label{ch:moving}
+
+Fix an integral polynomial $F(b,w)$, with visible parameter $b$ and
+existential witness $w$. Write $E(b)$ for the existence of an integral
+witness, and $L_p(b)$ for existence over $\Z_p$. A positive encoding
+of $V$ requires $E(b)\iff b\in V$. There are three different questions.
+Can a selected list of local certificates refute every false input?
+Can \emph{any} fixed finite set of local tests do so? Can the totality
+of local tests do so? Here a test at a place receives the entire
+local solvability bit, at arbitrary precision. Independent tests
+may use different witnesses.
+
+The incident's selected certificates really escape. The prime $3$ alone
+nevertheless decides its example. We recover genuine escape with two
+cubics, then prove a limitation in the other direction. With smooth
+top degree and at least three witness coordinates, an integral witness
+regular in its own variables forces a Zariski dense supply of parameters
+passing \emph{every} local test at once. The proof allows singular
+affine total spaces.
+
+\section{The hidden fixed place}
+
+For any function $P:B\to\Z$ set $t=P(b)$ and $D=12t^2+5$.
+The \src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/wall3-semicontinuity-nogo/Moving-Prime-Sheaf-Calculus.tex}{December 8 paper}
+has the following correct integer equivalence.
+\begin{equation}\label{eq:mp-original}
+ \exists x,y\in\Z,\quad x^2-3y^2=t^2D
+ \quad\Longleftrightarrow\quad t=0 .
+\end{equation}
+At zero use the origin. Otherwise $D\equiv5\bmod12$ forces a
+prime $p\equiv5,7\bmod12$ with $v_p(D)$ odd, by the quadratic
+character of $3$. At each such prime the two terms of a nonzero
+norm have minimum valuation even, with no cancellation at a tie
+since $3$ is a nonsquare. Thus even $\Q_p$ rejects this input.
+For $t\ne0$ these are precisely the obstructing primes outside
+$\{2,3\}$. Indeed a split prime represents every integral target
+by factoring the norm into independent linear terms. At an inert
+prime remove an even valuation and use the surjective finite-field
+norm on units, then Hensel lifting. At $2$, take $Y=2$ for even $t$ and $Y=0$ for odd $t$.
+Then $D+3Y^2\equiv1\bmod8$ in both cases, so this unit is a
+$2$-adic square. Scale the resulting pair by $t$.
+
+At $3$ divide both variables by $t$ in $\Q_3$. The valuations
+$2v_3(X)$ and $1+2v_3(Y)$ cannot tie for nonzero terms. A unit
+norm forces $X,Y\in\Z_3$, $X$ a unit, hence norm $1\bmod3$.
+But $D\equiv2\bmod3$. In particular $L_3$ alone gives the exact
+answer, though no single power $3^n$ suffices on all integers.
+At $t=3^j u$, $3\nmid u$, the first failed congruence is modulo
+$3^{2j+1}$ by the same valuation argument. The zero pair works at
+all smaller depths.
+
+For the identity input, for every finite set $S$ there is $t\ne0$
+such that \emph{every} prime factor of $D$ lies outside $S$.
+Take the product of the primes of $S$ except $5$. Then $D$ reduces
+to $5$ at the included factors and is a unit at $5$. This proves
+escape only for the displayed inert-prime test. For a polynomial
+$P$ the stronger property of escaping all divisors of $D(P(b))$
+is equivalent to the absence of a fixed prime divisor of this
+polynomial, provided $P\ne0$: use CRT and avoid its zero locus.
+For $P(b)=5b$ the selected inert test itself fails to escape, since
+$v_5(D)=1$ off zero. No polynomial degree statement applies to an
+arbitrary function. For a nonconstant polynomial of degree $d$
+the displayed equation has degree $4d$.
+
+The \src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/wall3-semicontinuity-nogo/MovingPrimeSheafCalculus.lean}{Lean source},
+lines 1260--1292, actually quantifies over \texttt{Int} functions
+and integers in \eqref{eq:mp-original}. Lines 1294--1333 instantiate
+the selected predicate with $P$ the identity. No local equivalence
+over $\Z_p$ is in those types. The file's legacy audit label and the
+earlier paper's stronger label are both poor guides to scope.
+This is a reading of declarations and an independent proof.
+
+\section{Two repairs and the cost of coordinates}
+
+Call a scalar equation \emph{escaping} if it has integral witnesses
+exactly at $t=0$, every other integer input fails at some finite
+place, and
+\[
+ \forall S\text{ finite}\quad \exists t\in\Z\setminus\{0\}\quad
+ L_\infty(t)\ \land\ \bigwedge_{p\in S} L_p(t),
+\]
+where $L_\infty$ denotes real solubility. For a fixed finite
+menu the false input in this display has the same vector of answers
+as the accepted input. This includes any adaptive test with a finite
+union of possible queried primes, using only these bits.
+
+\begin{theorem}[Escaping cubics]\label{th:mp-cubics}
+Both equations below escape.
+\begin{align}
+ x^2-3y^2+24t^2x-264t^3-85t^2&=0,\label{eq:mp-real}\\
+ x^2+y^2+24t^2x+40t^2&=1.\label{eq:mp-smooth}
+\end{align}
+The first has noncompact real fibers for every real $t$, and a
+singular accepted vertex. The second has smooth affine total
+space over $\Q$ and regular accepted witnesses. For every integer
+$t$ it has a real point. In the second example $t$ may be replaced
+by any nonzero integral polynomial $P$ with an integral zero,
+giving genuine escape off that zero set.
+\end{theorem}
+\begin{proof}
+Translate $X=x+12t^2$, a bijection over every ring in question.
+The first equation becomes
+\[
+ X^2-3y^2=t^2(12t+5)(12t+17).
+\]
+The last two factors are coprime, each a unit modulo $12$ with
+absolute value $5$ or $7\bmod12$. Each therefore supplies a
+different odd-valuation inert prime, unaffected by $t^2$ for
+$t\ne0$. Conversely at $t=0$ take the origin. At $2$ the product
+of the two factors is $1\bmod4$ and at $3$ it is $1\bmod3$,
+so it is locally represented at both places as above. For the
+other retained primes take $t$ divisible by those primes except
+$5,17$, and $t\equiv1\bmod5$, $t\equiv2\bmod17$.
+Both factors are then units at all the retained primes.
+Scale their product's local representations by $t$.
+This CRT step uses freedom to choose $t$.
+
+The second equation becomes
+\[
+ X^2+y^2=(4t^2-1)(36t^2-1).
+\]
+The two factors are odd and their gcd divides $8$. For any nonzero
+integer $t$ they are positive and each is $3\bmod4$. Each gives
+a different prime $3\bmod4$ of odd valuation. This is exactly the
+same inert-prime argument for $\Q(i)$. At zero take $(1,0)$.
+The quartic is squarefree, hence the total affine surface is smooth
+by differentiation. Over an algebraic closure the equation is
+$UV=f(t)$ with $f\ne0$, so it is also irreducible.
+For $t$ divisible by $2\prod_{p\in S}p$ the product is $1\bmod8$
+and $1\bmod p$ at all retained odd primes, hence a square locally.
+Take $b$ in that congruence class about a zero of $P$, off the
+zero locus. The integer inputs all give positive real targets,
+although some real nonintegral inputs do not.
+\end{proof}
+
+The second construction combines the
+\src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/wall3-semicontinuity-nogo/Wall3-Moduli-Semicontinuity-NoGo.tex}{precursor's}
+factor $4t^2-1$ with a second, coprime copy. Each flips sign at the
+accepted integer relative to the other integer inputs. Together
+they admit an accepted unit norm and cancel the top fourth power
+against the coordinate shift. This is an affine Ch\^atelet surface
+in the usual coordinates, a classical setting for integral
+obstructions (see J.~Berg, \href{https://arxiv.org/abs/1710.07969}
+{Obstructions to integral points on affine Ch\^atelet surfaces}).
+Here we study separate fibers of its projection.
+Neither cubic has smooth highest form. Substituting a polynomial of
+degree $d>0$ costs degree $3d$ in \eqref{eq:mp-real} and $2d+1$
+in \eqref{eq:mp-smooth}. In particular even a quadratic substitution
+in the latter costs five.
+
+
+\begin{proposition}[Two degree boundaries]\label{prop:mp-degree}
+For the fixed indefinite norm $N(x,y)=x^2-3y^2$, no scalar
+quadratic equation $N(x,y)+\ell(t,x,y)=0$ with $\ell$ affine in
+the witness variables and of total degree at most two escapes.
+Among targets $N(X,Y)=t^2B(t)$ with $B\in\Z[t]$, degree four is
+minimal for escape in the displayed coordinates.
+\end{proposition}
+\begin{proof}
+In the first assertion, completing squares gives
+$N(X,Y)=at^2+bt+c$ on a lattice coset, after clearing denominators
+by scaling $X,Y$ by the same integer. We can keep $t$ a multiple
+of some $m$ and $X,Y$ congruent to their accepted values $X_0,Y_0$
+modulo $m$ to guarantee the original integrality conditions. If
+$a=0$, $b\ne0$, vary $X$ in a progression modulo $m|b|$ and solve
+for $t$. If $a=b=0$ the accepted pair works for all these $t$.
+
+Suppose $a\ne0$ and $(X_0,Y_0,b)\ne(0,0,0)$. Along
+$(X,Y)=(X_0,Y_0)+zu$ we get $qz^2+lz=at^2+bt$, $q=N(u)$,
+$l=2(X_0u_1-3Y_0u_2)$. Choose $u=(n,1)$ for $a>0$ or
+$(1,n)$ for $a<0$, with $aq>0$ nonsquare and $(l,b)\ne(0,0)$.
+Such $n$ exist arbitrarily far out. Otherwise the successive square
+root differences for $An^2+B$, $A>0$, $B\ne0$, would be integers
+converging to $\sqrt A$, forcing an eventually linear square root,
+impossible. The condition on $l$ rules out at most one further $n$.
+Now
+\[
+ [a(2qz+l)]^2-aq(2at+b)^2=a^2l^2-aq b^2 .
+\]
+Starting at zero parameters, multiply the associated nonzero
+quadratic integer by powers of a Pell unit of norm one. A positive
+power is $1$ modulo $2|aq|m$, by finiteness of the unit group
+modulo this integer. It produces infinitely many distinct integral
+pairs $(z,t)$ divisible by $m$, hence infinitely many $t$.
+
+The remaining case is a translated homogeneous equation with
+target $at^2$. If it escapes, every prime admits a nonzero
+parameter solution and division gives $N=a$ over each $\Q_p$.
+Over $\R$ this holds automatically. Hasse--Minkowski gives a
+rational solution since $N$ has no nontrivial rational zero.
+Multiplying by a common denominator and $m$ contradicts the
+required support.
+
+Finally suppose $B(t)=At+B_0$. For $A=0$ use the same homogeneous
+argument. Otherwise escape at the primes dividing $A$ supplies a
+nonzero $t$ for which $At+B_0$ is a local norm after division.
+An integral local target represented over $\Q_p$ is represented
+integrally here. At split primes use the two linear factors, at
+unramified inert primes use even valuation, and at $3$ use the
+unequal valuations above. At $2$ a primitive integral pair has
+norm of valuation at most one, by reduction modulo four, so no
+denominator can occur. Thus CRT supplies integers $u,v$ with
+$N(u,v)\equiv B_0\bmod A$. Vary $u$ modulo $A$ until
+$t'=(N(u,v)-B_0)/A\ne0$. Then $(t'u,t'v)$ solves the equation at
+$t'$. Equation \eqref{eq:mp-real} in translated coordinates attains
+degree four.
+\end{proof}
+
+\section{A barrier with smooth top degree}
+
+Here smoothness at infinity means the projective hypersurface of
+the top homogeneous part in \emph{all} variables is smooth over
+$\overline{\Q}$. Requiring smoothness of the cubic part in the
+witness coordinates alone, when that part is nonzero, would make
+the local argument much easier.
+
+\begin{theorem}[Local acceptance on integral lines]\label{th:mp-density}
+Let $F(b,w)$ be an integral cubic with $r\ge1$ parameters,
+$k\ge3$ witnesses and smooth top degree. Suppose $F(b_0,w_0)=0$ integrally
+and $\nabla_w F(b_0,w_0)\ne0$. Then even in any prescribed
+congruence class about $b_0$ the integral parameters with a real
+witness and integral local witnesses at \emph{all} primes are
+Zariski dense. Along each of a Zariski dense set of integral
+directions $v$ and for any $m\ge1$, there are
+$\gg_{F,b_0,w_0,v,m} X/(\log X)^{2/3}$ such parameters with $b=b_0+sv$, $0<|s|\le X$, $s\equiv0\bmod m$,
+for $X$ sufficiently large.
+\end{theorem}
+
+\begin{proof}
+Translate $b_0$ to zero. Write $H$ for the homogeneous cubic part
+and $G(w)=H(0,w)$. We give the details because smooth top degree
+need not imply smoothness of this particular section.
+
+\emph{Local preliminary.} Outside a finite set of primes, a fiber
+having a geometric factor of multiplicity one defined over $\F_p$
+has a smooth affine $\F_p$ point and hence a $\Z_p$ point. Indeed
+on that factor, of dimension $k-1$, the uniform Lang--Weil bound
+gives $p^{k-1}+O_k(p^{k-3/2})$ points. The intersections with
+the other factors and its singular locus account for
+$O_k(p^{k-2})$ by bounded degree and B\'ezout. One can use the
+explicit hypersurface estimates of
+\href{https://arxiv.org/abs/math/0405302}{Cafure and Matera}.
+We exclude characteristics two and three. At \emph{any} finite
+exceptional set $S$ we can ensure local solubility by requiring
+$s\equiv0\bmod M$, with $m\mid M$ and factors only in $S$,
+enlarging $S$ to contain the divisors of $m$. For a fixed nonzero
+witness partial derivative $d$ at the given point take exponents
+at least $2v_p(d)+1$ by Hensel. Moreover outside primes dividing
+$d$, every $s\equiv0\bmod p$ works at $p$.
+
+\emph{Case $G\ne0$.} The real fiber is always soluble by
+restriction to a line where the cubic term survives.
+A degree-three polynomial over a finite field without a
+multiplicity-one geometric factor defined over the field must be
+a product of three affine linear forms over the algebraic closure:
+an irreducible geometric quadratic would be unique and fixed.
+Consequently $G$ must split geometrically into three linear forms
+as well. If it does not split this way in characteristic zero it
+does not do so outside finitely many primes, by the closed
+projective image of multiplication of three linear forms. Then
+all $s\equiv0\bmod M$ work.
+
+Suppose $G=L_1L_2L_3$, with repetitions allowed. Let
+$U$ be the span of the three products $L_iL_j$ with $i<j$.
+It descends to $\Q$ since conjugation permutes these products up
+to scaling. The quadratic coefficient in $w$ of $F(sv,w)$ has
+the form $B+sQ_v$ for a fixed quadratic $B$, with $Q_v(w)=\partial_b H(0,w)[v]$.
+For complete factorization it must belong to $U$, by expanding
+the three affine linear factors. This necessary condition
+reduces correctly outside finitely many primes: clear denominators
+in a splitting field, keep the distinct linear forms distinct and
+the rank of their product span unchanged.
+
+At a nonzero common zero $u$ of $L_1,L_2$, which exists because
+$k\ge3$, $G$ and its gradient vanish. Smoothness of $H$ gives
+$\partial_b H(0,u)\ne0$. Every member of $U$ vanishes there.
+Thus for generic integral $v$ the class of $Q_v$ modulo $U$ is
+nonzero. The linear system
+\[
+                      B+sQ_v\in U
+\]
+is either inconsistent, also modulo all sufficiently large primes,
+or has one rational solution $\lambda$ with the same conclusion
+modulo those primes. In the inconsistent case we are done. If
+$\lambda=0$, use the given regular point at all primes with
+$s\equiv0\bmod p$. Again all multiples of $M$ work.
+
+If $G$ is a cube of a linear form up to scaling, we can exclude
+$\lambda\ne0$ for generic $v$. Indeed on the vector hyperplane
+$L_1=0$, the system $Q_v$ has no projective base point by
+smoothness. Its restricted span has dimension at least two,
+since a single homogeneous quadratic in at least two variables
+has a nontrivial geometric zero. The restriction of $U$ is zero.
+Hence a generic restriction of $Q_v$ is independent of the
+restriction of $B$ when the latter is nonzero, and is nonzero
+when the latter vanishes.
+
+In all remaining cases with $\lambda\ne0$, at least one of the
+three linear factors of $G$ occurs once. Enlarge $S$ to include
+primes in the numerator and denominator of $\lambda$ and all
+exceptions above. Let $\mathcal P$ be the primes outside $S$ at
+which Frobenius fixes some simple factor of $G$. Its Chebotarev
+density $\delta$ is at least $1/3$. Indeed the orbit of one such
+factor has size at most three, and its stabilizer suffices.
+Take
+\[
+                  s=\lambda(1-n),
+ \qquad n\equiv1\pmod{M\,\mathrm{den}(\lambda)}
+\]
+for positive integers $n$ supported on $\mathcal P$. Then $s$ is
+an integer multiple of $M$, and the only possible new exceptional
+primes divide $n$ since $s-\lambda=-\lambda n$. At each such
+prime, if the fiber splits geometrically into three affine forms,
+the one with the specified simple leading factor is unique up to
+scaling and therefore Frobenius fixed as a component. The local
+preliminary applies in every case.
+
+For clarity, the classical counting input here is that positive
+integers up to $Y$ supported on a Frobenian set of primes of
+density $\delta>0$ number $\asymp Y(\log Y)^{\delta-1}$.
+Apply Wirsing's mean value theorem to their multiplicative
+indicator, using Chebotarev for the weighted prime sum and the
+Mertens product for Frobenian primes, exactly as in
+\href{https://arxiv.org/pdf/2310.01135}{Browning, Lyczak and
+Smeets, \emph{Paucity of rational points on fibrations with
+multiple fibres}}, pp.~12--13 of the preprint. The order is
+unchanged if one permits arbitrary exponents at least two on
+the other primes in addition to exponent zero: the prime terms
+are unchanged and the additional Euler factors are $1+O(p^{-2})$.
+For the lower bound with the displayed congruence, every attained
+residue is invertible. For each, fix a positive supported integer
+representing its inverse, possible by taking powers. Multiplying
+by these finitely many correctors has bounded cost and bounded
+multiplicity. Starting with $Y$ a sufficiently small constant
+times $X$ proves the asserted estimate.
+
+\emph{Case $G=0$.} Write $Q_b(w)=\partial_b H(0,w)[b]$, linear
+in $b$. These quadrics have no common projective zero, so $r\ge k$
+by the projective dimension theorem. Homogenize the fiber to
+degree two in $(w,z)$ and call its symmetric $(k+1)$-by-$(k+1)$
+matrix $A(b)$. We first prove that
+\[
+                 \{b:\operatorname{rank} A(b)\le2\}
+                 \quad\text{has codimension at least two.}
+\]
+Work over $\overline{\Q}$. Otherwise choose an irreducible divisor
+in this locus, and take a general smooth point $b$ of the divisor.
+Along its constant-rank open part the kernels form a vector
+bundle. For $u\in\ker A(b)$ and each tangent direction $h$ to
+the divisor,
+\[
+                   u^\mathsf{T}\partial_h A(b)u=0
+\]
+by differentiating a local kernel section. For a complementary
+direction we can impose the same equation on some nonzero $u$
+because $\dim\ker A(b)\ge k-1\ge2$. This $u$ cannot have $z=0$:
+then all $Q_h(w)$ would vanish at a common nonzero $w$.
+Normalize $z=1$. The kernel condition gives $F=0$ and all
+witness partials zero. The derivative equations give all
+parameter partials zero. We have therefore produced total
+singular points above a dense open of the divisor. This is
+impossible. The affine singular locus is finite because its
+projective closure avoids infinity by smoothness of $H$,
+and $r-1>0$.
+
+A generic line $b=sv$ now misses this bad set away from zero,
+by projection to the space of directions. Along a chosen integral
+such line, the three-rowed minors of $A(sv)$ generate the unit
+ideal in $\Q[s,s^{-1}]$. Clearing a B\'ezout identity shows that
+outside finitely many primes they cannot all vanish for
+$s\not\equiv0\bmod p$. Rank at least three gives a geometrically
+integral quadric, including on the affine chart. For $s\equiv0$
+use the original regular point. All multiples of $M$ therefore
+pass every finite place.
+
+Finally choose $v$ also with $Q_v$ indefinite over $\R$. Such
+directions contain a nonempty open cone. Indeed the evaluation
+vectors $(Q_{e_i}(w))_i$ at real $w$ span a space of dimension
+at least two by base-point freeness, so one can prescribe opposite
+signs at two independent evaluations. For sufficiently large
+$|s|$, $B+sQ_v$ is then indefinite, where $B$ denotes
+the actual quadratic part at zero. Thus the affine polynomial
+takes both signs. Integral directions in the cone outside the
+proper algebraic exceptions are Zariski dense. In either case a
+polynomial vanishing on the parameters just constructed vanishes
+on every such line and hence identically.
+\end{proof}
+
+
+\begin{corollary}\label{cor:mp-obstruction}
+Under the theorem's hypotheses, if the integral acceptance set
+lies in a proper algebraic subset of the base, a Zariski dense set
+of false inputs is everywhere locally soluble. Even the complete
+vector of local existence bits then agrees with that at zero
+(after translation). No prime selected as a function of the input
+can refute each false input by local insolubility.
+\end{corollary}
+\begin{proof}
+Remove that proper algebraic subset from the dense set.
+\end{proof}
+
+This conclusion concerns local failure of the entire fiber.
+A relation between witnesses at different places, a constraint on
+their heights, or a congruence conditional on a \emph{shared}
+unknown is a different observation. For broader context,
+\href{https://arxiv.org/abs/1511.08027}{Loughran and Smeets,
+\emph{Fibrations with few rational points}} study splitting over
+codimension-one points and counts for proper families over rational
+parameters. Our use of the component criterion is classical.
+The argument here bounds the exceptional fibers of an affine
+cubic along integral lines and controls integral points at the
+remaining primes, including bad reduction.
+
+\begin{theorem}[Optimal logarithmic loss]\label{th:mp-sharp}
+There exists a cubic as in Theorem~\ref{th:mp-density}, with one
+parameter and three witnesses, for which the number of everywhere
+locally soluble integral parameters $|t|\le X$ is
+$\asymp X/(\log X)^{2/3}$. In particular the accepted local
+parameters need not contain any infinite arithmetic progression.
+\end{theorem}
+\begin{proof}
+Take the cyclic cubic field $K=\Q(\zeta_7+\zeta_7^{-1})$, use an
+integral basis for $w\in\mathcal O_K$, and put
+\[
+ F(t,w)=N_{K/\Q}(w)+(t-1)\operatorname{Tr}_{K/\Q}(w^2)
+                            +(t-1)t^2.
+\]
+The rational integer $w=3$ at $t=0$ gives a regular witness,
+since on rational integers the witness polynomial is $w^3-3w^2$.
+Over the algebraic closure use the three embedding coordinates
+$u,v,z$. The highest form is
+$uvz+t(u^2+v^2+z^2)+t^3$. At $t=0$ the three witness partials
+can vanish only on the axes, where the remaining partial is
+nonzero projectively. At $t=1$ the first three partials force
+either the origin or $u^2=v^2=z^2=4$ by multiplying each equation
+by its own variable. The last partial is respectively $3$ or $15$.
+
+If $p$ is inert and $p\mid t-1$, reduction of the norm forces
+$w\in p\mathcal O_{K,p}$ since the residue algebra is a field.
+Consequently $v_p(t-1)=1$ is impossible: the first two terms
+vanish modulo $p^3$ and the last has valuation one. Apart from
+$t=1$ count $|t-1|$ by the relaxed multiplicative indicator above.
+The split primes have density $1/3$ and the remaining unramified
+primes are inert. This gives the upper bound and the previous
+theorem supplies the lower bound. The logarithmic loss comes
+from the incidence of bad divisors, even though only one
+geometric parameter is exceptional.
+\end{proof}
+
+\section{The first two witness dimensions}
+
+With a single witness, $x^3=8t^3+1$ already escapes with smooth
+top degree and a regular accepted witness. The two adjacent
+integers $2t$ and $2t+1$ have cubes differing by
+$1+6t(2t+1)>1$ for every nonzero integer $t$, including negative
+$t$. Hence for $t\ne0$ some prime valuation of the
+nonzero right hand side is not divisible by three. Hensel at
+$(0,1)$ handles any fixed menu, and the real place always
+passes. This small example explains why degree alone makes an
+inadequate formulation of the old question.
+
+\begin{proposition}[Scalar parameter, two witnesses]\label{prop:mp-two}
+Keep the hypotheses of Theorem~\ref{th:mp-density} with $r=1$,
+$k=2$, and translate the accepted parameter to zero. If the binary
+cubic $G$ is reducible over $\Q$, infinitely many nonzero integer
+parameters pass all local tests in every progression about zero.
+For irreducible $G$, all possible obstructions outside a fixed
+finite set are supported on the values of a single nonzero
+polynomial of degree at most three. If that polynomial has at most
+one distinct geometric root, the same infinitude conclusion holds.
+\end{proposition}
+\begin{proof}
+Here $G=0$ would force $H$ divisible by the parameter, contradicting
+smoothness in the projective plane. A simple rational factor
+ensures a multiplicity-one component at every sufficiently large
+prime, by the argument with the simple leading factor above.
+Otherwise a reducible $G$ is a cube up to a scalar. Its singular
+point forces a nonzero parameter derivative as above, so complete
+factorization is confined modulo good primes to at most one
+rational value $\lambda$. If this is absent or zero we are done.
+
+Suppose $\lambda\ne0$. Unless the fiber at $\lambda$ is a triple
+line, choose split primes as above for a normal field defining all of its
+geometric factors. Any simple component remains geometrically
+integral away from finitely many primes, giving the result.
+In the remaining case, after a rational affine change in the
+witnesses and scaling, write
+\[
+       F(t,x,y)=x^3+(t-\lambda)R(t,x,y).
+\]
+The coefficient of $y^2$ in $R$ is nonzero by smoothness of $H$ at
+$[t:x:y]=[0:0:1]$. Fix an integer $y_*$ with
+$C=\lambda R(\lambda,0,y_*)\ne0$. Use $t=\lambda(1-q^3)$
+for primes $q$ congruent to one modulo $M\\,\\mathrm{den}(\\lambda)$ and split completely in
+the splitting field of $Z^3-C$, avoiding all bad primes and
+denominators. At $q$ put $x=qZ$, divide by $q^3$, and lift the
+simple nonzero root of $Z^3-C$ modulo $q$ by Hensel. This gives $\gg X^{1/3}/\log X$
+parameters up to absolute value $X$.
+
+Finally if $G=L_1L_2L_3$ is irreducible, the forms are pairwise
+nonproportional. The products $L_iL_j$ for $i<j$ form a basis of
+binary quadrics, as evaluation at the three distinct roots shows.
+There are unique constants $c_i(t)$ affine in $t$ such that
+$\prod_i(L_i+c_i(t))$ matches the cubic and quadratic parts in the
+witnesses. This product descends to $\Q$ by uniqueness. Its
+difference from $F$ has two linear coefficients of degree at most
+two in $t$ and one constant coefficient of degree at most three.
+They cannot all vanish identically, else $H$ splits. Take their
+monic gcd in $\Q[t]$ and clear denominators. Outside finitely many
+primes the same coefficient test and a B\'ezout identity show that
+every failure requires the vanishing of this gcd modulo $p$.
+A single geometric root is rational, and $G$ has simple factors
+at split primes, so the earlier argument applies.
+\end{proof}
+
+The bound of three exceptional parameters in the last argument
+is attained geometrically: $F=x^3-2y^3+t(t-1)(t-2)$ has smooth
+top degree and three fibers that split into three geometric lines.
+To obtain a regular accepted point in this example, replace the
+last term by $t(t-1)(t-2)/6$ and translate $t$ by $3$ so that
+$(x,y)=(1,1)$ solves the fiber at the new zero. Clear denominators.
+This illustrates why the single-prime construction cannot simply
+be repeated independently at three different shifts.
+
+\section{What transfers to the cubic programs}
+
+In the \src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/wall3-semicontinuity-nogo/Wall3-Moduli-Semicontinuity-NoGo.tex}{earlier
+Wall 3 argument}, smoothness at a witness gives open $p$-adic
+neighborhoods of accepted parameters. This yields finite-menu
+escape off a proper algebraic subset. It does not imply that local
+obstructions at varying primes must exist. The corollary gives a
+regime in which that proposed necessity would actually preclude
+any such positive encoding by local tests. The earlier B\'ezout
+device encodes simultaneous vanishing by \emph{absence} of a
+witness, so it cannot be inserted in place of a positive encoding.
+
+The \src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/Ramanujan-challenges/skolem-cross-place-strike/Skolem-Cross-Place-Strike.tex}{Skolem
+manuscript's Theorem 22} uses primes dividing two specific values
+and cites the precursor. Neither its two examples nor the formal
+tail comparison of the later Lean file provides the asserted
+necessity of such a selection rule. The
+\src{papers/10-Signed-Cubic-Equations/seventh/isolation.tex}{signed
+seventh-power isolation argument} retains its own lattice and
+one hidden integer. Our three-witness theorem cannot be invoked
+there. Likewise the
+\src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/Ramanujan-challenges/breakthrough-secant-real-s2/useful-tools-on-cubic/valuationpencils.tex}{Useful Tools valuation test}
+starts with a common exponent vector and given valuation
+matrices. Those data exceed independent local existence bits.
+
+The \src{ops/repo-map-2026-12/dossiers/incident-recovery.md}{shared
+cubic-witness problem} asks for primes constrained by the image
+of $27x(x+1)+7$. Here one first chooses integers supported on
+primes fixing a simple factor, then computes the parameter by
+an affine expression in that integer. In the triple-line case
+one uses the cube of an ordinary completely split prime. No assertion on prime values of a nonlinear
+polynomial enters. The compatibility question in that problem
+also differs from the one here. A contradiction obtained by
+dividing two products of the \emph{same} labels need not hold for
+independently chosen labels.
+
+\begin{example}[Transfer from Volume I]
+Apply \href{https://github.com/Jason1649/Math/blob/e06b252ae4a36a4d1e49e4f7309f192baff952cf/research/incident-recovery/volume-i/witness.tex}{Volume I,
+Lemma 1.1} to $D_*(t)=27t(t+1)+7$. The single cubic
+\[
+                    y^3-2=D_*(t)z
+\]
+has a smooth, noncompact, geometrically integral affine line as
+fiber over each rational integer after extending scalars to $\Q$.
+Yet every integer parameter fails an integral local test:
+some prime divisor of $D_*(t)$ makes $2$ a noncube. Conversely any
+finite menu can be evaded by $t\equiv0$ at its primes other than
+$7$ and $t\equiv1\bmod7$, since then $D_*(t)$ is a unit at each.
+The same noncube prime rules out any \emph{shared} request
+whose unit labels generate $2$ modulo cubes there. This transfers
+the obstruction, without importing the conditional converse in
+Volume I, Proposition 1.7. This particular family has empty
+integral support, so supplies no regular accepted point.
+
+In contrast,
+\href{https://github.com/Jason1649/Math/blob/e06b252ae4a36a4d1e49e4f7309f192baff952cf/research/incident-recovery/volume-i/reciprocity.tex}{Volume I,
+Theorem 9.1 and Proposition 9.2} study a different order of
+quantifiers. For $N_2(x,y,z)=1-2ux^2$ the same $x$ occurs on
+both sides. All local existence bits pass for every $u$, while
+the reciprocity test excludes $u=-6k^2$, $3\nmid k$.
+In particular there is no prime at which the \emph{whole fiber}
+fails for those inputs. The leading part in $(u,x,y,z)$ is
+singular at $[1:0:0:0]$. The density theorem here neither needs
+that classification nor proves a Brauer statement.
+\end{example}
+
+A next test is the irreducible binary case with two or three
+exceptional roots. The gcd gives the exact locus of geometric
+three-line degeneration away from finitely many primes. Which
+integer parameters make all its prime divisors admit a simple
+direction at infinity, or a smooth affine point by another means?
+This simultaneous condition, and the passage from all local points
+to one global witness, remain separate problems. None of the
+constructions here compiles arbitrary quadratic conjunctions
+into one positive existential cubic.
+

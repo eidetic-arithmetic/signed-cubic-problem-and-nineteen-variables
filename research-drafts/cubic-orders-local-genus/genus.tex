@@ -1,0 +1,303 @@
+\section{Small generator indices in a single cubic field}\label{sec:genus}
+\begingroup
+\newcommand{\Order}{\mathcal O}
+\newcommand{\GI}{\mathcal I}
+\newcommand{\ZZG}{\mathbb Z}
+
+The following argument keeps the field fixed, even at the real place.
+It also allows an observer to know \emph{every} unmarked local ring.
+Its starting point is a distinction between two kinds of information
+carried by a root of an index form modulo a prime. It specifies the
+abstract local algebra. It also specifies which two embeddings have been
+made to agree. Only the second piece of information requires a comparison
+with the rest of the field.
+
+Fix any cubic number field $K$, with maximal order $\Order$.
+Choose a basis $1,e_1,e_2$ and put $z(v)=v_1e_1+v_2e_2$. Write
+\[
+ F(v)=\det(1,z(v),z(v)^2),\quad R_v=\ZZG[z(v)],\qquad
+ \GI(S)=\{[S:\ZZG[\beta]]:\beta\in S\setminus\ZZG\}.
+\]
+The determinant is in this basis. It is an integral binary cubic.
+Its factorization over a splitting field is, up to a scalar, the
+product of the three pairwise differences of the embeddings of $z(v)$.
+The factors are distinct by invertibility of the embedding matrix.
+A rational zero would give an element of degree at most two, so $F$ is
+irreducible. In particular $[\Order:R_v]=|F(v)|$ for $v\ne0$.
+For $\sigma\in\operatorname{Aut}(K)$ denote its action modulo $\ZZG$
+by $G_\sigma\in\mathrm{GL}_2(\ZZG)$ and put
+\[
+ d_\sigma(v,S)=\operatorname{ord}\big(\sigma z(v)+S\text{ in }\Order/S\big).
+\]
+This is the additive order of one element, computable by Smith reduction
+in a \emph{common} basis. The identity automorphism suffices unless $K$
+is cyclic.
+
+\begin{theorem}[Simultaneous small-index law]\label{thm:smallindex}
+Fix $0<\delta<2/19$. Except for $O_{K,F,\delta}(H^{2-\xi})$ primitive
+vectors $v$ of sup norm at most $H$, for some $\xi>0$, the following
+holds simultaneously for \emph{every} order $S\subseteq\Order$ of
+index $|F(v)|$:
+\[
+ \GI(S)\cap[1,H^\delta]=
+ \bigcup_{\sigma\in\operatorname{Aut}(K)}
+ \{s^3:1\le s\le H^{\delta/3},\ d_\sigma(v,S)\mid s\}.
+\]
+Even the corresponding elements are determined. Modulo integral
+translation they are exactly $\pm s\sigma z(v)$ in this formula.
+The implicit constants need not be effective.
+\end{theorem}
+
+Thus the first few indices, when present, have a particularly simple
+explanation. A different power basis in the same field could have
+made a much cheaper generator possible. For almost every initial vector,
+there is a power-sized range in which this never happens.
+
+\subsection{The count outside the lines}
+
+We give the quantitative argument since bounding the height of the
+\emph{first} generator does not bound the height of a competing generator.
+The method is related to C.\,L. Stewart and S.\,Y. Xiao,
+\emph{On the representation of integers by binary forms}
+(\href{https://arxiv.org/abs/1605.03427}{arXiv:1605.03427}), especially
+their use of lines for essential representations. Here the right-hand
+multiplier varies, and the conclusion controls every suborder at once.
+
+\begin{lemma}[Large coordinates]\label{lem:genustail}
+For this fixed $F$, $M\ge2$, $Y\ge1$, the number of integral $w$ with
+$0<|F(w)|\le M$ and $\|w\|_\infty>Y$ is
+$O_F(M/Y+M^{1/3}\log(2M))$.
+\end{lemma}
+\begin{proof}
+First count primitive $w$ with bound $L\ge1$ in a dyadic shell
+$R\le\|w\|_\infty<2R$, $R\ge1$. In either slope chart with
+denominator the larger coordinate in absolute value, the slope lies
+within $O_F(L/R^3)$ of one of finitely many real roots. This follows
+by compactness and simplicity, enlarging the constant for large
+$L/R^3$ (a real root outside the chart is allowed). Distinct reduced
+slopes are spaced by at least $(2R)^{-2}$ and each occurs at most twice.
+The shell contributes $O_F(1+L/R)$. Roth's theorem in the form
+$|\alpha-a/b|\gg_\alpha b^{-5/2}$ for fixed real algebraic irrational
+$\alpha$ bounds $R\ll_F L^2$. The coefficients of the two extreme
+monomials are nonzero, so no root at infinity is needed.
+Now write $w=h w_0$ with $w_0$ primitive. Sum the dyadic bound from
+$\max(1,Y/h)$ with $L=M/h^3$ over $h\le M^{1/3}$.
+The terms other than the logarithms sum to $O_F((M/Y)\sum h^{-2})$.
+\end{proof}
+
+\begin{lemma}[Multiplicity at a fixed integer]
+There are $O_{F,\epsilon}(|n|^\epsilon)$ vectors $v$ with $F(v)=n\ne0$
+for every $\epsilon>0$.
+\end{lemma}
+\begin{proof}
+For $a=F(1,0)$ and $\theta$ a root of $F(T,1)$, the integral element
+$a(v_1-\theta v_2)$ has norm $a^2n$. The number of integral ideals
+of that absolute norm is at most the cube of its divisor count, by
+unique ideal factorization. All coordinates of a solution are
+$O_F((1+|n|)^2)$ by the preceding Roth argument after dividing out
+their gcd. Thus all archimedean logarithms are $O_F(\log(2|n|))$ in
+absolute value by the norm identity. For one ideal the elements
+differ by units, so Dirichlet's unit lattice theorem bounds their number
+by $O_F((1+\log(2|n|))^2)$ including torsion. The elementary divisor
+bound gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:smallindex}]
+Let $\eta=2/19$, $Y=H^{1+\eta}$ and $M=C_F H^{3+\delta}$.
+We count exceptional primitive $v$ for which
+\[
+                 F(w)=tF(v),\qquad 1\le |t|\le H^\delta
+                 \tag{G}\label{eq:genus}
+\]
+has a solution other than $w=sG_\sigma v$ with $s\in\ZZG$.
+For $\|w\|_\infty>Y$, each $w$ gives at most $O_{F,\epsilon}(H^\epsilon)$
+possible $v$, by taking divisors of $F(w)$ and using the preceding
+lemma with a sufficiently small exponent. The contribution is
+$O_{F,\epsilon}(H^{2+\delta-\eta+\epsilon}
++H^{1+\delta/3+\epsilon})$.
+
+For each nonzero $t$ equation \eqref{eq:genus} is a smooth cubic surface
+in $\mathbb P^3$, since the two derivatives of a separable binary
+cubic have no simultaneous projective zero. We use P.~Salberger,
+\emph{Uniform bounds for rational points on cubic hypersurfaces},
+in \emph{Arithmetic and Geometry}, 2015, ch.~16. The bound we need is
+$O_\epsilon(Y^{12/7+\epsilon})$ rational points of height at most $Y$
+outside the lines, uniformly over smooth cubic surfaces in $\mathbb P^3$.
+Here $(v,w)$ is primitive because $v$ is, so counting projective points
+costs at most a factor two. The total outside the lines is
+$O_\epsilon(H^{\delta+(1+\eta)12/7+\epsilon})$ after adjusting $\epsilon$.
+Both main exponents equal $2+\delta-2/19$.
+
+There are 27 geometric lines on a smooth cubic surface. A line not
+defined over $\mathbb Q$ contains at most one rational point. On a
+rational line the projection to the $v$-plane has full vector rank,
+since a rational kernel would give a rational zero of $F(w)$.
+Likewise for $w$, so the line is the graph of an invertible rational
+matrix $L$ with $F(Lv)=tF(v)$ identically. Its projective action
+permutes the three roots and commutes with Galois. The action on roots
+is faithful for projective transformations. The centralizer of a
+transitive cubic Galois group is trivial for $S_3$ and cyclic of order
+three for $C_3$. In the latter case the three automorphisms of $K$
+already induce all three permutations on pairs of embeddings.
+Consequently $L=sG_\sigma$ for rational $s$, and primitivity of
+$G_\sigma v$ makes $s$ integral.
+
+Finally any competing element of $S$ has the form $c+z(w)$.
+Its index in $S$ is $|F(w)|/|F(v)|$. Conversely
+$s\sigma z(v)$ lies in $S$ exactly when $d_\sigma(v,S)\mid s$,
+and its index is $|s|^3$. This proves the simultaneous assertion.
+\end{proof}
+
+\subsection{Ternary choices at split primes}
+
+At a completely split prime $q$ the index-$q$ order obtained by requiring
+two of the three coordinates of $\ZZG_q^3$ to agree modulo $q$
+has three possible positions. They are conjugate under permutation of
+the factors. If $q\parallel F(v)$, exactly one pair agrees for $z(v)$
+by the difference formula, and the local order it generates is precisely
+this congruence order by equality of indices. Replace the pair at any
+number of such primes, leaving $R_v$ unchanged elsewhere. The specified
+lattices glue to an order by taking their intersection in $K$.
+More explicitly one may work in $\Order/m\Order$ with $m=|F(v)|$,
+replace just the indicated CRT factors, and take the inverse image.
+Call the resulting order $S$. Under the identity marking of $K$,
+\[
+ d_1(v,S)=\prod_{\text{changed }q}q.
+\]
+At every unchanged prime $z(v)$ already belongs. At a changed one
+multiplication by an integer kills the nonzero coordinate difference
+precisely when it is divisible by that prime.
+
+\begin{corollary}[One genus in any prescribed field]\label{cor:packet}
+Given $k\ge1$, $B\ge1$, in every cubic field there are infinitely many
+distinct discriminants with $3^k$ pairwise nonisomorphic orders at each
+discriminant, all locally isomorphic at every place. One has index one
+in its generator spectrum and every other has minimum generator index
+greater than $B$. They agree on the entire reported vector, including
+the Smith data of the conductor. In fact for a fixed set of $k$ switched
+primes the minima can be prescribed as the cubes of the products of the
+changed primes, taking an additional sufficiently large fixed prime as
+described below.
+\end{corollary}
+\begin{proof}
+Choose $k$ distinct completely split primes greater than $B^{1/3}$,
+and a further completely split prime larger than their product.
+The latter is kept fixed as an anchor. Infinitely many choices are
+available by Chebotarev in the Galois closure. At each require exactly
+one prescribed equality of coordinates modulo $q$ and require the
+difference to have valuation one. This is a nonempty condition on
+$v\bmod q^2$, since $1,e_1,e_2$ form a local basis. These classes
+are primitive locally. CRT and ordinary primitive lattice point counting
+give $\gg H^2$ primitive choices in a fixed small real box dilated by $H$
+where $|F(v)|\asymp H^3$. Indeed Möbius inversion away from the fixed
+modulus gives a positive product of $1-\ell^{-2}$ and error $O(H\log H)$.
+Use Theorem~\ref{thm:smallindex} and take $H$ so large that every stated
+cube lies below $H^\delta$. A nonidentity field automorphism acts as a
+three-cycle at the anchor, so its corresponding order $d_\sigma$ is
+divisible by the anchor prime. No such automorphism can identify two
+members, and any ring isomorphism would extend to one. The formula
+for $d_1$ now gives the asserted minima. An isomorphism of local orders
+extends to the local normalizations, so it transports the conductor,
+trace pairing, differentials, relative complex and gluing. Their finite
+abelian invariants follow prime by prime.
+\end{proof}
+
+The assertion concerning the conductor means its local isomorphism
+type or Smith data. As an \emph{embedded ideal} at a changed prime it
+already gives away the answer. Its components are $q\ZZG_q$ twice
+and $\ZZG_q$ once. The third component singles out the untouched factor.
+Even the index forms with compatible orientation can be made locally
+equivalent under $\mathrm{SL}_2$. Choose an even permutation taking
+the original pair to the desired one. It preserves the ambient volume,
+and the two order bases can be oriented to have the same positive
+determinant in $\Order$. The induced transformation modulo $1$ has
+determinant one and preserves the index form. Thus every integral
+congruence test of representation of $1$ succeeds, simultaneously at
+any finite list of moduli, including at places dividing the index.
+
+\begin{corollary}[A growing gap at one place]\label{cor:growing}
+In each fixed cubic field, for every $0<\rho<1/57$ there exist infinitely
+many pairs as above differing in position at just one prime, of common
+absolute discriminant $D$, such that the second minimum exceeds $D^\rho$.
+\end{corollary}
+\begin{proof}
+Choose $6\rho<\delta<2/19$. Choose two split primes between $H^{1/20}$
+and $2H^{1/20}$, using the prime density theorem of Chebotarev.
+One is the anchor. At each choose any exact single coincidence as
+above. To avoid losing a fixed power by imposing two rare conditions,
+sum over all ordered pairs of distinct split primes in this range.
+Here are the counting details. For given $q_1,q_2$ the modulus
+$L=q_1^2 q_2^2$ is $O(H^{1/5})$ and the number of permitted vector
+classes is $\asymp L^2/(q_1q_2)$, by counting the two differences in
+the local quotient by constants. In each class primitive counting
+in the same real box has main term $\gg H^2/L^2$ and error
+$O(H\log H/L+H)$ by summing the boundary and constant errors over
+divisors coprime to $L$. Thus there are $\gg H^2/(q_1q_2)$ choices.
+Each $v$ is counted $O_F(1)$ times by the size bound on $F(v)$.
+Together there are $\gg H^2/(\log H)^2$ choices. The exceptional
+set of the theorem is smaller. Both primes exceed $H^{\delta/3}$,
+so every possible $d_\sigma$ for the changed order exceeds that bound.
+Since $D=|\operatorname{disc}K|\,|F(v)|^2\asymp H^6$, this suffices.
+\end{proof}
+
+\subsection{An explicit pair with a short nonexistence certificate}
+
+Let $\theta^3=2$, $\Order=\ZZG[\theta]$ (Eisenstein at 2 and after
+translation at 3, the only primes in the discriminant $-108$).
+Here $F(x,y)=x^3-2y^3$. In the following two orders the entry $c$
+is an arbitrary integer:
+\[
+ S_r=\{c+x\theta+y\theta^2:x\equiv ry\bmod43\},
+ \qquad r^3\equiv2\bmod43.
+\]
+Indeed $S_r$ identifies the coordinates at the other two roots, since
+their sum is $-r$. The vector $(3,-2)$ has $F=43$, giving the first
+order at $r=20$. Put $\gamma=-9+\theta+5\theta^2$, of norm $43$,
+and take $r$ to be the root where $\gamma$ vanishes. This is $r=34$, a different root. For an element to generate this second order we need
+$|N(x-y\theta)|=43$ and $x-y\theta$ must vanish at that same root.
+Its ideal is then $(\gamma)$.
+
+For completeness $\epsilon=\theta-1$ generates the units up to sign.
+Indeed $E=1/\epsilon=1+\theta+\theta^2$. If a positive unit has
+real value $1\le u<E$, its two conjugates have absolute value
+$u^{-1/2}$. Fourier inversion bounds its coefficients in $1,\theta,\theta^2$
+by $(E+2)/(3\theta^j)$ for $j=0,1,2$. These bounds give absolute
+integer coefficients at most $1,1,1$, respectively. Of the 27 triples,
+only the constant one is a unit in this half-open interval, by substituting
+$N(a+b\theta+c\theta^2)=a^3+2b^3+4c^3-6abc$.
+Scaling by powers of $E$ proves the claim. In fact the first bound
+is less than two since $E<4$.
+
+Modulo $31$ the coefficients $(a,b,c)$ of $\gamma\epsilon^n$ update to
+$(2c-a,a-b,b-c)$. At step 30 the initial triple returns and the third
+coefficient never vanishes in the intervening orbit, as recorded in
+\texttt{checks/genus.py}. This excludes $x-y\theta$ even with arbitrary
+sign and removes the need for a black-box Thue calculation. Notice that
+the auxiliary prime detects an orbit \emph{after} a global ideal and
+its unit action have been fixed. It cannot disprove local generation
+at $31$.
+
+\subsection{What a further observation buys}
+
+In the family of Corollary~\ref{cor:packet}, unmarked local observations
+of any depth give one possible record. If a query instead specifies one
+prime and reports the embedded conductor in the fixed normalization,
+exact identification takes $k$ queries in the worst case. Even deciding
+monogenicity takes $k$ along the monogenic input, since any unqueried
+coordinate can be changed. With a public marked candidate $z(v)$,
+a single \emph{global} membership test decides monogenicity in this
+family. With access to the additive order of this element modulo $S$,
+the product above identifies the changed set, though it forgets which
+of two replacements was chosen. More generally, for arbitrary $S$ at
+the given index and a nonexceptional $v$, at most three such order
+readings determine the entire small spectrum. Supplying the marking and
+finding the reference generator are additional tasks. There is no
+bounded list of unmarked local probes that supplies them.
+
+This is also a concrete distinction between the two directions of a
+local-to-global argument. The existence of the order follows by
+intersecting the local lattices. Existence of a single generator inside
+that intersection is a second problem. The cubic surface counts how
+often a second global explanation can undo a change in local position.
+\input{normal-law.tex}
+\endgroup
