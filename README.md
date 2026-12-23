@@ -6,7 +6,7 @@ Jason Gray.
 
 ## New conditional research draft: reduction to eight variables
 
-[Read the December 2026 eight-variable reduction and its two nine-variable companion manuscripts](research-drafts/eight-variable-reduction/README.md). The paper proof proposes a decision in active dimension at least nine, after deleting directions preserving the **whole polynomial**, and a reduction to at most one eight-variable oracle query. The three source trees, selected dependency excerpts and numerical checker are included. The general eight-variable decision remains open. This is a new conditional research draft, not a Lean verification or a revision of the earlier nineteen-variable result below.
+[Read the December 2026 eight-variable reduction and its two nine-variable companion manuscripts](research-drafts/eight-variable-reduction/README.md). The paper proof proposes a decision in active dimension at least nine, after deleting directions preserving the **whole polynomial**, and a reduction to at most one eight-variable oracle query. The three archived PDFs and source trees, selected dependency excerpts and numerical checker are included. The general eight-variable decision remains open. This is a new conditional research draft, not a Lean verification or a revision of the earlier nineteen-variable result below.
 
 ## Where nineteen comes from
 

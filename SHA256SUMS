@@ -1,6 +1,6 @@
 3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6  ./.gitattributes
 fa75dbed7547bcf07a36fcd63bea43b4ae760245b2d76faff4dff589da3e013f  ./.gitignore
-2d5eec56cd95df0697d49f815695cd643c9baad667a77bba0732a0bf6fa90cb6  ./README.md
+3c2c899d59eb99f4374ad298daf31837a6708bbcbc4e4eb1938df5dc88a0e313  ./README.md
 08d4f2db5cca9677ae9cd0c4ed51977bcfeb09f0e2db7f8ae996f5f6454858c8  ./checks/test_reductions.py
 a75ff945a6b8bca5dba9fa7957bd00e58158221cfdd7026e8fcc5c797f37b137  ./drafts/Cubic-Wall-Interfaces.pdf
 cebe37edf3d174f8cedb93eab7979ebc581573fcabd5e81390356b5015fe07cf  ./drafts/Cubic-Wall-Interfaces.tex
@@ -112,8 +112,8 @@ aaa0254d8ff68e9f84d7832f25a40cf243a023f9cca00d10cbdaa1cec1a3a29a  ./research-dra
 e717e09a7b18a5f6d9258c70dd7c7da34ee192e20c8d88f9e3c259c62b8c4884  ./research-drafts/split-cubics-and-integral-points/paper.tex
 aa9bed81f5aa0da337eaa47750c2d415cc246b277d2f170b8da10172abc22ef7  ./research-drafts/split-cubics-and-integral-points/verify.py
 0b5239c382d7aed31980b8529d978da9cb61aee60a0eab093b2aca787971e3cd  ./research-drafts/split-cubics-and-integral-points/verify.sh
-ada165bc40c517fbdaf6b7c1450e4b5cf9d8f2e68fd1fb031233f07c38e7ffd4  ./research-drafts/eight-variable-reduction/README.md
-bbff234f8dc1748f66683e66931fff16ce3b45bddc0a488010edd503e31b28ce  ./research-drafts/eight-variable-reduction/SOURCE-MANIFEST.tsv
+ea4380f44fbe7ff661087b50af4cb3b3154937d4ae5566641e62aff90b8166d2  ./research-drafts/eight-variable-reduction/README.md
+523013b0705b4bc5c871da9dec4b400d7c4986c9f1c27d8ce230c7b99b90e42f  ./research-drafts/eight-variable-reduction/SOURCE-MANIFEST.tsv
 1a9d0b0c27017d778c41fd5ebe645a5627970f42094d081b0adaa97555b0cf25  ./research-drafts/eight-variable-reduction/affine-nine/affine.tex
 e32f80be016e1c9bd8e45944af2b8b7fbd1486b289de042d7ff750086d931a4b  ./research-drafts/eight-variable-reduction/affine-nine/determinants.tex
 6b5b24d862e4cdbda0220aebfc7a77508e473bc4b6d5b8293a0f0df02cfee68c  ./research-drafts/eight-variable-reduction/affine-nine/fourier.tex
@@ -180,4 +180,7 @@ c1a617205eb6bbb342086c2c46e82dfd6ad20206121c63b7baa4938457cb95ed  ./research-dra
 282c9c6b8d09f9126dd2d4426fa7eb2027cee3c98fe1f8eb2222264cd046b9c4  ./research-drafts/eight-variable-reduction/nonary/preamble.tex
 490579a89c40e9ba089638010321f629d2f3350ec9907da0436da6b73aabe371  ./research-drafts/eight-variable-reduction/nonary/sieve.tex
 2c084d85c35b7c40102935e3f6c5aafc423c52513455c4d1c628374a14379d70  ./research-drafts/eight-variable-reduction/verification.txt
-ca27c5159c392e71b3c8e838f42ccbdff04aa7becd2fd70c74ccb495f7998e85  ./research-drafts/eight-variable-reduction/SHA256SUMS
+e02a20937803c57dfc0cd823dc794a271d9e2e452dae90a76e76c9ae4905628e  ./research-drafts/eight-variable-reduction/SHA256SUMS
+073489c6d0905b9e8817255ac57174f44393ae7606f151050cefc3017eb148f2  ./research-drafts/eight-variable-reduction/nonary/nonary.pdf
+0316a76fff67698d8006f7cd2ad4d4ccb5afa21d1540a0799b3f721c59b46fc1  ./research-drafts/eight-variable-reduction/affine-nine/affine.pdf
+5453c908ea3c38055dc7bb42b4081637d9d31407efde6dd8533454d82bd9b7e7  ./research-drafts/eight-variable-reduction/eight/eight.pdf
