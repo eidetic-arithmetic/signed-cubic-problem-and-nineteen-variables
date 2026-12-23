@@ -26,3 +26,5 @@ h=8 n=18 twists=[19, 23] rank=17 mixed sign excluded
 ```
 
 No new Lean verification; the Brauer and global isomorphism arguments are written proofs.
+
+The five-page paired manuscript and thirteen-page local-models chapter compiled with Tectonic. No undefined cross-references remained; the latter emitted a duplicate PDF page-anchor warning at its opening title page, not a proof or typesetting error.

@@ -15,3 +15,5 @@ PASS: algebraic simplex volume refinement and determinant-one maps
 ```
 
 No Lean formalization or end-to-end semialgebraic decision implementation is claimed.
+
+The eight-page extracted PDF compiled with Tectonic after retaining the original Basu–Pollack–Roy and Trager bibliography entries; no undefined references in the final log.

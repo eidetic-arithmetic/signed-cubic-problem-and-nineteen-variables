@@ -4,13 +4,13 @@ Two complementary drafts, consolidated here because both ask which local informa
 
 ## A prescribed singleton versus the empty set
 
-[TeX entry point](paired.tex) · [proof excerpt](triangles.tex) · [finite checker](check_triangles.py).
+[Read the five-page PDF](paired.pdf) · [TeX entry point](paired.tex) · [proof excerpt](triangles.tex) · [finite checker](check_triangles.py).
 
 Theorems 13.1 and 14.1 of *Rigidity of integral descent on two cubic surfaces*: a decidable larger-invariant-lattice criterion for a triangle cubic, with conditional applicability (only if the larger rectangle exists); once it exists, the proposed algorithm lists the complete finite set or returns a point and proves density. The paired-model theorem constructs two primitive integral ternary cubics with the same cubic part, prescribed coefficient congruence, isomorphic smooth projective surfaces with boundary triangles over Q, and integral point sets respectively a prescribed singleton and empty. Compatible local analytic bijections preserve complete value counts at every modulus, and the manuscript's cohomological argument supplies integral adelic Brauer–Manin and finite étale descent survival. These are written arguments, requiring specialist review; no Lean proof of the full paired claim is known. The source includes the six-point lemma and topological meridian argument needed by the extracted section. Background references into the private manuscript are retained as provenance, not links that public readers need to open for the elementary construction.
 
 ## A large family inside one local isomorphism class
 
-[TeX entry point](local-models.tex) · [proof chapter](integral.tex) · [finite checker](integral.py).
+[Read the thirteen-page PDF](local-models.pdf) · [TeX entry point](local-models.tex) · [proof chapter](integral.tex) · [finite checker](integral.py).
 
 Chapter 6 of *Recovery, Realization, and the Cost of Distinction*: the scalar integral presentations on one rational surface give exactly 2^(k−1) pairwise nonisomorphic global classes for k specified primes, all isomorphic over Q and every Z_p, and precisely one has an integral point. The cohomological assertion is nonempty integral étale Brauer–Manin sets. The same chapter includes an exact classification within the stated presentations, an exact marked comparison cost, and the extension using divisors of every positive genus. The rational surfaces are affine-smooth; the displayed projective cubic closure is singular. This is distinct from the smooth projective pair above.
 
