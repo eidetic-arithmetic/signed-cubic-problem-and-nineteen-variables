@@ -1,0 +1,366 @@
+\tools{Two independent linear witnesses, even with a common factor}\label{sec:jointlinear}
+
+Section 162 of \emph{What Forces Eid?} \cite{eid} points to a
+gap in the linear-witness argument. The coefficients $st,su$
+have linear gcd $s$ but no nonzero constant linear combination
+of $t,u$ is constant. Thus no affine coefficient is available
+from that calculation. We give a decision for this case and
+for the entire two-witness problem. We will use both the prime
+selection in Section~\ref{sec:splitproducts} and the avoidance
+line in Lemma~\ref{lem:twojoint}.
+
+\begin{theorem}[Two independent witnesses]\label{thm:jointlinear}
+Let $F$ be a polynomial over $\Q$ of degree at most three, of
+the form
+\[
+            F=A_1(X)w_1+A_2(X)w_2+B(X),
+            \qquad A_1,A_2\text{ linearly independent over }\Q.
+\]
+Then integral solubility and the complete residue image at any
+specified modulus are decidable. No lower bound on the number
+of variables or on the $h$-invariant is required.
+\end{theorem}
+
+\subsection{The specialization needed}
+First substitute any prescribed scalar residue classes. Linear
+independence persists. Use the factorization tests of
+Section~\ref{sec:localdecision} and assume absolute irreducibility.
+A constant gcd is covered by Lemmas~\ref{lem:twojoint}
+and~\ref{lem:singularlocal}. A quadratic gcd would force
+proportionality. For a linear gcd $t$ write $A_i=tL_i$
+with affine $L_i$. If the linear parts of the $L_i$ are dependent,
+a nonzero constant combination is available by independence
+of the $A_i$, and Corollary~\ref{cor:affine} applies after a
+unimodular change of witnesses. Henceforth the two linear
+parts are independent.
+
+Take $t$ as an affine coordinate, retaining the other coordinates
+$x$ in a full lattice coset. Use a fixed grid with $t,x$ integral,
+clear denominators and split the coset into scalar boxes. We have
+\begin{equation}\label{eq:jointline}
+  F=t\big(L_1(t,x)w_1+L_2(t,x)w_2+B_1(t,x)\big)+B_0(x),
+            \quad \deg B_1\le2,\quad\deg B_0\le3 .
+\end{equation}
+All polynomials are integral after fixed rescaling.
+$B_0$ cannot vanish identically and a nonzero constant gives
+a finite divisor list with quadratic tests. Write
+\[
+   W=\{x:L_1(0,x)=L_2(0,x)=0\},\qquad C(x)=B_1(0,x).
+\]
+The rank of the two linear parts in $x$ is one or two.
+If one, a nontrivial combination of the $L_i$ is $a t+b$,
+$a\ne0$. Thus for all but at most one $t$, the two restricted
+forms $L_i(t,x)$ are coprime in $\Q[x]$. In rank two this
+holds at every $t$. If $W$ is a hyperplane choose coordinates
+$x=(X,y)$ with $W=\{X=0\}$. Then
+\begin{equation}\label{eq:twogenerator}
+                    (L_1,L_2)=(t,X)
+\end{equation}
+as ideals over $\Q$, and also over $\Z_p$ outside effectively
+many primes. Here and below any further rational affine change
+retains its full lattice conditions at the finitely many
+affected primes.
+
+We will produce arbitrarily large $|t|$, satisfying the
+prescribed lattice condition, with the following property.
+At the primes of a fixed finite set $S$ and at all prime
+divisors of $t$ there are open boxes of $x$ with the required
+lattice conditions and
+\begin{equation}\label{eq:jointlocal}
+       v_p(B_0(x)+t B_1(t,x))\ \ge\
+                v_p(t)+\min_i v_p(L_i(t,x)),
+             \qquad\min_i v_p(L_i(t,x))<\infty .
+\end{equation}
+This suffices. Choose such a $t$ avoiding the exceptional slice
+above. At all other primes we may require one $L_i$ to be a
+unit. Here are details of doing this simultaneously. Include in
+$S$ all primes that can kill a fixed nonzero slope in $x$.
+Start at an integral $x_0$ with some nonzero coefficient value.
+Besides the prescribed boxes impose avoidance at the finitely
+many other primes where both values vanish modulo $p$, possible
+by that slope. Choose $x_0+D$ in these boxes with the line
+$x_0+sD$ missing the common geometric zero set. Coprimality
+and the dimension argument in Lemma~\ref{lem:twojoint} allow
+this. The gcd along the line divides a fixed nonzero integer.
+Take $s$ close to one at the specified primes and zero modulo
+each remaining prime of this integer. Now
+$t\gcd(L_1,L_2)$ divides $B_0+tB_1$ integrally, so the equation
+in $w_1,w_2$ has an integral solution.
+
+At $S$ test first for smooth local points in the box. A failure
+decides the original box by Lemma~\ref{lem:singularlocal}.
+Otherwise one can require $t\ne0$ and some $L_i\ne0$ over
+$\Q_p$ by Lemma~\ref{lem:special}. We impose \eqref{eq:jointlocal}
+as an open local condition in $(t,x)$, adding the finite unit
+test of \eqref{eq:unittest} with a group specified below.
+For necessity, a global solution with $t\ne0$ has the required
+unit data even if both $L_i$ are zero there. At a smooth point
+perturb within the prescribed relative accuracy of $t$.
+At a singular point this perturbation needs justification,
+which we supply next.
+
+\begin{lemma}[Keeping the unit of the divisor]\label{lem:keept}
+If an integral solution of \eqref{eq:jointline} has $t\ne0$,
+then at every prime it can be approximated in $(t,x)$ by
+integral local solutions satisfying \eqref{eq:jointlocal}.
+\end{lemma}
+\begin{proof}
+Only $L_1=L_2=0$ needs attention. Use $L_1,L_2$ as two of
+the local affine coordinates in $(t,x)$, possible by independence
+over the field. Divide by $t$ on a neighborhood of the point
+and write the equation as
+\[
+               L_1 w_1+L_2 w_2+H(L_1,L_2,Y)=0 .
+\]
+At the given point $H(0,0,Y)=0$. If either derivative
+$w_i+H_{L_i}$ is nonzero the point is smooth. Otherwise keep
+$Y$ fixed, put $L_1=s\ne0$, $L_2=0$, and take
+$w_1=-H(s,0,Y)/s$. This tends to the original $w_1$ by the
+vanishing derivative and retains integrality for small $s$.
+In both cases the claimed approximation follows.
+\end{proof}
+
+\subsection{A component outside the coefficient locus}
+Suppose $B_0$ has a rational absolutely irreducible factor whose
+geometric zero set is not contained in $W$. At every sufficiently
+large prime there is a root outside $W$ by Lang--Weil.
+Use $t=U\ell$ with $U$ from \eqref{eq:unittest} and $\ell$
+an arbitrarily large prime matching the local units by Dirichlet.
+At $\ell$ that root suffices for \eqref{eq:jointlocal}.
+Thus smooth points at $S$ suffice without any further test.
+This covers even the possibility that an initial global solution
+has $t=0$.
+
+Suppose instead $W$ is a hyperplane and $X$ divides $B_0$
+exactly once. Write $B_0=X D(X,y)$ and choose a good residue
+$y$ with $D(0,y)\ne0$. Again take $t=U\ell$. Put $X=\ell a$,
+choosing $a$ so that
+\[
+               aD(0,y)+U C(0,y)=0\bmod\ell .
+\]
+By \eqref{eq:twogenerator} the minimum valuation of the
+coefficients is one, so this is exactly the extra digit needed.
+These cases leave only a rational prime-degree norm of a
+conjugate affine form, or
+\begin{equation}\label{eq:purepower}
+                    W=\{X=0\},\qquad B_0=c X^d,\quad d=2,3 .
+\end{equation}
+Indeed a rational irreducible polynomial of degree two or three
+that splits geometrically is such a norm. Any extra linear
+factor either supplies a component outside $W$, occurs simply
+on $W$, or uses up the remaining degree. In both remaining
+cases $t=0$ is tested separately by linear equations, using
+a field basis for a norm. We seek $t\ne0$ from now on.
+\subsection{A conjugate norm}
+Write $B_0=cN_{K_0/\Q}(\ell(x))$ with $[K_0:\Q]=d=2$ or $3$.
+Let $Z$ be the rational affine system given by $\ell(x)=0$
+in a field basis. Take the splitting field and consider the
+following permissions for using a new prime to the first power.
+\begin{enumerate}
+\item Frobenius fixes a conjugate of $\ell$.
+\item $Z$ is nonempty and is not contained in $W$.
+\item $Z$ is nonempty, $Z\subset W$, and the system $Z,\ C=0$
+has a root modulo the prime.
+\end{enumerate}
+For the last permission use the Galois data of
+Section~\ref{sec:splitproducts}, omitting that permission if
+the system is geometrically empty and including the finitely
+many possible exceptional primes in $S$. Use one common
+Galois field, with $\mathcal D$ the union given by the
+permissions, and $A,J$ as in that section. Exclude in $S$
+also the primes of denominators, the scalar, the field index,
+and failures of the ranks, distinctness and affine incidences
+used in these tests. The exclusions are effective by linear
+algebra and elimination. As there, every permission is realized
+for sufficiently large primes with the specified Frobenius
+condition, and necessity uses just the computed set $S$.
+
+Each permission gives \eqref{eq:jointlocal} when $p$ is large
+and $v_p(t)=1$. In the first case choose a point of the
+fixed hyperplane outside $W$. A conjugate hyperplane could
+lie in the rational proper affine set $W$ only by coinciding
+with it, impossible for distinct conjugates. In the second
+case use a point of $Z$ outside $W$. In the third, take the
+indicated residue on $Z$. Then $p^d\mid B_0(x)$ for every
+lift, since $\ell(x)$ vanishes in the full residue algebra.
+Also $p\mid B_1(t,x)$. By varying $x$ one more digit, a nonzero
+slope in $x$ ensures that some $L_i$ has valuation exactly one.
+This proves the assertion in all three cases.
+
+For necessity let $p\notin S$ divide a global $t$ with none of
+the permissions. Since $d=2,3$, a permutation without a fixed
+letter is a $d$-cycle. The field at $p$ is unramified of degree
+$d$. Thus $p\mid B_0(x)$ forces $x\in Z\bmod p$, and all
+nonzero norm values have order divisible by $d$. We must have
+$Z\subset W$ and $C(x)\ne0\bmod p$. Equation~\eqref{eq:jointline}
+then gives
+\[
+                        v_p(t)=v_p(B_0(x))\in d\Z .
+\]
+The residue of $p^d$ lies in $A$ since the $d$-th power of
+Frobenius fixes a conjugate. Consequently every prime power
+outside $S$ in a solution contributes to $J$. This establishes
+necessity of the finite unit test. Conversely its success
+gives $t=U n$ as in Section~\ref{sec:splitproducts}, using
+only fresh primes with a permission and exponent one.
+The preceding local constructions prove sufficiency.
+
+\subsection{A pure power and the residual polynomial}
+In \eqref{eq:purepower} put $D(y)=C(0,y)$. For a good
+$p\mid t$ the equation implies $p\mid X$. If $p\nmid D(y)$,
+it forces
+\begin{equation}\label{eq:forcedpower}
+                          v_p(t)=d\,v_p(X).
+\end{equation}
+If $D=0$ or has a root modulo $p$, then $v_p(t)=1$ is
+permitted with arbitrary unit. Choose $X=0$ and a root $y$,
+so \eqref{eq:jointlocal} follows from $d\ge2$ and
+\eqref{eq:twogenerator}. Here a zero polynomial permits every
+prime. This already treats $D=0$.
+
+Suppose $D$ is nonconstant. Use $A_D,J_D$ for the group data
+of its roots. In the finite test take
+\[
+                       J=J_D\big((\Z/M)^\times\big)^d .
+\]
+Necessity follows from \eqref{eq:forcedpower}. If $D$ is a
+geometric $d$-th power up to a scalar, the degree bound two
+forces a square of an affine form, with rational zero hyperplane.
+Then $J_D$ is the full group and first powers suffice.
+Otherwise, at every sufficiently large $p$ and for every
+unit $u$ we can also take $v_p(t)=d$ with $t/p^d\equiv u\bmod p$.
+Indeed solve
+\[
+                         c a^d=-uD(y),\qquad a\ne0
+                                      \quad\text{over }\F_p .
+\]
+The polynomial is geometrically irreducible by the binomial
+criterion over $\overline{\F}_p(y)$ since $d$ is prime and
+$D$ remains outside the $d$-th powers. This last assertion
+follows also by comparing its coefficients in degree at most
+two. Lang--Weil is uniform in the nonzero $u$ by bounded degree.
+With $X=p a$, the numerator on the left of
+\eqref{eq:jointlocal} has order at least $d+1$ and the minimum
+coefficient order is one.
+
+To realize a successful unit test, factor the desired residue
+into a member of $J_D$ and a $d$-th power. Supply the latter
+by a fresh large prime to power $d$ using Dirichlet. After
+that choice the former can be lifted to any finer precision
+by a squarefree product of other fresh primes with roots of
+$D$, since $D$ has a geometric zero. This gives the promised
+$t$ and the required boxes.
+
+\subsection{The constant in the pure-power case}
+Finally let $D=a$ be a nonzero constant. Include in $S$ the
+primes of $2,3,c,a$ and the fixed lattice and coefficient
+exclusions. By \eqref{eq:forcedpower} we must have
+\begin{equation}\label{eq:powerdescent}
+           t=U_0 r^d,\qquad U_0=\epsilon\prod_{p\in S}p^{j_p},
+               \quad 0\le j_p<d,\quad r>0 .
+\end{equation}
+Run the following test for each of these finitely many $U_0$.
+Use the group data $A,J$ of the polynomial
+\[
+                              c Y^d+U_0 a .
+\]
+No new finite primes need be added to $S$ for the field step.
+Indeed its splitting field is unramified outside $S$ by the
+discriminant and the scalar exclusions. At all other primes
+the polynomial is separable with unit leading and constant
+terms, and the root test is exactly the Frobenius test.
+A cyclotomic conductor multiple supported on $S$ suffices.
+For example start with any cyclotomic containment and remove
+each extraneous prime power. Its cyclotomic factor acts by
+inertia at that prime and hence trivially on the abelian
+subfield in question.
+
+Use \eqref{eq:unittest} for \emph{$r$} with positive sign and
+this $J$, imposing \eqref{eq:jointlocal} and the lattice
+conditions at $t_p=U_0 r_p^d$. In testing necessity at a
+singular point use Lemma~\ref{lem:keept} and the local inverse
+of $r\mapsto U_0 r^d$ at the original nonzero $r$. Its derivative
+is nonzero over the field, so the local $r_p$ can retain
+arbitrary relative precision. For $p\mid r$ outside $S$,
+\eqref{eq:forcedpower} makes $X/r$ a local unit. Division
+by $r^d$ in the equation gives
+\[
+                       c(X/r)^d+U_0 a=0\bmod p .
+\]
+Thus every such $p$ is admitted. Conversely supply the external
+part of $r$ by fresh distinct primes with such a root. At each
+take $X=rY$ with $Y$ reducing to a root. Equation
+\eqref{eq:twogenerator} gives minimum coefficient order one
+and the displayed congruence gives the extra digit needed
+in \eqref{eq:jointlocal}. The other coordinates are arbitrary
+there. This completes the decision and proves
+Theorem~\ref{thm:jointlinear}. \hfill$\square$
+
+\flag{Why test the unit of the root.}
+If $d=2$ and $c=a=U_0=1$, a good odd prime dividing $r$
+must be $1\bmod4$. Looking only at the unit of $t=r^2$
+would discard this information. Working at $r$ also avoids
+inferring a $d$-th power lift at a prime of $d$ from a single
+coarse residue.
+\begin{example}[All finite tests on the equation pass]\label{ex:jointobstruction}
+Let $a>1$ be odd, squarefree and $1\bmod4$. Prescribe a unit
+$b\bmod a$. Consider the single cubic
+\begin{equation}\label{eq:jointobstruction}
+         t(tw_1+Xw_2-a)+X^2=0,\qquad
+                t\equiv1\bmod8,\quad t\equiv b\bmod a.
+\end{equation}
+The progression is absorbed into the polynomial by an affine
+substitution. The resulting cubic has a smooth integral local
+point at every prime and a regular real point. Indeed choose
+$t$ a unit locally in the indicated progression, $X=w_2=0$,
+$w_1=a/t$. The $w_1$ derivative is $t^2$.
+The exact global test is
+\[
+                \exists u\bmod a,\qquad u^2=b\bmod a,
+                        \qquad \left(\frac{u}{a}\right)=1 ,
+\]
+using the Jacobi symbol.
+
+For every prime of $t$, reduction gives $p\mid X$ and then
+$v_p(t)=2v_p(X)$, since $a$ is a unit there. Thus $t$ is a
+signed odd square and its residue modulo eight forces
+$t=r^2$ with $r>0$. Put $X=rY$. Dividing by $r^2$ gives
+$Y^2=a\bmod r$. Every prime $p$ of $r$ therefore has
+$(a/p)=1$. By quadratic reciprocity $(r/a)=1$. Conversely
+given $u$ in the test, take a large odd prime $r\equiv u\bmod a$
+by Dirichlet. Reciprocity gives $Y^2=a\bmod r$, with $Y$ a
+unit there. Solve
+$r w_1+Y w_2=(a-Y^2)/r$ by Bézout. This proves the criterion.
+
+At $a=5,\ b=4$ both roots $\pm2\bmod5$ have symbol $-1$.
+Thus $t=40s+9$ gives a four-variable cubic with smooth points
+everywhere locally and no integral zero. Changing the progression
+to $t=40s+1$ permits $t=121,\ X=44,\ w_1=1,\ w_2=-3$.
+The square condition on $t$ alone would miss the obstruction.
+\end{example}
+
+\begin{corollary}[Four singular directions]\label{cor:singfour}
+Suppose $F$ is cubic without a dead direction. If the singular
+locus of its top contains a rational \emph{vector} space of
+dimension at least four, then solubility is decidable given
+that space. A promise of existence suffices. More generally
+on any rational zero space of the top, if a maximal-rank
+member of the affine quadratic pencil has kernel dimension
+at least two, the same decision follows.
+\end{corollary}
+\begin{proof}
+For the second assertion use the Schur-complement argument
+of Proposition~\ref{prop:lin3}. The kernel is jointly linear
+for the whole polynomial. Two independent rational directions
+in it have independent coefficient polynomials, since a
+dependence would give a dead direction. Use a saturated basis
+and Theorem~\ref{thm:jointlinear}.
+
+For the first assertion the pencil along the given space is
+constant, because the gradient of the cubic top vanishes
+identically there. If its rank is at most two use the second
+assertion. At rank at least three use the ternary decision
+of \cite{tblocks}, including the moving square case in that
+paper. This last step is a separate input. Enumerating rational
+bases suffices under the promise.
+\end{proof}

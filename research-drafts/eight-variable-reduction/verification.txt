@@ -1,0 +1,2 @@
+Passed 1326 mass checks through e = 36, short sums through e = 360,
+sieve margins, real-scale exponents and linear-shift collision margins.

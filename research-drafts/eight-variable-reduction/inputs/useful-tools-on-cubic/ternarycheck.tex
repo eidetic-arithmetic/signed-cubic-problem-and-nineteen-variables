@@ -1,0 +1,167 @@
+\tools{Test the factor methods at all ternary ranks}
+\label{sec:ternarycheck}
+
+\begin{proposition}[A singular ternary family]\label{prop:ternarycheck}
+Suppose $h(C)\ge6$, $F$ has no dead direction,
+and the affine ternary matrix in
+\eqref{eq:termetric} has generic rank at most
+two. Then smooth integral local points at all
+finite primes imply an integer point.
+\end{proposition}
+\begin{proof}
+Choose a rational base point of maximum matrix
+rank $r_0$. Its kernel is totally isotropic for
+the whole family by the Schur complement
+derivative, as in Proposition~\ref{prop:lin3}.
+In particular on taking a primitive direction
+$y$ of that kernel we have
+\[
+              F=A(X)y+B(X),\qquad A\ne0 ,
+\]
+using $A$ here for the scalar coefficient.
+A nonzero constant is handled by one congruence.
+Put $q=A_2$ and $r=\rank q$.
+
+Suppose $r\le3$. For $r=3$ with a linear term
+on the radical of $q$ use
+Theorem~\ref{thm:monicnormal}. In all remaining
+cases of this range $A$ depends on at most
+three rational linear coordinates, including
+the possible linear term on the radical.
+Use saturated coordinates $(x,z)$ with $A=A(x)$
+and $\dim x\le3$, minimal. At $x=0$ the cubic
+part of $B$ on $z$ has $h\ge6-\dim x$ since
+this restriction also discards $y$. Thus it
+supplies a smooth residue solution of $B(x,z)=0$
+in $z$ at every sufficiently large prime,
+uniformly in $x$, if $\dim x\le2$.
+
+If $\dim x=3$ the bound on $h$ is three.
+The same uniform assertion holds for a residue
+solution without the smoothness requirement,
+as in \cite[\href{\newcubic/eleven/basics.tex}{tools for choosing fibers}]{new11}.
+Indeed in the geometrically reducible case
+the fixed top is a product of three conjugate
+independent linear forms, with independence
+preserved at good primes. A specialized cubic
+over the prime field either has a linear factor,
+is absolutely irreducible, or is a product of
+three conjugate affine forms. In the last
+case solve the three independent equations
+simultaneously over the prime field by expansion
+in a basis. In the first two cases use the
+linear equation or Lang--Weil. Moreover in this
+range $r\ge2$ by minimality of the coordinates,
+so $A$ is squarefree.
+
+At a fixed finite set of primes including all
+exceptions take boxes in $(x,z)$ with $A\ne0$
+and $A\mid B$ locally. If $\dim x=3$, choose
+$x$ in the boxes with $A(x)$ squarefree outside
+that set by the quadratic sieve of
+Proposition~\ref{prop:lin3}. Otherwise take
+any $x$ in the boxes off $A=0$. At new prime
+divisors solve for $z$ by the residue assertion,
+lifting when needed. CRT gives $A\mid B$ and
+finishes this range.
+
+For $r\ge4$ use Theorem~\ref{thm:monicnormal}
+unless $q$ is semidefinite and the linear term
+of $A$ vanishes on its radical. If $r_0\le1$
+take a second variable in the common totally
+isotropic space. Its linear coefficient is
+coprime to the irreducible quadratic $A$, by
+the degree bound and absence of dead directions.
+Apply Lemma~\ref{lem:twojoint}. When $r_0=2$
+the remaining binary variables $t'$ lie in
+$\ker q$ since the restriction of $q$ to them
+is zero and $q$ is semidefinite. Thus $A$
+depends only on base coordinates. The binary
+matrix on $t'$ is nonsingular at the chosen
+point and its determinant has quadratic part
+of rank at most three. This is precisely where
+the threshold $r=4$ suffices. The determinant
+is coprime to $A$. Use the line and quadratic
+sieve at the end of Proposition~\ref{prop:lin3}
+to make $A$ squarefree outside the fixed set
+and coprime there to the determinant. Every
+new prime sees a nonsingular binary quadratic
+representing every residue, including zero.
+CRT and the linear equation again suffice.
+\end{proof}
+
+\begin{theorem}[Three directions at seven products]
+\label{thm:seventernary}
+Suppose $C$ vanishes on a rational three-space
+and $h(C)\ge7$. With no dead direction, smooth
+integral points at every prime imply an integer
+zero of $F$. The same holds at $h(C)=6$ if
+the affine ternary matrix is generically singular
+or has at least four independent slopes.
+\end{theorem}
+\begin{proof}
+For a singular family use
+Proposition~\ref{prop:ternarycheck}. Otherwise
+use Theorem~\ref{thm:terhigh} for $d\ge4$ and
+Corollary~\ref{cor:termetric} for $d\le3$ at
+$h\ge7$. These choices use the same given
+three-space. The conclusion holds after
+parametrizing any full lattice coset with
+the specified smooth local points.
+\end{proof}
+
+\begin{corollary}[A nine-variable target]\label{cor:ninetarget}
+For a single integral equation of degree at most
+three in arbitrary signed integer variables,
+one can decide the equation or reduce it to
+one such input with at most nine variables.
+In the notation of Theorem~\ref{thm:tensigned},
+\[
+                              I_\infty\equiv_T I_9 .
+\]
+\end{corollary}
+\begin{proof}
+Delete dead coordinates and handle degrees below
+three by the quadratic decision theorem. Above
+ten active variables use Theorem~\ref{thm:tensigned}.
+In ten variables run the searches for a zero, a
+failed modulus and a rational zero four-space of
+$C$ simultaneously. If the space is found use
+Theorem~\ref{thm:fourspace}. If no such space
+exists, either $k(C)\le2$ and
+Theorem~\ref{thm:tenvalidation} applies, or
+$k(C)=3$ and $h(C)=7$. In the latter case
+congruences at all moduli give smooth integral
+local points by the first paragraph of the proof
+of Theorem~\ref{thm:tenvalidation}. Apply
+Theorem~\ref{thm:seventernary}. Thus one of
+the searches always terminates without needing
+a certificate of nonexistence of a rational
+space. For at most nine variables use the
+input itself. The converse is inclusion.
+\end{proof}
+
+\flag{What this checks and what it assumes.}
+The reduction is an application of the tools.
+It uses the same geometric and analytic
+dependencies as Theorem~\ref{thm:tenvalidation},
+the fixed ternary coset and indefinite quadric
+inputs \cite{kk,ctx}, and the earlier four-space
+procedure. It uses none of the December effective
+height hypotheses. It is a paper argument for
+review. It gives no decision for the unrestricted
+nine-variable target. Two especially different
+questions arise there. A top in nine variables
+can itself have only the trivial zero over a
+local field. Also in dimension nine the common-box
+estimate reaches equality already at the
+generic prime bound. Even a zero charge for
+high contact would leave a strict saving to find.
+
+\flag{Finite checks.}
+Run \texttt{check\_ternary\_factors.py} with
+SymPy for polynomial identities on full,
+reducible and repeated determinant examples,
+and $35{,}496$ tests of the rank-two fiber
+criterion. These do not verify the analytic
+inputs or the proof of the reduction.

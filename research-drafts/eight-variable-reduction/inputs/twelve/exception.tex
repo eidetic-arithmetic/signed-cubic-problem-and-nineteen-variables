@@ -1,0 +1,225 @@
+
+\section{The exceptional three-space}\label{sec:exception}
+This section finishes Theorem~\ref{thm:extension}. We give the
+arithmetic details independently of the estimates above. The
+argument follows the quadratic-fibre and coprime-line methods in
+\cite[Part II, reprint \texttt{h12}]{mono}. In particular one
+must retain the congruence on a completed square, and impose
+conditions at primes acquired by a specialization.
+
+Choose integral unimodular coordinates adapted to the space
+and its distinguished hyperplane in \eqref{eq:exception}.
+The lattices of rational subspaces are saturated and such a basis
+exists by successive extension. After an overall multiplication
+by a fixed integer we may write
+\[
+ F(t,z)=t^t R(s)t+2b(z)^t t+c(z),\qquad
+       R(s)=R_0+sR_1,\quad z\in\Z^9 ,
+\]
+where $R_1$ has rank at most one, $b$ has degree at most two,
+and $s$ is a primitive integral coordinate in $z$ if $R_1\ne0$.
+All entries are integral and $R$ is symmetric. The remaining
+coordinates of $z$ are denoted $w$ (all of $z$ in the constant
+case). The cubic $c_3(0,w)$ has $h$ at least $9-3-1=5$,
+since restriction by one linear equation reduces $h$ by at most
+one. In particular it is absolutely irreducible.
+
+We use two consequences of smooth local solubility repeatedly.
+A nonempty smooth integral local patch is Zariski dense, so we
+can avoid any finite list of proper algebraic subsets. And if a
+partial derivative in fibre variables is nonzero, the base may
+vary in a sufficiently small $p$-adic box while retaining a smooth
+integral point in the fibre. These statements follow by the local
+implicit function theorem and absolute irreducibility. There are
+no unused directions by hypothesis. In particular we can require
+nonzero derivatives in the $t$ variables since a nonzero derivative
+polynomial has degree less than $F$.
+
+\subsection{Nonsingular ternary matrix}
+If $R$ has generic rank three, fix $s=s_0$ with $\det R(s_0)\ne0$,
+if there is a parameter. We explain the choice. Outside a fixed
+finite set of primes, independently of the specialization, the
+polynomial in $w$ at $t=0$ has a smooth residue zero by absolute
+irreducibility of its leading form, good reduction and the
+uniform Lang--Weil bound. Smooth zeros lift. At the finite
+exceptional primes require $s_0$ in small local boxes as above,
+using CRT. For this fixed $s_0$ the polynomial in $(t,w)$
+is absolutely irreducible (restrict its leading form to $t=0$).
+At all primes we therefore have smooth integral points, and
+can arrange smoothness in $t$ itself even at primes dividing
+$\det R(s_0)$.
+
+Write $R=R(s_0)$, $d=\det R$ and
+\[
+   D(w)= b(w)^t\operatorname{adj}(R)b(w)-d c(w),\qquad
+   X=d t+\operatorname{adj}(R)b(w).
+\]
+The equation and lattice constraint are exactly
+\begin{equation}\label{eq:complete3}
+ X^tR X=dD(w),\qquad X\equiv\operatorname{adj}(R)b(w)\pmod d.
+\end{equation}
+The polynomial $D$ is nonzero and is not a constant times a
+square over $\Q$. Otherwise comparing the cubic parts would
+express $c_3(0,w)$ as a sum of at most four products of linear
+and quadratic forms, using the three quadratic parts of $b$
+and the quadratic part of the putative square root.
+
+Choose a finite set $S$ containing the divisors of $2d$. In
+the definite case change the overall sign if needed and include
+all the bad primes for the finitely many lattice cosets in
+\eqref{eq:complete3} in the ternary representation theorem
+described in \cite[pp.~3--4]{kk}. For each $p\in S$ take small
+boxes for $w$ preserving a local solution, with the finite
+valuation of $D$ fixed, which is possible by the preceding
+paragraphs. Outside $S$, a unimodular ternary form over $\Z_p$
+represents every local integer primitively, since its reduction
+contains a hyperbolic plane. The congruence imposes no restriction
+there.
+
+There is a prime $p_0$ outside any prescribed finite list and
+a box modulo $p_0^k$ on which $v_{p_0}(D(w))$ is fixed and odd.
+Indeed take an irreducible nonconstant factor of odd multiplicity.
+Restrict to a generic integral line where this factor has positive
+degree, is squarefree and is coprime to all the other factors.
+Schur's theorem gives arbitrarily large prime divisors away
+from the leading coefficient, discriminant and resultants.
+A simple residue root can be made to have valuation one by a
+choice modulo $p_0^2$.
+
+If $R$ is indefinite, combine these boxes by CRT. The ternary
+quadric of nonzero level in \eqref{eq:complete3} has real points.
+At $p_0$ its discriminant extension given by $-d^2 D(w)$ is
+ramified. Both values of the local spinor obstruction are
+available. Indeed the integral rotations of a unimodular ternary
+form at this odd prime have spinor norms containing all unit
+classes, by products of reflections in vectors representing units.
+A nonsquare unit is not a norm from the ramified quadratic extension.
+Acting by a rotation of that spinor norm changes the obstruction,
+by \cite[Theorem 6.3 and the ensuing computational recipes]{ctx}.
+We can thus arrange zero total obstruction and apply the same
+theorem off the real place, approximating at primes dividing $d$.
+It gives an integral $X$ satisfying the required congruence.
+
+If $R$ is positive definite, exclude from $p_0$ also the prime
+divisors of squarefree representatives of the finitely many
+exceptional square classes for the cosets. Along some integral
+ray in the CRT class the level $dD(w)$ tends to positive infinity.
+If $b_2(w)$ is nonzero, choose a direction where the quartic
+part is positive by definiteness. Otherwise choose a direction
+with $c_3(0,w)<0$. The levels are locally represented, have fixed
+valuations at every bad prime, and lie in none of the exceptional
+classes because of $p_0$. The positive definite ternary
+\emph{coset} result \cite[pp.~3--4]{kk} (Eisenstein lower bound,
+unary theta support and Duke's bound for the remaining cusp form)
+gives representation in \eqref{eq:complete3} for all sufficiently
+large levels on this ray. This completes the nonsingular case.
+
+\subsection{Generic rank at most two}
+Let $r$ be the generic rank of $R$. A kernel of dimension $3-r$
+at a generic rational parameter is a common kernel. In fact for
+any vector there the derivative of the quadratic block restricted
+to the kernel is zero by the Schur complement calculation.
+As the derivative has rank at most one this implies it kills
+the kernel. Split off common kernel coordinates $u$ by a
+unimodular change in $t$. Then
+\[
+        F=\sum_{i=1}^{3-r} P_i(z)u_i+H(t',z),
+\]
+where the $r$ by $r$ matrix of $H$ in the remaining variables
+$t'$ is generically nonsingular and its determinant has degree
+at most one. The $P_i$ are linearly independent polynomials of
+degree at most two, since there is no unused direction.
+
+We recall an elementary avoidance principle for use here. For a
+fixed list of integral polynomials of gcd one over $\Q$, whose
+common zero set has codimension at least two or is empty, one
+can arrange that their values have no common prime divisor outside
+a finite set $S$, retaining prescribed boxes at $S$, provided
+at every prime outside $S$ some residue vector avoids the set.
+Indeed take an integral initial point in the boxes, off the set.
+For the finitely many common prime divisors outside $S$ choose
+a direction so the parameter-one point avoids them. Require the
+direction sufficiently divisible at $S$, and take the line disjoint
+from the common zero set over $\ol\Q$. The forbidden directions
+are contained in a proper closed cone by dimension. On this line
+the polynomials generate a nonzero constant over $\Q[T]$.
+Clear denominators and use CRT on the parameter, taking one at
+the indicated primes and zero at all other divisors of the
+constant outside $S$. This proves the principle.
+
+Suppose first $r\le1$. At least two $P_i$ occur. At small primes
+choose boxes for $(t',z)$ about local points where the $P_i$ are
+not all zero and the valuation of the gcd is fixed. Require $H$
+divisible by the corresponding prime power. If the polynomial gcd
+is one, apply avoidance to $P_i$ and solve the resulting linear
+equation by B\'ezout. All sufficiently large primes have an
+avoiding residue by the degree bound. A gcd of degree two is
+excluded by independence.
+
+For a common linear factor write $P_i=G L_i$ with integral affine
+forms and primitive polynomial $G$, by Gauss's lemma. Put
+$G=a z_1+b_0$ by a unimodular change, $a>0$. Include $p\mid a$
+among the small primes $S$ and take boxes as before with $G\ne0$.
+Write $M_0$ for the prescribed $S$-part of $G$. By Dirichlet's
+theorem choose an arbitrarily large prime $q$ so that
+$G=M_0q$ gives an integral $z_1$ in those boxes. Indeed require
+$q$ close to $G(z_p)/M_0$ at $p\in S$, which are units, with
+enough precision to divide by $a$. On $G=0\bmod q$ impose
+$H=0\bmod q$ and some $L_i\ne0\bmod q$. These conditions can
+be met for every large $q$: the leading form of $H$ after
+setting $z_1=0$ has $h\ge9-(3-r)-1\ge5$, and some $L_i$ is
+nonzero on this hyperplane by independence. Use Lang--Weil off
+that further linear locus.
+
+For clarity, on the resulting integral slice the $L_i$ are affine
+forms with fixed linear parts and constants affine in $z_1$.
+If their linear parts have rank at least two, apply avoidance
+outside $S\cup\{q\}$, using a fixed nonzero minor to enlarge $S$
+in advance. If the rank is one, eliminating the common variable
+gives a nonzero affine function of $z_1$ by independence.
+Avoid its possible root in choosing $q$. Outside $S$ the gcd
+divides its value after clearing denominators. Avoid common zeros
+at the finitely many prime divisors other than $q$ by CRT, using
+a fixed nonzero slope. For rank zero their span contains a nonzero
+constant before specialization and the same conclusion holds.
+Thus the integer gcd of $P_i$ divides $H$ as required.
+
+Finally let $r=2$, put $P=P_1$ and write $B(z)$ for the nonzero
+determinant of the binary matrix. If the quadratic part of $P$
+has rank at most two, $P$ depends on at most three integral
+coordinates of $z$ after a unimodular change (include the
+linear part). Fix these coordinates in the small-prime boxes
+with $P\ne0$ and local divisibility assured. Modulo any other
+prime dividing $P$, the remaining polynomial $H$ has leading
+form of $h\ge9-1-3=5$, independent of the specialization.
+Thus outside the original sufficiently large finite set it has
+a smooth zero by uniform Lang--Weil. Lift through the required
+power and use CRT. This gives $P\mid H$, including the case
+of constant $P$.
+
+If the quadratic rank is at least three, $P$ is absolutely
+irreducible and is coprime to $B$ of degree at most one. Choose
+$z$ in the small-prime boxes with $P(z)$ squarefree outside $S$
+and coprime there to $B(z)$. Here are details of this simultaneous
+choice. Take an initial point with $P\ne0$, choosing a direction
+so the parameter-one point has $P$ a unit at every prime outside
+$S$ dividing that initial value. Take the direction sufficiently
+divisible at $S$. Require the line disjoint from $P=B=0$ and
+the restriction of $P$ quadratic with nonzero discriminant.
+These are nonempty open conditions, the latter by the nonzero
+initial value and quadratic rank. At the finite primes outside
+$S$ dividing the leading coefficient, discriminant or resultant
+require $P$ a unit using parameter zero or one. On the resulting
+progression impose squarefreeness elsewhere by the elementary
+quadratic sieve. For $1\le T\le N$ in the progression parameter,
+primes above $K$ whose square divides the nonzero quadratic value
+are $O(N)$ in size and exclude in total
+$O(N/K+\pi(O(N)))$ parameters by the two simple roots bound.
+The finite sieve below $K$ retains a proportion bounded below
+uniformly in $K$ by the convergent product of $1-2/p^2$.
+This proves the choice. Modulo any remaining prime dividing $P$
+the binary quadratic polynomial $H$ represents zero, since a
+nondegenerate binary form over an odd finite field represents every
+element after completing the square. No smoothness is needed
+because the exponent is one. CRT and $u_1=-H/P$ finish the proof
+of Theorem~\ref{thm:extension}.

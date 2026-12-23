@@ -1,0 +1,203 @@
+\section{From local points to the limiting count}\label{sec:limit}
+
+Assume integral local solubility at every prime, having
+parametrized any initial full coset. We explain the two
+places where smoothness matters.
+
+\subsection{Local patches and the series}
+
+If an integral local zero is singular and the quadratic
+term after translation to it is nonzero, the line argument
+of \cite[\S1]{affine} gives a smooth integral local zero.
+Indeed failure would force the quadratic term to have
+anisotropic quotient, of rank at most four over $\Q_p$,
+and would put its whole kernel in the singular locus of
+$C$. This would give a geometric singular five-space,
+excluded in the proof of Proposition~\ref{prop:levels}.
+If the quadratic term after translation is zero, the
+polynomial is a translated leading cone. This requires
+$d=0$ by absence of dead directions, and $k(C)>0$ gives
+a nonzero rational zero of $C$. If that point is singular
+it has a nonzero Hessian, so joining along a direction
+where both the quadratic and cubic terms are nonzero
+gives a simple rational root other than the original
+one. Scale a smooth zero to enter the local ball.
+Thus all finite primes have smooth integral points.
+A smooth patch is Zariski dense by local parameters and
+absolute irreducibility, so Proposition~\ref{prop:ranks}
+permits the subcoset specified in Section~\ref{sec:estimates}.
+
+The series $\mathfrak S=\sum_q q^{-9} S_q(0;F')$
+is absolutely convergent and positive. The first two
+powers use \eqref{eq:zero} and the corresponding stationary
+count. For powers three through nine use the singular
+first digit improvement in \cite[Lemma 4.1]{nonary},
+and for all powers at the fixed primes use the fixed
+valuation estimate. At good prime powers $q=p^e$, $e\ge10$,
+one may split the $d$ nonsingular quadratic variables
+as in \eqref{eq:pas}, giving normalized cost $q^{-d/2}$
+for each unit scalar. Two differencings on the active
+variables give normalized cost
+$O_\eps(q^{-(9-d)/8+\eps})$, by the short-box proof
+in \cite[\S8]{nonary} with \eqref{eq:rc}. This argument
+only uses the leading trilinear form after differencing.
+After the scalar sum the exponent is at most $-1/8+\eps$,
+sufficient for absolute convergence. Orthogonality
+expresses the local factors as local densities, positive
+by smooth integral points and Hensel lifting.
+
+\subsection{The main scale}
+
+For a continuous compactly supported function $\psi$
+on $(0,\infty)\times\R^9$ we obtain
+\begin{equation}\label{eq:compact}
+        \frac1{XB^9}\sum_q\sum_{v\ne0}
+            a'_q(v)\psi(q/X,v/B)\longrightarrow0 .
+\end{equation}
+We specify the use of \cite[\S\S2--5,8]{affine}.
+Its generic Fourier calculation uses the geometrically
+integral affine hypersurface, the smooth part of its
+leading boundary, and resolutions of the remaining
+pieces. The proof therefore applies here, since both
+hypersurfaces are geometrically integral. The required
+open set of ordinary frequencies may be shrunk to avoid
+the fixed first exceptional cone. The normalized finite-field
+sum there is the trace of a pure geometrically irreducible
+sheaf, up to $O(p^{-1/2})$, or has just this error when
+the rank is zero. The fourth moment argument on this
+open uses only the trace statement, the point estimate
+\eqref{eq:zero} for the second moment and algebraic
+counts of four-tuples. It gives the first moment saving
+at a positive density of primes for rank at least two.
+For rank one there is a single rational homogeneous phase
+and a coefficient transforming by one character on each
+scaling orbit with the same character for all orbits.
+The rational phase estimate there handles every nonlinear
+phase. For a linear phase $v\cdot y$, orthogonality gives
+$\mathbb E_p a_p(v)\e_p(-v\cdot y)=O(p^{-4})$
+before restriction to the open, and Cauchy--Schwarz
+costs $O(p^{-1/2})$ for the restriction. Hence the
+additional mean hypothesis there is satisfied.
+With \eqref{eq:tail} and \eqref{eq:small} in place,
+the proof of \cite[Proposition 8.1]{affine} now applies
+verbatim. In particular a fixed exceptional part can be
+handled by periodic weights. The CRT units for the other
+factors are left inside the transform. The separate lists
+of Proposition~\ref{prop:levels} have already been summed
+out in the absolute estimates and are absent from
+\eqref{eq:compact}.
+
+\subsection{The ends of the real integral}
+
+Apply the smooth divisor identity of \cite[\S8]{nonary}
+to $F'$, with spatial scale $P$ and $Q=P^{3/2}$.
+Take a small box about a smooth real zero of $C$
+with Hessian rank at least six and a smooth nonnegative
+weight positive at that point. A smooth real zero exists
+by odd degree and absolute irreducibility, for example
+by taking a general real line with nonzero cubic
+coefficient and nonvanishing discriminant. The smooth
+patch meets the rank open by density. For Hessian rank
+at least seven the estimates of \cite[\S8]{nonary}
+already suffice. We give the rank-six modification,
+following the ambient-minor argument of \cite{tools},
+section \emph{Six ranks on the hypersurface, seven in
+the room around it}, retaining summability without a
+power loss in $P$.
+
+With $q\asymp X$ put $Y_1=Q/X$, $V=XT/P$,
+$V_0=V/\sqrt T$ and $B=X^{1/3}$, where $1+|u|\asymp T$
+in the rescaled Fourier integral. Thus
+$V/B=T/Y_1^{2/3}$. For $V<B$ the rank-six estimate
+of \cite[\S7]{affine} applies, using the same small-box
+bound \eqref{eq:small}. For $V\ge B$ and $Y_1$ large
+the integral majorant is the spatial integral of
+\[
+      (1+|v-(uX/P)\nabla f_P(z)|/V_0)^{-N},\qquad
+      f_P(z)=P^{-3}F'(Pz)
+\]
+over the enlarged real box. By \eqref{eq:small} we need
+the sum of its suprema on frequency boxes of side $B$,
+with a centre weight costing $O_\eps(T^\eps)$ after
+increasing $N$. The remaining multiplier in the dyadic
+bound is $T(1+T/Y_1)^{-A}$ with $A$ arbitrarily large.
+
+Choose a nonzero polynomial order-seven minor $D_7$
+of $M$, possible by Proposition~\ref{prop:ranks}.
+Split the majorant inside the volume at
+$|D_7|=\lambda=Y_1^{-1/1000}$. On the smaller part,
+up to a polynomial in $1+T/Y_1$, the six-row bound for the
+supremum sum improves to
+\[
+    \ll T^{-3}(1+V/B)^6(1+V_0/B)^3
+                        (\lambda+B/V)^{1/7}.
+\]
+Indeed on a fixed bounded region the volume of
+$|D_7|\le h$ is $O(h^{1/7})$ by integrating along
+a direction where the leading coefficient is nonzero
+and factoring the univariate polynomial. Fix the other
+three spatial variables. Partition the six selected
+coordinates in cubes of side $B/V$. Those meeting
+the small part lie in $|D_7|\le\lambda+O(B/V)$.
+On a kernel shell of radius $sV_0$, each such cube
+meets $O((1+sV_0/B)^6)$ projected boxes in six rows.
+When $V_0>B$, retain
+this extra factor and its polynomial growth in $T/Y_1$
+in the rapid cutoff. In each projected box the inverse
+Lipschitz estimate confines the six coordinates to
+diameter $O((B+sV_0)/V)$, hence the remaining rows
+cost $O((1+sV_0/B)^3)$. The spatial volume for fixed
+frequency in the selected coordinates is $O(s^6 T^{-3})$.
+Move suprema under integration in the three fixed
+coordinates, integrate the enlarged sublevel volumes,
+and sum the shells. Here and in the next estimate all
+additional factors polynomial in $1+T/Y_1$ are absorbed
+by increasing $A$, since $V_0/B=\sqrt T/Y_1^{2/3}$.
+
+For $|D_7|>\lambda$ cover by $O(\lambda^{-9})$
+spatial boxes of side $c\lambda$. The seven-row matrix
+at a witness has least singular value $\gg\lambda$ also
+for $f_P$, since $P^{-1}=o(\lambda)$ uniformly.
+For small fixed $c$ the inverse Lipschitz constant on
+each box is $O(\lambda^{-1})$. The ordinary seven-row
+bound now gives
+\[
+          \ll \lambda^{-18}T^{-7/2}
+                       (1+V/B)^7(1+V_0/B)^2 .
+\]
+Indeed the extra costs are $\lambda^{-7}$ for the
+spatial volume, $\lambda^{-2}$ for the complementary
+row choices and $\lambda^{-9}$ for the cover.
+
+Multiply both bounds by $T^{1+\eps}(1+T/Y_1)^{-A}$
+and sum dyadically over $T\ge Y_1^{2/3}$. Up to the
+rapid cutoff all powers of $T$ after expansion have
+positive exponent, using $1+V/B\ll T/Y_1^{2/3}$.
+Evaluation at $T=Y_1$ gives respectively
+$O(Y_1^{-1/7000+\eps})$ and
+$O(Y_1^{-1/6+18/1000+\eps})$. These save a power for
+small fixed $\eps$. When $Y_1$ is bounded the rapid cutoff
+alone makes the large $T$ tail uniformly small.
+
+\subsection{Conclusion}
+
+The zero frequency tends to $\mathfrak S\mathfrak J$
+after division by $P^6$, where $\mathfrak J$ is the
+positive integral of the weight on $W^3 C=0$ against
+surface measure divided by gradient norm. This is the
+zero-frequency calculation of \cite[\S8]{nonary}.
+The end estimates just proved leave the compact scale
+$q\asymp P^{3/2}$, $|v|\ll P^{1/2}$ with arbitrarily
+small tails. There the scaled Fourier weight converges
+uniformly on compacta, and \eqref{eq:compact} proves
+the required little-oh estimate. Thus
+\[
+           \sum_{F'(x)=0,\ x\in\Z^9} w(x/P)
+              =(\mathfrak S\mathfrak J+o(1))P^6 .
+\]
+This proves existence. At any chosen finite place one
+can first prescribe a smaller coset meeting a smooth
+patch off a given proper closed subset. Applying the
+argument to the new lattice parameters gives an integral
+point off that subset. This proves density and finishes
+Theorem~\ref{thm:new}.

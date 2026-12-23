@@ -1,0 +1,109 @@
+
+\section{A second average and the mixed estimate}
+For a box $\mathcal V=\{v\in\Z^{12}:|v-v_0|\le B\}$ we need
+a complementary estimate with a saving when $r$ accounts for
+most of the modulus. There is no condition at small primes in
+this estimate.
+
+\begin{lemma}\label{lem:Poisson}
+For $B\ge R^{1/3}\ge1$,
+\[
+ \sum_{\substack{r\asymp R\\ r\ {\rm cubefull}}}
+                  \sum_{v\in\mathcal V} S_r^*(v)
+               \ll_{\eps,F} R^{7+2/3+\eps} B^{12}.
+\]
+\end{lemma}
+\begin{proof}
+Follow \cite[Lemma 6.7]{bbgw}, using the affine Hessian at the
+first stage and the linear one at the second. Write $r=c^2 d$
+with $d$ squarefree dividing $c$, let $d_1$ be the product of
+the primes of exponent three and $d_2=d/d_1$. Then $c=d_1 c_2$,
+$(d_1,c_2)=1$ and $d_2^2\mid c_2$.
+
+Write $N'_m(y)=|\ker(H(y)\bmod m)|$ and
+$N_m(h)=|\ker(M(h)\bmod m)|$. By \eqref{eq:taylor} with
+$(A,T)=(c,d)$ and quadratic differencing,
+\[
+ S_r^*(v)\le c^{13} d^7\sum_{a\bmod c}^{*}
+     \sum_{\substack{y\bmod c,\ d_1\mid F(y)\\
+                  v=-a\nabla F(y)\bmod c}} N'_d(y)^{1/2}.
+\]
+Majorize the box by a constant times a Gaussian of scale $B$.
+Poisson summation on the residue class and the triangle inequality
+give a bound for the $v$-sum of
+\[
+ \ll c^{13}d^7(B/c)^{12}
+        \sum_{a\bmod c}^{*}\sum_{h\in\Z^{12}} e^{-\pi^2\|h\|_2^2 B^2/c^2}
+                     |\sigma(h,a)|,
+\quad
+ \sigma(h,a)=\sum_{\substack{y\bmod c\\d_1\mid F(y)}}
+        N'_d(y)^{1/2} e_c(a h\cdot\nabla F(y)).
+\]
+The phase from the centre has modulus one. In the CRT product
+the $d_1$-part is $\ll d_1^{13+\eps}$ since
+$\delta(i)+(12-i)/2\le13$. For the $c_2$-part use Cauchy--Schwarz
+on classes $y\bmod d_2$. Its square is bounded by
+\[
+ \left(\sum_{b\bmod d_2}N'_{d_2}(b)\right)c_2^{12}N_{c_2/d_2}(h)
+              \ll d_2^{15+\eps}c_2^{12}N_{c_2/d_2}(h).
+\]
+Indeed the first factor uses $\tau(i)+12-i\le15$. In the
+second factor sum the squares of the unweighted inner sums
+over classes. Differencing in $y$ with increments $d_2 u$
+leaves a linear coefficient which, up to a unit, is
+$d_2 M(h)u$, yielding the displayed kernel. The finitely many
+exceptional primes in the dimension bounds occur only to the
+first power in $d_1,d_2$. Thus
+\[
+ |\sigma(h,a)|\ll (cd)^6 d^\eps d_1 d_2^{3/2}N_{c/d}(h)^{1/2}.
+\]
+For arbitrary $m,L\ge1$,
+\[
+ \sum_{|h|\le L} N_m(h)^{1/2}
+        \ll m^6 L^\eps \big(1+L^3/m\big)^6 .
+\]
+In fact for rational rank $i$ the kernel has size
+$O(m^{12-i}L^i)$ by a nonzero minor and Smith form, and
+\eqref{eq:rat} counts the vectors. Taking $m=c/d$, summing in
+dyadic Gaussian shells with initial radius $\max(1,c/B)$ and
+using $c^2d/B^3\ll1$ gives the bound
+\[
+      \sum_{v\in\mathcal V} S_r^*(v)\ll
+                   r^{7+\eps}d_1 d_2^{3/2} B^{12}.
+\]
+Finally $d_1^3d_2^5\mid r$ implies $d_1d_2^{3/2}\le r^{1/3}$,
+and the number of cubefull moduli is $O(R^{1/3+\eps})$ by
+the convergent Dirichlet series at $1/3+\eps$.
+\end{proof}
+
+\begin{proposition}\label{prop:mixed}
+For a sufficiently small fixed $\eps_0$, under the small prime
+hypothesis of \eqref{eq:small}, uniformly for $1\le X\le P^{O(1)}$
+and $|v_0|\le P^{O(1)}$ one has
+\begin{equation}\label{eq:mixed}
+  \sum_{q\asymp X}\ \
+  \sum_{\substack{v\ne0\\|v-v_0|\le X^{1/3}}}
+                     S_q^*(v)\ll_{\eps,F} P^\eps X^{12-1/200}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $q=dr$ uniquely with $(d,r)=1$, $d$ cube-free and $r$
+cubefull. On a dyadic block $d\asymp D_0$, $r\asymp R$ we have
+$D_0R\asymp X$. Use multiplicativity, majorize the $r$ part
+by $P_r$ and for each residue class apply Lemma~\ref{lem:cubefree}
+to the $d$ part. Since $Y_0\ll D_0^{1/3}\max(1,R^{1/3}/m)$,
+\eqref{eq:sumr} gives
+\[
+       \ll P^\eps D_0^{12-1/6} R^{12+2\eps_0}.
+\]
+On the other hand the trivial $S_d^*(v)\le d^{13}$ and
+Lemma~\ref{lem:Poisson}, enlarging the box by a bounded factor
+if necessary, give
+\[
+       \ll P^\eps D_0^{14}R^{7+2/3}X^4
+             \ll P^\eps X^{12}D_0^6 R^{-1/3}.
+\]
+For $D_0\ge X^{1/24}$ use the first bound with
+$\eps_0\le1/10000$. Otherwise use the second. Both give the
+stated saving, including logarithmic losses by changing $\eps$.
+\end{proof}

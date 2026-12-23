@@ -1,0 +1,120 @@
+\tools{Reduction to ten signed variables}\label{sec:tensigned}
+
+\begin{theorem}[Congruences with up to three zero directions]
+\label{thm:elevenhigh}
+Let $n\ge11$ and let $F$ be an integral cubic in $n$ signed
+variables with no dead direction. Suppose $k(C)\le3$. Then
+an integer zero exists if and only if every modulus admits
+a zero. This holds on any full lattice coset, with the coset
+condition imposed throughout. When nonempty the integral
+points are Zariski dense in $F=0$.
+\end{theorem}
+\begin{proof}
+Use lattice parameters. Assume all congruences soluble and
+apply compactness and Lemma~\ref{lem:smooth11}. We have
+smooth integral local points at every finite prime.
+
+If $k(C)=3$, then $h(C)=n-3\ge8$. Apply the theorem on
+\href{\newcubic/eleven/ternary.tex}{three zero directions
+with $h\ge8$} in \cite{new11}. This is the moving ternary
+input to the reduction. It only requires smooth integral
+local points and no unused direction in this range. We use
+that result directly as a paper theorem. Its proof, in
+particular the odd factor away from the determinant and the
+treatment of degenerations of the ternary matrix, is a
+separate dependency.
+
+Now $k(C)\le2$. Let $d$ be the radical dimension, at most two.
+If the quadratic restriction to the radical is degenerate
+in positive dimension, a primitive integer kernel coordinate
+$y$ gives
+\[
+                      F=A(x)y+B(x)
+\]
+with $A$ nonzero affine. A constant gives just a congruence.
+Otherwise write $A=at+b$ by a unimodular base change. On
+the rational slice $t=-b/a$ the top of the remaining
+polynomial has $h\ge n-3\ge8$, since restriction costs at
+most one and $y$ is absent in the top. In particular it is
+absolutely irreducible. Apply the last construction of
+Theorem~\ref{thm:high13}. Choose $t$ in the small-prime
+boxes with $A\ne0$, where local points have fixed valuation
+of $A$ and $B$ divisible by that power. At any other prime
+dividing $A(t)$ the fixed slice has a smooth residue point,
+by having included all exceptional primes in advance.
+Lift in the remaining variables and apply CRT, then solve
+for $y$.
+
+Suppose the restriction is nondegenerate, with dimension
+zero allowed. For $d=2$ use Corollary~\ref{cor:planecase}.
+The quotient has dimension at least nine and satisfies
+$\mathrm{RC}_{n-2}$ by Theorem~\ref{thm:k2}, hence
+$\mathrm{RC}_8$. For $d\le1$ and $n=11$ apply
+Theorem~\ref{thm:affineeleven}.
+
+For $d\le1$ and $n>11$ the quotient has generic Hessian
+rank $n-d\ge11$, again by Theorem~\ref{thm:k2}. Take rational
+$x$ of rank at least eleven with $C(x)\ne0$. Since
+$x^t M(x)x=6C(x)$, extend $x$ to a rational eleven-space
+$L$ with $M(x)|_L$ nondegenerate by orthogonal splitting.
+Then $C|_L$ has zero radical and $k(C|_L)\le2$.
+Use a unimodular basis extending the saturated lattice of
+$L$. At every sufficiently large prime all specializations
+of the remaining variables have a smooth residue solution,
+by uniform Lang--Weil with the absolutely irreducible fixed
+leading form. At the finitely many other primes take smooth
+integral points with a nonzero derivative in $L$, possible
+by density of a smooth local patch and nonvanishing of an
+appropriate derivative polynomial of degree below three.
+Keep these conditions on small boxes by the implicit
+function theorem. Specialize the remaining variables
+simultaneously by CRT and use Theorem~\ref{thm:affineeleven}
+on the resulting equation.
+
+Finally the construction applies to every refinement of a
+full coset. At any one prime take a smooth integral patch,
+which is Zariski dense, and prescribe any small residue
+ball on that patch. Local points elsewhere persist. Hence
+integer points meet every such ball, which proves density.
+\end{proof}
+
+\begin{theorem}[Ten signed variables]\label{thm:tensigned}
+For one integral polynomial equation of degree at most
+three in arbitrarily many signed variables, compute and
+delete the space of dead directions in a unimodular basis.
+If the remaining dimension is at least eleven, solubility
+is decidable outright. Thus
+\[
+                             I_\infty\equiv_T I_{10}.
+\]
+At most one call to $I_{10}$ is needed. The forward
+reduction does not use T, S, A or E.
+\end{theorem}
+\begin{proof}
+Degrees below three are decidable by the quadratic theorem.
+In dimension at least eleven interleave the searches for
+an integer zero, for a failed modulus, and for an integral
+basis of a rational zero four-space of the leading cubic.
+If the third search succeeds, use Theorem~\ref{thm:fourspace}.
+If it never succeeds, Theorem~\ref{thm:elevenhigh} makes
+one of the first two searches terminate. There is no need
+to certify the absence of a four-space. With ten or fewer
+variables the input itself is a single oracle question.
+The converse is inclusion.
+\end{proof}
+
+\flag{The remaining decision problem.}
+A version in which some oracle questions use ten variables
+and some use fewer is equivalent to the formulation with
+exactly ten, by adding dead coordinates. In ten active
+variables with a rational four-space the decision procedure
+already applies. At $k(C)\le2$ the quotient rank counts
+still hold and two nondegenerate passive squares still
+suffice by Corollary~\ref{cor:planecase}. A radical-free
+leading form with $k(C)\le2$ now faces a genuinely different
+numerical issue. At dimension ten the saving required from
+the cube-free contact losses is strict against $1/6$,
+precisely the upper bound in \eqref{eq:strictsieve11}.
+At $k(C)=3$ the moving ternary input requires one more
+unit of $h$ than is available. None of these reductions
+decides the problem in all dimensions.

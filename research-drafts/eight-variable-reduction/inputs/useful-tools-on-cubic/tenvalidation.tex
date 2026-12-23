@@ -1,0 +1,126 @@
+\tools{Test the tools on a full lattice coset}
+\label{sec:tenvalidation}
+
+Here is a check of how the new tools fit together.
+We use the same arithmetic, geometric and analytic
+inputs as in Sections~\ref{sec:excesstwo}--\ref{sec:tensigned}.
+There is no use of the logarithmic or effective
+height hypotheses of the optimization arguments.
+
+\begin{theorem}[Ten variables without a rational zero three-space]
+\label{thm:tenvalidation}
+Let $F$ be an integral cubic polynomial in ten
+signed variables without a dead direction.
+If $k(C)\le2$, an integer zero exists exactly
+when there is a zero modulo every positive
+integer. This holds on any full lattice coset.
+When the local conditions hold, integral points
+are Zariski dense on $F=0$.
+
+If the leading radical is zero, or a line
+carrying a nonzero quadratic term of $F$,
+one can pass to a full subcoset with integral
+parameters $x$ in which a nonnegative smooth
+weight gives
+\[
+       \sum_{F(x)=0,\ x\in\Z^{10}} w(x/P)
+            =(\mathfrak S\mathfrak J+o(1))P^7,
+                        \qquad \mathfrak S\mathfrak J>0 .
+\]
+\end{theorem}
+\begin{proof}
+Parametrize the given coset. By compactness,
+solubility at every modulus gives integral
+points at all finite places. The proof of
+Lemma~\ref{lem:smooth11} works also for ten
+variables and $k(C)\le3$. In the purely cubic
+case in that proof, use the nonzero local zero
+of a cubic in ten variables, as recalled in
+\cite[Introduction]{bbgw11}, and scale it into
+the ball. In the quadratic case, failure to find
+nearby smooth solutions would produce a singular
+space of dimension at least six. The weights
+there have sum at most $12-2\cdot10=-8<-6$.
+Thus we can work with smooth integral points
+at all primes. Irreducibility follows from
+$h(C)\ge8$ as in Theorem~\ref{thm:simplefactor}.
+
+First treat the two cases in the asymptotic.
+Choose the fixed exceptional set of
+Section~\ref{sec:tenmixed}. For zero radical use
+Theorem~\ref{thm:simplefactor} to obtain generic
+affine rank at least eight on $F=0$. For the
+passive line use the generic invertibility in
+Proposition~\ref{prop:passivemixed}. At each
+exceptional prime choose a smooth point with
+a nonvanishing order-eight minor by density
+of the smooth patch. Take a ball on which this
+minor and a partial derivative have fixed finite
+valuations. By CRT pass to $x_0+W\Z^{10}$ with
+$W$ supported on these primes as in
+Section~\ref{sec:affineeleven}. At all other
+primes the affine change is invertible, and
+the estimates are transported by scalar
+frequency change and phases. In particular
+the same finite set suffices.
+
+Use Theorem~\ref{thm:tenseries} and
+Theorem~\ref{thm:tenmixed} or
+Proposition~\ref{prop:passivemixed}. A smooth
+real zero of $C$ exists by the sign-changing
+line argument in Section~\ref{sec:affineeleven}.
+The active determinant is nonzero by
+Theorem~\ref{thm:k2}, so some ambient minor of
+order seven is nonzero. On the leading cubic
+the generic rank is at least eight in the
+radical-free case and at least six on the
+nine-dimensional active quotient in the other
+case, by degree and elementary divisors. Thus a
+smooth real patch meets the rank-six-or-higher
+open set. Take there a nonnegative smooth
+weight positive at the chosen point.
+Theorem~\ref{thm:sixambient} gives the claimed
+asymptotic and a zero.
+
+For the other cases let $d$ be the radical
+dimension. If $d=2$ and the quadratic restriction
+is nondegenerate, the active quotient in eight
+variables satisfies $\mathrm{RC}_8$ by
+Theorem~\ref{thm:k2}. Apply
+Corollary~\ref{cor:planecase}. If the quadratic
+restriction is degenerate, a primitive vector
+in its kernel gives a variable $y$ with
+$F=A(x)y+B(x)$ and $A$ nonzero affine.
+A nonzero constant gives a congruence. Otherwise
+put $A=at+c$ as in Theorem~\ref{thm:high13}.
+The leading cubic on the slice $t=-c/a$ has
+$h\ge7$, by the loss of at most one on restriction
+and removal of a radical coordinate. This is more
+than enough for absolute irreducibility. The
+small-prime boxes, smooth residue points on the
+slice at the remaining primes and CRT in the
+last part of that theorem give $A\mid B$ and
+then $y$.
+
+Finally refine the coset at any one prime
+inside an arbitrary small ball meeting a
+smooth local patch, retaining all other local
+conditions. The result just proved gives an
+integer point in every such ball. The patch
+is Zariski dense, proving the last assertion
+about density.
+\end{proof}
+
+\flag{What remains after the test.}
+At ten active variables run the three searches
+of Theorem~\ref{thm:tensigned} with a rational
+\emph{three}-space as the third target. Theorem
+\ref{thm:tenvalidation} ensures that a zero, a
+failed modulus, or such a space will be found.
+An available four-space permits
+Theorem~\ref{thm:fourspace}. At exactly three
+zero directions the value of $h$ is seven.
+In particular the moving ternary argument cited
+in Theorem~\ref{thm:elevenhigh} cannot simply
+be invoked there. The mixed estimate does not
+by itself remove this last case.

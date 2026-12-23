@@ -1,0 +1,246 @@
+
+\section{One contact estimate for two moduli}\label{sec:fourier}
+Put $Y=\{F=0\}\subset\mathbb A^{12}$ and write $\ol Y$ for its
+closure in $\mathbb P^{12}$, with coordinates $[x:t]$.
+Then $D=\ol Y\cap\{t=0\}$ is the projective cubic $C=0$.
+Write
+\[
+ S_q(v)=\sum_{a\bmod q}^{*}\ \sum_{x\bmod q}
+                 e_q(a F(x)+v\cdot x),\qquad
+ e_q(w)=\exp(2\pi i w/q),
+\]
+where the star means $a$ is a unit. At primes we have for $v\ne0$
+modulo $p$
+\begin{equation}\label{eq:prime}
+                  S_p(v)=p\sum_{x\in Y(\mathbb F_p)}e_p(v\cdot x).
+\end{equation}
+At prime squares, splitting the $13$ variables $(a,x)$ modulo $p$
+and summing over their lifts gives
+\begin{equation}\label{eq:square}
+ |S_{p^2}(v)|\le p^{13}
+  \#\{(a,x)\in\mathbb F_p^\times\times Y(\mathbb F_p):
+                                   a\nabla F(x)=-v\}.
+\end{equation}
+
+\subsection{Incidence at infinity}
+We construct a closed subset
+$\Gamma\subset D\times\check{\mathbb P}^{11}$ over $\Q$ with the
+following properties.
+\begin{enumerate}
+\item For each pair $([y],[v])$ in it,
+\begin{equation}\label{eq:normal}
+          y\cdot v=0,\qquad \nabla C(y)\wedge v=0 .
+\end{equation}
+Moreover, on the product of the punctured affine cones over
+\emph{every} subvariety of this incidence (i.e.\ allowing the two
+representatives to scale independently), generically
+\begin{equation}\label{eq:contact}
+                       v\cdot dy=y\cdot dv=0 .
+\end{equation}
+This differential assertion is in characteristic zero.
+\item For all sufficiently large $p$, $v\ne0\bmod p$, put
+$j(v)=1+\dim\Gamma_{[v]}$ over $\ol{\mathbb F}_p$, where the
+empty fibre has dimension $-1$. For $e=1,2$ and all unit scalars
+$\lambda$,
+\begin{equation}\label{eq:Fp}
+              |S_{p^e}(\lambda v)|\ll (p^e)^{(13+j(v))/2}.
+\end{equation}
+\end{enumerate}
+The use of a common incidence for both exponents is important here.
+The second bound involves an affine critical locus, and the first a
+Fourier transform on a possibly singular affine hypersurface.
+
+We use the following elementary fact about differential identities.
+If a regular ambient one-form vanishes at the generic point of an
+irreducible variety in characteristic zero, its pullback vanishes
+generically on every subvariety. Indeed pull back to a smooth proper
+resolution over the variety. The form vanishes there and one can
+take a subvariety over the given one mapping dominantly onto it.
+Differentials of function fields inject under extension in
+characteristic zero. The assertion is local and applies to each
+choice of coordinates for projective representatives.
+
+For the prime square include in $\Gamma$ the boundary at $t=0$
+of the closure in $\ol Y\times\check{\mathbb P}^{11}$ of
+\[
+       \{(x,[v]):x\in Y_{\rm sm},\ [v]=[\nabla F(x)]\}.
+\]
+The wedge equation follows by homogenizing. On the graph in
+local projective coordinates $[y:t]$, $v\cdot d(y/t)=0$. On a
+resolution of the closure, near a generic point of a boundary
+divisor $t=s^m u$ with $s$ a uniformizer and $u$ a unit. The identity
+\[
+           v\cdot dy=(v\cdot y)(m\,ds/s+du/u)
+\]
+forces $v\cdot y=0$ on the divisor by the residue, and then
+$v\cdot dy=0$ upon restriction to the divisor. This proves
+\eqref{eq:normal} and \eqref{eq:contact} by proper surjectivity,
+the differential fact, and differentiation of $v\cdot y=0$.
+After spreading out, this fixed closed incidence contains the
+boundary of the corresponding graph in characteristic $p$. Indeed
+the fixed projective closure contains the graph over an open
+arithmetic base, and taking its intersection with $t=0$ commutes
+with base change. For fixed nonzero $v$ the variety in
+\eqref{eq:square} projects isomorphically to the graph fibre in
+the affine chart. Each positive-dimensional component has boundary
+of dimension one less. Thus the dimension is at most $j(v)$,
+and bounded degrees give \eqref{eq:Fp} for $e=2$.
+
+\subsection{The prime estimate}
+We give details of the boundary argument, working in geometric
+$\ell$-adic cohomology for a fixed $\ell\ne p$. Let
+$i:D\hookrightarrow\ol Y$, $j:Y\hookrightarrow\ol Y$.
+Write $\mathcal L$ for the pullback to $Y$ of the Artin--Schreier
+sheaf of a nontrivial additive character by $v\cdot x$. We will add
+finitely many conormal varieties to $\Gamma$ so that
+\begin{equation}\label{eq:supp}
+                \operatorname{supp}(i^* Rj_*\mathcal L)
+                              \subset\Gamma_{[v]} .
+\end{equation}
+
+First reduce to finitely many smooth proper models over $\ol Y$
+with boundary a divisor with simple normal crossings. More precisely
+take a proper resolution of the pair, an isomorphism over the locus
+where the variety is smooth and the boundary is empty or smooth
+of multiplicity one. For the affine part, the constant sheaf can
+be obtained by a triangle from the proper direct image on the
+resolution, the constant sheaf on the closed exceptional image,
+and the proper direct image on its inverse image. This is the
+abstract blow-up triangle, verified on stalks by proper base change.
+For example on the exceptional image the map from the latter two
+sources (resolution and image) to the direct image from the inverse
+image is the difference of restriction and pullback. Twist by
+$\mathcal L$ using the projection formula. Recurse on the two
+exceptional pieces using their projective closures over $\ol Y$.
+They have smaller dimension when the exceptional image is chosen
+off a dense open in each component. For reducible pieces use the
+same procedure componentwise with the closed intersections, or
+resolve the disjoint union of components and include the overlaps
+in the exceptional image. This terminates. The boundary always
+means the inverse image of $t=0$ and can have multiplicities.
+All these data are taken first in characteristic zero and spread
+out after excluding finitely many primes. In particular the maps
+remain proper, the indicated open isomorphisms hold, and the smooth
+models and normal crossings with their multiplicities persist.
+Proper base change and composition of direct images reduce
+\eqref{eq:supp} to the direct image across the boundary on these
+models. Over $D_{\rm sm}$ only the original, unchanged smooth
+pair is needed.
+
+For each smooth open stratum of an intersection of boundary
+components, partition it into finitely many smooth locally closed
+pieces mapping smoothly to smooth locally closed subvarieties $A$
+of $D$. This follows by generic smoothness and Noetherian
+induction on the source, and all submersions spread out. Use just
+$D_{\rm sm}$ there and take the other images inside $D_{\rm sing}$.
+Include in $\Gamma$ the closures of the projective conormals
+of the $A$ in $\mathbb P^{11}$, i.e.\ pairs $([y],[v])$ with
+$[y]\in A$ and $v$ annihilating the tangent to its affine cone
+at $y$. These satisfy \eqref{eq:normal} and \eqref{eq:contact},
+the latter by the differential fact above. These constructions
+can be made over $\Q$, or their finite sets of conjugates included.
+
+Here is the vanishing needed on a model. At a point over $[y]$
+outside this incidence, trivialize the homogeneous coordinates
+and write the phase as $l/t$ with $l=v\cdot y$ in the local
+representatives. Either $l$ is a unit, or $dl$ is nonzero along
+the boundary stratum, by the smooth mapping of the chosen piece
+onto $A$. Write $t$ as a unit times a monomial $T=\prod u_i^{a_i}$
+in normal crossings coordinates, $a_i>0$. In the first case absorb
+the unit in $t/l$ into $u_1$ by an \'etale root, giving phase $1/T$.
+In the second case use $l$ divided by the unit of $t$ as a free
+coordinate $z$, giving phase $z/T$.
+
+In either chart there is an \'etale local change of variables with a
+free parameter $b\in\mathbb A^1$ fixing the boundary point for all
+$b$ and adding $b$ to the phase. Respectively use
+\[
+          u_1\longmapsto u_1(1+bT)^{-1/a_1},
+                 \qquad z\longmapsto z+bT .
+\]
+In the first formula take the root equal to one along the boundary,
+on the \'etale neighbourhood given by its equation. Both maps
+preserve the complement of the boundary and are \'etale relative
+to the parameter along the indicated section, by the Jacobian.
+One may work directly in affine coordinate space, since the original
+coordinates give an \'etale map there. Pulling back the direct
+image from the complement by these maps and by the projection,
+smooth base change and the projection formula identify on the
+section the constant stalk complex with its tensor product by
+the nontrivial Artin--Schreier sheaf in $b$. Its cohomology must
+therefore vanish (the latter sheaf is geometrically nonconstant).
+This proves \eqref{eq:supp}.
+
+For clarity the cohomological dimension step only requires the
+upper perverse bound. Put $K=\mathcal L[11]$ on $Y$. Then
+$K\in{}^pD^{\le0}$ by the support condition. By affine vanishing
+\cite[\S4.1]{bbd}, $H^a(Y,K)=0$ for $a>0$ and
+$Rj_* K\in{}^pD^{\le0}$ since $j$ is affine. Restriction $i^*$
+retains this upper bound. By \eqref{eq:supp}, the ordinary
+degree-$b$ cohomology sheaf of $i^*Rj_*K$ has support dimension
+at most $\min(-b,j(v)-1)$. Hence its contributions to total
+hypercohomology have degrees at most
+$b+2\min(-b,j(v)-1)\le j(v)-1$, with empty support interpreted
+as zero cohomology. The localization triangle now gives
+\[
+                   H_c^a(Y,\mathcal L)=0\qquad (a>11+j(v)).
+\]
+The sum of the Betti numbers is uniformly bounded by
+\cite[Theorem 2.1]{fk} applied to $Y\times\mathbb A^{12}$ over
+the parameter $v$ and the phase $v\cdot x$, as in the first
+step of \cite[Lemma 9.3]{bbgw}. The trace formula and Deligne's
+compact support weight bound \cite[Th\'eor\`eme 3.3.1]{del}
+give \eqref{eq:Fp} from \eqref{eq:prime}. Scaling $v$ by a unit
+changes neither the incidence nor any of these bounds.
+
+\subsection{Codimension over two fields}
+For $j\ge1$ let $Z_j$ be the affine cone over the locus where
+$\dim\Gamma_{[v]}\ge j-1$, always including the origin.
+These are closed by properness. Take $Z_0=\mathbb A^{12}$.
+Outside finitely many primes fibre dimension conditions for this
+finite list are exactly the reductions of the same conditions,
+by constructibility and spreading out. Write $c_j=\codim Z_j$
+and $r_j$ for the codimension of the Zariski closure of the
+\emph{nonzero rational points} of $Z_j$, using $+\infty$ for an
+empty set. We only use $r_j$ when finite.
+
+\begin{proposition}\label{prop:codim}
+For $1\le j\le8$ we have
+\[
+        r_j\ge (3j-2)/2,\qquad
+        c_j\ge j+\mathbf 1_{j\ge6}.
+\]
+For $j>8$, $Z_j=\{0\}$. At $v=0\bmod p$ use level $10$
+in \eqref{eq:Fp}. In particular for levels $0\le j\le10$
+\begin{equation}\label{eq:twoineq}
+  \frac j2\le\frac13+\frac{r_j}3,\qquad
+  \frac j2-1\le\frac13+\frac{c_j-1}3 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Consider an irreducible cone $B\subset Z_j$ of codimension $c$
+other than the origin. For a general $v\in B$, a component of
+the contact fibre of dimension at least $j-1$ has cone contained
+in $L=(T_v B)^\perp$. Indeed take a dominant component of the
+restricted incidence of sufficient relative dimension, and use
+generic smoothness to lift tangent vectors. Now apply
+$y\cdot dv=0$ in \eqref{eq:contact}, which is valid on that
+component. This is the reason for requiring the differential
+identity even on subvarieties. Since $v\in T_v B$,
+\eqref{eq:normal} puts the resulting cone in
+$\{\nabla(C|_L)=0\}$. If $B$ has dense rational points, take
+$v$ rational and apply \eqref{eq:restrict}. This gives the
+$r_j$ assertion componentwise. Always $j\le\dim L=c$, and if
+$j=c$ the contact cone fills $L$. Then
+$\Phi(L,L,v^\perp)=0$ by polarization, with $L\subset v^\perp$.
+By \eqref{eq:space} we have $j\le5$.
+
+For each nonzero $v$ the gradient on a contact cone is a scalar
+quadratic times $v$. Cutting by that quadratic leaves dimension
+at least $j-1$ inside $\{\nabla C=0\}$, hence $j\le8$.
+For zero frequency modulo $p$, Lang--Weil gives
+$S_p(0)=p\#Y(\mathbb F_p)-p^{12}\ll p^{23/2}$, while
+\eqref{eq:square} and Proposition~\ref{prop:geom} give
+$O(p^{13+1+7})$ for the prime square. This proves the convention
+at level $10$. The numerical inequalities follow directly.
+\end{proof}

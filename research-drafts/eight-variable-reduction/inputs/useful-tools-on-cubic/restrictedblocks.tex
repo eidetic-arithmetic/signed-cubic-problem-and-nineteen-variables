@@ -1,0 +1,135 @@
+\tools{Rank after an arbitrary restriction of the Hessian}
+\label{sec:restrictedblocks}
+
+Let $M=\nabla^2 C$ in $m$ variables as in
+Section~\ref{sec:excesstwo}. A new digit in the
+Smith calculation sees a restriction of $M(z)$
+to the old kernel, plus an arbitrary constant
+matrix. Estimating the whole matrix can lose
+twice the size of the eliminated block. We can
+instead estimate the derivative on the \emph{new}
+kernel. This works even through a jump in rank.
+
+\begin{theorem}[Arbitrary lower blocks]\label{thm:restrictedblocks}
+Let $C$ be rational with $k(C)\le k$, and put
+$d=\lfloor(m+2k)/3\rfloor$. For every geometric
+subspace $W\subset V$ one has
+\begin{equation}\label{eq:polarspan}
+ \dim\Span\{\Phi(w,w',\cdot):w,w'\in W\}
+                          \ \ge\ \dim W-d .
+\end{equation}
+For $K\subset V$ of codimension $u$, and $A$
+any symmetric bilinear form on $K$, one has
+for $u\le s\le m$
+\begin{equation}\label{eq:restrictedblocks}
+  \dim\{z:\rank(A+M(z)|_{K\times K})\le s-u\}
+                                 \le\min(m,s+d).
+\end{equation}
+Both bounds hold uniformly over the algebraic
+closures of sufficiently large finite fields for
+any fixed such rational form.
+\end{theorem}
+
+\begin{proof}
+Let $H$ annihilate the span in \eqref{eq:polarspan},
+so $\Phi(W,W,H)=0$. Put $U=W\cap H$, $E=W+H$.
+By symmetry $\Phi(U,U,E)=0$. Use weights $-2,1,4$
+on $U$, the rest of $E$, and a complement of $E$.
+Every monomial has nonnegative weight, so descent
+as in Section~\ref{sec:excesstwo} gives
+\[
+ -2k\le m-3\dim U+3\operatorname{codim}E
+        =m-3(\dim W-\operatorname{codim}H).
+\]
+In particular the bound is independent of the
+relative position of the two spaces. This proves
+\eqref{eq:polarspan}. Failure is a finite union
+of incidence conditions on Grassmannians and is
+absent in all sufficiently large characteristics
+by spreading out.
+
+Take a general smooth point of a reduced component
+of the rank locus in \eqref{eq:restrictedblocks}.
+The kernel $W$ of its displayed block has dimension
+at least $m-s$. On the component the rank is
+generically constant. Differentiating the Schur
+complement on that open set puts the tangent in
+the annihilator of the span in \eqref{eq:polarspan}.
+Its codimension is at least $m-s-d$. The argument
+also works at rank zero, and proves the assertion
+in both characteristics.
+\end{proof}
+
+In ten variables with $k\le2$ this gives $s+4$.
+For example, both $4\to4$ and $3\to4$ cost at most
+eight parameters. The estimate is simultaneous
+in the residual subspace and the translate. The
+number of finite field points over $\F_p$ is
+$O(p^{\min(m,s+d)})$ by the uniform degree bound
+for minors. No field of definition of an individual
+component has to be controlled.
+
+\subsection{The first digit sees a stronger bound}
+
+\begin{proposition}\label{prop:tenexcess}
+In ten variables with zero radical and $k(C)\le2$
+one has $\tau_C(r)\le r+2$. For any cubic $F$
+with top $C$, set $H=\nabla^2 F$. Then
+\[
+ \dim\{F=0,\ \rank H\le r\}\le
+ \Delta(r)=
+  \begin{cases}
+     \min(r+2,8)&r\le7,\\
+     9&r\ge8 .
+  \end{cases}
+\]
+Also $\dim\{\rank H\le r\}\le r+2$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:inc11} it suffices first to exclude
+a cone of dimension $t\ge r+3$ on $C=0$ with
+generic Hessian rank $r$. At nonsingular points
+\eqref{eq:wt11} gives weight sum at most $-2$.
+At singular points $r\le3$ by $t\le10-r$,
+and \eqref{eq:wts11} gives at most $-3$.
+
+Descend the weights and write $-u,-v$ for the
+negative ones with $u\ge v$, setting $v=0$ if
+only one occurs. Write $P$ for the positive sum.
+In the first case $P\le u+v-2\le u$ since
+$u\le2$. In the second $u+v\le5$ by the two
+smallest weights, so $P\le u+v-3\le u$ as
+$v\le5/2$. In either case the first coordinate
+occurs only linearly and its coefficient involves
+no negative coordinate, since $P<u+v$. It occurs
+by zero radical. Its quadratic coefficient has
+rank $b\le2P/u\le2$ by \eqref{eq:minorwt}.
+
+Thus $C=xQ(y)+G(y,z)$ in rational coordinates,
+with $Q$ nonsingular in $b=1$ or $2$ variables.
+The form $G(0,z)$ in $9-b$ variables has $k\le1$
+by adjoining the $x$ direction. Its translated
+Hessian rank-$s$ sets have dimension at most
+$s+2$ by the proof of Lemma~\ref{lem:smalltau11}.
+For clarity the seven-variable case with zero
+radical there gives $t-r\le5/3$ at nonsingular
+points and $t-r\le\min(r-1,7-2r)\le2$ at singular
+points. A radical line leaves an anisotropic
+form in six variables, costing one plus one.
+
+For fixed $y$ apply this bound to the $zz$ block
+of rank $s$. If $y\ne0$ then $r\ge s+2$ from
+the $x$ row, and $(x,y)$ on the equation cost
+at most $b$ dimensions. On $Q(y)=0$ the loss of
+one $y$ pays for the free $x$. For $y=0$, only
+$r=s$ could cause trouble. The Schur complement
+on the $yy$ block after eliminating $s$ coordinates
+of $z$ then fixes $x$, since its slope is
+$\nabla^2 Q$. This gives $t\le r+2$ in all cases.
+
+Pass to the translated Hessian by cutting at
+infinity as in Lemma~\ref{lem:smalltau11}. For
+$r\le7$ use also Theorem~\ref{thm:simplefactor}
+and irreducibility of $F=0$. These fixed rank
+estimates persist at sufficiently large primes.
+\end{proof}

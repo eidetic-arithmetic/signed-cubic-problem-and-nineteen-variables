@@ -1,0 +1,74 @@
+\tools{A dimension test before searching for witnesses}
+\label{sec:threeproducts}
+
+\begin{theorem}[Closures from dimension eleven]\label{thm:closure11}
+Replace thirteen by eleven in the first alternative of
+Theorem~\ref{thm:signedclosure}. All its conclusions still
+hold, including computability under polynomial observations
+and the description of the components before observation.
+In Corollary~\ref{cor:closureoracle} replace twelve by ten.
+\end{theorem}
+\begin{proof}
+Use the same procedures on a four-space and on a leading
+linear factor. For the finite density certificate with no
+linear factor, run the three searches there, for a rational
+four-space, a failed modulus and $n+1$ affinely independent
+smooth integer points. On the branch with no four-space,
+Theorem~\ref{thm:elevenhigh} supplies both the local criterion
+and the density needed in the third search. If a four-space
+does exist, the hyperplane containing every nonsingular
+point in the case of proper closure is unchanged. Consequently
+the third search is sound even if it wins that race.
+For the additional nonvanishing test use the same sum of
+squares of coefficients in the deleted coordinates.
+\end{proof}
+
+\begin{theorem}[The nine visible coordinates of three products]
+\label{thm:threeproducts}
+A single cubic equation over signed integers, with any number
+of additional signed integer witnesses, cannot express three
+independent products or five independent squares.
+More generally a representation of two or more disjoint
+product or square gates, or a graph $Y=p(X)$ as in
+Theorem~\ref{thm:gates}, has active dimension at most ten.
+It has at most three rational zero directions of the top
+if the active dimension is at least eight. Every list with
+$3a+2b\ge10$ is impossible, where $a$ counts products
+and $b$ counts squares.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{thm:closure11} in the proof of
+Theorem~\ref{thm:gates}. That proof excludes the full cubic,
+lower degree, and every possible degree-four component by
+the shape of its quadratic part. Every dead direction is
+purely hidden because the visible graph has no translation
+symmetry. Hence we have at most ten active coordinates,
+and if there are at least eight, no rational four-space
+of the top can exist.
+
+At exactly ten visible coordinates, delete dead directions
+in the hidden block. There is now no witness. Divide the
+equation by the gate residuals as in the last part of
+Theorem~\ref{thm:gates}. Their disjoint leading monomials
+give a Gröbner basis. Vanishing on the graph forces zero
+remainder, so the cubic top vanishes on the entire output
+space. In both possibilities $(a,b)=(2,2),(0,5)$ this
+space has dimension at least four. This proves the numerical
+claim including five squares.
+
+For three products there are nine visible coordinates.
+After deletion at most one hidden coordinate remains.
+Fix the third input pair and its output to zero, padding
+with an unused witness if needed. This would express the
+two remaining products by a cubic with one hidden integer,
+contrary to Theorem~\ref{thm:onetwo}.
+\end{proof}
+
+\flag{Consequence for encoding.}
+The first unresolved pair of independent multiplication
+gates can use only two, three or four hidden integers
+after deletion. For a higher-degree univariate graph
+the corresponding upper limit is eight. The graph
+obstruction concerns exact visible values, including
+the possibility of spurious outputs. It does not by
+itself decide existence on a general cubic.

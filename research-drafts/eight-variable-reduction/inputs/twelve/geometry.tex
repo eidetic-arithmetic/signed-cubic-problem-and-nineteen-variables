@@ -1,0 +1,191 @@
+
+\section{Two permitted zero directions}\label{sec:geometry}
+Set $n=12$, $V=\Q^n$, $M(x)=\nabla^2 C(x)$ and
+$\Phi(x,y,z)=y^t M(x)z$. Dimensions are geometric and affine
+unless explicitly stated otherwise. In this section assume
+\begin{equation}\label{eq:assume}
+ \ker(x\mapsto M(x))=0,\qquad
+ \max_{C|_L=0,\ L\le V}\dim L\le 2 .
+\end{equation}
+The second condition concerns rational linear spaces. A rationally
+reducible cubic has a rational linear factor. A rationally irreducible
+but geometrically reducible cubic is a scalar times the product of
+three conjugate linear forms, so vanishes on a rational space of
+codimension at most three. Thus $C$ is geometrically irreducible, as
+is any polynomial $F$ with this leading form.
+
+We use the following rational bound from the two geometric exclusions
+in Part II of \cite{mono}, section \emph{The geometric input and the
+actual dimension strata}, and the dimension growth theorem as applied
+there:
+\begin{equation}\label{eq:rat}
+ \#\{x\in\Z^{12}:|x|\le H,\ \rank M(x)=r\}
+        \ll_{C,\eps} H^{r+\eps}\qquad(H\ge 1).
+\end{equation}
+Indeed if the maximum in \eqref{eq:assume} is one, the dimension of
+the closure of rational points is at most $r$, and if it is two the
+dimension is at most $r+1$ with no linear component of that dimension.
+For maximum zero the tangent space argument alone gives $r$.
+In particular $\det M$ is nonzero as a polynomial.
+
+\begin{lemma}[Weights with descent]\label{lem:weights}
+For any rational cubic form, assign real weights $w_i$ to
+coordinates in a geometric basis such that every monomial present
+has nonnegative weight (the three weights counted with multiplicity).
+There is a rational basis with the same property for a weight vector
+in the convex hull of permutations of $w$. In particular it has the
+same sum and its smallest $k$ weights have sum at least the sum of
+the smallest $k$ weights of $w$.
+\end{lemma}
+\begin{proof}
+We give the modification of \cite[Lemma 3.6]{bbgw}. Work over
+$\ol\Q$. Among all admissible pairs of a basis and a vector in this
+convex hull choose one $(A,v)$ minimizing $\|v\|_2$. There are
+only finitely many possible monomial supports, each imposing
+closed inequalities on a compact set. The group $B(v)$ with
+$U_{ij}=0$ if $v_i>v_j$ preserves admissibility under $A\mapsto AU$.
+For every Galois element $\sigma$ the pair $(\sigma A,v)$ is
+admissible. By Bruhat decomposition there are $U,U'\in B(v)$ and
+a permutation $P$ with $AUP=(\sigma A)U'$. This common basis
+admits $P^{-1}v$, $v$, and their mean. By strict convexity of
+squared length, $P^{-1}v=v$. Thus every part of the filtration
+spanned by columns of $A$ of weight at most a given number is
+Galois stable. A rational basis splitting this flag is obtained
+by right multiplication by a member of $B(v)$. The final assertion
+follows by taking the minimum over subsets of size $k$.
+\end{proof}
+
+Every rational restriction has at most two strictly negative weights
+in the descended basis, as their span would otherwise be a rational
+zero space of dimension at least three. For $C$ itself with original
+weights at least $-2$ this gives the strict inequality
+\begin{equation}\label{eq:strict}
+                              \sum w_i>-3 .
+\end{equation}
+Indeed if the smallest descended weight is $-a<0$ then a monomial
+involves that variable by the radical assumption, so the sum of the
+positive weights is at least $a/2$ and the total is at least
+$-3a/2\ge-3$. Equality requires two weights $-2$ and all positive
+mass concentrated on a single weight $1$. Both negative variables
+occur only times the square of the latter variable, giving a
+nonzero radical.
+
+Two useful consequences are as follows.
+\begin{enumerate}
+\item For geometric spaces $U\subset V'$ with
+$\codim V'=b$ and $\Phi(U,U,V')=0$ we have
+\begin{equation}\label{eq:space}
+                          \dim U\le 4+b .
+\end{equation}
+Use weights $-2,1,4$ on an adapted basis, respectively on $U$,
+the rest of $V'$, and the rest of $V$. Their sum is
+$12-3\dim U+3b$.
+\item On every rational subspace $L$ of dimension $c$,
+\begin{equation}\label{eq:restrict}
+              \dim\{\nabla(C|_L)=0\}\le (2c+2)/3 .
+\end{equation}
+At a general point $x$ of a component of this singular locus
+let $T$ be the tangent space to the component and $K$ the
+kernel of the Hessian on $L$, of rank $r$ (so $\dim K=c-r$).
+Differentiation gives $T\subset K$ and $\Phi(T,K,K)=0$.
+For the latter assertion differentiate the zero Schur complement
+of an invertible $r$ by $r$ block, in a basis ending in $K$.
+Give weights $-1,0,2$ to $T$, the rest of $K$, and the rest of
+$L$. The sum $2r-\dim T$ is at least $-2$ after descent. Combine
+with $\dim T\le c-r$. This includes identically zero restrictions.
+\end{enumerate}
+
+\begin{proposition}[Rank estimates]\label{prop:geom}
+Write $\delta(r)$ for the dimension of $\{C=0,\ \rank M\le r\}$
+and $\tau(r)$ for the dimension of $\{\rank M\le r\}$. Then
+\begin{align*}
+ \delta(0)&=\tau(0)=0,\qquad \delta(1)\le2,\\
+ \delta(r)&\le\min(2r-1,r+3,11) &&(2\le r\le12),\\
+ \tau(r)&\le\min(r+3,11) &&(1\le r\le11),\qquad \tau(12)=12,\\
+ \dim\{\nabla C=0\}&\le7 .
+\end{align*}
+The same upper bounds hold with $F$ and $\nabla^2F$ in place of
+$C$ and $M$. The $\tau$ bounds hold for $M(x)+B$ with any constant
+matrix $B$.
+\end{proposition}
+\begin{proof}
+Consider an irreducible cone in $C=0$ of dimension $t>0$ and
+generic rank $r$ at a general point $x$. Write $T$ for its tangent
+space and $K=\ker M(x)$. We have
+$\Phi(T,K,K)=\Phi(x,K,V)=\Phi(x,x,T)=0$ by the Schur complement
+argument, definition, and differentiation.
+
+Suppose first $\nabla C(x)\ne0$, so $x\in T\setminus K$. Put
+$a=\dim(T\cap K)$. Use \cite[(3.11)]{bbgw}, giving weight $-2$ to
+$(T\cap K)+\langle x\rangle$, weight $0$ to the rest of $K$,
+weight $1$ to the rest of $T$ and weight $4$ to a complement
+of $T+K$. Indeed the only triples to check are covered by
+$\Phi((T\cap K)+\langle x\rangle,K+\langle x\rangle,T+K)=0$.
+By \eqref{eq:strict} the integral sum satisfies
+$-3+a-3t+4r\ge-2$. Using $a\le\min(t-1,12-r)$ gives
+$t\le\min(2r-1,r+3)$.
+
+In the singular case $T\subset K$, giving $t\le12-r$. Suppose
+$t\ge2r$. Here $r\ge1$ by the radical condition. Use weights
+$-4,-1,0,2$ on $\langle x\rangle$, the rest of $T$, the rest of
+$K$, and a complement. They are admissible by the same identities
+as in \cite[Lemma 3.9]{bbgw}. Their sum $2r-3-t$ is at most $-3$.
+Descend by Lemma~\ref{lem:weights}. A single negative weight $-a$
+would give sum at least $-a/2\ge-2$. Write the two negative
+weights as $-a\le-b<0$ and the total positive mass as $P_+$.
+Then
+\[
+ a\le4,\quad a+b\le5,\qquad a/2\le P_+\le a+b-3\le2.
+\]
+In fact $P_+\ge b$. Otherwise every occurrence of either negative
+variable requires the square of a variable of weight at least
+$b/2$. There is at most one such variable, contradicting the
+radical condition. Hence $a\ge3$ and $b\ge3-a/2$.
+
+Write $x_1,x_2$ for these two variables in the rational basis.
+Since $a>P_+$, the first occurs only times the square of a single
+variable $y$ of weight at least $a/2$. The second also requires
+$y$, since twice the remaining positive mass is at most
+$4-a<3-a/2\le b$. In particular
+\[
+           C(x_1,x_2,0,z)=C_0(z),\qquad \dim z=9.
+\]
+This rational cubic $C_0$ is anisotropic, since a rational zero
+direction would complete a three-dimensional zero space.
+At a singular point $y=0$ by differentiation in $x_1$, and $z$
+is singular for $C_0$ with Hessian rank at most $r$ by restriction.
+By \cite[(3.9)]{bbgw} the latter locus has dimension at most
+$\max(0,2r-3)$. Thus $t\le2+\max(0,2r-3)$, excluding $t\ge2r$
+for $r\ge2$, and giving $t\le2$ for $r=1$. Taking also
+$t\le12-r$ gives all the asserted singular bounds.
+
+For $\tau$ use the identity
+\[
+ \dim\{(u,v):M(u)v=0\}
+  =\dim\{(u,v):M(u)v=0,\ C(u)=0\}
+\]
+of \cite[Lemma 3.8]{bbgw}. Indeed the change to $(v+u,v-u)$
+expresses the left condition as equality of gradients, with
+the extra condition on the right as equality of values. On each
+component of a gradient fibre $\nabla C=z$, differentiation of
+$3C=z\cdot x$ gives $3dC=dC$, so $C$ is constant there. For
+a pair in this fibre one can retain full dimension by taking
+both points in the same maximal component. The $\delta$ bounds
+give dimension at most $15$ for the right side. This gives
+$\tau(r)\le r+3$ and $\det M\ne0$ supplies $\tau(11)\le11$.
+
+Finally, a positive-dimensional affine component of dimension $d$
+has projective closure cutting infinity in dimension $d-1$. There
+the leading equations give the stated homogeneous constraints.
+This also proves the assertion for an arbitrary $B$.
+\end{proof}
+
+The homogeneous bounds and \eqref{eq:space} hold over algebraic
+closures in sufficiently large characteristic by spreading out
+(the latter by the incidence of flags). The same argument at infinity
+then gives the affine bounds uniformly, including varying $B$.
+Also the generic ranks of $M$ on $C=0$ and of $\nabla^2F$ on $F=0$
+are at least eight. Indeed both determinants are nonzero of degree
+twelve. Rank $r$ at the height-one prime of the corresponding
+irreducible cubic forces divisibility by its $(12-r)$-th power,
+by elementary divisors over that discrete valuation ring.

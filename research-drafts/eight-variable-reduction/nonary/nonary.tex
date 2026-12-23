@@ -1,0 +1,109 @@
+\input{preamble}
+\title{The Hasse principle for nonary cubic forms}
+\author{Research notes by OpenAI Codex for Jason Gray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proof for review that every cubic form in nine variables
+over the rationals with a nontrivial zero in every completion has a
+nontrivial rational zero. The argument includes singular cubics.
+In the case of a maximal singular locus we recover the determinant
+from the local critical equations. In the remaining cases we use
+the geometric sieve and singular support construction of Bonolis,
+Browning, Glas and Wang. At the critical scale the ordinary prime
+factors admit a bounded second moment on average. Marking a prime
+divisor and summing over the remaining factors gives the necessary
+little-oh estimate. The conclusion decides the homogeneous
+nine-variable problem. An arbitrary lower-degree perturbation
+changes the cancellation step.
+\end{abstract}
+
+\section{The local criterion}
+
+\begin{theorem}\label{thm:main}
+Let $C$ be a cubic form over $\Q$ in nine variables. The following
+are equivalent.
+\begin{enumerate}
+\item $C$ has a nonzero rational zero.
+\item $C$ has a nonzero integral zero.
+\item For every prime $p$, $C$ has a nonzero zero in $\Q_p^9$.
+\end{enumerate}
+\end{theorem}
+
+Real solubility is automatic by odd degree. Clearing denominators
+allows us to use integral coefficients. Only the implication from
+the third assertion to the first needs proof.
+
+\begin{corollary}
+There is an algorithm deciding existence of a nonzero integral zero
+for a cubic form in nine or more variables. On every negative
+instance in nine variables it returns a prime power modulo which
+every zero is divisible by its prime.
+\end{corollary}
+\begin{proof}
+For nine variables run the integral search alongside a search over
+prime powers $p^e$ for absence of a primitive zero modulo $p^e$.
+Compactness of $\Z_p^9\setminus p\Z_p^9$ and homogeneity give
+termination by Theorem~\ref{thm:main}. For more variables use the
+Artin--Davenport theorem \cite{bbgw}.
+\end{proof}
+
+Hooley's work \cite{hoo} treats the nonary case with at worst
+ordinary double points. The recent solution of Artin--Davenport
+by Bonolis, Browning, Glas and Wang \cite{bbgw} proves automatic
+solubility from ten variables on. Their proof supplies two
+essential inputs here, the stratified geometric sieve and the
+construction of strata from singular support. We also use and
+develop the estimates on contact families, arbitrary Hessian
+blocks and extra frequency digits in \cite{tools}. We give the
+arguments for the bounds used here. No effective height conjecture
+enters the proof.
+
+\paragraph{The critical scale.}
+At spatial radius $P$, Poisson summation leads to moduli
+$q\asymp X=P^{3/2}$ and frequencies of size $B=X^{1/3}$.
+The complete sums have expected size $q^5$ and weight $q^{-9}$.
+Thus even the expected size leaves $XB^9X^{-4}=1$.
+Our approach first proves uniform summability of the contributions
+of high powers and exceptional directions. This requires strict
+inequalities on the contact strata and a second, shorter sum for
+some fifth powers. We then use the signed ordinary prime factors
+themselves, exploiting homogeneity. A fixed set of marked primes
+can be completed in the frequency variables independently of
+the size of the remaining modulus. Its harmonic mass can be taken
+arbitrarily large after passing to the limit.
+
+\paragraph{Scope.}
+The zero vector is always a solution of a homogeneous equation.
+The criterion here decides the projective question. This is a
+separate step in studying the leading form of an integral
+polynomial. The proof does not give a decision procedure for one
+affine cubic equation over the integers.
+
+\input{determinant}
+\input{geometry}
+\input{powers}
+\input{sieve}
+\input{mixed}
+\input{cancel}
+\input{circle}
+
+\begin{thebibliography}{9}
+\bibitem{bbgw} D.~Bonolis, T.~Browning, J.~Glas and V.~Y.~Wang,
+\emph{The Artin--Davenport conjecture on cubic forms},
+\href{https://arxiv.org/abs/2610.08226v2}{arXiv:2610.08226v2},
+14 October 2026.
+\bibitem{hk} C.~Hooley, \emph{On the number of points on a
+complete intersection over a finite field}, with appendix by
+N.~Katz, J.\ Number Theory 38 (1991), 338--358.
+\bibitem{hoo} C.~Hooley, \emph{On nonary cubic forms}, I--IV,
+J.\ reine angew.\ Math.\ 386 (1988), 32--98,
+415 (1991), 95--165, 456 (1994), 53--63,
+680 (2013), 23--39.
+\bibitem{tools} J.~Gray with AI assistance, \emph{Useful tools on
+cubic}, \href{https://github.com/Jason1649/Math/tree/c38f48af/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/Ramanujan-challenges/breakthrough-secant-real-s2/useful-tools-on-cubic}{sources at revision c38f48af},
+especially \path{contactfamily.tex}, \path{restrictedblocks.tex},
+\path{extradigit.tex} and \path{equationsieve.tex}.
+\end{thebibliography}
+\end{document}

@@ -4,6 +4,10 @@ Jason Gray.
 
 **Conditional research draft.** [Nineteen variables for the signed cubic problem](drafts/Nineteen-Variables-for-the-Signed-Cubic-Problem.pdf) studies a single cubic over the signed integers. The proposed reduction either decides the input or returns an equivalent input in at most nineteen variables. Feasibility for arbitrary cubics in nineteen variables remains open.
 
+## New conditional research draft: reduction to eight variables
+
+[Read the December 2026 eight-variable reduction and its two nine-variable companion manuscripts](research-drafts/eight-variable-reduction/README.md). The paper proof proposes a decision in active dimension at least nine, after deleting directions preserving the **whole polynomial**, and a reduction to at most one eight-variable oracle query. The three source trees, selected dependency excerpts and numerical checker are included. The general eight-variable decision remains open. This is a new conditional research draft, not a Lean verification or a revision of the earlier nineteen-variable result below.
+
 ## Where nineteen comes from
 
 The essential dimension counts variables of the top form after removing its translation radical. The preliminary reductions treat singular local zeros, divisor constraints, and ternary quadratic blocks. Subject to the stated arithmetic inputs, at most two passive variables remain. For essential dimension at most seventeen this gives the bound directly.

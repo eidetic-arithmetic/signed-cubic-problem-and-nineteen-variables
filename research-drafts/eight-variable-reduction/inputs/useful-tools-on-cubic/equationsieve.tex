@@ -1,0 +1,137 @@
+\tools{A different system of equations at each prime}
+\label{sec:equationsieve}
+
+The equations in Lemma~\ref{lem:extradigit}
+can vary with both the prime and the summand.
+Requiring all primes to use a common set of
+coordinates would discard much of the gain.
+
+\begin{lemma}[Independent pivots]\label{lem:pivotbox}
+For each $p\mid Q$ with $Q$ squarefree, impose
+$b$ independent affine linear equations on
+$z\bmod p$ in $n$ variables. For $L\ge1$ the
+number of integer solutions in any box of
+radius $L$ is
+\[
+                  \ll_n L^n\min(Q,L)^{-b}.
+\]
+\end{lemma}
+\begin{proof}
+Use the same column order at every prime.
+In row echelon form let $Q_i$ be the product
+of the primes having a pivot in column $i$.
+Then $\prod_i Q_i=Q^b$, $Q_i\le Q$.
+Choose coordinates in reverse order. Given
+the later ones, coordinate $i$ has at most
+$1+2L/Q_i$ choices by CRT. Multiply and use
+\[
+  \prod_i\min(Q_i,L)\ge
+     \prod_i Q_i^{\min(1,\log L/\log Q)}
+     =\min(Q,L)^b
+\]
+when $Q>1$. The case $Q=1$ is immediate.
+\end{proof}
+
+\begin{theorem}[Extra support in the contact sieve]
+\label{thm:equationsieve}
+In Theorem~\ref{thm:strictcontact} write
+$v=b+m z$. Let $Q$ be any squarefree divisor
+of $m$. At each $p\mid Q$ impose at least two
+independent affine linear equations on $z\bmod p$,
+fixed independently of the cube-free modulus
+$l$. For $Y=\max(D^{1/3},B/m)$ put
+\[
+                   Z=Y^3/D,\qquad H=\min(Q,Z).
+\]
+Then the right side of \eqref{eq:strictcontact}
+can be replaced by
+\[
+                O_\epsilon(P^\epsilon
+                      D^{13/2+1/9}Y^{10} H^{-1/2}).
+\]
+\end{theorem}
+\begin{proof}
+Keep the partition in the proof of
+Theorem~\ref{thm:strictcontact}. For positive
+rational level $J$, one has $\rho_J\ge3/2$.
+Already the middle term in the stratified sieve
+saves
+\[
+       Y^{-\rho_J}=D^{-\rho_J/3}Z^{-\rho_J/3}
+\]
+against $Y^{10}$. Each term indexed by $s$
+saves $Z^{-(c_{i_s}-1)/3}$ in addition to
+the charges made there, since $c_{i_s}-1>\rho_J$.
+The constant term also suffices by retaining
+$Z^{-10/3}$. Thus the extra equations can be
+ignored in this case.
+
+Suppose $J=0$. Discard all products with level
+one or two. Their powers $e(i/2-1)$ are
+nonpositive and the divisor bound applies for
+each fixed $v$ of rational level zero. For the
+retained groups write $b_k=c_{i_k}-1\ge2$,
+$e_k=1,2$. Before counting the products and
+vectors, their cost, apart from $P^\epsilon$,
+is at most
+\[
+              D^{13/2}\prod_k R_k^{e_k b_k/3}
+\]
+by \eqref{eq:contactprices}. Here one need
+not use the $1/9$ slack. Write
+\[
+                 W=\prod_k R_k,\qquad
+                 A=\prod_k R_k^{3-e_k},
+                    \qquad W^3\ll DA .
+\]
+Take dyadic sizes at least one, permitting
+the product one.
+
+If $W>Y$, use the same geometric sieve with
+no extra equations. In the comparison for
+the middle term the unused factor is
+\[
+              \prod_k R_k^{-b_k(3-e_k)/3}
+                      \le A^{-2/3}\ll Z^{-2/3}
+\]
+since $A\gg W^3/D$. For every $s$-term the
+same comparison as before leaves the factor
+$Z^{-b_s/3}$, and the constant term is smaller
+than required.
+
+If $W\le Y$, count each actual tuple of
+squarefree products first. There are
+$O(W)$ tuples. Their product $w\asymp W$
+is coprime to $m$, and they put $z$ in at most
+\[
+               O_\epsilon\left(P^\epsilon
+                         \prod_k R_k^{10-c_{i_k}}\right)
+\]
+classes modulo $w$ by bounded degree point
+counts and CRT. In each such class the variable
+now ranges in a box of radius $O(Y/W)$. The
+equations at $Q$ still have the same ranks
+since $(w,Q)=1$. Apply Lemma~\ref{lem:pivotbox}.
+After multiplication by the displayed costs
+and removal of $P^\epsilon D^{13/2}Y^{10}$ the
+remaining factor is at most a constant times
+\[
+        A^{-2/3}\min(Q,Y/W)^{-2}
+                       \ \ll\ H^{-2/3}.
+\]
+Indeed the first choice in the minimum gives
+$Q^{-2}$ or better. For the second use
+$W^3\ll DA$ and $Y^3=DZ$. This also covers
+the empty tuple. Summation as in
+Section~\ref{sec:strictcontact} proves the claim.
+\end{proof}
+
+\flag{What the two equations pay for.}
+Every retained level has $c_i-1\ge2$. When
+the product of moduli used to distinguish it
+is large, its codimension alone pays for the
+lost digits. When it is small, two pivots
+supply exactly the power needed on the
+remaining interval. There is no requirement
+that the support equations cut any contact
+variety transversely.

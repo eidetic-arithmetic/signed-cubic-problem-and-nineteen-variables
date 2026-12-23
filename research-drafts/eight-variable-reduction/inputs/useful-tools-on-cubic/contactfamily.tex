@@ -1,0 +1,124 @@
+\tools{One smooth contact can force an entire family to be dominant}
+\label{sec:contactfamily}
+
+Let $C$ be an absolutely irreducible cubic on
+a vector space of dimension $m$ in characteristic
+zero. Use the incidence at infinity $\Gamma$
+and contact levels $Z_j$ of
+Section~\ref{sec:sieve11}, now in dimension $m$.
+The geometric calculations only use
+\eqref{eq:conormal11}. A contact dimension $j$
+is a vector dimension on the cone.
+
+\begin{lemma}[A determinant test on an entire family]
+\label{lem:contactfamily}
+Suppose $\det M\not\equiv0$ for $M=\nabla^2 C$.
+Let $B\subset Z_j$ be an irreducible positive
+dimensional cone of codimension $j>0$.
+For general $v\in B$ put $L_v=(T_v B)^\perp$.
+Then the contact cone fills $L_v$ and
+\begin{equation}\label{eq:contactalternative}
+       \nabla C(L_v)=0
+                     \quad\text{or}\quad
+                       C^{\,j-1}\mid\det M .
+\end{equation}
+In the second case $j\le1+\lfloor m/3\rfloor$.
+\end{lemma}
+\begin{proof}
+For any codimension $c$, a contact cone of
+dimension at least $j$ lies in $L_v$ by lifting
+tangent vectors as in Section~\ref{sec:sieve11}.
+Thus $c\ge j$ and equality gives the entire
+$c$-space. In particular
+$\nabla C(L_v)\subseteq\langle v\rangle$.
+
+Pass to the projective parameter $[v]$. The
+incidence of $[v]$ with $y\in L_v$ over a smooth
+open has dimension $(m-j-1)+j=m-1$.
+If it meets the locus $\nabla C(y)\ne0$, the map
+to $y$ on this open has singleton fibers since
+$[v]=[\nabla C(y)]$. Its image is dense in
+$C=0$. At every such contact
+$M(y)L_v\subseteq\langle v\rangle$
+by differentiation inside $L_v$. Hence the
+generic rank on the irreducible cubic is at most
+$m-j+1$. At the height-one prime $(C)$ at least
+$j-1$ elementary divisors of the Hessian have
+positive order. The asserted divisibility
+follows, and comparison of degrees proves the bound.
+\end{proof}
+\subsection{Geometric prices for ten variables}
+
+Take $m=10$, $k(C)\le2$ and zero radical. Then
+the Hessian determinant is nonzero by
+Theorem~\ref{thm:k2}, since rational points of
+maximal rank are dense in the ambient space.
+Also $C$ is absolutely irreducible, since a
+rational linear factor or a product of three
+conjugate linear factors would give $h(C)\le3$.
+
+\begin{proposition}\label{prop:contactfamily}
+The geometric codimensions have lower bounds
+\[
+\begin{array}{c|rrrrrrrr}
+ j & 0&1&2&3&4&5&6&7\\ \hline
+ c_j&0&1&2&3&4&6&7&9 .
+\end{array}
+\]
+There is no nonzero geometric frequency of level
+eight. For $j\ge3$ the closure of the nonzero
+rational frequencies of level at least $j$ has
+codimension at least $\lceil 3j/2\rceil$.
+In particular there is no such rational frequency
+at level seven.
+\end{proposition}
+\begin{proof}
+The general bound $c\ge j$ has already been
+seen. If $c=j\ge5$ the determinant alternative
+is impossible in degree ten. Hence $\nabla C$
+vanishes on the whole $L_v$. Weights $-2$ on
+that space and $1$ on the rest give all monomials
+nonnegative weight by polarization. Their sum
+$10-3j\le-5$ is impossible by descent, since at
+most two rational negative weights could remain
+and each is at least $-2$.
+
+If $c=j+1$ with $j\ge7$, take $L=L_v$.
+The restriction $C|_L$ cannot vanish identically.
+Otherwise weights $-1$ on $L$ and $2$ on a
+complement give sum $20-3c\le-4$ whereas descent
+requires at least $-2$. The contact lies in the
+singular cone of $C|_L$ since $L\subset v^\perp$.
+A component of dimension at least $j=c-1$ is
+therefore a repeated hypersurface factor of
+the restriction. In characteristic zero it has
+to be a linear factor by the degree. Thus a
+$j$-space $W\subset L$ is filled by contact, giving
+$\Phi(W,W,v^\perp)=0$. Weights $-2,1,4$ on
+$W$, the rest of $v^\perp$ and a complement
+have sum $13-3j\le-8$, again impossible.
+This proves all the geometric assertions since
+a nonzero cone has codimension at most nine.
+
+For an irreducible component of the rational
+closure choose a general smooth rational $v$
+on it. This is possible by density after removing
+the other components. The corresponding tangent
+annihilator is then rational and its restricted
+cubic has singular dimension at least $j$ by
+the same incidence argument. Apply
+Theorem~\ref{thm:singularbudget}. The conclusion
+for $j=7$ uses that the closure of nonzero
+rational frequencies is a union of positive
+dimensional cones.
+\end{proof}
+
+\flag{Two different reasons for a loss of dimension.}
+For a geometric frequency the orthogonal space
+need not be rational. In particular one cannot
+apply the restriction theorem to all residue
+classes. A contact of dimension five filling
+a five-space would require either a singular
+five-space or divisibility of the degree-ten
+determinant by $C^4$. Treating the family
+simultaneously rules out the latter alternative.

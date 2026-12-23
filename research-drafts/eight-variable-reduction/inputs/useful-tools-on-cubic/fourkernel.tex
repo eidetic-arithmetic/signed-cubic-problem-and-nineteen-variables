@@ -1,0 +1,174 @@
+\tools{A four-space with a kernel and the reduction to twelve}
+\label{sec:fourkernel}
+
+\begin{lemma}[The affine kernel]\label{lem:affinekernel}
+Let a symmetric $k$ by $k$ matrix $R(x)$ of affine forms
+have generic rank $k-1$, with $k\le4$. Either the kernel
+is constant or there are two independent rational vectors
+whose span is totally isotropic for every $R(x)$.
+\end{lemma}
+
+\begin{proof}
+Over $\Q[x]$ divide a nonzero column of the adjugate by
+its polynomial gcd to obtain a primitive vector $v(x)$.
+All columns are polynomial multiples of $v$ by unique
+factorization. Symmetry and the same argument on rows give
+\[
+                   \operatorname{adj} R=e(x)v(x)v(x)^t,
+                  \qquad 0\ne e\in\Q[x].
+\]
+The diagonal entry at a component of largest degree gives
+$2\deg v\le k-1\le3$. Hence $v$ is affine. At every rational
+base point of maximal rank the kernel is totally isotropic
+for the entire affine family by the Schur-complement
+argument of Proposition~\ref{prop:lin3}. Thus
+$v(x)^t R(x')v(x)=0$ identically in independent arguments.
+Since $v$ is affine, the values at two points and their
+midpoint give vanishing of their mixed pairing for every
+$x'$. Unless the kernel is constant, two of these vectors
+are independent.
+\end{proof}
+
+\begin{proposition}[A ternary block beside a linear witness]
+\label{prop:common3}
+Assume the top has no rational linear factor, and let
+\begin{equation}\label{eq:common3}
+ F=A(x)z+B(x,y),\qquad
+ B=y^t R(x)y+2b(x)^t y+c(x),\qquad
+        y\in\Z^3,\quad\det R\ne0,\quad A\ne0
+\end{equation}
+have degree three. Then integral solubility is decidable
+on any full lattice coset.
+\end{proposition}
+
+\begin{proof}
+Use integral scalar boxes and the factorization checks.
+A nonzero constant $A$ gives a congruence, and affine $A$
+is covered by Corollary~\ref{cor:affine}. Hence take $\deg A=2$.
+At a finite set $S$ of primes we can keep $A\ne0$ and
+$A\mid B$ locally with the correct residue of $-B/A$
+by choosing smooth solutions with $A\ne0$, then restricting
+$(x,y)$ to open boxes. This uses Lemma~\ref{lem:special}.
+Put the lattice primes in $S$ as well as two and all fixed
+coefficient exceptions used below. Outside $S$ we only need
+divisibility. As before, where we prove sufficiency of
+smooth solutions use Lemma~\ref{lem:singularlocal}.
+
+First suppose $A$ is squarefree as a polynomial and
+$\{A=0,\ \rank R\le1\}$ has geometric codimension at least
+two or is empty. Lemma~\ref{lem:jointavoid} with $D=A$
+and this closed set gives $x$ with every new prime of
+$A(x)$ occurring exactly once and seeing rank at least two.
+A nondegenerate binary block represents every residue after
+translation, including zero. Solve for $y$ modulo each
+such prime, match the boxes at $S$, and take $z=-B/A$.
+
+If this fails due to a divisorial rank drop, the corresponding
+irreducible geometric divisor occurs at least twice in
+$\det R$. Since its degree is at most three, there is
+only one such divisor and it is a rational affine hyperplane.
+A repeated factor of $A$ is also rational affine. Thus the
+remaining cases have, up to a fixed scalar,
+\[
+                          A=tL,\qquad t\text{ affine},
+\]
+where $L=t$ or $L$ is a different affine factor and
+$R$ has rank at most one on $t=0$. If $L$ is different,
+$R$ has rank at least two generically on $L=0$.
+
+Take $t$ as a coordinate and apply Lemma~\ref{lem:hyperf}
+to $F$ in the three variables $y$, with $z$ now among
+the base variables. Its first alternative gives a decision.
+Otherwise choose $t=U\ell$ as in Section~\ref{sec:fourmove},
+matching the nonzero local values of $t$ at $S$ and avoiding
+the finitely many exceptional parameters. At $\ell$ a smooth
+point of $H=B|_{t=0}$ lifts with $t$ fixed. In the fiber of
+$F$ we can perturb to have $L\ne0$ over $\Q_\ell$, so the
+corresponding open boxes of the remaining $x$ variables
+and $y$ retain $A\mid B$ locally. This works even if
+\emph{every} starting residue point at this prime has
+$L=0\bmod\ell$. For $L=t$ we are done by the Chinese
+remainder theorem, since all prime divisors of $A$ are
+already covered.
+
+If the linear parts of $t,L$ are independent, take $L$ as
+another coordinate. Choose it to be a fixed product of
+powers at $S\cup\{\ell\}$ times a fresh large prime, matching
+all boxes there. Once $t$ was chosen, the generic rank
+on $L=0$ was still at least two in the remaining parameters.
+Indeed we could exclude the finitely many $t$ for which
+the coefficients of a selected nonzero two-row minor
+vanish identically on $L=0$. At the new prime choose the
+remaining parameters to keep this minor nonzero, and solve
+for $y$ modulo the prime. Again no lift is needed and all
+the choices are compatible.
+
+Finally, for parallel distinct factors write $L=a_0 t+b_0$
+with $a_0 b_0\ne0$. At the earlier choice of $\ell$ impose
+also squarefreeness of $L(U\ell)$ off $S$, possible by
+Lemma~\ref{lem:shiftprime}. The fixed denominators, primes
+of $a_0 b_0$ and those killing the chosen minor as a polynomial
+on $L=0$ were included in $S$ before the choice of $U$.
+Neither $U$ nor the modulus prescribing $\ell$ introduces
+any other primes outside $S$. At each new divisor of $L$
+the parameter $t$ specializes to $-b_0/a_0$ modulo that
+prime. Choose the remaining parameters with rank at least
+two, solve for $y$ modulo the prime, and combine the
+congruences. This completes the proof.
+\end{proof}
+
+\begin{theorem}[The rational four-space criterion]\label{thm:fourspace}
+Let an integral cubic $F$ have no dead direction. Suppose
+its cubic top vanishes on a rational vector space of
+dimension four. If the top has no rational linear factor
+then integral solubility is decidable in every dimension.
+With a linear factor the same conclusion holds for $n\ge8$.
+The space need not be supplied if its existence is promised.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{thm:linearleading} if there is a linear
+factor. Otherwise enumerate integral bases of four independent
+vectors and test the polynomial identity on their span.
+Use \eqref{eq:move} along the first such space.
+Generic rank four is Theorem~\ref{thm:fourmove}. Rank at most
+two supplies two jointly linear independent directions by
+Corollary~\ref{cor:singfour}. At rank three, Lemma~\ref{lem:affinekernel}
+either supplies two such directions, handled by
+Theorem~\ref{thm:jointlinear}, or the kernel is constant.
+In the latter case take a primitive integral generator and
+use Proposition~\ref{prop:common3}. Nonvanishing or independence
+of the linear coefficients follows from the test for dead
+directions in all these cases.
+\end{proof}
+
+\begin{corollary}[An independent step from thirteen to twelve]
+\label{cor:new12}
+Every signed cubic equation in thirteen variables with no
+dead direction is decidable. More precisely there is a
+uniform algorithm which either decides the equation or
+deletes a dead direction to give a single input in twelve
+variables. It uses no earlier low-$h$ theorem and no
+December arithmetic hypothesis.
+\end{corollary}
+
+\begin{proof}
+Check degree and dead directions. On a genuine cubic with
+no dead direction run the searches for an integer zero,
+a failed modulus, and a rational zero four-space of the
+cubic top. If a space is found use Theorem~\ref{thm:fourspace}.
+Otherwise $h(C)\ge10$ and the other two searches are
+exhaustive by Theorem~\ref{thm:ten13}. The proof uses
+only the implication from that theorem on the high-$h$
+branch. No test for nonexistence of a rational space
+enters the algorithm.
+\end{proof}
+
+\flag{The current boundary.}
+For $8\le n\le12$, after the elementary checks the same
+four-space search settles every input having such a space.
+The case $k(C)\le3$ is the precise remaining geometric branch
+in these dimensions for this method. To obtain a reduction
+in dimension twelve it would suffice to prove an all-moduli
+criterion there, or a different decision on that branch.
+A general single cubic, even with three signed variables,
+is not settled by this argument.

@@ -1,0 +1,189 @@
+\section{Transfer of the mixed-modulus estimates}\label{sec:estimates}
+
+We give the details needed to invoke the two critical-scale
+papers. Choose the fixed exceptional set $S$ and subcoset
+$F'(x)=F(x_0+Wx)$ with one first derivative and one order-seven
+minor of the affine Hessian of fixed finite valuation at each
+prime of $S$, as in \cite[\S6]{affine}. Here $W$ is an integer
+supported on $S$. Section~\ref{sec:limit} below justifies the
+choice from the local hypotheses. All good-prime estimates
+transfer by the invertible change and a phase. We can include
+all sufficiently small primes needed to absorb the fixed mass
+constants before choosing this subcoset. Write $a'_q,A'_q$
+for the normalized sums on the subcoset.
+
+\subsection{High powers}
+
+The mass bound of \cite[Lemma 4.1]{nonary} applies to the
+maxima $A'_q$. Its Taylor identity uses precisely the affine
+gradient and Hessian. The smooth first digit, the later block
+bounds and the singular first digit are as required by
+Proposition~\ref{prop:ranks}. For the singular row the proof
+only uses $D_0(u)-u/2\le5/2$ and $D_0(u)-u\le2$,
+with the stronger $D_0(u)-u\le1$ for $u\ge6$.
+For $u=0$ a singular zero with zero Hessian is unique, if
+present, because the affine Hessian is either injective as
+a function of the point or has an invertible passive block.
+For $u\ge1$ use the displayed bounds of the proposition.
+The support condition at one digit further still imposes
+at least three equations at $u\le5$. The fixed-prime mass
+estimate works with the chosen subcoset.
+
+We check separately the Gaussian estimate
+\cite[Lemma 4.2]{nonary}. Use an integral unimodular basis
+with the first $d$ coordinates spanning $R_C$, completing
+the square only for dimension calculations. As there write
+$r=c^2 b$, $b$ squarefree dividing $c$, and $m'=c/b$.
+The short sum $\sigma(h,\alpha)$ over $y\bmod c$ has weight
+depending only on $y\bmod b$, including the condition on
+$F'(y)$ and the kernel size there. The phase modulo $c$
+is $\alpha h\cdot\nabla F'(y)$. All complete-sum bounds
+for fixed $h$ in that proof apply, since the second difference
+is governed by the leading Hessian and the same two dimension
+bounds hold. In particular $D_0(u)+(9-u)/2\le9$
+in the trivial bound, using the cap seven up to $u=6$
+and eight after that.
+
+Write $h=(h_t,h_z)$. There is an additional necessary
+condition for nonvanishing. Translate the passive coordinates
+of $y$ by $b$ times arbitrary integers. Their Hessian rows
+are constant, so
+\[
+             A h_t+A' h_z=0\bmod m',
+\]
+with $A$ a fixed nonsingular integral $d$ by $d$ matrix.
+Thus for each $h_z$ with $|h_z|\le L$, $L\ge1$,
+there are $O((1+L/m')^d)$ possible $h_t$ of that size
+by the adjugate identity, allowing fixed constants at
+the primes dividing $\det A$.
+For rational leading rank $i$ the active choices number
+$O_\eps(L^{i+\eps})$ by \eqref{eq:rc}.
+The kernel estimate by a nonzero minor remains
+$O((m')^{9-i} L^i)$, using the full nine-dimensional
+kernel. Consequently Gaussian summation gives both bounds
+of the cited lemma, including its progression version.
+Indeed the starting radius is
+$\max(1,c/B)\ll (m')^{1/3}$ for $B\gg r^{1/3}$,
+so the additional factor from $h_t$ is bounded in that
+range and grows only polynomially across Gaussian shells.
+For the progression version use the correspondingly reduced
+radius in place of $B$ and the unit multiplying the phase.
+The trivial estimate at ranks up through two still costs
+$O_\eps(1+L^{2+\eps})$ choices at the starting radius.
+
+\subsection{The extra equations when the rational level is one}
+
+In \cite[Proposition 5.1]{nonary} use the new table of
+Proposition~\ref{prop:levels}. We verify that the conclusion
+continues to hold with $\delta=1/1000$.
+We retain its notation. The cube-free modulus $l$ has scale
+$D$ and the box in the progression has radius $Y\ge1$,
+with $Z_0=Y^3/D$. The additional conditions are three
+independent affine equations modulo each prime of a
+squarefree $Q_0$ dividing the progression modulus. Use
+$H_0=\min(Q_0,Z_0)$ when $Z_0\ge1$. The estimates average
+over $l$ and the box with denominator $DY^9$.
+We suppress factors $O_\eps(P_0^\eps)$ by $\lll$ with
+$P_0$ bounding parameters and the original box centre.
+
+Write $J$ for the rational level. For each of the lists
+in Proposition~\ref{prop:levels} apply the stratified
+geometric sieve \cite[Proposition 2.9]{bbgw} to its
+own subset of rational vectors. This uses only
+\eqref{eq:prog} for the initial set, with
+$\alpha=9-\rho_J$, and the geometric codimensions at
+higher reductions. The dimension allowance for the initial
+scheme can be taken to be nine, since the progression
+exponent is a separate parameter of that sieve.
+Every reduction group at a strictly higher level divides
+the value of a nonvanishing defining polynomial, as before.
+For a residual modulus of size $D_*$ at level $J>0$
+the price is $D_*^{J/2}$. For a higher group of size
+$d_i$ at level $i$ the price after fixing the product
+is $d_i^{i/2-1}$. Here and below one may group exponents
+one and two separately. Write $D_i$ for the total modulus
+of all higher groups at level $i$.
+The one-vector bound is unchanged since $J\le4$ and
+$i\le6$.
+
+In the comparison with capped exponents of \cite[\S5]{nonary}
+the common charge is
+$\min(\rho_J,13/2)/3$. For $J>0$ this exceeds $J/2$
+by at least $1/75$, and at $J=1$ by $1/9$.
+For higher groups the charges using
+$\min(c_i-1,13/2)/3$ still save at least $1/6$.
+Thus for $Z_0\le1$ the conclusion holds with the same
+factor $Z_0^{-13/6}$. For $Z_0\ge1$, $J\ge2$ the common
+exponent $\min(\rho_J,13/2)$ is at least three, giving
+the required $H_0^{-1}$. For $J=0$ the proof is unchanged.
+
+Suppose then $Z_0\ge1$ and $J=1$. Every prime of $l$ is
+exceptional. The unassisted comparison gives
+\[
+                      \lll D^{-1/9}Z_0^{-11/18}.
+\]
+When $H_0\le D^{27/100}$ this suffices since
+$1/9-(27/100)(7/18)>1/1000$.
+Otherwise discard level two by the divisor bound at no
+price. Write $D_3'=D_*D_3$, paying $(D_3')^{1/2}$
+also to discard these levels. The retained groups all
+have $i\ge4$ and $c_i-1\ge4$. Write $D'$ for their total
+size, $W_1$ for the product of their underlying squarefree
+products, $\mathcal A=W_1^3/D'$ and
+$Z'=Y^3/D'\asymp Z_0 D_2 D_3'$.
+If $W_1>Y$, the wide-product estimate in \cite[\S5]{nonary}
+bounds the remaining cost by $(D')^{-1/6}(Z')^{-4/3}$.
+If $W_1\le Y$, CRT and the three pivot equations of that
+proof give
+\[
+     \lll (D')^{-1/6}\mathcal A^{-4/3}
+                         \max(H_0^{-3},\mathcal A/Z').
+\]
+Indeed on each residue class modulo $W_1$ the pivots
+save $\min(Q_0,Y/W_1)^3$, and the product of the
+local charges leaves the first two factors.
+After paying $H_0^{-1}$ and the discarded prices,
+the $H_0^{-3}$ option leaves at most
+$D^{1/2}H_0^{-2}\le D^{-1/25}$.
+The other two estimates leave at most a constant times
+$(D')^{-1/6}D_2^{-1}(D'_3)^{-1/2}$.
+This proves the required saving also at this level.
+
+\subsection{Tightness and ordinary factors}
+
+For clarity define the exceptional part exactly as in the
+affine companion. Write $q=r l$ with $r$ containing the full
+powers at $S$ and all prime powers of exponent at least three
+elsewhere. Put
+\[
+ b(q,v)=r\prod_{\substack{p^e\Vert l\\ e=2\
+                      \text{or }v\bmod p\in Z_1}}p^e .
+\]
+No list choice affects $Z_1$. By the estimates just verified,
+the proof of \cite[Lemma 6.1]{nonary} applies with the same
+interpolation weights. It bounds each large dyadic block
+by a power saving in $b(q,v)$ up to an arbitrary small
+power of $2+X+|v_0|$. The complete means of the exceptional
+prime and square factors on the small blocks are
+$O(p^{-1/2})$ and $O(1)$, respectively, by the geometric
+codimensions $c_i\ge i$. For these means one can use
+the common lists before the final six-space improvement.
+By \eqref{eq:zero} and Parseval the ordinary factors
+$\mathbf1_{v\bmod p\notin Z_1}a_p(\lambda v)$ have
+complete mean square at most $1-1/p+O(p^{-3/2})\le1$
+for good primes. Use the actual CRT units $\lambda$,
+constant at each fixed modulus. All the hypotheses of
+the averaging argument of \cite[\S6]{affine} thus hold.
+For the box $\mathcal B$ of radius $B=X^{1/3}$ about $v_0$
+we have for some $\sigma>0$
+\begin{align}
+ \frac1{XB^9}\sum_{q\asymp X}
+ \sum_{\substack{0\ne v\in\mathcal B\\ b(q,v)>H}}
+                         |a'_q(v)|
+ &\ll_\eps H^{-\sigma}+X^{-\sigma}(1+|v_0|/B)^\eps,
+             \qquad H\ge1, \label{eq:tail}\\
+ \frac1{XB^9}\sum_{q\asymp X}
+ \sum_{0\ne v,\ |v-v_0|\le L} |a'_q(v)|
+ &\ll_\eps (L/B)^9+X^{-\sigma}(1+|v_0|/B)^\eps,
+             \qquad 0<L\le B. \label{eq:small}
+\end{align}

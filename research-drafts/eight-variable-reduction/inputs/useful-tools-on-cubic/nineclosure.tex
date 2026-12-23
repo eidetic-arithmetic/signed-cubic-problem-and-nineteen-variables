@@ -1,0 +1,74 @@
+\tools{Locate possible encodings in active coordinates}
+\label{sec:nineclosure}
+
+\begin{theorem}[Closure at ten, and one part of nine]
+\label{thm:nineclosure}
+In the first alternative of Theorem~\ref{thm:signedclosure}
+replace thirteen by ten. One may also use nine when
+the top has a rational zero three-space. In
+Corollary~\ref{cor:closureoracle} the target is at most
+nine active variables. With a promised rational
+three-space at nine, the identity query needs no oracle.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{thm:closure11} above ten.
+In dimension ten keep the finite density certificate
+of Theorem~\ref{thm:signedclosure}, with its
+simultaneous searches for a rational zero four-space,
+a failed modulus and eleven affinely independent
+nonsingular integral points. As there, first handle
+the factor and lower degree cases. At $k(C)\le2$ use
+Theorem~\ref{thm:tenvalidation}. At $k(C)=3$ use
+the automatic smoothness at the start of that
+theorem's proof and Theorem~\ref{thm:seventernary}.
+Both apply on every refinement. Hence if no modulus
+fails and there is no four-space, there are dense
+nonsingular integral points by
+Lemma~\ref{lem:closurelocal}. Soundness if a four-space
+exists is precisely the hyperplane test in
+Theorem~\ref{thm:signedclosure}.
+
+At nine, with the promise, keep the same searches
+with ten points but replace the failed modulus test
+by the search for a prime with no smooth integral
+point. Success gives the answer by
+Lemma~\ref{lem:singularlocal}, including the closure.
+If there is no four-space and this last search
+never succeeds, then $h(C)=6$ and
+Corollary~\ref{cor:sixternary} gives density.
+There is no need to decide $k(C)=3$. The oracle
+claim follows by the coefficient test of
+Corollary~\ref{cor:closureoracle}.
+\end{proof}
+
+\begin{corollary}[A small test for exact graphs]
+\label{cor:ninegates}
+A signed cubic expressing at least two disjoint
+product or square gates has at most nine active
+coordinates. At nine it has $k(C)\le2$, at eight
+it has $k(C)\le3$. These same bounds hold for
+the univariate graph of Theorem~\ref{thm:gates}.
+For two independent products the number of hidden
+integers after deletion belongs to $\{2,3\}$.
+For a higher-degree univariate graph it is at most
+seven. Every list with $3a+2b\ge9$ is impossible.
+\end{corollary}
+\begin{proof}
+Apply the theorem in the proof of
+Theorem~\ref{thm:gates} and retain
+Theorem~\ref{thm:onetwo}. At nine visible coordinates
+there is no hidden variable after deletion. Division
+by the disjoint gate equations puts the entire
+output space into the zero set of the top, as in
+Theorem~\ref{thm:threeproducts}. It has dimension
+at least three, which is impossible.
+\end{proof}
+
+\flag{Why a decision reduction alone would not suffice.}
+The hidden dimension bound uses the \emph{shape}
+of the closure, including the quadratic term over
+a quadratic base. An oracle answering existence
+on nine variables need preserve no coordinate
+of a proposed graph. The bound is about one
+polynomial expressing all the specified integer
+outputs.

@@ -1,0 +1,400 @@
+\section{Leading determinants}\label{sec:det}
+
+We remove the restriction on singular dimension in the preceding
+estimates. Suppose here that $C$ is an anisotropic geometric
+determinant and $F$ is not a translated cone. In determinant
+coordinates use the trace pairing $\operatorname{tr}(xy)$.
+The dual determinant $D$ is defined over $\Q$, up to a choice
+of scale, and is anisotropic too. Indeed normalize at a rational
+point as in \cite[Proposition 2.1]{nonary}. The trace pairing is
+invariant under conjugation and transpose, so it identifies
+the two rational spaces and their determinant forms. Clear
+denominators in $D$. We refer to the rank of a matrix or dual
+matrix in these coordinates as its matrix rank. All the identities
+below spread out after excluding a fixed finite set of primes.
+
+\subsection{The two ranks on the affine hypersurface}
+
+\begin{lemma}\label{lem:detaff}
+The singular locus of $Y$ has dimension at most four. On $Y$
+the generic rank of the affine Hessian is at least seven.
+\end{lemma}
+\begin{proof}
+In geometric coordinates write $F=\det x+Q(x)+L(x)+c$ in
+descending degrees. If the singular locus has dimension at least
+five, its projective closure at infinity contains the entire
+projective rank-one locus. Indeed its boundary lies there by
+the gradient equations, and that locus is irreducible of
+dimension four. The homogenizing derivative gives $Q=0$ there.
+The degree-two part of the rank-one ideal is spanned by the
+two-rowed minors, which are the entries of the determinant
+gradient up to signs. This follows also by substituting $x=u w^t$
+and grouping the quadratic monomials with equal images.
+A translation therefore removes $Q$, and can be made over
+$\Q$ by linear algebra. With $Q=0$ the gradient equation is
+$\operatorname{adj}(x)=-L$ in the trace pairing. For nonzero
+$L$ its right side is invertible by dual anisotropy, so there
+are only finitely many possibilities. For $L=0$, singular
+points require $c=0$, the excluded translated cone.
+
+For the second assertion write $M(x)$ for the determinant
+Hessian. At an invertible matrix,
+\[
+ M(x)^{-1}(b)=
+ \frac{\frac12\operatorname{tr}(xb)x-x b x}{\det x}.
+\]
+This follows by differentiating the adjugate. Also
+$\det M(x)=c_0(\det x)^3$ with $c_0\ne0$, by the same
+formula or left and right multiplication from the identity.
+If the rank on $Y$ is generically at most six, the Hessian
+determinant is divisible by $F^3$, hence equal to $c_0F^3$.
+Comparison at degree eight gives
+\[
+    \operatorname{Tr}\big((\det x) M(x)^{-1}\nabla^2 Q\big)=3Q(x).
+\]
+The trace here is on the nine-dimensional space. At a rank-one
+$x$, we have $x b x=\operatorname{tr}(xb)x$. The left side
+is then $-Q(x)$, proving that $Q$ can again be removed.
+In the translated coordinates the determinant identity now
+forces $L=c=0$, a contradiction.
+\end{proof}
+
+The argument for smooth local points in Section~\ref{sec:local}
+only requires that the singular cone of $C$ contain no linear
+space of dimension five. This holds for the rank-one cone
+(for example by the weight test of \cite[\S2]{nonary}).
+Lemma~\ref{lem:detaff} permits the same choice at the fixed
+primes using order-seven minors. It also gives the same
+zero-frequency estimates at good primes. In fact the
+projective closure of $Y$ and its boundary now both have
+singular dimensions at most four, sufficient for the two
+Hooley--Katz bounds. The stationary count for zero reduction
+at a prime square is unchanged.
+
+\subsection{The exceptional prime factors}
+
+Use the incidence of Section~\ref{sec:transfer}. The same
+argument gives the same rational codimensions. The geometric
+codimensions are unchanged except that $c_4$ can be four.
+Indeed a component with $c=j\ge4$ must come from the smooth
+Gauss image of $C=0$, by the argument in \cite[Proposition
+3.3]{nonary} up to the last rank contradiction. That image
+is precisely the projective rank-one locus on the dual side.
+It has dimension four.
+
+At prime squares we can keep $c_4=5$ as a lower bound. More
+precisely choose a closed cone $Z'_4\subset Z_4$ containing
+$Z_5$, all components of codimension at least five, and the
+closure in $Z_4$ of the directions where the affine smooth
+normal fibre has dimension at least four. Include zero.
+This last condition does not hold on a dense subset of the
+rank-one component. Otherwise the graph of the affine Gauss
+map on $Y_{\rm sm}$, of dimension eight, has a family of
+dimension at least $4+4$ above that component. Its whole
+image must then lie in that component. But at a general
+point the restricted Hessian map on the eight-dimensional
+affine tangent has rank at least six by
+Lemma~\ref{lem:detaff}. Projectivizing the gradient leaves
+rank at least five. This proves $\codim Z'_4\ge5$.
+Fibre dimension and bounded degree spread out for the affine
+map on the stated complement, by constructibility. Thus on
+$Z_4\setminus Z'_4$ the cost for $p^2$ in \eqref{eq:both}
+is at most $O(p^3)$, the level-three price.
+
+Call the primes with $p\Vert l$ and $v\bmod p\in
+Z_4\setminus Z'_4$ special, and write $H$ for their product.
+Then
+\begin{equation}\label{eq:H}
+                   H^2\mid D(v),\qquad D(v)\ne0\quad(v\ne0).
+\end{equation}
+Indeed $D$ has multiplicity at least two on this smooth
+rank-one stratum. One may lift its points to the rank-one
+cone over $\Z_p$ by smoothness and use Taylor expansion.
+For the other primes use the level sets of Section~\ref{sec:transfer}
+with $Z_4$ replaced by $Z'_4$. This replacement does not
+lose any nonzero rational vector of level four, by dual
+anisotropy.
+
+Here and below $\ll_\eps$ may include constants from the
+fixed data. Use $\lll$ to suppress $(2+X+|v_0|)^\eps$
+for every $\eps>0$. In the notation of \cite[\S5]{nonary},
+write $E=E(l,v)$ and $E'=E/H$. Use dyadic scales for all
+these quantities. With $Y_0=B/m\ge1$ the radius in the
+progression, $l\asymp D_0$, and $T=D_0/Y_0^3$, the average
+of $A_l(v)$ over the moduli and vectors, divided by
+$D_0Y_0^9$, is
+\begin{equation}\label{eq:weak}
+                    \lll (E')^{-1/6}\max(1,T^{13/6}).
+\end{equation}
+There are no extra next-digit equations here.
+Indeed apply the geometric sieve comparison in the first
+part of the proof of \cite[Proposition 5.1]{nonary}.
+There is one additional group with $b_k=3$, $d_k=H$,
+price $H^{4/2-1}=H$ and charge $b_k/3=1$.
+There is equality instead of a saving only for that group.
+When its level is at most the rational level one can still
+separate it since \eqref{eq:H} gives the divisor bound, and
+the common rational charge then more than covers it.
+The geometric sieve \cite[Proposition 2.9]{bbgw} allows
+arbitrary closed reduction sets in dimension order. The
+rank-one cone itself can be used for this additional group.
+The one-vector bound $\lll E^2$ there remains valid.
+A second bound for the average is
+\begin{equation}\label{eq:Hal}
+                    \lll (E')^2(H^{-2}+T).
+\end{equation}
+For each vector use the one-vector argument on all the
+other factors after fixing the special product. With its price
+$H$, the single-set sieve costs
+$H(H^{-3}+Y_0^{-3})$, and $H\ll D_0$.
+This also works for $H=1$.
+
+\subsection{A stronger mass estimate at high powers}
+
+We use the notation of \cite[\S4]{nonary} for $p^e$ in $r$,
+writing $e=3a+j$, $|j|\le1$, and $u$ for the residue Hessian
+rank. The ranks of $M$ at matrix ranks $0,1,2,3$ are
+$0,4,6,9$, by calculation on diagonal representatives.
+Thus $\tau(i)\le i+2$ still holds. By cutting at infinity
+and using Lemma~\ref{lem:detaff}, the first-digit dimension
+table on $Y$ now reads
+\[
+ \begin{array}{c|ccccc}
+ u&0\text{--}3&4&5&6&7\text{--}9\\ \hline
+ D_0(u)\text{ at smooth points}&0&5&5&7&8 .
+ \end{array}
+\]
+The dimension of the singular first digits is at most
+$\min(D_0(u),4,9-u)$ using these numerical upper bounds.
+There are no singular first digits of rank zero after excluding
+finitely many primes, as such a geometric point in characteristic
+zero would be a translating centre. The later block bound
+$i+3$ uses only the weight inequality, and is unchanged.
+In particular the Gaussian estimates of \cite[Lemma 4.2]{nonary}
+apply unchanged. The trivial bound there uses just
+$D_0(u)+(9-u)/2\le9$.
+
+For the normalized masses of \cite[Lemma 4.1]{nonary}
+we claim the following upper bounds on the exponent of $p$,
+including one extra power for summing over the prime but
+omitting the factor $K^e$:
+\[
+ \begin{array}{c|c}
+ e&\text{exponent}\\\hline
+ 4&-3\\
+ 5&1/2\\
+ 8&0\\
+ \text{all other }e\ge3&-e/100-3\mathbf1_{j=1}.
+ \end{array}
+\]
+For smooth first digits use the formula
+\[
+ 1-6a+j+f(u)+\sum_{i=1}^{a-1}g_1(h_i)-j h_{a-1}/2
+\]
+with $f(u)=D_0(u)-u/2$ and $g_1(h)=\min(8,h+3)-h/2$.
+At $e=4$ use $D_0(u)-u\le1$. For $j=0$ use
+$f\le9/2$, $g_1\le11/2$. For $j=-1$ the last corrected
+term costs at most eight. For $j=1$, $a\ge2$, if $u\le5$
+use $f\le3$, $g_1\le11/2$ and a corrected last term at most
+three. If $u\ge6$ use $f\le9/2$, $g_1\le5$ and a corrected
+last term at most two. These give the table.
+
+For singular first digits use $f\le2$ and $g_1\le6$,
+with the later dimension allowance $\min(9,h+3)$.
+For $a\ge2$ the last corrected term is at most nine when
+$j=-1$, at most three when $j=1$. This yields exponents
+at most $-1,-3,-5$ for $j=-1,0,1$, respectively.
+We give the needed further decrease for large $a$.
+Split by the common gradient valuation $k$ of the solution
+$y$ modulo $p^a$, truncated at $a$. At digits
+$1\le i<k$, lifting the gradient through $p^{i+1}$
+costs at least one equation since $u\ge1$.
+At $k<i<a-k$, lifting the value through $p^{i+k+1}$
+also costs one equation. Indeed the gradient divided by
+$p^k$ is known and nonzero modulo $p$ before digit $i$,
+and $2i\ge i+k+1$. These are necessary conditions on the
+digit independent of all later digits. There are at least
+$(a-3)/2$ such indices in total: the count is
+$k-1+\max(0,a-2k-1)$. Excluding the corrected last digit,
+each reduces the bound $g_1\le6$ to $g_1\le11/2$, by taking
+the minimum with the new dimension allowance eight.
+This proves the stated table. The valuation split costs at
+most a factor absorbed in $K^e$.
+
+\subsection{Combining the estimates}
+
+We prove \eqref{eq:tail} and \eqref{eq:tiny} for these
+determinants with the exponent $\eps$ on $1+|v_0|/B$
+replaced by $1/100$. We spell out the large-factor estimate.
+Let $R_0$ be the scale of $r$, $P_-$ and $Q_+$ the products
+of good primes in $r$ of types $j=-1,1$, respectively,
+and $P_5$ the product for exponent five. Let $F_4$ be the
+product for exponent four, $R_1=R_0/F_4^4$, and $R_2$ the
+scale of the part of $r$ after deleting factors of exponents
+four, five and eight at good primes. As in \cite[Lemma
+6.1]{nonary}, take all scales dyadic, and choose the fixed
+exceptional set so that $K\le p^\eta$ elsewhere, for an
+arbitrarily small fixed $\eta>0$. The total of normalized
+masses in a block is
+\[
+           \lll R_0^\eta R_2^{-1/100}P_5^{1/2}Q_+^{-3}.
+\]
+Here the fixed primes have the stronger bound of
+\cite[\S4]{nonary} by the affine Hessian rank. We estimate
+the sum of $A'_q(v)$ for the block with $q\asymp X$ and
+$0\ne v$ in the box of radius $B=X^{1/3}$, divided by
+$XB^9$. Write $\mathcal N=R_0 E=R_0 E'H$ and
+$M_0=1+|v_0|/B$.
+
+Two estimates valid in every case are
+\begin{equation}\label{eq:two}
+   \lll R_0^{-1/20}E^2,\qquad
+   \lll R_0^5(E')^3 H^{-1}M_0^3 .
+\end{equation}
+The first is the Gaussian estimate with the one-vector
+bound. For the second, bound $A'_r\le r^5$ trivially and
+the other exceptional factors outside $H$ by
+$O_\eps(X^\eps)(E')^3$. Ordinary prime factors are bounded
+up to $X^\eps$. For a fixed special product the divisibility
+of $q$ gives a factor $O(1/H)$ against its pointwise price
+$H^2$. Counting products and vectors by the single-set
+geometric sieve now costs in total
+\[
+            \lll H(H^{-3}+B^{-3})\ll H^{-1} M_0^3,
+\]
+by \eqref{eq:H} and $|D(v)|\ll B^3 M_0^3$.
+
+For the progression estimate use the class modulus $m$
+of \cite[\S6]{nonary}. We have $m^3/r\asymp T\asymp
+P_-/Q_+$, since the contributions to this ratio from the
+fixed primes are bounded above and below. When $Y_0<1$
+the proof there using the one-vector estimate and the
+shorter dual sum gives $\lll R_0^\eta E^{-1/1000}$.
+It uses only the weaker mass table there, which we have
+verified. Assume $Y_0\ge1$. The conversion factor is $T^{-3}$.
+For $T\ge1$, \eqref{eq:weak} gives
+\[
+ \lll R_0^\eta R_2^{-1/100}P_5^{1/2}
+            P_-^{-5/6}Q_+^{-13/6}(E')^{-1/6}
+ \ll R_0^{\eta-1/100}(E')^{-1/6}.
+\]
+For $T\le1$ it gives
+\begin{equation}\label{eq:mid}
+ \lll R_0^\eta R_2^{-1/100}P_-^{-5/2}(E')^{-1/6}
+              \ll R_0^\eta R_1^{-1/100}(E')^{-1/6}.
+\end{equation}
+In this last case \eqref{eq:Hal} also gives
+\[
+   \lll R_0^\eta (E')^2\big(H^{-2}+R_1^{1/2}R_0^{-1/4}\big),
+\]
+since $T\ll P_-/F_4\ll R_1^{1/2}R_0^{-1/4}$.
+
+Here is an explicit way to see a fixed power saving.
+In the arithmetic bound of \eqref{eq:two} one can first
+interpolate with weight $1/600$ on that bound and the rest
+on the available progression bound with the savings dropped,
+$\lll R_0^\eta$. This leaves at most $M_0^{1/200}$.
+Set $\eta=0$ temporarily. Take logarithms to base
+$\mathcal N$ of the scales $R_0,R_1,E',H$, with nonnegative
+coordinates $r_0,r_1,d,h$ on the compact set
+$r_1\le r_0$, $r_0+d+h=1$. Ignore fixed dyadic constants
+and the common allowable power of $M_0$.
+For $Y_0<1$ a nonnegative progression bound exponent
+would require $d=h=0$, making the first of \eqref{eq:two}
+strictly saving. For $T\ge1$, $Y_0\ge1$, it would require
+$r_0=d=0$, making the interpolated arithmetic exponent
+negative. In the last case \eqref{eq:mid} would require
+$r_1=d=0$. If $h=0$ the Gaussian bound saves, if $r_0=0$
+the arithmetic bound saves, and otherwise the last displayed
+bound saves. Thus the minimum of the available exponents,
+with a maximum for a sum, is strictly negative everywhere.
+By compactness this persists uniformly for some fixed
+$\eta>0$. This proves the required
+$\lll\mathcal N^{-\kappa}M_0^{1/200}$ for some $\kappa>0$.
+The argument uses blocks of the original sum split by
+moduli and exceptional factors, independently of Taylor
+representatives, so both estimates in \eqref{eq:two} apply
+to each block.
+
+For the smaller products $b(q,v)$ the proof in
+Section~\ref{sec:transfer} is unchanged. In particular
+$c_4=4$ suffices for the complete absolute averages and
+the new point count suffices for Parseval. This gives the
+asserted estimates with exponent $1/100$ on the centre.
+
+\subsection{The real place at Hessian rank six}\label{sec:detreal}
+
+On the smooth part of $C=0$ the real Hessian has rank
+six. We give the modification of \cite[\S8]{nonary} for
+the nonzero frequencies. Retain its notation
+\[
+ Q=P^{3/2},\quad Y_1=Q/X,\quad B=X^{1/3},\quad
+ V=XT_1/P,\quad V_0=V/\sqrt{T_1},
+\]
+writing $T_1$ for the dyadic Fourier variable there. Take
+a small real box about a smooth point and select a nonsingular
+principal minor of order six. One of the corresponding
+six derivatives of the leading form is nonzero because
+the gradient lies in the image of the Hessian and the
+projection to these six rows is injective on the image.
+Shrink as necessary. For $V<B$ the argument there gives
+the same summable bound with $T_1^{-2}$ in place of
+$T_1^{-5/2}$. In fact the volume term summed up to
+$T_1<Y_1^{2/3}$ is $O(Y_1^{-4/3})$, and the term with
+$X^{-\sigma}$ tends to zero by domination as there.
+
+Take $V\ge B$, $Y_1$ large, so $T_1\ge Y_1^{2/3}$.
+Use the spatial integral majorant of \cite[\S8]{nonary}
+with kernel
+\[
+ \big(1+|v-(uX/P)\nabla f_P(z)|/V_0\big)^{-N},
+             \qquad |u|\asymp T_1,\quad
+             f_P(z)=P^{-3}F'(Pz).
+\]
+Split this majorant, after taking absolute values, at
+$|C(z)|=\lambda=Y_1^{-1/12}$. In the part $|C|\le\lambda$
+the sum of its suprema over frequency boxes of side $B$ is
+\[
+ \ll T_1^{-3}(1+V/B)^6(1+V_0/B)^3
+                  (\lambda+B/V+V_0/V).
+\]
+Indeed for fixed complementary spatial coordinates partition
+the six selected coordinates into cubes of side $B/V$.
+The fraction meeting this part is $O(\lambda+B/V)$ by
+the nonzero derivative. Each cube meets boundedly many
+projected frequency boxes before thickening. Alternatively
+for a kernel radius $sV_0$, enclose the projected boxes in
+the image of the strip thickened by $O((B+sV_0)/V)$ in
+the selected variables, using the uniformly invertible
+gradient map there on an enlarged box. This gives
+$O((1+s)^6(1+V/B)^6(\lambda+B/V+V_0/V))$
+projected boxes. The other three coordinates cost
+$O((1+s)^3(1+V_0/B)^3)$ by the two Lipschitz bounds.
+Each individual volume costs $O(s^6 T_1^{-3})$. Sum in
+dyadic $s\ge1$ with the kernel decay.
+
+In the complementary part
+$|\det\nabla^2 f_P|\gg\lambda^3$, since the determinant
+for the limiting polynomial is a nonzero constant times
+$C^3$ and $P^{-1}=o(\lambda^3)$ uniformly. The gradient
+map has bounded multiplicity on the nonsingular set by
+Bézout. Changing variables now gives a supremum sum
+\[
+              \ll \lambda^{-3} T_1^{-9/2}(1+V/B)^9.
+\]
+For example each kernel ball of radius $sV_0$ costs
+$O(\lambda^{-3}s^9 T_1^{-9/2})$ in spatial volume, and
+the enlarged frequency region meets $O((1+s)^9(1+V/B)^9)$
+boxes.
+
+Both bounds accommodate the weight on the box centre
+with a further factor $O(T_1^{1/100})$ by increasing $N$.
+Multiply by $T_1(1+T_1/Y_1)^{-A}$ as in the companion
+paper and sum dyadically. At $T_1=Y_1$ the two results
+before this centre loss are $O(Y_1^{-1/12})$ and
+$O(Y_1^{-1/4})$. Each monomial before the rapid cutoff
+has strictly positive exponent in $T_1$ on
+$T_1\ge Y_1^{2/3}$, using $1+V/B\ll T_1/Y_1^{2/3}$.
+Thus the sum is $O(Y_1^{-1/20})$. Bounded $Y_1$ needs
+only rapid decay in $T_1$ as before. This proves the
+required uniform tail estimate.

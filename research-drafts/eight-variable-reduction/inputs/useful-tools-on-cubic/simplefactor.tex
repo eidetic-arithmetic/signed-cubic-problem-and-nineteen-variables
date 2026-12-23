@@ -1,0 +1,126 @@
+\tools{A simple factor tests a high multiplicity}
+\label{sec:simplefactor}
+
+The determinant at a general zero controls both the
+frequency count at fourth powers and the choice of
+small local balls. The elementary degree bound in
+dimension $3q+1$ misses one unit. The anisotropic
+argument of \cite[Lemma 3.4]{bbgw11} gets the unit
+back by producing a rational zero. Here one or two
+rational zero directions are allowed. We use all
+kernels along one hyperplane, in the spirit of the
+simultaneous use of linear spaces in \cite{commonspaces}.
+
+\begin{lemma}[Restriction of the kernel map]\label{lem:kernelrestriction}
+Let $M$ be a symmetric matrix of linear forms on $V$ in
+characteristic zero with
+\[
+          \det M=L R,\qquad H=\ker L,\qquad
+          R|_H=b G^q ,
+\]
+where $L$ is linear, $b\ne0$, $q>0$ and $G$ is
+geometrically irreducible of degree at least two.
+If the projective kernel map on $H$ has image closure
+of dimension at most one, it is constant.
+\end{lemma}
+\begin{proof}
+Work over the algebraic closure. The simple determinant
+zero gives corank one generically on $H$. Divide a
+nonzero column of $\operatorname{adj}(M)|_H$ by its
+common factor, obtaining a primitive homogeneous
+polynomial vector $v$. Symmetry and rank one give
+\[
+        \operatorname{adj}(M)|_H=\gamma vv^t
+\]
+with $\gamma$ polynomial. Indeed a denominator would
+divide every product $v_i v_j$ after cancellation.
+Differentiate the determinant in a direction $e$
+with $L(e)=1$ and restrict, obtaining
+\[
+           bG^q=\gamma Q(v),\qquad Q(w)=w^tM(e)w .
+\]
+If $[v]$ moves, then $Q(v)$ is homogeneous of positive
+degree and hence a nonzero multiple of a positive
+power of $G$. Primitivity keeps $[v]$ defined at the
+generic point of $G=0$. There its image lies in the
+intersection of the image curve with $Q=0$, a finite
+set since $Q(v)$ is not identically zero. The whole
+irreducible divisor therefore gives one value $[w]$.
+Now $M(x)w=0$ on that divisor, hence on its linear
+span $H$. The kernel is already constant on the
+original open set, a contradiction.
+\end{proof}
+
+\begin{theorem}[Generic rank with two zero directions]
+\label{thm:simplefactor}
+Let $C$ be a rational cubic form on $m\ge7$ variables
+with zero radical and $k(C)\le2$. For any affine
+cubic $F$ with leading form $C$, the generic rank
+of $\nabla^2 F$ on $F=0$ is at least
+$2\lceil m/3\rceil$. In dimension $3q+1$ one has
+$C^q\nmid\det\nabla^2 C$.
+\end{theorem}
+\begin{proof}
+Set $M=\nabla^2 C$. We have $\det M\ne0$ as a
+polynomial by Theorem~\ref{thm:k2}. Both $C$ and
+its restriction to any rational hyperplane are
+absolutely irreducible. In dimension at least six
+a rational linear factor or three conjugate linear
+factors would give a rational zero space of
+dimension at least three. These alternatives exhaust
+geometric reducibility for a rational cubic.
+This proves absolute irreducibility also for $F$
+by its leading part.
+
+If the generic corank on $F=0$ is $s$, then
+$F^s\mid\det\nabla^2 F$ by elementary divisors at
+the prime $(F)$. Taking highest homogeneous terms
+yields $C^s\mid\det M$. Comparison of degrees suffices
+except when $m=3q+1$ and
+\begin{equation}\label{eq:residualhyperplane}
+                     \det M=C^q L
+\end{equation}
+for a nonzero rational linear form $L$. Put
+$H=\ker L$ and $G=C|_H$.
+
+For general $x\in H$ write $[v]$ for the kernel
+of $M(x)$. Differentiating the determinant in
+every direction gives
+\[
+              \Phi(v,v,\cdot)=a L,\qquad a\ne0 ,
+\]
+since the adjugate is a nonzero scalar times
+$vv^t$. Symmetry gives $M(v)x=0$, so
+$\det M(v)=0$. As $6C(v)=aL(v)$, equation
+\eqref{eq:residualhyperplane} forces $L(v)=0$.
+Hence $v$ is singular for $G$. The cone over the
+kernel image has dense rational points, by the
+rational parametrization on $H$. Its tangent at a
+general rational point is a rational zero space
+for $G$ by the formal arc argument in
+Section~\ref{sec:zero13}. Thus this cone has dimension
+at most two. Lemma~\ref{lem:kernelrestriction}
+makes $[v]$ constant.
+
+For such a fixed $v$, $M(v)$ kills all of $H$.
+By symmetry and zero radical we have
+$M(v)=d L^t L$ with $d\ne0$. For general $z\in V$
+one has $M(z)v=d L(z)L^t$, whence
+\[
+       \partial_v\det M(z)=
+          d\,\det M(z)\,L M(z)^{-1}L^t=0
+\]
+by $L(v)=0$. But $\partial_v C(z)=d L(z)^2/2$
+and $L$ is constant in this direction. This
+contradicts \eqref{eq:residualhyperplane}.
+\end{proof}
+
+\flag{Use at a prime of bad reduction.}
+In ten variables a smooth local patch on $F=0$
+is Zariski dense and meets the open set of rank
+at least eight. One can therefore fix finite
+valuations of a partial derivative and an
+order-eight Hessian minor on a smaller ball,
+even if their reductions vanish. At good primes
+the rank-at-most-seven locus on $F=0$ has
+dimension at most eight.

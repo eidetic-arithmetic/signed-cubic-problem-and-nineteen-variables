@@ -1,0 +1,228 @@
+\section{A seven-dimensional cone of normals}\label{sec:dual}
+
+Assume in this section that $d=0$. Write $V$ for the
+nine-dimensional vector space and let $Z\subset V^*$ be
+the closure of the gradient directions at smooth zeros of
+$C$, with the radial coordinate included. Suppose
+$\dim Z=7$. Then $Z$ is geometrically integral and defined
+over $\Q$. It spans $V^*$ because a first derivative
+vanishing on the cubic would vanish identically. Its
+projectivization is not a cone with a vertex, since by
+biduality its dual is the cubic hypersurface, which spans
+$\mathbb P V$.
+
+\begin{lemma}\label{lem:noquad}
+There is no nonzero quadratic form vanishing on $Z$.
+\end{lemma}
+\begin{proof}
+Let $I$ be the space of such quadratics, defined over $\Q$.
+Its dimension is at most three. Indeed restriction to
+successive general hyperplanes injects this space into
+the quadratics through a general plane section. The
+intermediate sections are integral and nondegenerate
+by Bertini and linear normal-span restriction, and the
+last one is reduced and spans the plane. To see the span
+assertion, a linear form cutting a divisor containing a
+general hyperplane section is proportional to its
+equation on the variety by equality of degrees, or by
+taking the quotient on the normalization. A quadric in
+the kernel of restriction would be divisible by the
+hyperplane equation, contrary to nondegeneracy.
+Three noncollinear points in the plane already impose
+three independent conditions.
+
+Suppose $I\ne0$, and choose a nonzero rational member
+$\frac12 v^t A v$ with $A$ symmetric. There is a unique
+linear form $\ell$ with
+\[
+                 \tfrac12 g(x)^t A g(x)=C(x)\ell(x).
+\]
+The map $A\mapsto\ell$ is injective because $g$ is dominant
+by the ambient Hessian determinant. Write $W$ for its
+image, $K=W^\perp$, so $\dim K\ge6$. Identify $\ell$ with
+its covector, and put $w=A g(x)$, $a=A\ell$. Differentiation
+gives
+\[
+                 M(x)w=\ell(x)g(x)+C(x)\ell .
+\]
+Differentiate this identity in direction $w$, using
+$D_w w=\ell(x)w+C(x)a$ and $D_w C=2C(x)\ell(x)$.
+Cancellation gives
+\begin{equation}\label{eq:adj}
+       2g(w)=\ell(w)g(x)+
+                      C(x)\big(\ell(x)\ell-M(x)a\big).
+\end{equation}
+Consequently for every $u\in V$ the quadratic in $v$
+\[
+          \Phi(u,Av,Av)-v(a)v(u)
+\]
+belongs to $I$, and its associated linear form is
+$\ell(u)\ell-M(a)u$. In particular $\im M(a)\subseteq W$.
+
+If $a=0$, injectivity makes this quadratic equal to
+$\ell(u)$ times the original quadratic. Hence
+$g(Av)$ is always proportional to $\ell$. As $\ell$ vanishes
+on $\im A$, this gives $C|_{\im A}=0$. But $\rank A\ge3$
+since a factored quadric cannot contain $Z$. This contradicts
+$k(C)\le2$.
+
+If $a\ne0$, \eqref{eq:adj} on $C=0$ gives
+$2g(Av)=v(a)v$ for general $v\in Z$. Thus the map to
+$[Av]$ recovers $[v]$ by the gradient. Its image lies on
+$C=0$ by Euler's identity and $v^t A v=0$. In particular
+$\rank A\ge7$, with equality forcing the entire rational
+seven-space $\im A$ to lie on $C=0$. So $\rank A\ge8$.
+For $u\in K$, symmetry gives $M(a)u=0$ and the associated
+linear form above is zero. By injectivity,
+\[
+                \Phi(u,Av,Av)=v(a)v(u)\quad\text{for all }v.
+\]
+Thus $M(u)$ has rank at most two on $\im A$, hence rank at
+most four on $V$. This contradicts \eqref{eq:rc} on the
+rational space $K$ of dimension at least six.
+\end{proof}
+
+\begin{lemma}\label{lem:degree}
+The degree of $Z$ is at least five.
+\end{lemma}
+\begin{proof}
+We include the low-degree argument to distinguish cones
+and projections. Put $X=\mathbb P Z\subset\mathbb P^8$.
+It is nondegenerate of dimension six. Degree is at least
+three, and degree three is excluded by the classification
+of varieties of minimal degree \cite{eh}, or their quadratic
+equations. Suppose the degree is four. On a smooth projective
+resolution of $X$ let $H$ be the pullback of the hyperplane
+class. Take successive general sections from this basepoint
+free system down to a curve. They are smooth irreducible
+varieties $X_j$ of dimension $j=6,\ldots,1$, each mapping
+birationally to the corresponding section in $\mathbb P^{j+2}$.
+Write $H$ also for each restriction. On the curve the genus
+is zero or one by the Castelnuovo bound for a nondegenerate
+quartic space curve.
+
+In genus one $h^0(H)=4$ and $h^0(2H)=8$ on the curve.
+Restricting up the flag gives $h^0(X_j,H)\le j+3$, then
+\[
+             h^0(X_6,2H)\le8+\sum_{j=2}^6(j+3)=43.
+\]
+The 45 quadratic monomials contradict
+Lemma~\ref{lem:noquad}. In genus zero,
+$H^1(X_j,\mathcal O)=0$ all along the flag. Indeed
+$H^1(X_j,\mathcal O(-H))=0$ for $j\ge2$ by duality and
+Kawamata--Viehweg vanishing, since $H$ is big and nef.
+The restriction maps on $H^1(\mathcal O)$ are therefore
+injective. Now restriction of sections of $H$ is surjective
+at each step, giving $h^0(X_6,H)=5+5=10$.
+The complete linear series maps birationally onto a
+nondegenerate variety of degree four in $\mathbb P^9$.
+It is of minimal degree and must be a cone by \cite{eh}.
+Indeed a nonconical rational normal scroll of dimension six
+has degree at least six, and the Veronese surface has dimension
+two. The projection back to $X$ has centre disjoint from
+this complete image by basepoint freeness of the original
+subsystem. It therefore preserves a vertex, which is impossible.
+\end{proof}
+
+\subsection{The integral count}
+
+\begin{proposition}\label{prop:dual}
+Outside a finite union of rational linear spaces of dimension
+six contained in $Z$, the number of integer vectors on $Z$
+in a box of radius $L$ on a progression $v\equiv v_1\bmod m$
+is
+\[
+            \ll_\eps (1+L/m)^{6-1/25+\eps}.
+\]
+\end{proposition}
+\begin{proof}
+At a general smooth point $v$ of the cone let $T$ be its
+seven-dimensional tangent. The two-dimensional conormal
+space gives a pencil of second fundamental forms on $T$.
+A general member has rank six. Indeed on projectivizing,
+the conormal incidence projects generically finitely to
+the dual hypersurface by biduality. Its differential has
+zero kernel at a general pair by separability. Holding
+the tangent hyperplane fixed, the kernel is that of the
+corresponding second fundamental form on the six-dimensional
+projective tangent, by differentiating the tangent equations.
+The affine lift only adds the radial kernel.
+
+The two forms are independent. Otherwise on a small smooth
+complex chart choose a varying conormal $N$ with second
+fundamental form zero, and complete it by a conormal $M_1$
+of rank six. Then $dN=\alpha N+\beta M_1$ with one-forms
+$\alpha,\beta$. Differentiating again modulo the conormal
+space gives $\beta\wedge(dM_1\bmod\langle N,M_1\rangle)=0$.
+A nonzero $\beta$ would force rank at most one. Hence
+$N$ is projectively constant, making $Z$ lie in a hyperplane
+by integration and irreducibility. This is impossible.
+
+Directions of lines on $Z$ through $v$ are therefore in
+the intersection of two independent quadrics in
+$\mathbb P T=\mathbb P^6$, one of rank six. The intersection
+has dimension at most four. A general four-space of directions
+in $V^*$ thus avoids those lines, since its projectivization
+has dimension three in $\mathbb P^8$.
+Choose such a general rational four-space, cut out by
+five integer linear forms. General translates cut $Z$ in
+geometrically integral surfaces of degree $\deg Z$ by Bertini.
+A further general integer linear projection to three
+coordinates on these sections is finite birational and
+an isomorphism near the general image point. In the projective
+four-space of a section, take a centre at infinity outside
+the projective surface. The directions at infinity of secants
+from a general point have dimension at most two in a projective
+three-space, giving generic injectivity. Degree is preserved.
+No line on the projected surface passes through the projected
+general point. Otherwise the preimage over the isomorphism
+locus closes up to a curve mapping birationally to a line.
+By the hyperplane pullback formula it has degree one,
+contrary to the choice of the four-space.
+
+Here these general choices can be fixed in advance. Equivalently
+one takes a general point of $Z$, a general choice of the
+linear forms, the section at their values there, and a
+general projection. The assertions used are constructible
+by generic flatness, the open conditions for geometric
+integrality and smoothness, and projective incidences of lines
+and secants. Thus there is one fixed proper closed exceptional
+set on $Z$ outside which the required assertions hold
+for these fixed choices.
+
+Pass to the variable $z$ in $v=v_1+m z$, translating the
+origin of $z$ by an integer vector so the box has radius
+$O(B_0)$ about zero, $B_0=1+L/m$. The fixed linear forms
+now have $O(B_0^5)$ possible joint values. The surfaces in
+the new coordinates are translates and dilates of the old
+sections. All projections have bounded multiplicity, and
+the relevant projected points of size $O(B_0)$ lie off
+the geometric lines. On an integral affine surface of degree
+$D\ge5$ in three-space their count is
+\[
+      \ll_{D,\eps} B_0^{2/\sqrt D+\eps}
+                        +B_0^{1/2+1/\sqrt D+\eps}.
+\]
+We use Salberger's determinant method \cite[Theorem 7.2]{sal}
+as in \cite[proof of Proposition 5.1]{ver}. Off the singular
+locus and $O_D(B_0^{1/\sqrt D}\log(2B_0))$ curves of bounded
+degree the first term suffices. On each nonlinear curve use
+Pila's uniform affine estimate \cite{pila}. The singular
+locus is of bounded degree and dimension at most one.
+This proves the desired bound for the good points since
+$1/2+1/\sqrt5<1-1/25$.
+
+In the fixed proper exceptional set all components have
+dimension at most six. For a nonlinear component of dimension
+six use the uniform Pila bound with exponent at most
+$5+1/2+\eps$ in the same progression coordinates.
+Components not defined over $\Q$ can first be intersected
+with distinct conjugates on rational points. Lower dimensions
+use finite projection. Only finitely many rational six-spaces
+can remain from this exceptional set, as stated. We can
+take a conical exceptional set by using the homogeneous
+linear projections throughout, with section values and
+points scaled together. Equivalently an affine six-plane
+in $Z$ must pass through zero, since otherwise its radial
+span would fill $Z$ with a seven-space.
+\end{proof}

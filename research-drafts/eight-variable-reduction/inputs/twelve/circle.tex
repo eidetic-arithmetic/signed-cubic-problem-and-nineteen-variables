@@ -1,0 +1,165 @@
+
+\section{The circle method}\label{sec:circle}
+We first explain the congruence restriction. Suppose $F=0$ has a
+nonsingular integral local zero at every prime. At a prime in $S$
+choose such a zero also having Hessian rank at least eight. This
+is possible by Proposition~\ref{prop:geom} and the determinant
+argument following it. A nonsingular local neighbourhood is
+Zariski dense in the geometrically irreducible hypersurface, by
+local coordinates and the implicit function theorem. Choose a
+small residue ball about each of these points so that one
+derivative and one such minor have fixed valuations there.
+Combining by CRT gives a coset $x_0+W\Z^{12}$ where $W$ is
+supported on $S$. Replace $F$ by $F(x_0+Wx)$ and use $F$ again
+for the result. We retain a smooth integral point at every
+prime and acquire \eqref{eq:small}, since the valuations change
+by fixed amounts. At all other primes this change is invertible
+modulo all prime powers. The rank and point counts used for
+\eqref{eq:mass} keep their original constants, and the complete
+sums change by a unit scalar on the frequency and a phase. Thus
+there is no circular dependence of $S$ on its own choice.
+
+\subsection{The series}
+The multiplicative series
+\begin{equation}\label{eq:series}
+                 \mathfrak S=\sum_{q\ge1}q^{-12} S_q(0)
+\end{equation}
+converges absolutely. At good primes the projective hypersurfaces
+$\ol Y$ and $D$ have dimensions $11,10$ and singular loci of
+dimensions at most $7,6$, respectively, by
+Proposition~\ref{prop:geom} and the equations at infinity.
+The complete intersection bound \cite{hk} gives
+\[
+  \#Y(\mathbb F_p)=p^{11}+O(p^{19/2}),\qquad
+  S_p(0)\ll p^{21/2}.
+\]
+For the prime square we already have $S_{p^2}(0)\ll p^{21}$.
+
+For higher powers the following direct Weyl estimate suffices.
+Two differencings on the group $(\Z/q\Z)^{12}$ bound
+\[
+ \left|q^{-12}\sum_{x\bmod q}e_q(a F(x))\right|^4
+   \le q^{-24}\#\{u,v\bmod q:M(u)v=0\bmod q\},
+                    \quad (a,q)=1 .
+\]
+For fixed $v$ the solutions in $u$ are a lattice modulo $q$.
+Subdivide the full box into boxes of side $L=c\sqrt q$ and take
+differences from one solution in each nonempty box. This bounds
+the count by $O((q/L)^{12})$ times that with $|u|\le L$.
+Do the same for $v$. For sufficiently small fixed $c$ the
+bilinear equations now hold over $\Z$. The remaining count is
+$O(L^{12+\eps})$ by \eqref{eq:rat}, since rank $i$ gives
+$O(L^{12-i})$ choices in a rational kernel. Thus
+$q^{-12}|S_q(0)|\ll q^{-1/2+\eps}$ after summing over $a$,
+which is summable on the powers $p^e$, $e\ge3$, over all primes.
+This also covers the finite exceptional set. Orthogonality and
+absolute convergence identify the Euler factor with
+\[
+            \lim_{a\to\infty}p^{-11a}
+            \#\{x\bmod p^a:F(x)=0\bmod p^a\}.
+\]
+It is positive by a nonsingular integral local point, using Hensel
+lifting in a sufficiently small residue ball. Hence $\mathfrak S>0$.
+
+\subsection{The real place and the zero frequency}
+Choose a smooth real zero $z_0$ of $C$ of Hessian rank at least
+eight. An odd squarefree form changes sign and a line joining
+opposite signs can be perturbed to have only simple intersections.
+The smooth real points are Zariski dense, so the generic rank is
+available. Choose a small box about $z_0$ and a smooth nonnegative
+weight $w$ supported inside it, positive at $z_0$. On a slightly
+enlarged box some derivative stays away from zero. For some eight
+rows and eight columns of the Hessian the minor stays nonzero.
+Shrink the box so the corresponding map in the eight selected
+variables, for fixed other variables, is uniformly bi-Lipschitz
+onto its image, by proximity of its derivative to the fixed
+invertible matrix at $z_0$. All these statements hold uniformly for
+\[
+                  f_P(z)=P^{-3}F(Pz)=C(z)+O(P^{-1})
+\]
+for large $P$, with convergence in every fixed smooth norm.
+
+Use the smooth delta formula of Marmon--Vishe as stated in
+\cite[Proposition 12.1]{bbgw}. With $Q=P^{3/2}$, fixed sufficiently
+small $\eta>0$, and $e(u)=\exp(2\pi i u)$, Poisson summation in
+residue classes gives the normalized weighted count
+\begin{equation}\label{eq:delta}
+\begin{split}
+ P^{-9}\sum_{\substack{x\in\Z^{12}\\F(x)=0}} w(x/P)
+    ={}&\sum_{q\le Q}q^{-12}
+     \int_{|t|<P^3(qQ)^{-1+\eta}}
+              p_q(t/P^3)\sum_{v\in\Z^{12}} S_q(v)J_P(t,Pv/q)\,dt
+                     +o(1),\\
+ J_P(t,b)={}&\int_{\R^{12}}w(z)e(tf_P(z)-b\cdot z)\,dz.
+\end{split}
+\end{equation}
+Here $|p_q|\ll1$ and $p_q(t/P^3)\to1$ for fixed $q,t$. The formula
+uses only integrality of the values of $F$. The integrals $J_P(t,0)$
+decay faster than any power uniformly by integration by parts.
+Dominated convergence with \eqref{eq:series} gives for $v=0$
+the limit $\mathfrak S\mathfrak J$, where by Fourier inversion
+\[
+      \mathfrak J=\int_\R\int_{\R^{12}}w(z)e(tC(z))\,dz\,dt
+                  =\int_{C=0}\frac{w\,d\sigma}{\|\nabla C\|_2}>0 .
+\]
+
+\subsection{The moving frequencies}
+We include the estimates for the varying phase in
+\eqref{eq:delta}. Split $q\asymp X$, change $t$ to $u=qt/X$ and
+take dyadic $1+|u|\asymp T$, $T\ge1$. We have
+$T\ll P^{3\eta}Q/X$. The following parameters will be used:
+\[
+        L=X^{1/3},\quad V=XT/P,\quad V_0=X\sqrt T/P.
+\]
+In particular $V_0\ll P^{2\eta}L$. Uniformly in these ranges
+the integral $J_P(uX/q,Pv/q)$ is bounded, up to a negligible
+error, by a constant times
+\begin{equation}\label{eq:vol}
+ \operatorname{vol}\{z\text{ in the enlarged box}:
+      |(Xu/P)\nabla f_P(z)-v|\le C_1 P^\eta V_0\}.
+\end{equation}
+To see this, first discard $|v|\gg P^\eta V$ by repeated
+nonstationary phase, with summable tails of arbitrary order in
+$P$ using $|Pv/q|\gg P^\eta T$. Then partition the support
+smoothly into cubes of side $T^{-1/2}$ with bounded overlap.
+On the rescaled cubes all derivatives of order at least two of
+the phase are bounded. If the scaled first derivative has size
+$\gg P^\eta$ throughout a cube, integration by parts gives
+arbitrary savings. On the remaining cubes the condition in
+\eqref{eq:vol} holds throughout after adjusting $C_1$, and their
+volumes suffice. There are only polynomially many remaining
+frequencies and moduli, so the discarded errors are harmless.
+In particular there are no nonzero frequencies to consider unless
+$P^\eta V\gg1$.
+
+Fix $u$ and tile frequency space by boxes of side $L$. The sum
+over boxes of the supremum of \eqref{eq:vol} in each box is
+\begin{equation}\label{eq:volsum}
+                   \ll P^{O(\eta)}(1+V/L)^8 T^{-4}.
+\end{equation}
+Indeed for fixed last four spatial variables (complementary to
+the chosen columns), the eight frequency coordinates of the
+chosen rows meet at most $O(P^{O(\eta)}(1+V/L)^8)$ projected
+boxes. For each projected box the first eight spatial variables
+range over a set of diameter $O((L+P^\eta V_0)/V)$ when
+$|u|\asymp T$, by the inverse Lipschitz bound. By the forward
+bound for the whole gradient the remaining four frequency
+coordinates then meet $O(P^{O(\eta)})$ boxes. For a fixed frequency
+the eight-dimensional volume is
+$O((P^\eta V_0/V)^8)$. Integrate the resulting supremum bounds
+in the four remaining spatial variables. When $|u|<1$ the estimate
+is trivial since then $T\asymp1$ and $V\ll L$.
+
+By Proposition~\ref{prop:mixed} in each box, the resulting
+contribution of the block to \eqref{eq:delta} is at most
+\[
+ \ll P^{O(\eta)+\eps}X^{-1/200}
+          \left(T^{-3}+(X/Q)^{16/3}T^5\right)
+ \ll P^{O(\eta)+\eps}X^{-1/200}
+          \left(\min(1,(X/P)^3)+(X/Q)^{1/3}\right).
+\]
+Here the change of variable to $u$ makes \eqref{eq:vol}
+independent of $q$, and we used both $P^\eta V\gg1$ and the upper
+bound on $T$. The last expression saves a fixed power of $P$
+for sufficiently small $\eta,\eps$, also after summing the dyadic
+blocks. This completes the proof of the weighted asymptotic.

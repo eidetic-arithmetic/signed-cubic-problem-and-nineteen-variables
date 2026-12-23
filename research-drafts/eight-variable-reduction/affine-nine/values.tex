@@ -1,0 +1,79 @@
+\section{Varying the linear part of a rational phase}\label{sec:values}
+
+The following observation avoids any nondegeneracy condition
+on the Hessian or polar set of the phase. We are free to
+alter the phase by an integral linear form whose coefficients
+are $o(B^2)$ when the modulus has size $B^3$. We will need
+few exact coincidences only for one such choice at each scale.
+
+\begin{proposition}\label{prop:values}
+Let $h=P/A$ be any nonlinear rational function over $\Q$
+homogeneous of degree one, in nine variables, written with
+coprime homogeneous polynomials $P,A$ in $\Z[v]$, allowing
+a fixed scalar in the coefficients. In particular $A$ is
+nonconstant. For every $\epsilon_1>0$ choose $C_0$ so that
+outside at most $\epsilon_1 B^9$ vectors in $|v|\le B$,
+for all large $B$,
+\begin{equation}\label{eq:gcd}
+              A(v)\ne0,\qquad \gcd(P(v),A(v))\le C_0 .
+\end{equation}
+Then for every large $B$ there is an integral linear form $l_B$
+with coefficients of absolute value at most $B^{19/10}$
+such that the number of ordered pairs satisfying
+\eqref{eq:gcd} in this box and
+\[
+             h(v)+l_B(v)=h(w)+l_B(w)
+\]
+is $O_{C_0,h}(B^{73/5})$.
+\end{proposition}
+
+\begin{proof}
+The existence of $C_0$ follows from the Ekedahl sieve applied
+to $A=P=0$, of codimension at least two. Explicitly, up to
+$B$ use bounded degree point counts on the reductions, giving
+$O(B^9\sum_{p>H}p^{-2})$ for the contribution from primes
+above a sufficiently large cutoff $H$ and at most $B$.
+For larger primes use \cite[Lemma 2.8]{bbgw} in dyadic
+intervals, excluding $A=0$ and using $|A(v)|\ll B^{O(1)}$.
+This costs $O_\eps(B^{8+\eps})$. At the finitely many primes
+up to $H$ the limiting densities for unbounded valuations
+tend to zero, by continuity of Haar measure and the
+measure-zero property of a nonzero polynomial's zero set.
+
+For any integral shift $l$ a coincidence forces the reduced
+denominators to be the same. Thus $A(v)/A(w)$ belongs to
+a fixed finite set by \eqref{eq:gcd}. There are $O(B^{17})$
+candidate pairs, since each ratio gives one nontrivial
+polynomial equation.
+
+Write $v-w=g d$ for a nonzero difference, with $g>0$ integral
+and $d$ primitive. The number of pairs with $|d|\le B^{1/2}$
+is
+\[
+      O\left(B^9\sum_{j\le B^{1/2}} j^8 B/j\right)=O(B^{14}).
+\]
+Include the diagonal at the same cost. For every other candidate
+pair choose the coefficients of $l$ independently uniformly
+in $[-B^{19/10},B^{19/10}]\cap\Z$. The coincidence prescribes
+one value of $l(d)$. This has probability
+\[
+               O(B^{-19/10}/|d|)=O(B^{-12/5}).
+\]
+Indeed reserve a coefficient where $|d_i|=|d|$. Modulo
+$|d|$ the other coefficients must satisfy one surjective
+linear congruence by primitivity, with probability $O(1/|d|)$
+by completion since $|d|\le 2B$. The reserved coefficient is
+then fixed. The expected count is therefore
+$O(B^{14}+B^{17-12/5})$. This proves the assertion.
+\end{proof}
+
+The same proof applies in any fixed dilate of the box, changing
+constants. The shift can depend on the scale throughout. At
+all sufficiently large primes $P/A$ is still nonlinear, since
+$P$ does not belong to the span of the $v_i A$ and a fixed
+nonzero minor witnesses this. Consequently
+\[
+ (P(v)+l_B(v) A(v)) A(w)-(P(w)+l_B(w) A(w)) A(v)
+\]
+is a nonzero polynomial modulo those primes, uniformly in
+the chosen shift.

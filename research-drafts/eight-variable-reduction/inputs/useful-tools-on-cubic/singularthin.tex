@@ -1,0 +1,124 @@
+\tools{Too many singular points expose a thin coefficient}
+\label{sec:singularthin}
+
+For a rational cubic form $C$ in $m$ variables
+write $\sigma(C)=\dim\{\nabla C=0\}$ over the
+algebraic closure. At ten variables a bound of
+six can leave a nonsummable $p^{-1}$ at zero
+frequency. The following argument recovers the
+singular bound for anisotropic forms in a wider
+class.
+
+\begin{theorem}\label{thm:singularthin}
+Suppose $C$ has zero radical. If $k(C)\le1$
+and $m\ge3$, or $k(C)\le2$ and $m\ge5$, then
+\[
+               \sigma(C)\le\lfloor(2m-3)/3\rfloor .
+\]
+With $k(C)\le2$ and $m\ge5$, even allowing a
+radical, one has $\sigma(C)\le\lfloor(2m-1)/3\rfloor$.
+\end{theorem}
+\begin{proof}
+At a violation of the first bound take a
+component of dimension $t>(2m-3)/3$ of general
+rank $r$. Then $r\le m-t$, and the singular
+weights in Theorem~\ref{thm:singularbudget}
+have negative integral sum
+$2r-3-t\le 2m-3-3t$. After descent write $-u,-v$
+for the negative weights, $u\ge v$ and $v=0$
+when only one occurs. The positive mass satisfies
+$P\le u+v-1$. As in Proposition~\ref{prop:tenexcess}
+there is a rational presentation
+\[
+              C=xQ(y)+G(y,z),\qquad
+              b=\dim y=\rank Q\le 2P/u <4 ,
+\]
+with $b>0$ by zero radical. If $k(C)\le1$, then
+$v=0$ and $b=1$. For $C_0(z)=G(0,z)$ we have
+$k(C_0)\le k(C)-1$ and
+\begin{equation}\label{eq:singularpeel}
+      \sigma(C)\le \sigma(C_0)+\max(1,b-1).
+\end{equation}
+Indeed at $y=0$ only $x$ is free over the
+singular cone of $C_0$. When $y\ne0$ the
+equation $Q(y)=0$ costs one dimension, and
+$x$ is determined by a nonzero component of
+$\nabla Q(y)$ and the corresponding derivative
+of $G$. For fixed $y$ the $z$ gradient equations
+cost at most $\sigma(C_0)$ dimensions by
+intersection at infinity, since their top
+terms are $\nabla C_0$.
+
+For $k(C)\le1$ this leaves an anisotropic form
+in $m-2$ variables, of singular dimension at
+most $\max(0,\lfloor(2(m-2)-3)/3\rfloor)$
+by Theorem~\ref{thm:singularbudget}. Adding
+one contradicts the violation for $m\ge3$.
+Consequently for \emph{every} cubic $G$ in
+$n\ge3$ variables with $k(G)\le1$ we have
+\[
+                    \sigma(G)\le\lfloor(2n-2)/3\rfloor ,
+\]
+since restoring a radical line on an anisotropic
+quotient gives at most this bound as well.
+
+Now $k(C)=2$. For $b=1$ use the last bound with
+$n=m-2$ and add one. For $b=2,3$ use
+$\sigma(C_0)\le\lfloor(2n-1)/3\rfloor$ at
+$n=m-b-1\ge2$, valid also in dimension two
+since the form is nonzero. Adding $b-1$ in
+\eqref{eq:singularpeel} gives at most
+$\lfloor(2m-3)/3\rfloor$ in both cases.
+At $m=5$ the only uncovered possibility is
+$b=3$. Here $t\ge3$, $r\le2$ and the weight sum
+is at most $-2$. Then $3u\le2P\le2u+2v-4$
+would give $v\ge2+u/2$, impossible with
+$u\ge v$ and $u+v\le5$.
+
+Finally remove a radical of dimension $d=1$
+or $2$. The quotient has zero radical and
+$k\le2-d$ in $m-d\ge3$ variables. Restoring
+$d$ gives at most
+$\lfloor(2m-3+d)/3\rfloor$, as asserted.
+\end{proof}
+
+\begin{corollary}\label{cor:singularten}
+In ten variables with $k(C)\le2$, suppose
+either the radical is zero, or it is a line
+carrying a nonzero quadratic term in $F$.
+Then the affine critical locus of $F$ has
+dimension at most five. At all good primes,
+\[
+                |S_p(0)|\ll p^{17/2},\qquad
+                |S_{p^2}(0)|\ll p^{17}.
+\]
+\end{corollary}
+\begin{proof}
+Without a radical use the theorem and cut at
+infinity. With the line complete the square,
+which fixes that coordinate on the critical
+locus, and apply the theorem to the remaining
+nine variables. In both cases the singular
+locus of the projective closure has dimension
+at most five. Indeed the affine singularities
+are critical, and at infinity the singular
+locus is inside the projectivized singular cone
+of $C$, of dimension at most five. The same
+holds for the boundary itself. The point count
+of \cite{hk11} gives errors $O(p^{15/2})$ for
+the projective closure of dimension nine and
+$O(p^7)$ for the boundary of dimension eight.
+Subtract and multiply the affine error by $p$.
+The square bound follows by counting critical
+points and one free scalar after the factor $p^{11}$.
+\end{proof}
+
+\flag{An improvement under rational restriction.}
+The argument for rational frequencies in
+Proposition~\ref{prop:contactfamily} now costs
+at least $\lceil(3j+1)/2\rceil$ dimensions
+for $j\ge3$. Indeed the earlier bound first
+puts the rational restriction in dimension
+at least five. In particular a nonzero rational
+frequency at level six in ten variables is
+already impossible.

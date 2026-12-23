@@ -1,0 +1,111 @@
+\section{A fourth moment on a positive density of primes}\label{sec:fourth}
+
+\begin{proposition}\label{prop:fourth}
+If $R\ge2$, there is a set of primes of positive natural density
+among the primes and a constant $\delta>0$ such that on this set
+\[
+               p^{-9}\sum_{v\in U(\mathbb F_p)}|a_p(v)|
+                                     \le1-\delta .
+\]
+\end{proposition}
+
+\begin{proof}
+Fix a good prime for now. Let $V$ be a geometric generic fibre
+of $\mathcal V_p$, and $G\subset\operatorname{GL}(V)$ its
+geometric monodromy group. Put
+\[
+       W=\big(\operatorname{End}(V)\otimes
+                               \operatorname{End}(V)\big)^G .
+\]
+It has dimension at least two, since it contains the identity
+and interchange on $V^{\otimes2}$. The arithmetic Frobenius
+acts on $W$ with finite order. To see this, let $N$ in
+$\operatorname{GL}(V)$ preserve $W$ setwise and $H$ preserve
+it pointwise. Then $G\subset H\triangleleft N$, and $H$
+contains the scalars and acts irreducibly. Thus $H$ is
+reductive, since its unipotent radical has fixed vectors.
+The $H$-module $\operatorname{Lie}(N)/\operatorname{Lie}(H)$
+is trivial by normality, and zero by complete reducibility:
+the invariants in $\operatorname{End}(V)$ are just the scalars,
+which already belong to $\operatorname{Lie}(H)$. Thus $N/H$
+is finite. A lift of Frobenius normalizes $G$ and so lies in $N$.
+
+For $q=p^j$ let
+\[
+          M(q)= q^{-9}\sum_{v\in U(\mathbb F_q)}|T_q(v)|^4 .
+\]
+The trace formula and the weight bound, at this fixed $p$, give
+\begin{equation}\label{eq:fixed}
+                M(q)=\operatorname{Tr}(\mathrm{Fr}_p^j,W)
+                                 +O_p(q^{-1/2}) .
+\end{equation}
+Indeed complex conjugation of the pure trace is the dual trace.
+Top compact cohomology on the smooth nine-dimensional open gives
+the geometric coinvariants with the top Tate twist. These identify
+equivariantly with invariants since $G$ too is reductive.
+All lower cohomology has weight at most seventeen before
+normalization. The trace approximation in
+Proposition~\ref{prop:rank} contributes $O(q^{-1/2})$.
+The subscript $p$ in \eqref{eq:fixed} is important. So far
+we have no comparison of the Fourier sheaves at different primes.
+
+\subsection*{Comparing the moments without comparing the sheaves}
+
+Use the conical property of $U$. On $U\times Y^4$ write
+$L=v\cdot(x_1+x_2-x_3-x_4)$. Let $N_0(q)$ count points on
+$L=0$ there and $N_1(q)$ count all points. Expanding the moment
+and averaging over $v\mapsto t v$ for $t\in\mathbb F_q^\times$
+gives the exact identity
+\begin{equation}\label{eq:variety}
+        (1-q^{-1})M(q)= q^{-25}N_0(q)-q^{-26}N_1(q).
+\end{equation}
+The right hand side is the trace of Frobenius on a fixed
+virtual $\ell$-adic representation over $\Q$, for all large
+good $p$ and all extension degrees $j$. This follows by
+compactly supported cohomology and generic base change,
+using the Tate twists shown.
+
+Choose the auxiliary prime here to be $3$. Take a finite
+Galois extension over which the Galois actions on lattices
+of the finitely many cohomology groups on the right, including
+the twists, are trivial modulo $3$. Stable lattices exist by
+compactness. At primes splitting completely in this extension,
+all Frobenius eigenvalues on the right are congruent to one
+modulo $3$ in the sense that the valuation of the difference
+is at least one. This follows by writing the matrix as
+$1+3M$ with $M$ integral. The comparison with \eqref{eq:fixed}
+shows that, after signed cancellation, the eigenvalues of
+absolute value greater than $p^{-1/2}$ on the right are
+precisely those on $W$, with multiplicities. In fact this
+comparison holds at every good prime. Subtract the two power
+sums for all $j$. At any largest remaining modulus greater
+than $p^{-1/2}$ the normalized sum would tend to zero, which
+is impossible by the Cesàro mean square of a nonzero finite
+sum of distinct unit complex exponentials. One can use the
+same auxiliary prime in the Fourier calculation.
+
+A root of unity congruent to one modulo $3$ in this sense
+is one, by the valuation of a primitive $3$-power root minus
+one and reduction of prime-to-three roots. Thus at the split
+primes the leading trace is $\dim W\ge2$. The remaining
+eigenvalues are bounded in number by the fixed Betti numbers
+in \eqref{eq:variety}, so now
+\[
+                       M(p)\ge2-O(p^{-1/2})
+\]
+uniformly on these primes. They have positive density by
+Chebotarev.
+
+Finally set $Z(v)=\mathbf1_U(v)|a_p(v)|$ on all frequencies.
+This is bounded uniformly by Proposition~\ref{prop:rank}.
+Parseval gives
+\[
+  \mathbb E Z^2\le
+      p^{-10}\big((p^2-2p)\#Y(\mathbb F_p)+p^9\big)=1+o(1).
+\]
+Here the missing zero frequency can be included using the
+complete sum with the scalar restricted to units.
+On the split primes $\mathbb E(Z^2-1)^2\ge1-o(1)$.
+Boundedness gives $\mathbb E(Z-1)^2\gg1$ and hence the
+asserted first moment saving.
+\end{proof}

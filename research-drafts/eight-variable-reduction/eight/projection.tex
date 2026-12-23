@@ -1,0 +1,171 @@
+\section{Dropping a level on a six-space}\label{sec:projection}
+
+\begin{lemma}\label{lem:fibres}
+Let $X$ be a fixed affine variety over $\Q$ of dimension at
+most six with a morphism $\pi:X\to\mathbb A^6$ whose fibres
+have dimension at most one. There is a proper closed cone
+in the dual of the target outside which, at good primes,
+\[
+           \left|\sum_{x\in X(\mathbb F_p)}
+                  \e_p(w\cdot\pi(x))\right|\ll p^{7/2}.
+\]
+\end{lemma}
+\begin{proof}
+This is the variant with one-dimensional fibres of the
+finite projection argument in \cite{tools}, section
+\emph{A finite map improves an entire frequency subspace}.
+We detail the change. With $\ell$-adic coefficients put
+$K=R\pi_!\ol{\Q}_\ell$. Proper base change with compact
+supports gives cohomology sheaves only in degrees $0,1,2$.
+The last two are supported on subsets of dimension at most
+five, since they require positive-dimensional fibres.
+Thus $K[7]$ has upper perverse bound zero. This bound is
+unchanged by a lisse twist.
+
+For a general $w$ the twist by the linear phase is clean
+at target infinity. Here are details ensuring that the
+exceptional set can be taken independent of $p$. Compactify
+the graph over $\mathbb P^6$ and use a resolution with
+normal crossings boundary, also resolving the inverse
+image of the target hyperplane at infinity. Reduce the
+constant sheaf to smooth models and smaller closed pieces
+by the abstract blow-up triangle as in \cite[\S4]{affine}.
+On each model use inclusion--exclusion for extension by
+zero across boundary components meeting the finite target.
+This expresses the target complex by proper images over the
+affine target from the models and their boundary intersections
+with the inverse image of infinity removed. Intersections
+contained over infinity can be omitted. The closures are
+proper over $\mathbb P^6$. Hence for cleanness it suffices
+by proper base change to work near their divisors above
+infinity.
+
+Stratify the normal crossings strata there by smooth maps
+to smooth image strata at target infinity. Exclude the
+cones on their projective duals. As in \cite[\S4]{affine},
+for $w$ off these finitely many proper cones the local phase
+has form $1/T$ or $z/T$ after an étale coordinate change,
+where $T$ is a monomial in the boundary coordinates and
+$z$ a free parameter. Adding an arbitrary constant to the
+phase by a change fixing the boundary point forces the
+open direct image to vanish there. All models and strata
+spread out with the same properties after removing finitely
+many primes. The excluded cones can be closed and enlarged
+by conjugates. This proves cleanness.
+
+Consequently compactly supported cohomology equals ordinary
+cohomology for the twisted complex on the affine target.
+Affine vanishing gives no contribution in degrees above
+seven, using $K[7]$ as above. The weight bound and the
+uniform Betti bound for fixed-degree data as in
+\cite{fk,affine} prove the assertion.
+\end{proof}
+
+Let $\Gamma$ be the incidence at infinity of
+\cite[\S6]{affine}, before any level changes. For a projective
+frequency $[v]$ its fibre lies in the projective leading
+hypersurface. We use
+\begin{equation}\label{eq:inc}
+        v(y)=0,\qquad g(y)\wedge v=0,\qquad y\cdot dv=0
+\end{equation}
+on the cones over the incidence, the differential identity
+holding generically on every subvariety. An affine contact
+dimension of two means that the cone on the fibre has
+dimension at least two.
+
+\begin{proposition}\label{prop:sixspace}
+Let $B_1$ be a rational linear six-space in the frequency
+space on which the general affine contact dimension is
+at least two. Then on a nonempty conical open of $B_1$
+and for good primes, if $v\bmod p$ belongs to this open,
+\[
+                     A_{p^e}(v)\ll p^{e/2}\qquad(e=1,2).
+\]
+\end{proposition}
+\begin{proof}
+The contact lies in $U=B_1^\perp$ by \eqref{eq:inc} and
+lifting tangents over a dense open. The image of the
+three-space $U$ under $g$, even projectivized, cannot
+contain the general direction of $B_1$. Thus $g$ vanishes
+on the contact. But $C|_U\ne0$ since $k(C)\le2$. Its
+two-dimensional singular component must be a repeated
+linear factor, unique by degree and hence rational.
+The contact fills this plane, denoted $T$, so $g(T)=0$.
+
+Write the variables along $T$ as $t_1,t_2$, complete to
+$U$ by $y$, and use $z$ for the remaining six coordinates.
+The phase for a vector in $B_1$ uses only $z$.
+Use rational changes, invertible at good primes. The
+quadratic part in $t$ has constant coefficients and positive
+rank by the hypotheses. Complete its nonsingular part,
+allowing polynomial shifts in $(y,z)$. We discuss the two
+ranks, writing $w$ for the frequency on $z$.
+
+If the rank is two the polynomial becomes
+$Q(t')+D(y,z)$ with $Q$ nonsingular. The polynomial $D$
+is nonzero, since otherwise $F$ factors geometrically.
+The fibre count in $t$ differs from $p$ by
+$\pm(p\mathbf1_{D=0}-1)$ by the binary quadratic formula.
+The nonconstant sum on $D=0$ is bounded by
+Lemma~\ref{lem:fibres} for projection to $z$. Accounting
+for the factor $p$ in the fibre count and the outer
+scalar orthogonality factor $p$ gives $O(p^{11/2})$.
+At a prime square the stationary equations modulo $p$
+impose $t'=0$, $D=0$, and
+$-\alpha \partial_z F=w$. The parameter space before this
+last equality has dimension at most seven, including the
+nonzero scalar $\alpha$. Thus for a general $w$ there
+are at most $O(p)$ possibilities, by excluding the
+closures of nondominant images and jumping loci and using
+bounded degree point counts. The further $y$ derivative
+can only restrict them. The stationary factor $p^{10}$
+gives the asserted square bound.
+
+If the rank is one write
+\[
+ F=a t_1^2+A(y,z)t_1+B(y,z)t_2+G(y,z)
+   =a(t_1')^2+B t_2+D,\qquad D=G-A^2/(4a).
+\]
+Here $a\ne0$, the coefficients $A,B$ have degree at
+most two, and $B$ has degree exactly two. Otherwise the
+$t_2$ direction belongs to the radical of $C$. For $d=1$
+this contradicts nonsingularity on the radical, and for
+$d=2$ the whole radical must coincide with $T$. In fact
+a singular plane and any further rational singular vector
+would span a rational zero three-space, by the two double
+roots on joining lines. This excludes $d=2$ in rank one.
+
+We claim that $B,D$ have no common geometric factor.
+If they have a common linear factor whose top is $L$,
+then $L\mid A_2$ from $D_4=-A_2^2/(4a)$, with subscripts
+denoting homogeneous parts. Moreover $L\mid D_3$: in the
+product by the affine linear factor, the degree-three
+part of its cofactor is a multiple of $L$ since
+$L^2\mid D_4$. Hence $L\mid G_3$ and $L\mid B_2$,
+contrary to absolute irreducibility of $C$. Otherwise a
+common factor requires $B\mid D$ with $B$ geometrically
+irreducible. We have $D=BH$ over $\Q$, $\deg H\le2$.
+If $B_2$ is squarefree then $B_2\mid A_2$, and comparison
+in degrees four and three makes $G_3$ a multiple of
+$B_2$, again impossible. If $B_2$ is a scalar times a
+square $L^2$, we can take $L$ rational and $A_2=L M_1$
+with $M_1$ rational. Then $H_2$ is a scalar multiple of
+$M_1^2$. The equality in degree three makes $G_3$ vanish
+on $L=M_1=0$, giving a rational zero space for $C$ of
+codimension at most two. This is impossible as well.
+These arguments include $A_2=0$ and $D=0$.
+
+The fibre count now differs from $p$ by
+$p\mathbf1_{B=0}\chi(-D/a)$ with $\chi$ the quadratic
+character extended by zero. Take the difference of
+counts on the double cover $s^2=-D/a$ of $B=0$ and on
+$B=0$ itself. Both have dimension at most six and
+projection fibres of dimension at most one. This gives
+the prime estimate as before. At the square the conditions
+include $t_1'=0$, $B=D=0$. Together with $t_2$ and
+$\alpha$ these leave dimension at most seven by coprimality.
+The same argument gives the square estimate. In both
+cases the stationary equations use only the reduction
+of $v$. All the omitted loci can be made conical by the
+scalar invariance, and all fibre bounds spread out.
+\end{proof}

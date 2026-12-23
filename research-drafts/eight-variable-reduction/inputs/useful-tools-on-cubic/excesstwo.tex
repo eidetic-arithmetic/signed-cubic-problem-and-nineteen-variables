@@ -1,0 +1,247 @@
+\tools{Two units of Hessian excess in eleven variables}
+\label{sec:excesstwo}
+
+We return to the signed equation. The next goal after the
+reduction of \cite{new11} is a decision in eleven variables
+after unused directions have been removed. The analytic
+obstacle is concentrated at $h\ge9$. We first improve the
+\emph{geometric} rank count there. The rational rank count
+in Theorem~\ref{thm:k2} has a different role.
+
+Use affine dimensions over $\overline{\Q}$. For a rational
+cubic form $C$ in $m$ variables write $M(x)=\nabla^2 C(x)$,
+$\Phi(x,y,z)=z^tM(x)y$ and
+\[
+ \delta_C(r)=\dim\{C=0,\ \rank M\le r\},\qquad
+ \tau_C(r)=\dim\{\rank M\le r\}.
+\]
+The radical is the kernel of $x\mapsto M(x)$.
+The integer $k(C)=m-h(C)$ still measures \emph{rational}
+zero spaces. In the following arguments we can use geometric
+generic points, or general points in a fixed algebraic closure.
+
+\begin{theorem}[Eleven-variable rank bound]\label{thm:excesstwo}
+If $m=11$, the radical is zero and $k(C)\le2$, then
+\[
+              \delta_C(r)\le\tau_C(r)\le r+2
+                    \qquad(0\le r\le11).
+\]
+In particular the singular cone has dimension at most six.
+\end{theorem}
+
+The weight inequalities by themselves appear to allow three
+units of excess. We show that a violation gives a rational
+quadratic coefficient of such low rank that a different
+estimate works. The argument will also supply the necessary
+estimates when one variable occurs only as a square and in
+lower degree terms.
+
+\subsection{The descent and the residual forms}
+Use the weight descent of \cite[Geometry, weights with descent]{new11},
+adapting \cite[Lemma 3.6]{bbgw11}. Recall its precise effect.
+If all occurring cubic monomials have nonnegative total
+weight in some geometric coordinates, we may change to rational
+coordinates with this property for a weight list in the convex
+hull of permutations of the original list. In particular the
+sum is unchanged, the smallest coordinate does not decrease,
+and the sum of the two smallest cannot decrease. The proof
+minimizes squared length in that hull over the finitely many
+possible supports. Two conjugate weighted bases can be
+aligned up to permutation by changes preserving their weight
+flags, by Bruhat decomposition. Averaging in the aligned basis
+forces equality, so the flag descends. The number of negative
+coordinates after descent is at most $k(C)$.
+
+Here are the two lists we need, following
+\cite[Lemma 3.9]{bbgw11}. On a cone in $C=0$ of dimension
+$t$ and generic rank $r$, take a general smooth point $x$,
+tangent $T$, and $K=\ker M(x)$. Differentiating the rank
+condition by the Schur complement gives $\Phi(T,K,K)=0$.
+If $x$ is nonsingular on the cubic, put $a=\dim(T\cap K)$.
+Assign weights $-2,0,1,4$ to a basis of
+$(T\cap K)+\langle x\rangle$, the remaining part of $K$,
+the remaining part of $T$, and a complement of $T+K$.
+Indeed $\Phi(x,K,V)=\Phi(x,x,T)=0$ and $\Phi(T,K,K)=0$
+give all required vanishings. The weight sum is
+\begin{equation}\label{eq:wt11}
+             -3+a-3t+4r\le m-3-3(t-r).
+\end{equation}
+If $x$ is singular, then $T\subset K$. Use weights
+$-4,-1,0,2$ on $\langle x\rangle$, the rest of $T$, the
+rest of $K$, and a complement. These give
+\begin{equation}\label{eq:wts11}
+                    2r-3-t,\qquad t\le m-r .
+\end{equation}
+Only positive-dimensional cones need consideration.
+
+In passing from $\delta$ to $\tau$ we use
+\begin{equation}\label{eq:inc11}
+              \max_r(\delta_C(r)-r)=\max_r(\tau_C(r)-r).
+\end{equation}
+Indeed the right side plus $m$ is the dimension of the incidence
+$M(u)v=0$. The left side adds the condition $C(u)=0$ in
+this incidence. Under $(u,v)\mapsto (v+u,v-u)$ these equations
+become equality of gradients and then equality of values.
+On each component of a gradient fibre $\nabla C=b$ we have
+$3C=b\cdot x$, so $3\,dC=dC$ there, and $C$ is constant.
+The square of a largest component of each fibre thus retains
+the whole fibre-pair dimension. Stratifying the base by fibre
+dimension proves \eqref{eq:inc11}, as in
+\cite[Lemma 3.8]{bbgw11}.
+
+\begin{lemma}\label{lem:smalltau11}
+For the following residual forms the indicated upper bound
+holds on $\tau_C(s)-s$.
+\[
+\begin{array}{cclc}
+ m& k(C)&\text{other condition}&\text{bound}\\ \hline
+ 6\le m\le8&0&&1\\
+ 8,9&\le1&&2\\
+ 10&\le1&\text{zero radical}&2
+\end{array}
+\]
+In the last row a nonsingular stratum on $C=0$ satisfies
+$t\le 2r-2$, and the singular cone has dimension at most six.
+All the $\tau$ bounds hold for $M(x)+B$ in place of $M(x)$,
+for any fixed matrix $B$.
+\end{lemma}
+\begin{proof}
+For $k=0$ the sums in \eqref{eq:wt11} and \eqref{eq:wts11}
+are nonnegative. Thus $t-r\le(m-3)/3$ in the first case,
+and $t-r\le\min(r-3,m-2r)$ in the second. For $k\le1$
+and zero radical, a negative coordinate of magnitude $b$
+has to occur. Its two partners require total positive mass
+at least $b/2$, even if they coincide. Thus the sums are
+at least $-1,-2$ respectively. We get
+\[
+ t-r\le (m-2)/3,\quad t\le 2r-2 \quad\text{in the first case},
+ \qquad t\le\min(2r-1,m-r)\quad\text{in the second}.
+\]
+Use also $a\le t-1$ in the first case. The claimed integer
+bounds follow by \eqref{eq:inc11}. For $m=8,9$ a nonzero
+radical removes one coordinate, leaving an anisotropic
+form of dimension seven or eight. Restore the one dimension
+after applying the first row. Finally the projective closure
+of any affine component of positive dimension $d$ cuts
+infinity in dimension $d-1$, where the leading minors vanish.
+This gives the uniform translated bound.
+\end{proof}
+
+\subsection{A coordinate linear in the cubic}
+Suppose now $m=11$, with the hypotheses of
+Theorem~\ref{thm:excesstwo}. If in rational coordinates
+\begin{equation}\label{eq:thinquad11}
+             C=x Q(y)+G(y,z),\qquad
+      1\le b=\dim y=\rank Q\le2 ,
+\end{equation}
+we already have $\delta_C(r)\le r+2$ for every $r$.
+Indeed $C_0=G(0,z)$ in $10-b$ variables has $k\le1$
+by adjoining the $x$ direction. For fixed $y$ the $zz$ block
+has rank $s$ on a set of $z$ of dimension at most $s+2$,
+by Lemma~\ref{lem:smalltau11}. If $y\ne0$, the $x$ row
+pairs nontrivially with the $y$ block and vanishes on $z$.
+Thus $r\ge s+2$ by adjoining a hyperbolic pair. On $C=0$
+the dimension cost of $(y,x)$ is at most $b$, including
+$Q(y)=0$ where $y$ loses one dimension and $x$ is free.
+If $y=0$ and $r>s$, the free $x$ is harmless. If $r=s$,
+an invertible principal $s$-block on $z$ has zero Schur
+complement. The $yy$ part of this complement has nonzero
+slope $\nabla^2 Q$ as a function of $x$, leaving at most
+one $x$. This proves the assertion, with the empty principal
+block allowed.
+\subsection{The limiting pencil}
+\begin{proof}[Proof of Theorem~\ref{thm:excesstwo}]
+Suppose some cone in $C=0$ has $t\ge r+3$. For a nonsingular
+stratum \eqref{eq:wt11} gives weight sum at most $-1$.
+For a singular stratum $r\le4$ and \eqref{eq:wts11} gives
+sum at most $-2$. Descend as above and write the negative
+weights as $-u,-v$ with $u\ge v$, setting $v=0$ when there
+is just one. Let $P$ be the sum of positive weights. Then
+\[
+\begin{array}{ll}
+       u\le2,\quad P\le u+v-1 &\text{in the first case},\\
+       u\le4,\quad u+v\le5,\quad P\le u+v-2
+                         &\text{in the second}.
+\end{array}
+\]
+The bound $u+v\le5$ uses the sum of the two smallest
+original weights when both are negative.
+
+The variable $x_1$ of weight $-u$ occurs only linearly,
+multiplied by a nonzero quadratic $Q_1$ on the nonnegative
+coordinates. Indeed $P<u+v\le2u$, and a missing variable
+would be radical. Most importantly,
+\begin{equation}\label{eq:minorwt}
+                         u\,\rank Q_1\le 2P .
+\end{equation}
+Take a nonzero determinant term in a full rank minor.
+Each selected entry requires weights summing to at least $u$,
+and each weight is charged at most twice. In the singular
+case $3u\le2P$ would imply $u\ge4$ and $v\ge 2+u/2$,
+contradicting $u+v\le5$. Thus \eqref{eq:thinquad11}
+already gives a contradiction there.
+
+In the first case the only possibility left by
+\eqref{eq:thinquad11} and \eqref{eq:minorwt} is
+\[
+           u=v=2,\qquad P=3,\qquad \rank Q_1=3.
+\]
+Both variables now occur jointly linearly. Apply the same
+argument to every nonzero rational combination of the two
+coefficients. They are independent, and we may assume every
+such combination has rank three. All positive coordinates
+occur in the three rows and in the three columns of the
+minor used for $Q_1$, by equality in \eqref{eq:minorwt}.
+If some coordinate has weight at least two, all squares and
+products avoiding it are forbidden in both coefficients
+except possibly the square of one coordinate of weight one.
+Eliminate that square by a rational combination to get a
+product of two linear forms, of rank at most two. Hence every
+positive weight is less than two. Zero weights now cannot
+participate. We obtain
+\[
+ C=x_1Q_1(y)+x_2Q_2(y)+G(y,z),\qquad
+                 \dim y=3,\quad\dim z=6 .
+\]
+Here $G(0,z)$ is anisotropic by adjoining both $x$ directions.
+
+The binary determinant of this pencil of ternary forms is
+a cubic without a rational projective zero, so is separable.
+Each of the three geometric roots gives a rank-two matrix
+(a lower rank would kill the derivative). Consequently the
+two gradients in $y$ have rank two except on a union of
+three lines, have rank one on those lines away from zero,
+and both vanish only at zero. Write $s$ for the $zz$ rank.
+For fixed $y$ the $z$ dimension is at most $s+1$. If the
+gradient rank is $b$ then $r\ge s+2b$ by the same block
+argument as before. For $b=2$ even counting all five $(y,x)$
+coordinates gives dimension at most $s+6\le r+2$.
+For $b=1$ they cost at most three, giving $s+4\le r+2$.
+For $b=0$ we have $y=0$. The two free coordinates suffice
+when $s<r$. When $s=r$ the Schur complement fixes both $x$
+coordinates by independence of the two matrices. This excludes
+the last violation. Apply \eqref{eq:inc11}. For the singular
+cone use $t\le\min(r+2,11-r)\le6$ for integer $r$.
+\end{proof}
+
+\flag{The one-passive-variable case.}
+Write $F=C+F_{\le2}$ in eleven variables, $k(C)\le2$.
+Assume the radical is zero or is a line carrying a nonzero
+quadratic term. Denote its dimension by $d$. When $d=1$,
+complete the square by an affine shear. The quotient in ten
+variables has $k\le1$ and zero radical. Let $H=\nabla^2 F$.
+For both values of $d$ we obtain
+\begin{align}
+ \dim\{F=0,\ \rank H\le r\}&\le\min(10,r+2-d),
+                                             \label{eq:affine11}\\
+ \dim\{\nabla F=0\}&\le6,\qquad
+ \dim\{\nabla C=0\}\le6+d .                    \label{eq:sing11}
+\end{align}
+For $d=0$ cut at infinity. For $d=1$ the affine Hessian
+has one extra unit block and the square variable has finite
+fibres over the quotient on $F=0$. For the gradient equation
+this variable is fixed. All these dimension estimates and
+their versions with constant matrix shifts on the active
+Hessian hold over algebraic closures in sufficiently large
+characteristic by spreading out and the same argument with
+leading terms.

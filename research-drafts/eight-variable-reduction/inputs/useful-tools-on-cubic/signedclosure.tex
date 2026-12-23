@@ -1,0 +1,202 @@
+\tools{The signed closure theorem in active dimension thirteen}
+\label{sec:signedclosure}
+
+We say the \emph{active dimension} is the ambient dimension
+minus the dimension of the space of dead directions of the
+entire polynomial. This is computable by linear algebra.
+An integral point on a full lattice coset means a point
+in the given coset after integral parametrization.
+
+\begin{theorem}[All algebraic identities on the signed answers]
+\label{thm:signedclosure}
+Let $F$ have degree at most three. Delete the dead directions
+by a unimodular change. Assume one of the following in the
+remaining coordinates.
+\begin{enumerate}
+\item The dimension is at least thirteen.
+\item The dimension is at least eight and the cubic top
+has a rational zero four-space.
+\item The cubic top has a rational zero four-space and
+has no rational linear factor.
+\end{enumerate}
+Then the Zariski closure of the signed integral answers
+is computable. A promised four-space need not be given.
+Each irreducible component has degree at most four.
+For a cubic with no rational linear factor in the top,
+a proper closure inside the hypersurface is a finite
+union of affine spaces.
+
+More precisely, besides an entire geometrically integral
+cubic one needs only the three types in
+Proposition~\ref{prop:blockclosure}. For its third type
+one can always arrange a subspace of dimension at least
+three on which $J_2$ is definite, with either $T$
+independent of those variables or $\rank T_2\ge3$.
+The deleted variables are restored as free factors.
+The assertions include full lattice cosets and give the
+closure after any specified polynomial observation.
+The degree bound after observation is asserted for
+affine observations only.
+\end{theorem}
+
+\begin{proof}
+The elementary factorization and quadratic cases were
+handled in Section~\ref{sec:zariski}. Repeated factors
+do not change the zero set. Work on an absolutely
+irreducible cubic in active coordinates. The shape
+assertion on $J_2$ for a fixed block follows directly
+from its proof, since $-D_2/a$ is definite on the
+$u$ block also when $c\ne0$.
+
+\subsection{Linear factor of the top}
+Follow Section~\ref{sec:linearleading}. A moving kernel
+with two jointly linear directions uses
+Lemma~\ref{lem:linearclosure}. A single common null
+coordinate with constant or affine coefficient uses
+the same lemma. With quadratic coefficient the exceptional
+low-rank division either gives a constant-remainder
+divisor list of quadrics or uses
+Proposition~\ref{prop:blockclosure}. All remaining sieve
+and extra-digit arguments show sufficiency of smooth
+local solutions in any refined box. Use
+Lemma~\ref{lem:closurelocal}. The same alternatives
+apply on the indefinite end of an invertible pencil,
+and the constant definite case has the congruence
+criterion with smooth local points.
+
+For positive definite $P$ in that section, $D>0$ gives
+a finite union of quadratic slices. For $D=0$ the
+bounded $t$ levels are quadratic and there are only
+finitely many other values of $v$. At a fixed $v$,
+$c_2=0$ gives finitely many $y$ and linear tests.
+Otherwise the graph is
+\[
+           t=J(y)=(v-P[y]-L(y)-c_1)/c_2,\qquad
+                          T(y)=vJ(y)+H(y)=0 .
+\]
+If $\rank T_2\ge3$ we have the stated third type or
+an affine base. If the quadratic closure has a nonlinear
+component with $\rank T_2<3$, then $T$ depends on at most
+three affine coordinates, namely its two quadratic
+coordinates and possibly one linear coordinate on their
+kernel. Split off the others as free variables on the
+base. Their dimension is at least $7-3=4$ and $J_2$
+is definite there. This covers a parabolic base as well.
+To see that the free variables really persist, split
+the lattice into scalar boxes after this change, and
+note that the congruences from $J$ can be imposed by
+a further finite box split. Every accepted base point
+then has a full grid in each free coordinate. If $T$
+vanishes identically the base is affine.
+For $D<0$ the argument was either the fixed block
+or the smooth local criterion using a pair of quadratics.
+The latter survives arbitrary residue conditions on
+the original coordinates since the extra graph variable
+can still take the value of the quadratic on that grid.
+
+\subsection{A four-space without a linear factor}
+Follow Theorem~\ref{thm:fourspace}. All joint-linear
+calls now give the full cubic or affine spaces.
+Whenever Lemma~\ref{lem:hyperf} gives a fixed block
+its remainder has degree three, so the same is true
+by Proposition~\ref{prop:blockclosure}. The case
+$N=0$ identically in \eqref{eq:quaddet} uses a rational
+\emph{affine} change because the center is affine.
+All other successful implications from smooth local
+solubility in Theorem~\ref{thm:fourmove} and
+Proposition~\ref{prop:common3} hold also on refined boxes.
+In particular the positive-matrix proof starts on any
+specified local grid, fixes that matrix anew and then
+moves in a progression. All enlargements of the finite
+set of primes are permitted. Thus
+Lemma~\ref{lem:closurelocal} applies on these branches.
+This proves the claimed classification with a four-space.
+
+\subsection{A finite density certificate}
+We establish the extra fact needed to run this as an
+algorithm without knowing whether a four-space exists.
+In the absence of a linear top factor, if there is a
+four-space and the closure is proper, all the
+\emph{nonsingular} integral points lie on one rational
+affine hyperplane, with the empty set allowed.
+
+Indeed fix a four-space and all the affine transformations
+in the proof over $\Q$ before splitting any lattice
+into boxes. The smooth-local branches of
+Lemma~\ref{lem:closurelocal} have no nonsingular points
+when the closure is proper. The degree-three-remainder
+case of Proposition~\ref{prop:blockclosure} has only
+singular points in that event, since the retained spans
+lie in the singular locus. In the single-affine-coefficient
+case of Lemma~\ref{lem:linearclosure} a constant remainder
+is excluded, and every nonempty answer is dense.
+For a jointly linear pair, fix the two directions over
+$\Q$ once. The coprime case again uses the smooth-local
+criterion. With a common linear factor, a successful
+nonzero construction gives density. The only other
+possibility for nonsingular points is $t=0$ in
+\eqref{eq:jointline}. This hyperplane is fixed by the
+chosen direction pair and its common coefficient factor.
+All of these arguments survive lattice splits with
+the \emph{same} direction pair. In particular the
+affine transformation leading to the jointly linear
+equation at $N=0$ identically in
+Section~\ref{sec:fourmove} is chosen independently of
+the grid. At each of the structural alternatives the
+choice of branch is made on the polynomial. A nonempty
+proper closure from one box cannot be combined with a
+dense box to give a proper closure. This proves the fact.
+
+Now for active dimension $n\ge13$ first handle a rational
+linear top factor directly. Otherwise interleave searches
+for a four-space, for a failed modulus and for $n+1$
+affinely independent nonsingular integral solutions.
+The first permits the entire closure procedure just
+proved and the second certifies emptiness. The third
+certifies full density even if a four-space later turns
+up, by the extra fact. If no four-space exists, apply
+Theorem~\ref{thm:periodic} in the original box and every
+refinement. When solutions exist they are dense. For
+example, on a given thirteen-dimensional slice with
+local solutions the smooth local assertion of
+Theorem~\ref{thm:ten13} supplies a smooth point of
+the original hypersurface, and one may prescribe its
+neighborhood at one prime. Equivalently one may start
+with a global point, take its slice and perturb there
+at that prime. In either case local points elsewhere
+are unchanged. Thus if no modulus fails the third search
+terminates. This resolves the recognition issue without
+a bound on the number of exceptional pieces.
+
+Finally a polynomial map sends a dense subset to a
+dense subset of the closure of the image. Apply elimination
+to the graph of the map on the computed closure.
+Affine projections cannot increase the degree of an
+irreducible component, by slicing by general linear
+spaces and the degree inequality for projection.
+Taking products with the deleted affine directions
+does not change degree. This proves the theorem.
+\end{proof}
+
+\begin{corollary}[A procedure with a smaller identity oracle]
+\label{cor:closureoracle}
+Consider the question whether some integral point on
+$F=0$ has $P\ne0$, for an arbitrary additional rational
+polynomial $P$. In all dimensions this reduces to the
+same question with at most twelve variables in the cubic
+and in the test polynomial.
+\end{corollary}
+\begin{proof}
+With at least thirteen active variables test the identity
+on the computed closure. Otherwise expand $P$ in the
+deleted coordinates. Some choice of those integer
+coordinates gives a nonzero value precisely when some
+coefficient is nonzero on the remaining point. Use the sum
+of the squares of the coefficients as one test.
+\end{proof}
+
+\flag{The extra oracle is specified.}
+An inequality $P\ne0$ on a signed equation is stronger
+input than a plain signed equation. This corollary makes
+no assumption that a solver for $I_{12}$ would decide
+the additional test.

@@ -1,0 +1,80 @@
+\section{Cancellation by marking a prime}\label{sec:cancel}
+
+At the critical dimension, bounding every ordinary prime factor
+in absolute value would discard useful cancellation. We need
+only a qualitative limit. We take the large-box limit before
+letting the range of the marked prime grow.
+
+\begin{proposition}\label{prop:cancel}
+For $B=X^{1/3}$ and any continuous compactly supported $\psi$
+on $(0,\infty)\times\R^9$,
+\[
+ \lim_{X\to\infty}\frac1{XB^9}
+       \sum_q\sum_{v\in\Z^9\setminus\{0\}}
+        q^{-5}S_q(v;F)\psi(q/X,v/B)=0 .
+\]
+This also holds with fixed box restrictions on the scaled
+variables and with weights converging uniformly on such boxes.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:tight} we can approximate uniformly by
+step functions and truncate to $b(q,v)\le U$ at error tending
+to zero with $U$. Fix one such $b$. Write $q=b k=q_0 l_1$
+where $q_0$ is the part supported on $S$ (fixed by $b$).
+Multiplicativity and the affine substitution at the primes of
+$l_1$ give
+\[
+ S_q(v;F)= S_{q_0}(\ol{l_1}v;F)
+      \e_{l_1}(-\ol{Wq_0}\,v\cdot x_0)\,S_{l_1}(v).
+\]
+A bar indicates the inverse at the modulus of that factor.
+The phase equals
+$\e_{Wq_0}(\ol{l_1}\, v\cdot x_0)\e(-v\cdot x_0/(Wq))$
+by reciprocity, with $\e(t)=\exp(2\pi i t)$.
+The last phase tends uniformly to one on the boxes considered.
+All fixed factors, including the level conditions for primes of
+$b$, are bounded for fixed $b$ and periodic in $v,k$ with
+fixed period. After separating residue classes we are left with
+a sum of $G_k(v)$ over squarefree $k\asymp X/b$ prime to $b$
+and $S$, in an interval and fixed residue class, and $v$
+in a box of radius $O(B)$ and fixed residue class. We may
+include zero if desired since $G_k(0)=0$ for $k>1$.
+
+Let $\mathcal P$ be a finite set of good primes not dividing
+$b$ or the fixed period, and put
+\[
+         M_0=\sum_{p\in\mathcal P}p^{-1},
+    \qquad \omega(k)=\sum_{p\in\mathcal P}\mathbf1_{p\mid k}.
+\]
+Take $\mathcal P$ to include all eligible primes through a
+cutoff, so $M_0$ tends to infinity. For fixed cutoff the
+limiting mean square of $\omega(k)-M_0$ over all integers is
+at most $M_0$ by CRT. Consequently replacing the summand
+by $\omega(k)G_k(v)/M_0$ costs $O_b(M_0^{-1/2})$ in the
+limit superior after normalization, by Cauchy--Schwarz and
+Lemma~\ref{lem:ordinary}. In bounding this error one can
+discard all restrictions on $k$ in the variance factor.
+
+For the marked sum group $p\asymp L$ dyadically. Write $k=pm$.
+For each $m\asymp X/(bL)$, the permitted $p$ form a subset
+$\mathcal P_m$ fixed independently of $v$, imposing in
+particular $p\nmid m$. The inner sum is
+\[
+            \sum_v G_m(v)\sum_{p\in\mathcal P_m} G_p(v).
+\]
+For fixed cutoff the second moment over $v$ of the inner
+prime sum, divided by $B^9$, is at most
+\[
+             O\left(N_L+N_L^2/L\right)+o(1)=O(N_L)+o(1),
+          \qquad N_L=\#\{p\in\mathcal P:p\asymp L\}.
+\]
+Indeed each off-diagonal complete average factors by CRT,
+and \eqref{eq:G} bounds it by $O(1/L)$, also on a fixed
+progression prime to these primes. Completion errors tend
+uniformly to zero over the finitely many subsets.
+Cauchy--Schwarz over $v,m$, with Lemma~\ref{lem:ordinary}
+on $m$, gives a normalized contribution before dividing by
+$M_0$ of $O_b(\sqrt{N_L}/L)$ in the limit superior.
+These bounds are summable over all dyadic $L$ by $N_L\ll L$.
+Let the cutoff tend to infinity, then remove the truncation.
+\end{proof}

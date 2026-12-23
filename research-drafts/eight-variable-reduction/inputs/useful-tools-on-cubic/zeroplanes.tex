@@ -1,0 +1,154 @@
+\tools{Which top forms supply the rank counts?}\label{sec:zero13}
+
+Let $k(C)$ be the largest \emph{vector} dimension of a rational
+linear space on which the cubic form $C$ vanishes. Write
+$h(C)=n-k(C)$. Equivalently $h(C)$ is the least number of products
+of rational linear and rational quadratic forms summing to $C$.
+Use coordinates adapted to a zero space for one implication and
+intersect kernels of the linear forms for the other.
+
+The rank-stratum proofs in \cite{h12} have a consequence independent
+of the absolute dimension. We give the details for the range we
+need, with a short argument using rank-one forms in the last case.
+No estimate for a singular locus over the algebraic closure is
+needed.
+
+\begin{theorem}[Top forms with no rational three-space]\label{thm:k2}
+If the translation radical of $C$ is zero and $k(C)\le2$,
+then $\mathrm{RC}_n$ holds.
+\end{theorem}
+
+\begin{proof}
+Write $V=\Q^n$, $M(x)=\nabla^2 C(x)$ and
+$T(x,y,z)=z^t M(x)y$. This trilinear form is symmetric.
+For each $d$ take the Zariski closure of the rational points
+of exact Hessian rank $d$. Every geometric component $Z$ is
+a cone defined over $\Q$ with dense rational points of exact
+rank. Indeed remove the other components. The remaining open
+set has dense rational points, hence is fixed in closure by
+Galois conjugation. Scaling by nonzero rational numbers and
+then by the algebraic torus preserves each component. Rank zero
+consists only of the origin.
+
+At a general smooth rational $x\in Z$ put $U=T_x Z$,
+$K=\ker M(x)$, $S=U\cap K$. We have
+\begin{equation}\label{eq:tangrank}
+                       T(U,K,K)=0,\qquad
+              \dim Z-d\le\dim S\le k(C).
+\end{equation}
+For the first identity differentiate the Schur complement of
+an invertible $d$-square principal block in a basis with last
+block $K$. The off-diagonal blocks vanish at $x$. The derivative
+of the last block is therefore zero in all tangent directions.
+This also proves $C|_S=0$ and gives the two inequalities.
+
+We use two further observations.
+\begin{enumerate}
+\item Any irreducible subvariety of the singular cone
+$\{\nabla C=0\}$ with dense rational points has dimension at most
+$k(C)$. At a rational smooth point $s$ of that subvariety the
+whole tangent space is a zero space of $C$. Indeed take a formal
+arc $s+t v+t^2 w+\cdots$ in the subvariety. The constant and
+linear coefficients of the gradient give
+$T(s,s,V)=T(s,v,V)=0$. The cubic coefficient in the value of $C$
+now forces $C(v)=0$. Smoothness permits every tangent vector.
+\item If $\dim S=\dim Z-d>0$ at the general point, then
+$U+K=V$ and $T(S,S,V)=0$. To see this, extend $s\in S$ to a
+local algebraic section of the bundle $T_xZ\cap\ker M(x)$
+on the constant-rank smooth open set. Differentiation of
+$M(x)s(x)=0$ in direction $t\in S$ shows that
+$M(t)s=-M(x)D_t s$. The left side annihilates $U$ by
+\eqref{eq:tangrank} and the right side annihilates $K$.
+Thus both are zero.
+\end{enumerate}
+
+\smallskip
+\noindent\emph{The maximal possible dimension.}
+Suppose $\dim Z=d+k(C)$ with $k(C)>0$. The spaces $S_x$ are
+then singular $k(C)$-spaces. They cannot vary. Otherwise their
+union is dense in an irreducible cone in the singular locus of
+dimension at least $k(C)+1$. This cone is the closure of the image
+of a vector bundle over the smooth open set, with dense rational
+points, contradicting the first observation.
+
+If $S_x=S$ is fixed, then $Z+S=Z$. Indeed the directional
+derivative along any $s\in S$ preserves the ideal of $Z$ since
+$s$ is everywhere tangent on a dense open set. Taylor expansion
+gives the translation assertion. Also $M(x)S=0$ on $Z$, giving
+$M(s)U=0$ by differentiation. Choose a $d$-space $U_0$ in
+$U$ complementary to $S$, so $V=U_0\oplus K$. The restriction
+of $M(x)$ on $U_0$ is invertible. In this decomposition
+$M(x+t s)$ has diagonal blocks $M(x)|_{U_0}$ and
+$t M(s)|_K$ and zero off-diagonal blocks. Its rank is at most
+$d$ for every $t$, so $M(s)=0$. This contradicts the zero
+translation radical.
+
+Thus for $k(C)=0,1$ we already have $\dim Z\le d$. For $k(C)=2$
+only $\dim Z=d+1$ requires more work. A nonlinear such component
+suffices by the dimension growth theorem \cite{salberger} on
+its projectivization, which is integral nonlinear of dimension
+$d\ge1$. It gives $O_\eps(B^{d+\eps})$ primitive representatives.
+Summing over multiples preserves this bound. Components of dimension
+at most $d$ are handled by ordinary finite projection.
+
+\smallskip
+\noindent\emph{Excluding a linear component of dimension $d+1$.}
+Write $Z=L$, so $U=L$. If $\dim S_x=2$, $C$ vanishes on the sum of any two such rational
+spaces. This follows by expanding the cube and using
+$T(L,S_x,S_x)=0$ for each of them. They must coincide since
+$k(C)=2$. Write $L=L_0\oplus S$ with $\dim L_0=d-1$.
+Now $M(S)L=0$. The Hessian of $C|_{L_0}$ is generically
+invertible. Otherwise its kernel at a general rational point
+contains a nonzero rational zero by \eqref{eq:tangrank} on
+$L_0$ itself. That zero together with $S$ gives a rational
+three-space of zeros. The empty block is regarded as invertible.
+
+For general $x\in L_0$, the Schur complement of that $(d-1)$-block
+in $M(x+ts)$ has rank at most one for every $s\in S$ and $t$.
+Its coefficient of $t$ is the remaining block of $M(s)$.
+Therefore $\rank M(s)\le1$ on $S$. Two independent rank-one
+symmetric matrices have a rank-two linear combination, by
+writing each as a scalar times a column times its transpose.
+This contradicts injectivity of $M$ on the two-space $S$.
+
+It remains that $\dim S_x=1$. Then $L+K=V$, the kernel of the
+restriction $M(x)|_{L\times L}$ is exactly $S_x$, and the
+second observation applies. The constant case was excluded
+by the translation argument above, which only used
+$U+K=V$ and constant positive-dimensional $S$. Let $\Sigma$
+be the closure of the union of the moving lines. It is an
+irreducible singular cone in $L$ with dense rational points and
+has dimension two by the first observation.
+
+Consider the total space of the line bundle $(x,s)$ with
+$s\in S_x$. Its dimension is $\dim L+1$. Its fiber over a
+general $s\in\Sigma$ has dimension $\dim L-1$ and lies in
+$\{x\in L:M(s)x=0\}$. Thus the maps
+\[
+                  B_s=M(s)|_{L}:L\longrightarrow V^*
+\]
+have rank at most one. Their restrictions as forms on $L$
+are not identically zero on $\Sigma$. Otherwise
+$\Span(\Sigma)$ lies in the one-dimensional kernel of
+$M(x)|_{L\times L}$ for general $x$. The hyperplanes
+$\ker B_s$ vary, since the incidence dominates $L$ even after
+restriction to a dense open in $\Sigma$. Thus for two general
+$s,t$ the nonzero symmetric rank-one restrictions have distinct
+image lines, and so do $B_s,B_t$. Symmetry gives
+\[
+                         B_s t=B_t s=0.
+\]
+Hence $T(\Span(\Sigma),\Span(\Sigma),V)=0$ by density. Its
+rational span has dimension at most two, so $\Sigma$ must be
+the whole two-space. But then the restrictions to $L\times L$
+form a linear family of rank at most one with varying kernels,
+again impossible. This excludes the last linear case and proves
+the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:13high}
+For any thirteen-variable radical-free cubic top with $h(C)\ge11$,
+every integral lower-degree perturbation satisfies the conclusion
+of Theorem~\ref{thm:thirteen}. This includes the case of projective
+singular dimension six at $h(C)=11$.
+\end{corollary}

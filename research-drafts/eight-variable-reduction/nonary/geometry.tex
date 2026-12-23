@@ -1,0 +1,230 @@
+\section{Hessian ranks and contacts}\label{sec:geom}
+
+Assume from now on that $C$ is anisotropic and
+$\dim\{g=0\}\le4$. We collect the rank information for use
+at prime powers and at the real place.
+
+\begin{lemma}\label{lem:rank}
+The Hessian determinant is nonzero. The generic Hessian rank
+on $C=0$ is at least seven.
+\end{lemma}
+\begin{proof}
+The rank count for a form with no rational zero
+\cite[\S3]{bbgw} gives, for $L\ge1$,
+\begin{equation}\label{eq:rat}
+ \#\{x\in\Z^9:|x|\le L,\ \rank M(x)=i\}\ll L^i.
+\end{equation}
+Indeed on each component of the closure of rational rank-$i$
+points take a general rational point. Its tangent $T$ and
+the kernel $K$ of the Hessian there satisfy $\Phi(T,K,K)=0$
+by the Schur complement argument. If $\dim T>i$, then
+$T\cap K$ contains a rational zero direction. Use finite
+projection for the count. This proves nonvanishing.
+
+At the height-one prime $(C)$ the elementary divisors of $M$
+show that generic rank at most six on $C=0$ requires rank
+exactly six and $\det M=cC^3$ with $c\ne0$. We rule this out.
+For a general smooth $x$ on the cone put
+\[
+        v=g(x),\qquad K_x=\ker M(x),\qquad L=K_x+\langle x\rangle .
+\]
+Differentiation on the cone gives $\Phi(K_x,K_x,v^\perp)=0$,
+and hence
+\[
+                 \Phi(a,b,\cdot)=q_L(a,b)v \quad(a,b\in L).
+\]
+The symmetric form $q_L$ on this four-space is nonsingular.
+For a direction $w$ with $v(w)\ne0$, $\det M(x+\lambda w)$
+has order three in $\lambda$. In a splitting with $K_x$
+last, the Schur complement starts with
+$\lambda M(w)|_{K_x}$, so this restriction is nonsingular.
+The vector $x$ is orthogonal to $K_x$ for $q_L$ and has
+nonzero square.
+
+The projective Gauss image has dimension four. On $v^\perp$
+the derivative to the projective dual has kernel $L$, and
+the ground field has characteristic zero. Moreover the
+tangent annihilator of the affine cone of the image at $v$
+is $L$, by symmetry of $M(x)$ and Euler's identity. Thus $L$
+depends only on the general projective direction $[v]$.
+Over these directions take the pairs $([u],[v])$ in which
+$[u]$ belongs to the smooth quadric $q_L(u,u)=0$ in $\mathbb P L$.
+This gives an irreducible six-dimensional family. Each $u$ is
+singular for $C$ and $M(u)L=\langle v\rangle$.
+
+Write $s$ for the affine dimension of the cone of $u$'s and
+$r$ for their generic Hessian rank. For fixed general $u$,
+$[v]$ belongs to the dual quadric of the form induced by $M(u)$
+on $V/\ker M(u)$. In fact $M(u)z=v$ for some $z\in L$ and
+$v(z)=0$. Consequently
+\[
+       6\le(s-1)+(r-2)\le6
+\]
+by the tangent inclusion at $u$. Equality gives $s+r=9$ and
+the $v$'s are dense in that quadric, which spans
+$\mathbb P(\im M(u))$ since $r\ge5$.
+
+Now $K=\ker M(u)$ is the whole tangent space of the cone
+of $u$'s. In particular $\Phi(K,K,K)=0$, giving the map
+\[
+   \sym^2(K/\langle u\rangle)\ \longrightarrow\
+      K^\perp=\im M(u),\qquad ab\longmapsto\Phi(a,b,\cdot).
+\]
+For each of the above $v$, $K\cap L$ has dimension three
+and contains $u$. It cannot be totally isotropic for $q_L$.
+Thus the map on the symmetric square of
+$(K\cap L)/\langle u\rangle$ has image exactly $\langle v\rangle$.
+The whole map has rank $r$ and kernel of dimension at least two.
+This requires $s(s-1)/2\ge r+2$, impossible for $s\le4$.
+\end{proof}
+
+\begin{lemma}\label{lem:bounds}
+Write $\tau(i)$ for the dimension of the locus $\rank M\le i$
+and $\Delta(i)$ for that of its intersection with $C=0$. Then
+\[
+ \tau(i)\le i+2,\qquad
+ \Delta(i)\le
+ \begin{cases}
+    \min(i+2,7)&0\le i\le6,\\
+    8 &7\le i\le9 .
+ \end{cases}
+\]
+For any geometric subspace $K$ of codimension $u$ and any
+symmetric matrix $A$ on it,
+\begin{equation}\label{eq:block}
+ \dim\{z:\rank(A+M(z)|_{K\times K})\le i-u\}
+                         \le\min(9,i+3),\qquad i\ge u .
+\end{equation}
+These bounds persist in all sufficiently large characteristics.
+\end{lemma}
+\begin{proof}
+For $\Delta(i)$, at singular points use the dimension bound four
+and $s\le 2i-3$ on positive dimensional cones of rank $i$.
+At smooth points of a conical stratum of dimension $s$ and
+generic rank $i$, with Hessian kernel $K$ and tangent $T$ at
+a general $x$, the weight calculation of
+\cite[(3.11)]{bbgw} gives
+\[
+      0\le-3+\dim(K\cap T)-3s+4i\le6-3s+3i.
+\]
+Indeed use weights $-2,0,1,4$ on
+$(K\cap T)+\langle x\rangle$, the rest of $K$, the rest of
+$T$, and a complement of $K+T$. Here $\Phi(T,K,K)=0$,
+$\Phi(x,K,V)=0$ and $\Phi(x,x,T)=0$. Lemma~\ref{lem:rank}
+excludes dimension eight for $i\le6$.
+
+For $\tau$ use \cite[Lemma 3.8]{bbgw}. The incidence
+$M(x)y=0$ has the same dimension with or without $C(x)=0$.
+In the variables $y+x,y-x$ this compares equality of gradients
+with equality both of gradients and of values. On each
+irreducible component of a fixed gradient fibre the value is
+constant by differentiating Euler's identity. For dimension one
+can take the two points in the same maximal component of each
+fibre. Thus the incidence has dimension at most eleven.
+
+For \eqref{eq:block} we recall the restriction argument
+of \cite[section on arbitrary lower blocks]{tools}.
+For any subspace $W$, let $H$ annihilate
+$\Phi(W,W,\cdot)$. Use weights $-2,1,4$ on $W\cap H$, the rest
+of $W+H$, and a complement. They are admissible by symmetry,
+so $\dim W-\codim H\le3$. At a general point of a component
+of the block rank locus, use the kernel of that block for $W$.
+By differentiation the tangent lies in $H$, proving the bound.
+The inequality on $W,H$ spreads out by the finite list of
+incidences on Grassmannians. The block argument then works
+uniformly even for varying $A,K$. The fixed rank loci spread
+out by dimension, and all degrees used in the point counts
+are bounded.
+\end{proof}
+
+\subsection{The frequency strata}
+
+Write $\e_q(x)=\exp(2\pi i x/q)$ and
+\[
+ S_q(v)=\sum_{\alpha\bmod q}^{*}\ \sum_{x\bmod q}
+                  \e_q(\alpha C(x)+v\cdot x).
+\]
+The star means a unit scalar. A change of variables shows
+$S_q(\lambda v)=S_q(v)$ for every unit $\lambda$, so $S_q(v)$
+is multiplicative in $q$ for fixed $v$.
+
+\begin{proposition}\label{prop:levels}
+There are nested closed cones $Z_j$, $0\le j\le6$, in frequency
+space, with $Z_0$ the whole space. Give nonzero vectors their
+largest level $j$, and give zero level six. Outside a fixed finite
+set of primes and for $v$ of level $j$ modulo $p$,
+\begin{equation}\label{eq:level}
+                    |S_{p^e}(v)|\ll p^{e(5+j/2)},\qquad e=1,2.
+\end{equation}
+The following are lower bounds on the geometric codimension $c_j$
+and on the codimension $\rho_j$ of the closure of the nonzero
+rational points. An infinite entry means that set is empty.
+\[
+\begin{array}{c|rrrrrrr}
+ j&0&1&2&3&4&5&6\\ \hline
+ c_j&0&1&2&3&5&6&8\\
+ \rho_j&0&3&5&6&8&\infty&\infty
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+Use the singular support incidence of \cite[Appendix A,
+especially (A.8)--(A.9)]{bbgw}. In characteristic zero this
+is a finite union of projective conormals to subvarieties
+of the projective cubic, including its own conormal. In the
+notation $([y],[v])$ all its components satisfy
+\[
+        y\cdot v=0,\qquad \nabla C(y)\wedge v=0,
+             \qquad y\cdot dv=0 .
+\]
+The differential assertion holds generically over every
+subvariety. It follows on a conormal by differentiation,
+and persists on subvarieties by pulling back to a smooth
+resolution and lifting a dominant subvariety above the one in
+question. Take $Z_j$ to be the affine cone on the locus where
+the projective fibre over $[v]$ has dimension at least $j-1$.
+Include the origin even when the projective locus is empty.
+These loci and the incidences spread out after deleting finitely
+many primes as in that appendix.
+
+For nonzero reduction the bound at $p$ follows from
+\cite[Theorem A.1 and its construction]{bbgw}, since
+$S_p(v)=p\sum_{C(x)=0}\e_p(v\cdot x)$. At $p^2$ split
+$(\alpha,x)$ modulo $p$ and sum the lifts. This bounds
+$|S_{p^2}(v)|$ by $p^{10}$ times the number of pairs over
+$\mathbb F_p$ with $C(x)=0$ and $\alpha g(x)=-v$,
+$\alpha\ne0$. They project to the smooth conormal fibre with
+the additional radial parameter, so there are $O(p^j)$ pairs.
+For zero reduction, the projective point bound \cite{hk} in
+dimension seven with singular dimension at most three gives
+$S_p(0)=O(p^{15/2})$. The stationary count at $p^2$ has at most
+$O(p^5)$ pairs by the singular bound, as required.
+
+Let $B\subseteq Z_j$ be a positive dimensional irreducible cone
+of codimension $c$. At a general $v\in B$ the contact cone of
+dimension at least $j$ is contained in $L=(T_vB)^\perp$.
+Indeed lift tangent vectors along a component dominating $B$
+with the required relative dimension and use $y\cdot dv=0$.
+Thus $c\ge j$. Also $L\subset v^\perp$, so the contact lies
+in the singular cone of $C|_L$. On a component of the rational
+closure use a general rational point and \eqref{eq:sing}.
+This gives $\rho_j\ge\lceil(3j+3)/2\rceil$ for $j>0$.
+
+If $c=j\ge4$ the contact fills $L$ and $g(L)\subseteq\langle
+v\rangle$. It cannot vanish on $L$ since weights $-2,1$
+on $L$ and its complement would have negative sum. The family
+of $([v],y)$ with $y\in L$, $g(y)\ne0$, has dimension
+$8-j+j=8$. The projection to $y$ is injective on these
+pairs. Hence at a general point of $C=0$ the Hessian carries
+a $j$-space into a line, contrary to Lemma~\ref{lem:rank}.
+This is the contact family argument of \cite{tools}.
+
+Finally, if $c=j+1$ with $j\ge6$, then $C|_L$ cannot vanish
+identically by weights $-1,2$ on $L$ and its complement.
+Its singular hypersurface component must be a repeated linear
+factor by degree. The contact therefore fills a $j$-space
+$W$ with $\Phi(W,W,v^\perp)=0$. Weights $-2,1,4$ on $W$,
+the rest of $v^\perp$, and a complement have sum $12-3j<0$.
+This also rules out nonzero frequencies of level seven or
+higher. The asserted table follows.
+\end{proof}

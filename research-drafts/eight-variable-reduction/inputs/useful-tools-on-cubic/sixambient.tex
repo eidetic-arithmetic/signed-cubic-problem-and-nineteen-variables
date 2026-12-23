@@ -1,0 +1,164 @@
+\tools{Six ranks on the hypersurface, seven in the room around it}
+\label{sec:sixambient}
+
+At the critical rank for the moving-frequency
+estimate, the gain $X^{-\kappa}$ suffices at
+large moduli. At bounded moduli it pays nothing.
+We give a way to recover decay which only needs
+a larger rank \emph{off} the hypersurface.
+This distinction matters for a cone on a
+nine-variable form.
+
+\begin{theorem}[An ambient minor]\label{thm:sixambient}
+Let $F$ be an integral affine cubic on $n\ge7$
+variables, with leading form $C$. Suppose there
+is a smooth real zero $z_0$ of $C$ with Hessian
+rank at least six, and some order-seven minor
+of $\nabla^2 C$ is a nonzero polynomial.
+Suppose the singular series converges absolutely
+and, for some $\kappa>0$, the mixed sum satisfies
+\[
+   \sum_{q\asymp X}\ \sum_{\substack{v\ne0\\
+                         |v-v_0|\le X^{1/3}}}
+          S_q^*(v)\ll_\eps P^\epsilon X^{n-\kappa}
+\]
+for $1\le X\le P^{3/2}$ and polynomially bounded
+centers. For a smooth weight supported sufficiently
+near $z_0$,
+\[
+     P^{3-n}\sum_{F(x)=0,\ x\in\Z^n} w(x/P)
+        \ \longrightarrow\
+      \mathfrak S\int_{C=0} w(z)
+                  \frac{d\sigma(z)}{\norm{\nabla C(z)}_2}.
+\]
+\end{theorem}
+\begin{proof}
+Use \eqref{eq:delta11} in dimension $n$ with
+the normalization in the theorem. The smooth
+delta formula and its use with an affine cubic
+are as in \cite[Proposition 12.1]{bbgw11} and
+\cite{new11}. Absolute convergence and a fixed
+nonzero first derivative on the enlarged box
+handle $v=0$ as before. Recall the parameters
+for the remaining terms,
+\begin{gather*}
+ Q=P^{3/2},\quad q\asymp X,\quad
+ u=qt/X,\quad 1+|u|\asymp T\ll P^{3\eta}Q/X,\\
+ L=X^{1/3},\qquad V=XT/P,\qquad V_0=X\sqrt T/P .
+\end{gather*}
+Put $f_P(z)=P^{-3}F(Pz)$. After localization on
+cubes of side $T^{-1/2}$ it suffices to use
+$|v|\ll P^\eta V$ and the volume
+\[
+  A(v,u)=\operatorname{vol}\big\{
+     z\text{ in the enlarged box}:
+      |(Xu/P)\nabla f_P(z)-v|\ll P^\eta V_0\big\}
+\]
+as in Section~\ref{sec:affineeleven}. These
+bounds hold up to errors of arbitrarily high
+inverse polynomial order by smooth integration
+by parts. The volume is independent of $q$.
+In particular one may divide the spatial region
+\emph{inside this volume} without differentiating
+any new cutoffs.
+
+For fixed $u$, tile the frequency space by boxes
+$\mathcal B$ of side $L$. On the enlarged box
+use the six selected gradient rows and six
+variables from a minor at $z_0$, shrinking the
+box to make the inverse Lipschitz bound uniform.
+The sum of $\sup_{v\in\mathcal B} A(v,u)$ is
+\[
+            \ll P^{O(\eta)}(1+V/L)^6 T^{-3}.
+\]
+This is the proof with seven rows in
+Section~\ref{sec:affineeleven} with six instead.
+For each fixed choice of the other $n-6$ variables,
+the six rows meet at most
+$O(P^{O(\eta)}(1+V/L)^6)$ boxes. In one such
+box the inverse map confines the six variables
+to diameter $O(P^{O(\eta)} L/V)$ for $T$ large,
+using $V_0\ll P^{2\eta}L$. Thus there are only
+$P^{O(\eta)}$ choices for the other rows.
+At a fixed frequency the six-dimensional
+volume is $O(P^{O(\eta)}T^{-3})$. Move the
+supremum inside the integral in the remaining
+variables. Bounded $T$ needs only $V\ll L$.
+
+After integration in $u$ and the mixed bound
+the block costs at most
+\begin{equation}\label{eq:sixambient}
+ P^{O(\eta)+\eps}X^{-\kappa}
+       \left(T^{-2}+(X/Q)^4 T^4\right).
+\end{equation}
+For $X>P^{1/10}$ the factor $X^{-\kappa}$ pays
+for this, since the parentheses cost $O(P^{12\eta})$.
+For $X\le P^{1/10}$ a surviving nonzero frequency
+requires $T\gg P^{9/10-\eta}$. If $V/L\le P^{1/4}$
+use $(1+V/L)^6 T^{-2}\ll P^{-3/10+2\eta}$.
+It remains to consider
+\[
+                  X\le P^{1/10},\qquad L/V<P^{-1/4}.
+\]
+
+\subsection{Count the exceptional boxes with their volume}
+
+Fix a nonzero polynomial minor $D$ of order
+seven and put $\delta=P^{-1/(100n)}$. Split
+the volume into $|D(z)|\le\delta$ and the
+complement. On any fixed bounded region
+\begin{equation}\label{eq:ambientmeasure}
+           \operatorname{vol}\{|D(z)|\le h\}\ll h^{1/7}.
+\end{equation}
+Indeed $D$ is homogeneous of degree seven.
+Integrate along a direction on which $D$ is
+nonzero and factor the univariate polynomial
+over $\C$. At least one root must be within
+$O(h^{1/7})$ on each such line.
+
+On the first part, the six-row estimate gains
+a factor $O(P^{O(\eta)}(\delta+L/V)^{1/7})$.
+Here are the counting details. Fix the other
+$n-6$ variables as before. For each reached
+six-row box choose a witnessing point of this
+part and put a six-dimensional ball of radius
+$L/V$ around its six coordinates, allowing
+an enlargement of the original box. The overlap
+is $O(P^{O(\eta)})$ by the forward Lipschitz
+bound and $V_0\ll P^{2\eta}L$. Every ball
+is inside $|D|\le\delta+O(L/V)$ by the fixed
+derivative bound. Thus the number of reached
+boxes for these fixed variables is at most
+$O(P^{O(\eta)}(V/L)^6)$ times the volume of
+that enlarged slice. The bounds for the other
+rows and for the volume at a fixed frequency
+are unchanged. Integrate over the fixed variables
+and use \eqref{eq:ambientmeasure}. This gives
+a power saving in \eqref{eq:sixambient}.
+
+On $|D|>\delta$ cover by $O(\delta^{-n})$ boxes
+of diameter at most $c\delta$, with $c$ fixed
+and sufficiently small. At any witness point
+the seven-row submatrix has least singular value
+$\gg\delta$ by boundedness of its entries, also
+for $f_P$ since the perturbation is $O(P^{-1})$.
+Proximity to that matrix gives an inverse
+Lipschitz constant $O(\delta^{-1})$ on each
+box for the seven selected variables. Repeat
+the seven-row calculation. The volume at a
+fixed frequency costs an additional
+$O(\delta^{-7})$ and the choices for the
+remaining rows cost $O(\delta^{-(n-7)})$.
+Including the cover, the whole block is at most
+\[
+ P^{O(\eta)+\eps}X^{-\kappa}\delta^{-2n}
+        \left(T^{-5/2}+(X/Q)^{14/3}T^{9/2}\right).
+\]
+Here $\delta^{-2n}=P^{1/50}$, whereas the last
+term in parentheses is at most
+$P^{O(\eta)}(X/Q)^{1/6}\le P^{-7/30+O(\eta)}$.
+The first term is smaller than needed as well.
+Choose $\eta,\epsilon$ sufficiently small in
+terms of $n,\kappa$. This proves uniform decay
+even after dyadic summation.
+\end{proof}

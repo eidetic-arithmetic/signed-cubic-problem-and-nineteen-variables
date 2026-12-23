@@ -1,0 +1,155 @@
+\tools{The scalar lift can erase at most one equation}
+\label{sec:extradigit}
+
+A mass estimate on frequency classes forgets
+how much of each class contributes. In particular
+the equality case at $p^4$ in ten variables will
+cost too much when the box is enlarged. We keep
+one more digit of the \emph{support} without
+changing the modulus at which mass is measured.
+
+\begin{lemma}[One digit of support]\label{lem:extradigit}
+Let $F$ be an integral cubic in $m$ variables with
+$H=\nabla^2 F$. Write $q=p^{2a+t}$, $a\ge1$,
+$t\ge2$, $p$ odd. In the Taylor majorant
+\eqref{eq:taylor11} in $m$ variables, each term
+indexed by $\alpha,y$ may be restricted further to
+\begin{equation}\label{eq:extradigit}
+         \frac{v+\alpha\nabla F(y)}{p^a}\bmod p
+        \ \in\ \im H(y)+\langle\nabla F(y)\rangle
+                         \ \subseteq\F_p^m .
+\end{equation}
+Here one uses fixed lifts for $\alpha,y$.
+The assertion holds for $S_q^*(v)$. Thus in a
+class $v=b+p^a z$ the term on the right requires
+at least $m-h_0-1$ independent affine equations
+on $z\bmod p$, where $h_0=\rank_{\F_p}H(y)$.
+\end{lemma}
+\begin{proof}
+For a unit multiple $\lambda v$ the scalar in
+the Taylor expansion has the form
+$c=\lambda\alpha+p^a b'$ after relabeling
+the scalar classes. The linear coefficient in
+the sum modulo $p^t$ is
+\[
+          \beta=\lambda\frac{v+\alpha\nabla F(y)}{p^a}
+                           + b'\nabla F(y).
+\]
+Before bounding this sum translate its variable
+$w$ by $p^{t-1}z'$. The quadratic part contributes
+$c H(y)w$ to the last derivative, and the cubic
+part, multiplied by $p^a$, contributes zero
+modulo $p$. Orthogonality therefore requires
+$\beta+cH(y)w=0\bmod p$ for some $w$. Eliminating
+$b'$ gives \eqref{eq:extradigit} for every
+$\lambda$. Now take absolute values and the
+maximum. Changes of the fixed lifts add elements
+of the same subspace by Taylor expansion.
+\end{proof}
+
+\subsection{The masses in ten variables}
+
+Keep the hypotheses of Theorem~\ref{thm:strictcontact}.
+For sufficiently large $p$ let $e=3a+j\ge3$,
+$j=-1,0,1$, $t=a+j$. Use $A=p^a,T=p^t$.
+In \eqref{eq:taylor11} the prefactor becomes
+$A^{11}T$. A term includes this prefactor and
+$G(y)$ and is counted once in mass, on its
+unique class $v\equiv-\alpha\nabla F(y)\bmod A$.
+When further conditions are retained, the mass
+still charges the entire term once.
+
+\begin{proposition}\label{prop:tenmass}
+Up to a factor $K^e$ for a fixed $K$, the
+following are upper bounds for the total masses.
+\[
+\begin{array}{c|c|c}
+    \text{case} & \text{mass} & \text{extra support retained}\\ \hline
+    j=-1 &p^{10e-1}&\\
+    j=0 &p^{10e-2}&\\
+    j=1,\ a\ge2 &p^{10e-9/2}&\\
+    e=4,\ h_0\ge7 &p^{10e-5}&\\
+    e=4,\ h_0\le6 &p^{10e-4}&
+                   \text{at least three equations modulo }p
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+Follow the Taylor calculation in
+Section~\ref{sec:digits11}. Use $h_i$ for
+the number of elementary divisors of valuation
+at most $i$, $0\le i<a$. The quadratic bound
+there reads
+\[
+   G(y)\le p^{10t-\frac12\sum_{i<a}h_i-j h_{a-1}/2}.
+\]
+Split the first digit on $F=0$ by smoothness.
+For the first digit and successive lifts,
+respectively, use the dimension costs
+\[
+\begin{array}{c|cc}
+       &D_0(u)&L(s)\\ \hline
+ \text{smooth}&\Delta(u)&\min(9,s+4)\\
+ \text{singular}&\min(\Delta(u),10-u)&\min(10,s+4).
+\end{array}
+\]
+Here $\Delta$ is from Proposition~\ref{prop:tenexcess}.
+The singular estimate follows by differentiating
+$\nabla F=0$. At smooth points each new digit
+satisfies one nontrivial affine equation.
+
+For the additional bound $s+4$ diagonalize the
+symmetric Hessian at a chosen lift of the old
+point by congruence over $\Z_p$. At odd primes
+one can split off a diagonal element of minimum
+valuation by testing also sums of two basis
+vectors. For a change $p^i z$, eliminate the
+$u=h_{i-1}$ entries of valuation below $i$.
+The lower block, divided by $p^i$ and reduced
+modulo $p$, has the form
+$A_0+M(z)|_{K\times K}$ for a fixed symmetric
+$A_0$ and a space $K$ of codimension $u$.
+The correction from elimination has valuation
+at least $2i-(i-1)>i$. Its required rank before
+any further elimination is $s-u$ for $s=h_i$.
+Apply Theorem~\ref{thm:restrictedblocks}.
+All counts use bounded degrees, uniformly in
+the earlier digits.
+
+Put $f(u)=D_0(u)-u/2$. Including the scalar
+classes, the exponent is at most $12a+11t+\Psi$
+with
+\[
+    \Psi=f(h_0)+
+       \sum_{i=1}^{a-1}(L(h_i)-h_i/2)-j h_{a-1}/2 .
+\]
+The number of profiles and the constants cost
+at most $K^e$. In either row $f\le5$ and
+$L(s)-s/2\le7$, proving the $j=0$ line.
+For $a\ge2$ pair first and last. On the singular
+row $f\le4$, and on the smooth row $L\le9$,
+so $f(u)+L(s)\le14$ for $j=-1$.
+For $j=1$ we have
+\[
+             f(u)+L(s)-s\le17/2\qquad (u\le s).
+\]
+Indeed $L(s)-s\le4$. The only larger first
+costs than $9/2$ are smooth with $u\ge6$,
+when $L(s)-s\le3$. Hence $\Psi\le7a$ for $j=-1$
+and $\Psi\le7a-11/2$ for $j=1$.
+Finally for $e=4$ one has $\Psi=D_0(h_0)-h_0$,
+at most two, and at most one for $h_0\ge7$.
+Apply Lemma~\ref{lem:extradigit} on the remaining
+terms.
+\end{proof}
+
+\flag{Fixed bad primes.}
+With the constant-valuation conditions of
+Section~\ref{sec:simplefactor} on the entire
+parameter lattice at a fixed prime, take
+$a=\lceil e/3\rceil$, $t=e-2a$. As in
+Section~\ref{sec:digits11}, the derivative gives
+$O(p^{9a})$ choices of $y$ and the minor gives
+$G(y)\ll p^{6t}$. The mass is
+$O(p^{21a+7t})=O(p^{28e/3})$, since $0\le a-t\le2$
+and $p$ is fixed. No extra support is needed.

@@ -1,0 +1,97 @@
+\tools{Keep the distinguished singular point}
+\label{sec:singularbudget}
+
+Return to the equality in the cube-free estimate
+at the end of Section~\ref{sec:tensigned}. We
+develop a set of tests for contact varieties.
+The first is for a cubic in \emph{any} number of
+variables and applies also after restriction to
+a rational space. The second couples the size
+of an entire family of planes with the rank at
+a general smooth point. The third lowers a Fourier
+estimate at two precisions on the same open set.
+We use the geometry and sieve of \cite{bbgw11,new11}
+as in Sections~\ref{sec:excesstwo}--\ref{sec:sieve11}.
+No December arithmetic conjecture is needed here.
+
+\begin{theorem}[Singular cones under rational restriction]
+\label{thm:singularbudget}
+Let $G$ be a rational cubic form on a vector space
+of dimension $c$, and let $k(G)$ denote its maximum
+rational vector dimension of zeros. If $k(G)\le2$,
+then over the algebraic closure
+\begin{equation}\label{eq:singularbudget}
+      \dim\{\nabla G=0\}\le \max(2,\lfloor2c/3\rfloor).
+\end{equation}
+More precisely, with zero radical, any positive
+dimensional component of the singular cone of
+dimension $t$ and general Hessian rank $r$ satisfies
+\[
+     t\le c-r,\qquad
+     t\le
+       \begin{cases}
+           2r-3 & k(G)=0,\\
+           2r-1 & k(G)=1,\\
+           2r   & k(G)=2 .
+       \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Assume first the radical is zero. At a general
+nonzero point $x$ take the tangent $T$ to the
+component and the kernel $K$ of the Hessian
+$M(x)$. Then $x\in T\subseteq K$ by homogeneity
+and differentiation, giving $t\le c-r$.
+The rank is constant on a dense open, so
+$\Phi(T,K,K)=0$ by differentiation of a
+Schur complement as in \eqref{eq:tangrank}.
+Use weights
+\[
+      -4\text{ on }\langle x\rangle,\quad
+      -1\text{ on the rest of }T,\quad
+      0\text{ on the rest of }K,\quad
+      2\text{ on a complement of }K .
+\]
+All monomials have nonnegative weight, since
+also $\Phi(x,K,V)=0$. The weight sum is
+$2r-t-3$.
+
+Use the convex weight descent recalled in
+Section~\ref{sec:excesstwo}. In a rational
+weighted basis with this sum there are at most
+$k(G)$ negative weights. If there is one of
+magnitude $u$, then $u\le4$. If two occur,
+write their magnitudes $u\ge v>0$. Then
+$u+v\le5$ by the sum of the two smallest original
+weights, also when $t=1$. The coordinate of
+weight $-u$ occurs in some term by zero radical.
+Thus the sum $P$ of the positive weights satisfies
+$P\ge u/2$, allowing the same partner twice.
+
+With no negative weight the sum is nonnegative,
+and with one it is at least $-u/2\ge-2$. With
+two it satisfies
+\[
+               P-u-v\ \ge\ -u/2-v
+                    \ \ge\ -3(u+v)/4\ \ge\ -15/4 .
+\]
+The weight sum is an integer. In the last case
+it is therefore at least $-3$, proving the three
+bounds.
+
+If the radical has dimension $b>0$, it is rational
+and $b\le2$. On the quotient the zero dimension
+parameter is $k(G)-b$. If its singular cone has
+dimension zero we only have to restore $b$.
+Otherwise for $b=1$ the dimension after restoration
+is at most $1+(2(c-1)-1)/3=2c/3$. For $b=2$
+it is at most $2+(2(c-2)-3)/3=(2c-1)/3$.
+This proves \eqref{eq:singularbudget}.
+\end{proof}
+
+In particular the least possible dimension of a
+rational subspace whose restricted cubic has a
+singular cone of dimension $j\ge3$ is at least
+$\lceil3j/2\rceil$ whenever $k(C)\le2$. The field
+of the subspace matters. We will use a different
+argument for the geometric level sets.

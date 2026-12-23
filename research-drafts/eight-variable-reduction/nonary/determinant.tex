@@ -1,0 +1,147 @@
+\section{The largest singular locus}\label{sec:det}
+
+Throughout the paper, dimensions of cones include the radial
+dimension. A cubic form $C$ in nine variables over $\Q$ is
+\emph{anisotropic} if $C(x)=0$ has only the zero solution in
+$\Q^9$. Under this assumption $C$ is absolutely irreducible. A
+rational factorization gives a linear factor. If irreducible over
+$\Q$ but geometrically reducible, it is a product of three conjugate
+linear factors up to scalar, so vanishes on a rational space of
+codimension at most three. Its translation radical vanishes as
+well. Write $V$ for the vector space, $M(x)=\nabla^2 C(x)$,
+$\Phi(x,y,z)=y^t M(x)z$ and $g(x)=\nabla C(x)$. We use geometric
+points in characteristic zero unless a ground field is specified.
+
+We recall two consequences of the weight argument of Bonolis,
+Browning, Glas and Wang \cite[\S3]{bbgw}. In any geometric basis,
+assigning weights to the coordinates so that every monomial occurring
+in the form has nonnegative weight gives
+\begin{equation}\label{eq:semistable}
+                       \sum w_i\ge0 .
+\end{equation}
+Indeed the weight descent lemma there gives an admissible rational
+basis with the same total weight. A negative entry would give a
+rational zero. The argument applies on every rational vector
+subspace. On such a subspace of dimension $b$ the singular cone of
+the restriction has dimension at most
+\begin{equation}\label{eq:sing}
+                 \max(0,\lfloor(2b-3)/3\rfloor).
+\end{equation}
+For clarity, at a general point $x$ of a positive dimensional
+component of dimension $s$ and generic restricted Hessian rank $i$,
+let $T$ be its tangent space and $K$ the Hessian kernel. We have
+$x\in T\subseteq K$, $\Phi(x,K,V')=0$ on the subspace $V'$, and
+$\Phi(T,K,K)=0$ by differentiating the Schur complement of a
+nonsingular block along the component. The weights $-4,-1,0,2$
+on the line of $x$, the rest of $T$, the rest of $K$, and a
+complement of $K$ are admissible. Thus $s\le2i-3$ and
+$s\le b-i$, proving \eqref{eq:sing}. The same argument applies to
+any conical subvariety of the singular locus with specified generic
+rank.
+
+\begin{proposition}\label{prop:seg}
+Suppose $C$ is anisotropic. If $\dim\{g=0\}=5$, then $C$ is
+geometrically equivalent to the determinant of a $3$ by $3$
+matrix. In that case $C$ is anisotropic over some $\Q_p$.
+\end{proposition}
+\begin{proof}
+At a general point of a dimension-five component, the preceding
+inequalities give $i=4$ and $T=K$. Use coordinates $(x,t,w)$ of
+sizes $(1,4,4)$ in the three nonempty parts of the flag. The
+nonvanishing terms have the form
+\[
+ C=xQ(w)+w^t R(t)+B(t,w)+D(w),
+\]
+with $Q$ nonsingular quadratic, $R$ a vector of quadratics, $B$
+of bidegree $(1,2)$, and $D$ cubic. In the chart $x=1$ around
+the chosen point, $C_w=0$ defines a smooth graph over $t$,
+and agrees locally with the singular component by equality of
+dimensions. Its formal expansion begins with
+$w=-(\nabla^2 Q)^{-1}R(t)+O(t^3)$. Since $C_x=0$ on that graph,
+\[
+                       Q^\vee(R(t))=0
+\]
+for the dual quadratic form.
+
+The initial form $C_0=xQ(w)+w^t R(t)$ for the above weights
+also satisfies \eqref{eq:semistable} in any basis respecting the
+three blocks. Indeed add a small positive multiple of any proposed
+weights to the original ones in that basis. The other terms have
+strictly positive weight and the original sum is zero. In particular
+$R$ uses all four $t$ directions, since an unused coordinate could
+be given weight $-1$ with all others zero.
+
+Over the algebraic closure identify the dual quadric with the
+determinant on $2$ by $2$ matrices. The rank-one matrix of
+quadratics $R(t)$ is an outer product of polynomial columns, by
+unique factorization (divide a nonzero column by its gcd and use
+primitivity). These factors may be chosen homogeneous. Neither
+factor can have constant direction. Otherwise the values lie in a
+totally isotropic two-space, and in hyperbolic coordinates
+$Q=w_1w_3+w_2w_4$ the pairing uses just $w_1,w_2$. Give these
+variables weight $1$, give $w_3,w_4$ weight $-1$, and the other
+variables weight zero. Perturb with a small negative weight on the
+$t$ variables. This contradicts the preceding weight test. Hence
+both columns are linear, and their four entries are independent
+by the assertion on unused directions. We can therefore write
+\[
+             C_0=x\det W+U^t W V_1
+\]
+with $U,V_1$ independent pairs of variables and $W$ a two by two
+matrix of variables. Here $W$ represents the pairing dual to the
+rank-one matrices, with a scalar absorbed into $x$.
+
+We check that higher terms do not change the equivalence. At $x=1$
+the quadratic part $W_0$ of the critical graph solves
+$\operatorname{adj}(W_0)=-V_1 U^t$. It satisfies
+$W_0 V_1=0$ and $U^tW_0=0$. Write
+$B=U^t P(W)+P'(W)^t V_1$. Since $W_0$ is critical for $C_0$ and
+$W-W_0$ starts in degree three in the two pairs, the degree-five
+term of $C$ on the graph is $B(U,V_1,W_0)$. The two summands
+vanish separately by bidegree. The matrices $W_0$ fill the
+rank-one cone, so $\operatorname{adj}(W)P(W)$ vanishes there.
+Dividing by $\det W$ gives a linear column $A(W)$ with
+$P(W)=WA(W)$. Likewise $P'(W)=W^t A'(W)$. Translating the two
+pairs by these linear columns removes $B$, changing only $D$.
+This change preserves the tangent space and the graph description.
+Now the critical graph satisfies $W-W_0=O(t^4)$ by its equation.
+The degree-six part of the value on the graph is $D(W_0)$, so
+$D$ is a linear multiple of $\det W$ and a translation of $x$
+removes it. The resulting form is the bordered determinant, using
+the linear adjugate operation on two by two matrices and changing
+one sign.
+
+For the descent choose a rational vector $e$ with $C(e)\ne0$ and
+normalize by $C(e)$. A geometric identification with determinant
+can be chosen to send $e$ to the identity. Every determinant
+preserver fixing the identity is conjugation or conjugation
+followed by transposition. Indeed it preserves the singular
+rank-one locus and hence either preserves or exchanges the two
+rulings of the Segre variety. After possible transposition its
+action on the two factors comes from projective linear maps, and
+the ambient linear map is determined up to scalar since rank-one
+matrices span and their projectivization is irreducible. Fixing the
+identity gives the assertion.
+
+If the Galois action preserves the rulings, ordinary descent of the
+matrix algebra gives a central simple algebra of degree three over
+$\Q$ with its reduced norm. If the action exchanges them, use the
+quadratic field $K$ of the two rulings. Descent over $K$ gives an
+algebra of degree three with a unitary involution, and the rational
+form is the reduced norm on its fixed vectors. This follows since
+the remaining semilinear action is an anti-automorphism and squares
+to the identity on the descended algebra. In the split algebra
+case a nonzero singular rational vector exists. For the unitary
+case, by Skolem--Noether the involution in split coordinates is
+$A\mapsto H^{-1}\ol A^t H$, where one may take $\ol H^t=H$ by
+Hilbert 90. Thus $H^{-1}\operatorname{diag}(1,0,0)$ works.
+
+In all other cases some local invariant is nonzero by
+Brauer--Hasse--Noether. It occurs at a finite place by the odd
+degree, and in the unitary case must lie over a split prime,
+since conjugation carries the class to its opposite. At this
+prime the local algebra of degree three is division. In the
+unitary case the fixed subspace projects bijectively onto either
+of the exchanged factors. In both cases there is no nonzero local
+zero.
+\end{proof}

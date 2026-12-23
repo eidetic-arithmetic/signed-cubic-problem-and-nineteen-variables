@@ -1,0 +1,123 @@
+\input{preamble}
+\title{Affine cubic equations in twelve variables\\[4pt]
+\large Two rational zero directions and contact at infinity}
+\author{Research notes by OpenAI Codex for Jason Gray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a circle method proof for integral cubic polynomials
+in twelve variables with rational $h$-invariant at least nine,
+including a radical line with a passive square under smooth local
+solubility. The lower terms are unrestricted.
+The argument adapts the homogeneous method of Bonolis, Browning,
+Glas and Wang. We descend weights with a convex constraint, treat
+affine Fourier sums at primes and prime squares using the same
+incidence at infinity, and combine a stratified sieve with two
+estimates at cubefull moduli. These are research proofs for review.
+\end{abstract}
+
+\section{Statement}
+For a cubic form $C$ over $\Q$ write $h(C)$ for the least number
+of products of a rational linear form and a rational quadratic form
+summing to $C$. Then $n-h(C)$ is the greatest dimension of a rational
+linear space of zeros. Indeed use the common kernel in one direction
+and the linear generators of the ideal of the space in the other.
+
+\begin{theorem}\label{thm:main}
+Let $F\in\Z[x_1,\ldots,x_{12}]$ have cubic part $C$ of translation
+radical zero and $h(C)\ge10$. Existence of an integer zero is
+equivalent to solubility modulo every positive integer. The same
+holds with any prescribed full lattice coset imposed throughout.
+
+More precisely, in the locally soluble case one can restrict to a
+further full coset and use integral coordinates there so that for
+a smooth weight near a suitable smooth real zero of the leading form
+the weighted number of zeros on scale $P$ is
+$(\mathfrak S\mathfrak J+o(1))P^9$ with both factors positive.
+\end{theorem}
+
+A full coset is a translate of a subgroup of finite index. Its
+parametrization preserves the hypotheses. Solubility modulo every
+integer is equivalent to integral local points at all finite primes
+by compactness and CRT. The theorem therefore gives a decision
+algorithm under the stated promise by simultaneous search for a
+point and an obstructing modulus. The argument has no dependence
+on the conjectures about heights used in cubic minimization.
+
+We use \cite{bbgw} for the ten-variable theorem on cubic forms,
+several of its technical results, and the structure of the circle
+method. The changes to its estimates are given below. In particular
+$C$ itself has a nonzero rational zero here. One cannot assume the
+anisotropy used in the analytic case of that work.
+
+\input{geometry}
+
+\begin{lemma}\label{lem:local}
+Every $\Z_p$-zero can be replaced by a $\Z_p$-zero smooth over
+$\Q_p$.
+\end{lemma}
+\begin{proof}
+Suppose all such zeros are singular. Translate one to zero and
+write $F=C+Q_2$ with $Q_2$ quadratic homogeneous. If $Q_2=0$,
+translate again by a nonzero integral zero of $C$ furnished by
+\cite{bbgw}. This makes $Q_2\ne0$ since the radical is zero.
+As in the local argument of \cite[Part II]{mono}, for every
+$v\in\Z_p^{12}$ with $C(v)Q_2(v)\ne0$ we must have
+$v_p(Q_2(v))<v_p(C(v))$. Otherwise $-Q_2(v)v/C(v)$ is an integral
+zero smooth by the radial derivative. By perturbation $C$ vanishes
+on all $\Q_p$-zeros of $Q_2$. An isotropic nondegenerate quotient
+would give $Q_2\mid C$ by density, using both components in split
+rank two, impossible by absolute irreducibility. The anisotropic
+quotient has dimension at most four. Thus $W=\ker Q_2$ has
+dimension at least eight. Substituting $v=w+p^m z$ with integral
+$w\in W$ and generic integral $z$ shows $\Phi(w,w,z)=0$,
+since otherwise the valuations would be $2m+O(1)$ and $m+O(1)$.
+Polarizing gives $\Phi(W,W,V)=0$, impossible by \eqref{eq:space}.
+The geometric linear space bound applies also over $\Q_p$ since
+the incidence of such spaces is defined over $\Q$.
+\end{proof}
+
+\input{fourier}
+\input{sieve}
+\input{powers}
+\input{poisson}
+\input{circle}
+
+Together with Lemma~\ref{lem:local} the asymptotic proves
+Theorem~\ref{thm:main}.
+
+\input{chord}
+\input{three}
+\input{exception}
+
+\begin{thebibliography}{99}
+\bibitem{eid} J.~Gray with AI assistance, \emph{What Forces Eid?},
+\path{foundations/what-forces-eid/What-Forces-Eid.tex}, \S28,
+in the same repository as \cite{mono}.
+\bibitem{ctx} J.-L.~Colliot-Th\'el\`ene and F.~Xu, \emph{Brauer--Manin
+obstruction for integral points of homogeneous spaces and representation
+by integral quadratic forms}, \href{https://arxiv.org/abs/0712.1957}{arXiv:0712.1957}.
+\bibitem{kk} B.~Kane and D.~Kim, \emph{Theta series of ternary
+quadratic lattice cosets}, \href{https://arxiv.org/abs/2211.03987v2}{arXiv:2211.03987v2}.
+\bibitem{bbd} A.~Beilinson, J.~Bernstein and P.~Deligne,
+\emph{Faisceaux pervers}, Ast\'erisque 100 (1982).
+\bibitem{bbgw} D.~Bonolis, T.~Browning, J.~Glas and V.~Y.~Wang,
+\emph{The Artin--Davenport conjecture on cubic forms},
+\href{https://arxiv.org/abs/2610.08226v2}{arXiv:2610.08226v2},
+14 October 2026.
+\bibitem{del} P.~Deligne, \emph{La conjecture de Weil II},
+Publ.\ Math.\ IH\'ES 52 (1980), 137--252.
+\bibitem{fk} \'E.~Fouvry and N.~M.~Katz, \emph{A general
+stratification theorem for exponential sums, and applications},
+J.\ reine angew.\ Math.\ 540 (2001), 115--166.
+\bibitem{mono} J.~Gray with AI assistance, \emph{The definitive
+cubic monograph}, Part II, in particular
+\texttt{monograph-parts/p2-rank-extension.tex}, at
+\href{https://github.com/Jason1649/Math/tree/85dc5750ddf52f9e77ca858d31ad54b24b879fbc}{repository revision 85dc575}.
+\bibitem{hk} C.~Hooley, \emph{On the number of points on a
+complete intersection over a finite field}, with appendix by
+N.~Katz, J.\ Number Theory 38 (1991), 338--358.
+\bibitem{pila} J.~Pila, \emph{Density of integral and rational points on varieties}, Ast\'erisque 228 (1995), 183--187.
+\end{thebibliography}
+\end{document}

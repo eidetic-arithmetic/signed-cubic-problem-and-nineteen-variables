@@ -1,0 +1,165 @@
+\tools{A finite map improves an entire frequency subspace}
+\label{sec:passiveprojection}
+
+When the Hessian determinant vanishes identically,
+one alternative of Lemma~\ref{lem:contactfamily}
+ceases to give a contradiction. A finite projection
+can replace it. We need the complete list of
+exceptional strata in the target, including their
+codimensions.
+
+\begin{lemma}[Levels for a finite map]\label{lem:finitelevels}
+Let $X$ be a fixed affine variety of dimension at
+most $a$ over $\Q$ with a finite map
+$\pi:X\to\A^n$. There are nested closed cones
+$E_j$ in the target dual, of codimension at least
+$j$ for $1\le j\le n$, including the origin.
+At sufficiently large primes, if $w\ne0\bmod p$
+has largest level $j$ (zero if outside $E_1$),
+then
+\[
+          \left|\sum_{x\in X(\F_p)}
+                 e_p(w\cdot\pi(x))\right|
+                               \ll p^{(a+j)/2}.
+\]
+\end{lemma}
+\begin{proof}
+Use the conormals from the proof of
+Lemma~\ref{lem:finiteprime} but retain the
+incidence $\Gamma$ in the product of the
+projective target at infinity and its dual.
+Each conormal has dimension at most $n-2$.
+Take $E_j$ to be the cone, including zero,
+on the locus where the fiber over $[w]$ has
+dimension at least $j-1$. This gives the
+codimensions by the fiber dimension inequality,
+and properness gives closedness. As before take
+all conjugates and spread out.
+
+For the support estimate work on the \emph{target}
+$\PP^n$. On $\A^n$ use the complex
+$K=R\pi_*\mathcal L_w[a]$ where $\mathcal L_w$
+is the indicated additive twist on $X$.
+Finiteness gives the upper perverse bound zero
+and identifies compactly supported cohomology
+with that on $X$ after the shift. Write $j_0$
+for the open inclusion of the affine target
+and $i$ for the boundary. The support of
+$i^*Rj_{0*}K$ lies inside the fiber of $\Gamma$.
+Indeed use the proper graph closure over
+$\PP^n$ and proper base change. The vanishing
+on the models above any target point outside
+the fiber is precisely the two local changes
+of variables in Lemma~\ref{lem:finiteprime}.
+This use of the target avoids any assumption
+on dimensions of exceptional fibers of the
+compactified map.
+
+Since $j_0$ is affine, the upper perverse bound
+persists under $Rj_{0*}$ and then $i^*$.
+As in Section~\ref{sec:sieve11}, degree $b$
+ordinary cohomology sheaves on the boundary
+have support dimension at most $\min(-b,j-1)$.
+Thus boundary hypercohomology vanishes above
+$j-1$, with empty support for $j=0$. Affine
+vanishing and localization give vanishing above
+$a+j$ for compact support on $X$. Use the
+uniform Betti bound \cite{fk11} and the weight
+bound as in Lemma~\ref{lem:finiteprime}.
+\end{proof}
+
+\begin{proposition}[One finite coordinate]\label{prop:finitecoordinate}
+Let $F(t,z)=c t^2+G(z)$ in $n+1$ variables,
+$c\ne0$, $G$ nonconstant. On the frequency
+hyperplane $(0,w)$ there are common levels for
+$p$ and $p^2$, measured \emph{inside} that
+hyperplane, of codimension at least $j$ at
+level $j$. At a nonzero reduction of exact
+level $j$ there one has
+\[
+                S_{p^e}^*(v)\ll(p^e)^{(n+2+j)/2},
+                        \qquad e=1,2 .
+\]
+Only the reduction of $v$ modulo $p$ is prescribed.
+\end{proposition}
+\begin{proof}
+For $p$ apply Lemma~\ref{lem:finitelevels} with
+$a=n$ to the finite projection of $F=0$ onto
+$z$. There is an outer factor $p$. For the
+square the stationary equations impose $t=0$,
+$G(z)=0$ and $-\alpha\nabla G(z)=w$ with
+$\alpha\ne0$. The space before fixing $w$
+has dimension $n$. Thus the closure of the
+locus with fiber dimension at least $j$ has
+codimension at least $j$. These are cones by
+scaling $\alpha$, and the fiber bounds persist
+at good primes by spreading out the constructible
+strata. Include the origin at each level up
+to $n$. The stationary count costs $O(p^j)$
+after $p^{n+2}$. Take the unions of the two
+lists at each level.
+\end{proof}
+
+\subsection{The passive line in ten variables}
+
+\begin{theorem}\label{thm:passivesieve}
+Theorems~\ref{thm:strictcontact} and
+\ref{thm:equationsieve} remain valid if
+$k(C)\le2$ and the radical is a line carrying
+a nonzero quadratic term in $F$.
+\end{theorem}
+\begin{proof}
+Complete the square by a rational affine change
+as in Section~\ref{sec:excesstwo}. The estimates
+on reductions pull back by the dual linear map
+at good primes. Work with the original incidence
+in ten variables. Every level still has geometric
+codimension at least its index. For $j\ge5$
+consider a positive dimensional component of
+codimension exactly $j$. Its general contact
+fills the annihilator. The possibility that
+it is entirely singular is excluded by weights
+$-2,1$ as in Proposition~\ref{prop:contactfamily}.
+Otherwise the general frequency is a gradient
+direction of the leading form and hence belongs
+to the hyperplane annihilating the passive line.
+The whole component lies there.
+
+By Proposition~\ref{prop:finitecoordinate}, the
+part of this hyperplane requiring level $j$ or
+above has codimension at least $j+1$ in the
+full frequency space. Intersect the component
+with this exceptional set and retain the entire
+old level $j+1$ as well. Outside the retained
+sets the estimate at level $j-1$ is valid.
+These replacements can be made over $\Q$ by
+taking the union over conjugates. For $j\ge7$
+the exclusion of codimension $j+1$ in
+Proposition~\ref{prop:contactfamily} used only
+weights, and so still applies. For clarity, one
+can first discard the old codimension-$j$
+components at levels $j\ge7$ as follows. If a
+contact contains a smooth point its dimension
+is at most five at a general frequency of
+such a component. Indeed the active nine-variable
+Hessian determinant is nonzero by
+Theorem~\ref{thm:k2}, and its generic rank
+on the leading cubic is at least six by
+degree. The dominance argument of
+Lemma~\ref{lem:contactfamily} would give
+rank at most $11-j$. Thus in fact only the
+codimension-five components require replacement.
+
+The original rational restriction bounds hold
+by Theorem~\ref{thm:singularbudget}. For levels
+one and two use Theorem~\ref{thm:verticallevels}
+as before. There is no dead direction since
+the passive square is nonzero. The zero
+reduction satisfies even the stronger bounds
+of Corollary~\ref{cor:singularten}, with the
+same stationary bound for every lift at the
+square. Consequently all entries of the table
+in Section~\ref{sec:strictcontact} remain valid.
+Both sieves use only those entries and the
+corresponding estimates on reductions.
+\end{proof}

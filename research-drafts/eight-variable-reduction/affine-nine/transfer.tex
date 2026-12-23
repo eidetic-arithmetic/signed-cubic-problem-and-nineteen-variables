@@ -1,0 +1,204 @@
+\section{The exceptional directions and the large powers}\label{sec:transfer}
+
+We specify in detail how we use the critical-scale estimates of
+\cite{nonary}. No hypothesis on the lower coefficients appears
+in this section. We first suppose $\dim\{\nabla C=0\}\le4$.
+Section~\ref{sec:det} gives the changes for leading determinants.
+Write
+\[
+   S_q(v;F)=\sum_{\alpha\bmod q}^*\sum_{x\bmod q}
+                         \e_q(\alpha F(x)+v\cdot x),
+       \qquad a_q(v)=q^{-5}S_q(v;F).
+\]
+For powers where we estimate the absolute value uniformly in
+the unit multiplying $v$, write $A_q(v)=\max_\lambda^*
+|a_q(\lambda v)|$. We will use the actual CRT unit, without
+maximizing, for the ordinary prime factors in second moments.
+
+\subsection{The two exponents of a cube-free modulus}
+
+We need the following common incidence at infinity, with contact
+dimensions measured on the affine cones. This is the construction
+in \cite[section on Fourier sums]{twelve}. We give the argument
+to fix the shifts at dimension nine. There is a closed incidence
+$\Gamma\subset\{C=0\}\times\check{\mathbb P}^8$, the first factor
+projective, satisfying
+\[
+       y\cdot v=0,\qquad \nabla C(y)\wedge v=0,
+                            \qquad y\cdot dv=0 .
+\]
+The differential identity holds generically on the cones over
+every subvariety. For good primes and $v$ nonzero modulo $p$,
+with $j=1+\dim \Gamma_{[v]}$ over the algebraic closure
+(empty fibre gives zero),
+\begin{equation}\label{eq:both}
+                  A_{p^e}(v)\ll p^{ej/2},\qquad e=1,2 .
+\end{equation}
+
+For $e=1$ take the conormal closures from the boundary construction
+of Section~\ref{sec:fourier}. The only image needed over the
+smooth locus at infinity is that smooth locus, and all other
+strata lie in the singular locus there. This gives the first
+two identities, and the third follows from the conormal identity
+$v\cdot dy=0$. Differential identities persist generically on
+subvarieties by resolution and lifting as in \cite{nonary}.
+
+Here is the cohomological estimate including the nonempty fibres.
+Let $j_0:Y\to\ol Y$ be the affine open immersion in the projective
+closure with complementary immersion $i_0$, and let $\mathcal L$
+be the phase sheaf for $v\cdot x$. Then
+$i_0^* Rj_{0*}\mathcal L$ is supported in $\Gamma_{[v]}$.
+Indeed on the resolution models used above, at any boundary
+point outside this incidence apply \eqref{eq:boundary}.
+There is an étale local change of coordinates with parameter
+$b\in\mathbb A^1$ fixing the point for every $b$ and adding
+$b$ to the phase. Use respectively
+\[
+         u_1\longmapsto u_1(1+bT)^{-1/a_1},
+                    \qquad z\longmapsto z+bT .
+\]
+Use the root equal to one at the point on the étale
+neighbourhood defined by that equation. Both changes are
+étale relative to $b$ along the section. Smooth base change
+for the direct image from the open and the projection formula
+identify the constant stalk complex on that section with its
+tensor product by a nontrivial Artin--Schreier sheaf in $b$.
+This forces vanishing. Proper direct image and the blow-up
+triangles give the stated support on $\ol Y$.
+
+The complex $i_0^* Rj_{0*}\mathcal L[8]$ has upper perverse
+bound zero since $j_0$ is affine. Its ordinary cohomology sheaf
+in degree $d$ thus has support of dimension at most
+$\min(-d,j-1)$ and contributes to hypercohomology only through
+degree $j-1$. Affine vanishing on $Y$ and localization give
+$H_c^a(Y,\mathcal L)=0$ for $a>8+j$. The weight and uniform
+Betti bounds of Section~\ref{sec:fourier} yield \eqref{eq:both}.
+
+For the square adjoin the boundary of the closure of
+$\{(x,[\nabla F(x)]):x\in Y_{\rm sm}\}$. On this graph
+$v\cdot d(y/t)=0$ in projective coordinates. On a resolution
+with $t=s^m u$ at a general boundary divisor the identity
+\[
+           v\cdot dy=(v\cdot y)(m\,ds/s+du/u)
+\]
+gives $v\cdot y=0$ by taking the residue, then $v\cdot dy=0$
+on restriction. All points over the boundary are covered by
+the divisors on a proper resolution. The wedge identity follows
+by homogenizing the derivatives. These constructions spread
+out, and the fixed projective closure contains the affine normal
+graph in every good characteristic. The stationary count after
+splitting the ten variables of the complete sum modulo $p$
+has factor $p^{10}$ and counts $(\alpha,x)$ with $F(x)=0$ and
+$\alpha\nabla F(x)=-v$. The parameter $\alpha$ is unique if it
+exists, and every positive dimensional component of the affine
+fibre has boundary of dimension one less. Its dimension is at most
+$j$ and bounded degree gives \eqref{eq:both}.
+
+The contact argument of \cite[Proposition 3.3]{nonary} now
+applies without alteration. To summarize, at a general point
+of a frequency cone the tangent annihilator contains the
+contact cone. On a rational tangent annihilator of dimension $c$
+the singular dimension of the restricted cubic is at most
+$\max(0,\lfloor(2c-3)/3\rfloor)$. Equality of contact dimension
+and codimension at level at least four is excluded by the generic
+Hessian rank seven on $C=0$, or by the weight bound for a singular
+space. A difference of one at level six or higher forces a
+repeated linear factor in the restricted cubic and violates the
+same weight test. Thus the very same geometric and rational
+codimensions hold:
+\[
+\begin{array}{c|rrrrrrr}
+ j&0&1&2&3&4&5&6\\ \hline
+ c_j&0&1&2&3&5&6&8\\
+ \rho_j&0&3&5&6&8&\infty&\infty .
+\end{array}
+\]
+Enlarge the exceptional set of primes so all constructions and
+dimension statements specialize. At zero reduction, the
+projective closure and its boundary have singular dimensions
+at most four and three, respectively. Indeed a critical locus
+of positive dimension meets infinity in the singular locus
+of $C$ in codimension one in its closure. Hence \cite{hk} gives
+\[
+ \#Y(\mathbb F_p)=p^8+O(p^{13/2}),\qquad S_p(0;F)\ll p^{15/2}.
+\]
+At $p^2$ every lift of zero has stationary count at most
+$O(p^5)$ before the factor $p^{10}$. We may again assign level
+six to zero. Shrink $U$ to lie within geometric level zero
+throughout.
+
+\subsection{The comparison on the whole box}
+
+Pass to a subcoset with $F'(x)=F(x_0+Wx)$ at a fixed finite
+exceptional set $S$ exactly as in \cite{nonary}, retaining
+smooth points with rank at least seven in the manner explained
+in Section~\ref{sec:local}. The letter $W$ here is an integer.
+Write
+\[
+       a'_q(v)=q^{-5} S_q(v;F'),\qquad
+       A'_q(v)=\max_{\lambda\bmod q}^* |a'_q(\lambda v)|.
+\]
+At primes away from $S$, the maximum agrees with $A_q(v)$ on
+their powers. For $q\asymp X$, $B=X^{1/3}$, write $q=rl$ as
+in \cite{nonary}, with $r$ containing the complete factors at
+$S$ and all powers of exponent at least three elsewhere.
+Put
+\[
+               b(q,v)=r\prod_{\substack{p^e\Vert l\\
+                  e=2\ \text{or}\ v\bmod p\in Z_1}}p^e,
+\]
+where $Z_1$ is the first contact stratum above, including zero.
+We use
+\begin{align}
+ \frac{1}{XB^9}\sum_{q\asymp X}
+       \sum_{\substack{0\ne v\in\mathcal B\\b(q,v)>H}}
+             |a'_q(v)|
+     &\ll_\eps H^{-\sigma}+X^{-\sigma}(1+|v_0|/B)^\eps ,
+                   \label{eq:tail}\\
+ \frac{1}{XB^9}\sum_{q\asymp X}
+       \sum_{\substack{0\ne v\\|v-v_0|\le L}} |a'_q(v)|
+     &\ll_\eps (L/B)^9+X^{-\sigma}(1+|v_0|/B)^\eps
+                        \quad(0<L\le B), \label{eq:tiny}
+\end{align}
+for some $\sigma>0$, $\mathcal B$ of radius $B$ and centre $v_0$,
+and $H\ge1$.
+
+For completeness we give the precise transfers in the estimates
+of \cite[Sections 4--6]{nonary} proving \eqref{eq:tail} and
+\eqref{eq:tiny}.
+\begin{enumerate}
+\item The Hessian $H_F(y)=\nabla^2 F(y)$ has linear part
+$M(y)=\nabla^2 C(y)$. Its rank strata have the same upper
+bounds $\tau$ and $\Delta$ (the latter on $F=0$) by cutting
+their projective closures at infinity. The singular first digit
+of rank $u$ costs dimension at most
+$\min(4,9-u,\max(0,2u-3))$ by the gradient equations at
+infinity and the tangent bound. At later digits the lower
+block is a constant plus a restriction of $M(z)$, precisely
+the uniform situation of \cite[Lemma 3.2]{nonary}. The support
+test there already allows a loss of one equation for the
+scalar lift. Thus the full normalized mass table, the three
+extra equations when used, and the fixed-prime bound apply.
+\item In the Gaussian bound the phase is $h\cdot\nabla F'(y)$.
+Its second difference uses exactly $W^3 M(h)$. The rank count
+for short rational $h$ is that for $C$. The proof therefore
+gives both estimates of \cite[Lemma 4.2]{nonary} for $A'_r$.
+The cube-free sieve uses just \eqref{eq:both}, the two
+codimension lists and the progression counts. It bounds
+the maxima as well. Consequently the entire large-factor
+estimate of \cite[Lemma 6.1]{nonary} holds for $A'_q$.
+\item For $b=b(q,v)\le X^{1/20}$ take the actual unit
+multipliers in CRT for each fixed $q$. On the squarefree
+part $k=q/b$ use the product of
+$\mathbf1_{v\bmod p\notin Z_1}a_p(\lambda_p v)$ in absolute
+value with $\lambda_p$ fixed by $q$ and $W$. Its factors are
+uniformly bounded. Each has complete mean square at most
+$1-1/p+O(p^{-3/2})\le1$ by Parseval and the count of $Y$
+above. The proof of \cite[Lemma 6.2]{nonary} works uniformly
+in these scalars, since it completes only an initial product
+of small prime factors and bounds the rest pointwise. On $b$
+the exceptional factors have the same summable first moments
+by the Gaussian bound and $c_i\ge i$. The proof of
+\cite[Proposition 6.3]{nonary} gives \eqref{eq:tail}
+and \eqref{eq:tiny}.
+\end{enumerate}

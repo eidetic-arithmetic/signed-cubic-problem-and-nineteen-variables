@@ -1,0 +1,183 @@
+\section{A uniform estimate for the cube-free part}\label{sec:sieve}
+
+We isolate the contributions for which a small power can be
+saved. This will leave only a product of ordinary prime sums.
+Throughout, $D\ge1$ is a scale for cube-free $l$ prime to $S$.
+A frequency is nonzero over $\Z$, though its reduction may vanish.
+The letter $J$ denotes its rational level in
+Proposition~\ref{prop:levels}. Define
+\[
+ E(l,v)=\prod_{\substack{p^e\Vert l\\ e=2\ \text{or}\ v\bmod p\in Z_1}}p^e .
+\]
+Thus $E(l,v)=l$ for $J>0$. We allow $l=1$. Dyadic sizes include
+one and are understood up to absolute constant factors. In this
+section all parameters, including the original centre of the
+frequency box, are bounded by fixed powers of a parameter $P_0\ge2$.
+We write $\lll$ for an upper bound up to $O_\eps(P_0^\eps)$
+for every $\eps>0$.
+
+Fix $m$ and take $v=v_1+m z$ with $z$ in any box of radius
+$Y\ge1$. Require $(l,m)=1$. For a squarefree $Q_0\mid m$ one
+may also impose three independent affine equations on
+$z\bmod p$ for every $p\mid Q_0$. Their coefficients can
+depend on the prime and on the progression, and are fixed
+independently of $l$. Set
+\[
+     Z=Y^3/D,\qquad H_0=\min(Q_0,Z)\quad\text{when }Z\ge1 .
+\]
+
+\begin{proposition}\label{prop:sieve}
+For an absolute $\delta>0$ and any dyadic size $E$,
+\[
+ \frac1{DY^9}\sum_{l\asymp D}\ 
+     \sum_{\substack{z\text{ as above},\ v\ne0\\E(l,v)\asymp E}}
+              |a_l(v)|
+     \lll E^{-\delta}
+        \begin{cases}
+           Z^{-13/6} & Z\le1,\\
+           H_0^{-1} & Z\ge1 .
+        \end{cases}
+\]
+For one fixed nonzero $v$ we also have
+\begin{equation}\label{eq:single}
+     D^{-1}\sum_{\substack{l\asymp D\\ E(l,v)\asymp E}}
+                      |a_l(v)|\lll E^2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For each level $i>J$ and exponent $e=1,2$ group the primes
+at that level and exponent into a squarefree product $r_k$
+of size $R_k$. Write $d_k=R_k^e$, $b_k=c_i-1$, and
+$D_i=\prod_{k:\,\mathrm{level}=i}d_k$. Use the lower
+bounds $c_i,\rho_J$ in Proposition~\ref{prop:levels} as
+numerical values. Products not present have size one.
+Only logarithmically many choices of sizes per group occur.
+
+After fixing the products, the remaining moduli have size
+$D_*=D/\prod d_k$ and all their primes have level $J$.
+By \eqref{eq:level}, counting the remaining moduli and dividing
+by $D$, the cost before counting the products and the vectors is
+\begin{equation}\label{eq:cost}
+                D_*^{J/2}\prod_k d_k^{i_k/2-1}.
+\end{equation}
+Fixed constants per prime and the dyadic subdivisions are absorbed
+in $\lll$. At $J=0$ specify also the size $D_{\rm sq}$ of the
+square part in the residual cube-free modulus. Counting its
+square root saves $D_{\rm sq}^{-1/2}$ in \eqref{eq:cost}.
+Here $E\asymp D_{\rm sq}\prod d_k$. For each fixed $v$ the
+products $r_k$ have at most $O_\eps(P_0^\eps)$ choices since
+each divides a nonzero defining equation evaluated at $v$.
+Thus any group can be left out of the vector and product count
+while still paying its exponent in \eqref{eq:cost}. In particular
+\eqref{eq:single} follows since $J\le4$ and $i_k\le6$.
+
+\subsection*{The geometric sieve and a cap on its exponents}
+
+First ignore the additional equations. Write $\rho=\rho_J$.
+Discard groups with $b_k\le\rho$ using the divisor bound just
+described. Put the remaining groups in increasing order of
+$b_k$. Apply the stratified geometric sieve \cite[Proposition
+2.9]{bbgw} to $v$ in the original progression and a box of
+radius $mY$. The initial set is the rational closure at level
+$J$, with subset of exact level $J$. The required progression
+count with exponent $9-\rho$ follows by finite linear projection
+over $\Q$ and clearing denominators, as in \cite[Lemma 2.7]{bbgw}.
+One may use $9-\rho$ for the upper bound on the initial dimension
+as well. After division by $Y^9$, the cost of counting the
+remaining tuples and vectors is at most
+\begin{equation}\label{eq:geo}
+   Y^{-9}+Y^{-\rho}\prod_k R_k^{-(b_k-\rho)}
+      +\sum_s Y^{-b_s}\prod_{k>s}R_k^{-(b_k-b_s)}
+\end{equation}
+in the notation $\lll$. The exponents arise from the dimensions
+$9-c_i$ of the reduction conditions.
+
+Here is a useful precise comparison. Set $b'=\min(b,13/2)$
+and $\rho'=\min(\rho,13/2)$. In \eqref{eq:cost} we can charge
+$\rho'/3$ per power of $D_*$ and per power of each discarded
+$d_k$, and $b'_k/3$ per power of the other $d_k$. There is
+a saving of at least $1/6$ on each power counted in $E$.
+Indeed for $J>0$ use $\rho'/3-J/2\ge1/6$, and for the
+individual groups use
+\[
+        \frac{\min(c_i-1,13/2)}{3}-(i/2-1)\ge1/6
+                         \qquad(1\le i\le6).
+\]
+For the middle term in \eqref{eq:geo}, the common exponent
+$\rho'/3$ gives $D^{\rho'/3}Y^{-\rho}\le Z^{-\rho'/3}$.
+All remaining charges fit since
+$e(b'_k-\rho')/3\le b_k-\rho$. For the $s$-term use $b'_s$
+in place of $\rho'$ and $e(b'_k-b'_s)/3\le b_k-b_s$ for $k>s$.
+The constant term costs at most $D^{13/6}Y^{-9}$. This proves
+the assertion for $Z\le1$ and when $Z\ge1$, $J>0$, since
+then $\rho'\ge3$. In these comparisons an empty list of groups
+requires only the initial count.
+
+\subsection*{Charging the extra equations when $J=0$}
+
+Suppose $Z\ge1$. Keep the saving from $D_{\rm sq}$ and
+discard level one at a saving $D_1^{-1/2}$. If
+$H_0\le D_2^{1/5}$, the same proof with $\rho=0$ suffices.
+The saving at level two is actually $D_2^{-1/3}$.
+From here on suppose $H_0>D_2^{1/5}$ and discard level two
+for free.
+
+We record two ways to count a collection of the higher groups.
+Write $W_1=\prod R_k$, $D'= \prod d_k$ for this collection,
+$\mathcal A=W_1^3/D'$, and $Z'=Y^3/D'$.
+When $W_1>Y$, the middle term in \eqref{eq:geo} leaves
+$\mathcal A^{-b_{\min}/3}$ in addition to the savings
+$d_k^{-1/6}$ by the same comparison, now with no cap,
+where $b_{\min}=\min b_k$. Since $\mathcal A>Z'$, the
+cost including \eqref{eq:cost} for this collection is
+\begin{equation}\label{eq:wide}
+                  \lll (D')^{-1/6}(Z')^{-b_{\min}/3}.
+\end{equation}
+The other terms give the same bound by using $b_s$ uncapped
+and $b_s\le7$. We only use the uncapped saving where
+$b_k/3-(i_k/2-1)\ge1/6$.
+
+When $W_1\le Y$, fix all the products. Each gives at most
+$O_\eps(P_0^\eps\prod R_k^{9-c_{i_k}})$ classes of $z$
+by CRT and bounded degree point counts. In each class the
+equations at $Q_0$ still have rank three. In a box of radius
+$L\ge1$ they save $\min(Q_0,L)^3$ against the trivial bound
+up to a fixed constant. Indeed row reduce at each prime with
+a common column order, and let $q_i$ collect primes using
+column $i$ as a pivot. Choosing coordinates backwards costs
+$O(1+L/q_i)$ per coordinate. Since $\prod q_i=Q_0^3$
+and $q_i\le Q_0$, one has $\prod\min(L,q_i)\ge
+\min(L,Q_0)^3$, by taking logarithms. Apply this with
+$L\asymp Y/W_1$ and count the $O(W_1)$ possible products.
+The cost including the local prices is
+\begin{equation}\label{eq:narrow}
+   \lll\left(\prod_k R_k^{-b_k} d_k^{i_k/2-1}\right)
+                          \min(Q_0,Y/W_1)^{-3}.
+\end{equation}
+These pivot and residue counts also work for the empty collection.
+
+If $H_0\le D_3^{3/10}$ take all groups with $i\ge3$.
+In \eqref{eq:wide}, $b_{\min}\ge2$ and $Z'\ge Z\ge H_0$.
+Paying $H_0^{-1}$ leaves a saving at level three of at least
+$D_3^{-1/6+1/10}$. In \eqref{eq:narrow} ignore the extra
+equations. The level-three factors save $D_3^{-1/2}$ or
+better, and each higher group saves at least $d_k^{-1/6}$.
+These margins cover a fixed small power of $D_2$ also,
+since $D_2<H_0^5\le D_3^{3/2}$.
+
+Finally take $H_0>D_3^{3/10}$, discard level three at cost
+$D_3^{1/2}$ and retain only $i\ge4$. Now $b_k\ge4$ and
+$Z'\gg ZD_2D_3$. Estimate \eqref{eq:wide} suffices immediately.
+In \eqref{eq:narrow} the product in parentheses is at most
+$(D')^{-1/6}\mathcal A^{-4/3}$. The last factor is at most
+\[
+                      \max(H_0^{-3},\mathcal A/Z').
+\]
+After paying $H_0^{-1}$ and including $D_3^{1/2}$, the
+first option leaves $D_3^{1/2}H_0^{-2}$, which saves positive
+powers of both $D_3$ and $D_2$ by the strict thresholds just
+imposed. The second leaves at most a constant times
+$D_2^{-1}D_3^{-1/2}$. Thus any sufficiently small fixed
+$\delta$, for instance $1/1000$, works.
+\end{proof}

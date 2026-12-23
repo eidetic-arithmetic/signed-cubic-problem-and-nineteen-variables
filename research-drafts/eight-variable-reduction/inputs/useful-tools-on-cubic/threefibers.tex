@@ -1,0 +1,123 @@
+\tools{Avoid both the square and the zero matrix}
+\label{sec:threefibers}
+
+In \eqref{eq:termetric} the new test also applies
+when the fixed cubic in $(t,w)$ is a norm. This
+time neither absolute irreducibility of that top
+nor smooth representation by the norm modulo all
+large primes should be assumed.
+
+\begin{theorem}[Three products on the fixed slice]
+\label{thm:threefibers}
+Suppose $\Delta\ne0$, the family $[R(s)]$ is not
+constant, and $h(C_*)\ge3$. Smooth integral points
+at every finite prime imply an integer point.
+Indeed at $\Delta(s)\ne0$ all rational parameters
+with square or zero target in $w$ lie in a single
+computable affine subspace of dimension at most
+one, proper or empty, and there are none when
+$\dim W\le3$.
+\end{theorem}
+\begin{proof}
+As in Theorem~\ref{thm:termetric} compare the
+fourth and third degrees in $w$ of $D(s,w)$.
+A square up to scale, including zero, gives
+\eqref{eq:threesquare} with $B=\operatorname{adj} R(s)$
+and $j=J_2$. By Theorem~\ref{thm:threesquare}
+there is at most one projective metric, computable
+as in Section~\ref{sec:squarenet}. Pull back
+the line of its inverses by the injective
+affine map $s\mapsto R(s)$. Nonconstancy in
+projective space gives properness, including
+when $d=1$.
+
+At a prime of good reduction use the following
+two tests.
+\begin{enumerate}
+\item If $q\ne0$, then $C_*$ is absolutely
+irreducible. Otherwise rational irreducibility,
+from $h(C_*)\ge3$, would force three conjugate
+linear factors with the same degree in the $t$
+variables. The total degree in those variables
+is one. Thus for all large primes the fixed top
+stays absolutely irreducible and so does every
+specialized polynomial in $(t,w)$.
+\item If $q=0$, the top $u(w)$ stays nonzero.
+For any $s$ with $R(s)\ne0$ in the residue field
+the specialized polynomial is absolutely
+irreducible. Indeed a geometric factorization
+would give an affine linear factor. Its top
+divides $u(w)$, so it has no $t$ term. It would
+therefore divide each coefficient of the polynomial
+in $t$, including a nonzero constant coefficient
+of a degree-two monomial in $t$.
+\end{enumerate}
+Uniform Lang--Weil on the smooth open now applies
+whenever the matrix is nonzero. These same tests
+in characteristic zero give absolute irreducibility
+of each chosen fiber. The total polynomial is
+also absolutely irreducible by the generic test
+and primitivity over the parameter ring, using
+the fixed nonzero top.
+
+At the finitely many exceptional primes choose
+boxes in $s$ retaining smooth integral points
+with a nonvanishing $t$ derivative, by density
+on a smooth patch. We explain how to impose the
+matrix test simultaneously at all other primes.
+For $d=1$ there is a nonzero constant rational
+linear combination of the entries of $R$, so
+include its bad primes from the start. For $d\ge2$
+choose integral linear functions of the entries
+giving $M s_1+c_1,M s_2+c_2$, with $M\ne0$.
+Include its prime divisors from the start.
+Choose $s_1$ first with the first value nonzero.
+At the finitely many new primes dividing this
+value require the second value nonzero modulo
+the prime. These choices still permit avoidance
+of the exceptional space and $\Delta=0$.
+Indeed before fixing $s_1$ avoid the finitely
+many values at which the whole remaining slice
+would be forbidden. After this step the remaining
+progressions are Zariski dense.
+
+The resulting fixed polynomial has smooth
+integral points at every prime and a nonconstant
+odd factor of $D(s,w)$ in $w$. Apply the last
+paragraph of the proof of Corollary~\ref{cor:termetric},
+including the coset condition, the nonzero
+$t$ derivative at the enlarged finite set, and
+the positive ray in the definite case. This
+proves the theorem.
+\end{proof}
+
+\begin{corollary}[Three directions at six products]
+\label{cor:sixternary}
+Let $F$ have no dead direction, a rational zero
+three-space of $C$, and $h(C)\ge6$. Then on any
+full lattice coset smooth integral local points
+at all primes imply an integral point. Its closure
+is computable and is empty, a rational affine
+space, or the entire cubic.
+\end{corollary}
+\begin{proof}
+The cases left by Theorem~\ref{thm:seventernary}
+have $h(C)=6$, $\Delta\ne0$ and $d\le3$.
+For $d=2,3$ use $h(C_*)\ge6-d$ and the theorem,
+since two independent slopes suffice for
+nonconstancy. At $d=0,1$, $h(C_*)\ge5$, so
+the product count $h(C_*)\le4$ for any exceptional
+parameter in Theorem~\ref{thm:termetric} suffices
+by itself. Use its corollary's proof with this
+count. Apply the argument after parametrizing
+the coset. The closure assertion follows from
+Lemma~\ref{lem:closurelocal}.
+\end{proof}
+
+\flag{Two different local tests.}
+At nine variables a rational zero three-space
+of the top suffices for this corollary when
+$k(C)=3$. If one prime has only singular
+solutions use Lemma~\ref{lem:singularlocal}.
+There is no need to turn arbitrary congruences
+into smooth points in nine variables.

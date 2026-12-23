@@ -1,0 +1,221 @@
+
+\section{Extension to three zero directions}\label{sec:three}
+We now relax both hypotheses in \eqref{eq:assume}. This also
+supplies the missing single passive quadratic case at an active
+dimension of eleven. In this and the following section suppose
+\[
+                         n=12,\qquad h(C)\ge9 .
+\]
+Call a rational three-space $U$ exceptional if, in a basis
+$t_1,t_2,t_3$ for its coordinates and complementary coordinates
+$z$, the terms in $C$ of degree at least two in $t$ have the form
+\begin{equation}\label{eq:exception}
+                         t_3^2\ell(z)
+\end{equation}
+with $\ell$ linear, possibly zero. Thus $U$ is a zero space and
+the slope of its quadratic matrix has rank at most one and spans
+at most one dimension. This case will be treated arithmetically.
+
+\begin{theorem}\label{thm:extension}
+Suppose $F=0$ has smooth integral local points at every prime,
+and no nonzero rational direction $u$ satisfies $\partial_uF=0$
+identically. If either
+\begin{enumerate}
+ \item the radical of $C$ is zero, or
+ \item the radical is a line on which the quadratic part of $F$
+ is nonzero,
+\end{enumerate}
+then $F=0$ has an integer point. If no exceptional space exists,
+we have the weighted asymptotic of Theorem~\ref{thm:main} on
+a subcoset.
+\end{theorem}
+
+For now exclude exceptional spaces. In the second case use a
+rational shear completing the square in the radical variable when
+computing geometric ranks. The affine Hessian then has a constant
+nonzero block of size one, with the other block an affine Hessian
+in eleven variables. All rank assertions are coordinate invariant.
+By the same two rational exclusions in \cite[Part II]{mono}
+we have in both cases
+\begin{equation}\label{eq:rat3}
+           \#\{x\in\Z^{12}:|x|\le H,\ \rank M(x)=r\}
+                    \ll H^{r+1+\eps}.
+\end{equation}
+For zero radical use the exclusions at $12-h\le3$ and dimension
+growth, as in \eqref{eq:rat}. For a radical line apply
+\eqref{eq:rat} in the eleven-dimensional quotient (the same proof
+with at most two rational zero directions) and count the remaining
+coordinate trivially. Thus some order-eleven minor is nonzero and
+the generic ranks on $C=0$ and $F=0$ are still at least eight,
+by the same divisibility argument for this minor as before.
+
+\subsection{Rank bounds with one extra direction}
+Here and below write $\delta_F$ for the bound on $F=0$ with
+affine Hessian rank at most $r$, $\tau_C$ for the bound for
+$M(x)+B$ for arbitrary constant $B$. The following estimates suffice:
+\begin{align}
+ \delta_F(r)&\le\min(11,r+3),\label{eq:del3}\\
+ \tau_C(r)&\le\min(11,r+4)\quad(0\le r\le10),
+              \qquad \tau_C(r)\le12\quad(r\ge11),\label{eq:tau3}\\
+ \dim\{\nabla C=0\}&\le8,\quad
+ \dim\{C=0,\ \rank M\le4\}\le8,\quad
+ \dim\{\nabla F=0\}\le7.\label{eq:sing3}
+\end{align}
+We supply the details. First, for a radical-free cubic in $m$
+variables with at most two rational zero directions, the proof of
+Proposition~\ref{prop:geom} gives for a singular cone of generic
+Hessian rank $r\ge1$
+\[
+              t\le\min(m-r,\max(2,2r-1)).
+\]
+Indeed in the exceptional weight calculation there the residual
+cubic in $m-3$ variables is still anisotropic. On a nonsingular
+stratum in the zero set the bounds are $t\le2r-1$ and
+$t\le r+\lfloor(m-1)/3\rfloor$. With at most one rational zero
+direction a singular stratum satisfies $t\le\min(m-r,2r-1)$
+directly: a weight $-a\ge-4$ forces positive mass at least $a/2$,
+hence weight sum at least $-2$ in the singular calculation.
+
+For a radical line in twelve variables the quotient in eleven
+variables has at most two zero directions. Its singular cone has
+dimension at most seven and its rank-at-most-four locus on the
+cubic cone has dimension at most seven. The incidence identity
+of Proposition~\ref{prop:geom} gives $\tau_{\rm quotient}(r)\le r+3$.
+Adding one free coordinate proves the required homogeneous bounds,
+including \eqref{eq:tau3} by the section at infinity. For the
+affine Hessian of rank at most $r$ its size-eleven block has rank
+at most $r-1$. Above any point of this block the equation in the
+last coordinate has at most two roots. This gives
+$\delta_F(r)\le r+2$ (the rank-zero locus is empty) and the
+singular set on $F=0$ has dimension at most seven by combining
+$\delta_F(r)$ with $12-r$. For the critical set without $F=0$
+the last coordinate is fixed by the derivative, giving the same
+bound by the quotient's singular cone at infinity.
+
+Now suppose the radical is zero. In the weight argument with
+minimum weight at least $-2$, the sum is still strictly greater
+than $-3$. Indeed at most two negative weights in the descended
+basis were treated in \eqref{eq:strict}. With three, write their
+magnitudes $a\ge b\ge c>0$ and the positive mass $P_+$. A sum
+at most $-3$ implies $P_+\le a+b+c-3<b+c$ since $a\le2$.
+The only possible term containing two of the negative variables
+is therefore the square of the last times a linear form. This is
+\eqref{eq:exception}. It follows that the nonsingular bounds
+$t\le r+3$, $t\le 2r-1$ hold as before.
+
+For a singular stratum $t\le12-r$. To violate $t\le r+3$ requires
+$r\le4$, $t\ge r+4$. The weights $-4,-1,0,2$ of the singular
+calculation now have sum $2r-3-t\le-3$. In descending them the
+sum of the magnitudes of at most three negative weights cannot
+exceed six. A single one is impossible. For two, the argument
+of Proposition~\ref{prop:geom} shows that the first variable
+occurs only times one square. For three use the same notation
+$a,b,c,P_+$ as above. To avoid \eqref{eq:exception} we need
+$P_+\ge b+c$, hence $a\ge3$. As $P_+\le3$, if $a>P_+$ then
+the first variable again occurs only times one square. If
+$a=P_+=3$, then $b+c=3$ and a term other than the last square
+in the quadratic block requires all positive weight on one variable.
+But the original list has
+\emph{largest} weight $2$. Descent cannot produce any weight $3$
+by Lemma~\ref{lem:weights}. Thus this last equality case with
+$P_+$ on one variable is in fact impossible.
+
+It remains to check the single-square case $C=x_1 y^2+C_*(y,z)$
+after scaling, $\dim z=10$. On the singular locus $y=0$ and $z$
+is singular for $C_0=C_*(0,z)$, which has at most two rational
+zero directions (adjoin $x_1$). Let $d$ be its radical dimension.
+For its singular rank-at-most-$s$ locus write $B_s$ for the
+dimension. The bounds in $10-d$ variables just proved, and
+\cite[(3.9)]{bbgw} for the anisotropic quotient if $d=2$, give
+\[
+ B_0\le2,\quad B_1\le2,\quad B_2\le4,\quad B_3\le6,\quad B_4\le6.
+\]
+For example take the maximum over $0\le i\le s$ of $d$ plus
+the singular rank-$i$ bound on the quotient, counting rank zero
+there by zero. For fixed $z$ the coordinate $x_1$ changes only
+the $yy$ entry of the Hessian, with nonzero slope. If the rank
+on the $z$ block is already $r$, at most one $x_1$ can preserve
+rank $r$ by an invertible principal minor and the Schur complement.
+Consequently $t\le\max(B_r,1+B_{r-1})\le r+3$ for $1\le r\le4$.
+This finishes the singular calculation.
+
+The homogeneous rank bounds imply \eqref{eq:del3} and
+\eqref{eq:tau3} by the incidence identity, the nonzero order-eleven
+minor and the section at infinity. The singular stratum has
+$t\le\min(12-r,r+3)\le7$ for integral $r$; this gives
+\eqref{eq:sing3} also in this case.
+
+\subsection{The contact calculation}
+The construction in Section~\ref{sec:fourier} is unchanged. The
+local levels still stop at eight away from zero. Indeed a cone
+of contact dimension at least nine cannot be singular by
+\eqref{eq:sing3}. At a general point on a nonsingular part of
+such a cone its tangent space of dimension at least nine is
+taken by $M$ into $\langle v\rangle$, by differentiating
+$\nabla C(y)\wedge v=0$. This implies rank at most four, contrary
+to \eqref{eq:sing3}. If $c_j=j$, now the weights $-2,1,4$
+have total at least $-6$ by descent. For $b=1$ this gives
+$15-3j\ge-6$, allowing $j=7$ only in case of equality. Equality
+would require three descended weights $-2$ with no positive
+weight, so at least three radical directions. Hence $j\le6$.
+This suffices for the second inequality of \eqref{eq:twoineq},
+including $j=6$ where $c_j\ge6$ suffices.
+
+In \eqref{eq:restrict} one has the same bound except possibly
+for $c=3$. Indeed the new minimum total $-3$ would require three
+weights $-1$ and no positives, yielding three rational radical
+directions on the restriction. Its remaining quotient is
+anisotropic and by \cite[(3.6)]{bbgw} the singular dimension is
+at most $3+\max(0,(2(c-3)-3)/3)$, sufficient for $c\ge4$.
+For $c=3$ only $j=3$ requires attention. A \emph{linear} rational
+component of codimension three at this level is impossible: its
+fixed perpendicular $L$ is filled by the contact cone for general
+$v$ in that component. Thus $\nabla C(L)\subset\langle v\rangle$
+for all such $v$, so $\nabla C(L)=0$, giving
+\eqref{eq:exception} with $\ell=0$.
+
+For a nonlinear component of codimension three, in the sieve use
+$\alpha=12-7/2$ and effective $r=7/2$ instead of $3$. The required
+count in a shifted box of radius $L$ and a residue class modulo
+$m$ is $O_\eps((1+L/m)^{8+1/2+\eps})$ by the uniform
+Bombieri--Pila estimate \cite[Theorem A]{pila}, applied after
+translation and dilation as in \cite[\S10]{bbgw}. Components of
+the rational closure have dense rational points, and are treated
+separately. In \cite[Proposition 2.9]{bbgw} use $d_0=9$ and
+this smaller $\alpha$, which is allowed. The first inequality
+of \eqref{eq:twoineq} now holds with effective $r$ and no other
+change is required in Lemma~\ref{lem:cubefree}.
+
+\subsection{The power estimates and series}
+With \eqref{eq:del3}--\eqref{eq:tau3} the proof of
+\eqref{eq:mass} works verbatim. In fact $\delta_F(h)-h/2$ is
+at most $\min(3+h/2,11-h/2)$ and
+$\tau_C(2h)\le\min(2h+4,11)$ for $h\le5$, and at most $12$
+for $h\ge6$. These imply every numerical bound used in that proof.
+The small-prime localization still uses rank eight.
+
+For Lemma~\ref{lem:Poisson}, replace $15$ by $16$ in the exponent
+for the $d_2$ factor of the squared sum, and replace the final
+$d_2^{3/2}$ by $d_2^2$. In the sum of $N_m(h)^{1/2}$,
+\eqref{eq:rat3} costs an extra factor $L$ for radius $L$. On
+the Gaussian shells this costs $O(\max(1,c/B))\ll R^{1/6}$.
+Using $d_1d_2^2\le r^{2/5}$ the final exponent on $R$ is now
+\[
+                7+2/5+1/6+1/3=7+9/10 .
+\]
+In Proposition~\ref{prop:mixed} the second estimate becomes
+$P^\eps X^{12}D_0^6 R^{-1/10}$. Use the split
+$D_0=X^{1/80}$, $\eps_0\le 1/10000$ and saving $1/1000$
+in place of $1/200$. The first bound saves
+$1/480-2\eps_0$ and the second saves $79/800-6/80$.
+
+Finally the projective singular locus at infinity has dimension
+at most seven by \eqref{eq:sing3}. In \eqref{eq:series} the
+prime estimate therefore remains $O(p^{21/2})$ for $S_p(0)$,
+as $\ol Y$ has singular dimension at most seven too. The prime
+square bound is unchanged. The pair count in the Weyl argument
+becomes $O(L^{13+\eps})$ and gives $q^{-12}|S_q(0)|\ll
+q^{-3/8+\eps}$, still summable on powers of exponent at least
+three. The real estimate only uses rank eight and any fixed
+positive saving in the mixed estimate. This proves
+Theorem~\ref{thm:extension} in the absence of exceptional spaces.

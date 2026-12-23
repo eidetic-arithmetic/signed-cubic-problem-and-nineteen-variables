@@ -1,0 +1,164 @@
+\tools{Several divisors sharing one vector of arguments}\label{sec:splitproducts}
+
+Sections 46--48 of \emph{What Forces Eid?} \cite{eid} compute the
+residue image of $uv=B(z)$ through degree three. We need open
+local conditions on that graph. There is a useful broader form of
+the construction. Several divisors can be chosen at once, and
+the polynomials can have arbitrary degree. The condition that
+the divisors are free to vary independently is important.
+
+\subsection{Preparation at the good primes}
+For a finite list of polynomial equations in $z$ with integral
+coefficients and nonempty complex zero set, one can compute
+a finite Galois extension $K/\Q$, a conjugacy-stable subset
+$\mathcal D\subseteq\Gal(K/\Q)$ containing the identity and a
+finite set $S_0$ with these properties.
+\begin{enumerate}
+\item At $p\notin S_0$ a simultaneous root modulo $p$ implies
+$\operatorname{Frob}_p\in\mathcal D$.
+\item For all sufficiently large $p$, membership in $\mathcal D$
+implies the existence of a simultaneous root modulo $p$.
+\end{enumerate}
+In particular the threshold in the second assertion need not
+be computed.
+
+To see this, decompose the reduced geometric zero set into
+finitely many disjoint nonempty geometrically integral locally
+closed pieces permuted by Galois. Remove the pairwise intersections
+from the geometric components and recurse on their union,
+which has smaller dimension. All equations and inequations can
+be taken over one computable finite Galois extension by absolute
+decomposition. Let $\mathcal D$ consist of the elements fixing
+at least one piece setwise. Compute $S_0$ to exclude ramification,
+denominators and loss of the disjoint covering or permutation
+identities. For example, each required empty constructible set
+is certified by finitely many unit-ideal identities after
+introducing inverses to express inequations. Clear denominators
+and exclude the rational primes below them. A rational point
+modulo $p$ must lie on a piece fixed by Frobenius. Conversely,
+away from finitely many further primes the pieces retain
+geometric integrality and dimension by spreading out. A fixed
+piece descends to the residue field and has a point there
+for large $p$ by Lang--Weil, removing the smaller-dimensional
+boundary. A fixed geometric point works in dimension zero.
+This proves both assertions.
+
+\subsection{A finite test with unbounded orders of divisibility}
+Enlarge $S_0$ to $S$ including the primes in the residue tests,
+two, and those of an integer $c$ with
+$K^{\rm ab}\subseteq\Q(\zeta_c)$. Compute $c$ by the commutator
+subgroup, Kronecker--Weber and enumeration of cyclotomic fields.
+Let $M=\prod_{p\in S}p^{h_p}$, with every $h_p>0$, divisible
+by $c$ and by the desired residue modulus. Put
+\[
+ \begin{split}
+  A&=\{a\in(\Z/M)^\times:\sigma_a|_{K^{\rm ab}}=
+                      g|_{K^{\rm ab}}\text{ for some }g\in\mathcal D\},\\
+  J&=\langle A\rangle,\qquad
+                \sigma_a(\zeta_M)=\zeta_M^a.
+ \end{split}
+\]
+Call a prime admissible if the list has a simultaneous root modulo
+that prime. Every admissible prime outside $S$ has residue in $A$.
+Conversely for \emph{any} multiple $M'$ of $M$ supported on $S$,
+every lift to $(\Z/M')^\times$ of any element of $A$ occurs at
+arbitrarily large admissible primes. Indeed the intersection of
+$K$ and $\Q(\zeta_{M'})$ is exactly $K^{\rm ab}$, so the indicated
+pair of automorphisms extends. Use Chebotarev and the second
+assertion above. The full inverse image of $J$ can therefore be
+realized by squarefree products of fresh admissible primes.
+A monoid generated in a finite group is a subgroup, and $1\in A$
+allows any lift to be adjusted. The primes in the product may
+all be required to avoid an arbitrary finite set.
+
+Here is the particular calculation we will also use with other
+choices of $J$. Given local values $t_p\in\Z_p\setminus\{0\}$,
+a desired sign $\epsilon$, and
+$e_p=v_p(t_p),\ \alpha_p=t_p p^{-e_p}\bmod p^{h_p}$, form
+\begin{equation}\label{eq:unittest}
+  U=\epsilon\prod_{p\in S}p^{e_p},\qquad
+  \omega=\left(\epsilon\,\alpha_p
+          \prod_{\substack{q\in S\\q\ne p}}q^{-e_q}
+                    \bmod p^{h_p}\right)_{p\in S}.
+\end{equation}
+The unit tuple is that of $t_p/U$. The condition $\omega\in J$
+is decidable together with any first-order conditions on
+the separate local points. Choose $E$ divisible by all the
+unit group exponents modulo $p^{h_p}$. The data are constant on
+cosets of $(\Q_p^\times)^E$. There are finitely many, computable
+from valuations modulo $E$ and unit classes at finite precision
+by Hensel's lemma. Enumerate their choices and use quantifier
+elimination. We may retain the exponents $e_p$ modulo any
+further fixed integer by increasing $E$.
+If the test passes, the integer $t=U n$ with $n$ a positive
+squarefree product as above can approximate $t_p$ to arbitrarily
+high precision at all $p\in S$, including high \emph{relative}
+precision when $e_p$ is large.
+
+\begin{theorem}[Independent nonzero divisors]\label{thm:multisplit}
+Given finitely many integer polynomials $B_{ij}(z)$, one can
+decide the simultaneous equations
+\[
+                t_i v_{ij}=B_{ij}(z),\qquad
+                       t_i\in\Z\setminus\{0\},\quad v_{ij},z\text{ integral}.
+\]
+One may prescribe scalar residue classes on all coordinates,
+individual signs of the $t_i$ and additional first-order open
+conditions on the local tuples at any finite list of primes.
+Openness is relative to the displayed equations with $t_i\ne0$.
+\end{theorem}
+\begin{proof}
+For a row with no common geometric zero, compute a nonzero
+integer in the ideal of that row by the Nullstellensatz and
+clearing denominators. Enumerate the finitely many signed
+divisors for $t_i$. Add their primes to $S$ and impose the
+quotient integrality, region and residue conditions locally
+there and at the other prescribed primes. For the remaining
+rows take a common Galois extension and a common $S,M$ as
+above, using a separate $\mathcal D_i,A_i,J_i$ for each row.
+Require local integral solutions with each $t_i\ne0$, meeting
+the specified conditions and \eqref{eq:unittest} in $J_i$.
+This is necessary since every external prime of $t_i$ must
+be admissible for its row.
+
+For sufficiency choose these local points. At the variable rows
+choose $t_i=U_i n_i$ close enough for the local conditions,
+taking all the $n_i$ pairwise coprime outside $S$. Choose a
+\emph{single} integer vector $z$ approximating the local ones
+and reducing at each prime of $n_i$ to a simultaneous root for
+row $i$. This is possible by the Chinese remainder theorem.
+As the local denominators are nonzero, the quotients
+$B_{ij}(z)/t_i$ approximate the required values as closely as
+desired there. They are integral outside $S$ by squarefreeness
+and the disjoint choice of the prime supports. This proves
+sufficiency. Fixed rows use exactly the same approximation,
+with no external primes.
+\end{proof}
+
+\begin{corollary}[A single affine coefficient]\label{cor:affine}
+For an integer polynomial $B$ of arbitrary degree and a nonconstant
+affine $L$, the equation $L(X)w+B(X)=0$ has decidable integral
+solubility, also on a full lattice coset. For a single product
+$t v=H(z)$ with nonconstant $H$, allowing $t=0$ adds no new
+residue vectors to those attained with $t\ne0$.
+\end{corollary}
+\begin{proof}
+For the second assertion, given a zero with $t=0$, replace $v$
+by any nonzero integer $v'$ in its class. With residue modulus
+$m$ vary $z$ by multiples of $m v'$ so that $H(z)$ becomes
+nonzero. Then $t'=H(z)/v'$ is integral and zero modulo $m$.
+For the first assertion use $t=L$ as a rational affine coordinate
+and divide $B=t K(t,z)+H(z)$. The change $v=-w-K(t,z)$ turns
+the equation into the stated product. All fixed denominators
+and inverse lattice restrictions give finite residue conditions
+after rescaling, since both coordinate transformations are
+polynomial. Constant $H$ uses the ordinary divisor list or
+the two coordinate hyperplanes at zero.
+\end{proof}
+
+\flag{A limitation on the signs.}
+The proof controls the signs of the free divisors. Arbitrary
+real inequalities on the common argument $z$ remain outside it. For several quotients
+in a row the exclusion of $t_i=0$ is substantive. At zero one
+could otherwise ask for simultaneous integral roots of an
+arbitrary list.

@@ -1,0 +1,88 @@
+
+\section{The cube-free average}\label{sec:sieve}
+All moduli, box radii and centres in the estimates below have size
+at most $P^{O(1)}$. Implied constants can depend on the exponents
+in this convention, on $\eps$ and on $F$. Write $d\asymp D_0$
+for one dyadic block and
+\[
+                   S_q^*(v)=\max_{\lambda\bmod q}^*
+                                      |S_q(\lambda v)|.
+\]
+We use the star over a maximum to impose the unit condition.
+This majorant is multiplicative in the modulus by the Chinese
+remainder theorem, including the inverse scalars in the additive
+characters.
+
+\begin{lemma}\label{lem:cubefree}
+Let $d$ range over cube-free integers coprime to $m$. Uniformly
+in the class $b$, centre $v_0$ and $B\ge1$, put
+$Y_0=\max(D_0^{1/3},B/m)$, with $D_0\ge1$. Then
+\begin{equation}\label{eq:sieve}
+ \sum_{d\asymp D_0}\ \
+ \sum_{\substack{0\ne v\in\Z^{12},\ |v-v_0|\le B\\v\equiv b\bmod m}}
+        S_d^*(v)\ll P^\eps D_0^{47/6}Y_0^{12}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Primes in a fixed finite set can be deleted at bounded cost as
+their exponents are at most two. Enlarge $B$ to $mY_0$. Fix the
+largest $J$ with $v\in Z_J(\Q)$, so $0\le J\le8$. Put $r=r_J$.
+The vectors are in a fixed closed set of dimension $12-r$.
+The number in a box of radius $L$ in any class modulo $q$ is
+$O((1+L/q)^{12-r})$, by a fixed integral linear projection finite
+on the set (apply separately to components).
+
+For each pair $(i,e)$ with $i>J$ and $e=1,2$, group the primes
+$p^e\Vert d$ for which the largest local level is $i$ into a
+squarefree product $q_k$, with $k$ indexing pairs. Denote their
+dyadic sizes by $R_k\ge1$, and abbreviate $i=i_k$, $e=e_k$ in
+products. There are logarithmically many choices in each index.
+Local levels are at least $J$ by reduction. We have
+$\prod R_k^{e_k}\ll D_0$. For fixed $v$ and products the number
+of remaining factors is $O(D_0/\prod R_k^{e_k})$. Thus
+\eqref{eq:Fp} gives the bound, before counting choices of the
+vectors and the products,
+\[
+ \ll P^\eps D_0^{13/2+1}
+               D_0^{J/2}\prod_k R_k^{e_k((i_k-J)/2-1)} .
+\]
+The constants per prime cost $O(P^\eps)$ by the divisor bound.
+Write $A=1/3+r/3-J/2\ge0$. By \eqref{eq:twoineq},
+\[
+ (i_k-J)/2-1\le A+(c_{i_k}-1-r)/3.
+\]
+Consequently the last two factors are at most a constant times
+\begin{equation}\label{eq:cost}
+          D_0^{1/3+r/3}
+              \prod_{k:\ c_{i_k}-1>r}
+                         R_k^{e_k(c_{i_k}-1-r)/3}.
+\end{equation}
+For each discarded index the number of choices given $v$ is
+$O(P^\eps)$, as $v\notin Z_{i_k}(\Q)$ and $q_k$ divides a nonzero
+value of one of a fixed list of defining polynomials.
+
+Order the remaining indices by increasing $c_{i_k}$ and put
+$d_k=12-c_{i_k}$, $\alpha=12-r$. Apply the stratified geometric
+sieve \cite[Proposition 2.9]{bbgw} to these $Z_{i_k}$, the fixed
+set of integral vectors of rational level $J$ in the closure above,
+and the class modulo $m$. Distinct products are pairwise coprime
+and coprime to $m$. The bound up to $P^\eps$ is
+\[
+ 1+\frac{Y_0^{\alpha}}{\prod_k R_k^{\alpha-d_k-1}}
+             +\sum_l\frac{Y_0^{d_l+1}}{\prod_{k>l}R_k^{d_l-d_k}}.
+\]
+It is
+\[
+       \ll Y_0^{12}D_0^{-r/3}
+                \prod_k R_k^{-e_k(c_{i_k}-1-r)/3}.
+\]
+Indeed for the middle term use $Y_0\ge D_0^{1/3}$ and $e_k\le3$.
+For the $l$-term put $b_l=c_{i_l}-1$. In the cost on the right
+bound the part common to $k\le l$ and the first $b_l-r$ units
+for $k>l$ by $D_0^{(b_l-r)/3}$. The remaining exponents for
+$k>l$ are at most $d_l-d_k$, and $Y_0^{b_l}\ge D_0^{b_l/3}$.
+The constant term follows from $\max(c_{i_k}-1)\le11$ and
+$r\le12$. This also covers no remaining indices, using just
+the projection bound. Multiplying by \eqref{eq:cost} leaves
+$D_0^{1/3}$ in addition to $D_0^{13/2+1}Y_0^{12}$, as claimed.
+\end{proof}

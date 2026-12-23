@@ -1,0 +1,285 @@
+\section{The ordinary Fourier transform}\label{sec:fourier}
+
+Return to an integral affine cubic $F$ as in Theorem~\ref{thm:main}
+and put $Y=\{F=0\}\subset\mathbb A^9$. Here $F$ denotes the
+original polynomial, before making any auxiliary congruence
+restriction. Write $C=F_3$. In particular $Y$ is geometrically
+integral. For nonzero $v\bmod p$ the normalized complete sum is
+\[
+    a_p(v)=p^{-4}\sum_{x\in Y(\mathbb F_p)}\e_p(v\cdot x).
+\]
+For $\mathbb F_q$ with $q=p^j$ use the trace character and write
+$T_q(v)$ for the analogous expression normalized by $q^{-4}$.
+
+\begin{proposition}\label{prop:rank}
+There are a nonempty conical open $U\subset\mathbb A^9-\{0\}$
+defined over $\Q$, a fixed integer $R\ge0$, and a finite set of
+excluded primes, with the following properties after spreading out.
+On $U$ one has uniformly
+\[
+            T_q(v)=\operatorname{Tr}(\mathrm{Fr}_v,\mathcal V_p)
+                                  +O(q^{-1/2}),
+\]
+using geometric Frobenius over the field of summation.
+If $R>0$, $\mathcal V_p$ is a geometrically irreducible lisse
+sheaf of rank $R$, pure of weight zero. If $R=0$ take zero.
+If $R=1$, there is a fixed rational homogeneous function $h$
+of degree one over $\Q$, allowing $h=0$, and there are functions
+$\alpha_p$ on $U(\mathbb F_p)$ such that
+\begin{equation}\label{eq:one}
+ a_p(v)=\alpha_p(v)\e_p(h(v))+O(p^{-1/2}),\qquad
+ |\alpha_p(v)|=1,\qquad
+ \alpha_p(t v)=\chi_p(t)\alpha_p(v)
+\end{equation}
+with a multiplicative character $\chi_p$ independent of $v$.
+Either $h$ is linear or it satisfies the hypotheses of
+Proposition~\ref{prop:values}.
+\end{proposition}
+
+We give details concerning uniformity, singularities and the
+variation of the phase with the prime. We use the standard
+perverse sheaf and weight formalism of \cite{bbd,del}, the
+Fourier--Deligne equivalence \cite{lau} and the standard theorems
+on nearby cycles recalled below. Coefficients are in
+$\ol{\Q}_\ell$ for a fixed auxiliary prime, with an embedding
+into $\C$ matching the additive character at each $p$.
+All assertions about general points are geometric.
+
+\subsection{A common open set}
+
+Use $\mathcal P=\ol{\Q}_\ell[8]$ on $Y$, extended by zero to
+the ambient affine space, and the intersection complex
+$\mathcal I$ in perverse normalization. The local complete
+intersection condition makes $\mathcal P$ perverse. There is
+a surjection $\mathcal P\to\mathcal I$ with kernel of weights
+at most seven. Indeed $\mathcal P$ has weights at most eight
+and no quotient on the smaller dimensional complement of its
+smooth locus by the strict support bound on restriction there.
+The top weight quotient is semisimple geometrically and is
+therefore exactly the intermediate extension from the smooth
+locus. This reasoning applies in every sufficiently large
+characteristic.
+
+For clarity we describe how to use fixed models in this argument.
+One may spread the intersection complex from characteristic zero
+with the same middle extension on the geometric fibres after
+localizing the arithmetic base. For example use the successive
+open extensions and ordinary truncations in the construction of
+the middle intersection complex on a smooth stratification.
+Generic base change for the finitely many direct images,
+constructibility and shrinking the base give these constructions
+on the fibres. Equivalently one verifies the strict stalk and
+costalk bounds on the complementary strata, using generic base
+change also for duality. All stratifications, open sets and
+compactifications below can be defined over $\Q$ after taking
+finite conjugate refinements.
+
+Consider compactly supported cohomology with the
+Artin--Schreier twist for the phase $v\cdot x$. For each of
+$\mathcal P,\mathcal I$ the corresponding complexes as functions
+of $v$ have lisse cohomology on a common nonempty conical open
+set, independently of sufficiently large $p$. We recall the
+boundary argument to justify this assertion.
+
+Take a smooth proper resolution of the affine variety, meaning a
+smooth variety with a proper birational map to $Y$, and a smooth
+projective compactification mapping to $\ol Y$ with boundary a
+normal crossings divisor. For $\mathcal I$ one such model suffices
+by the decomposition theorem, since $\mathcal I$ is a summand of
+the proper direct image from the resolution, geometrically.
+For $\mathcal P$ use also finitely many smaller models by the
+abstract blow-up triangle. Indeed the constant sheaf is obtained
+in a triangle from the proper resolution, the closed exceptional
+image and its inverse image, by proper base change. Iterate on
+the lower dimensional pieces. We may use the unchanged smooth
+pair above the smooth part of the divisor at infinity.
+All these choices come from characteristic zero with good
+reduction outside finitely many primes.
+
+On each boundary stratum stratify further so that the map to
+its image in $C=0$ at infinity is smooth onto a smooth stratum.
+Exclude from $U$ the projective duals of these image strata,
+taking closures and affine cones. These are proper subsets.
+In local coordinates write the phase as $l/t$, where $l$ is
+a local representative of the linear form in the projective
+coordinates and $t$ represents the coordinate at infinity.
+At a boundary point either $l$ is a unit or $dl$ along the
+boundary stratum is nonzero. Étale locally over the parameters
+$v$, the phase can thus be written as
+\begin{equation}\label{eq:boundary}
+       1/T\quad\text{or}\quad z/T,\qquad T=\prod_i u_i^{a_i},
+\end{equation}
+in relative smooth coordinates, with $T=0$ the boundary.
+Absorb a unit by an étale root in the first case and use the
+numerator divided by a unit as a free coordinate $z$ in the
+second. Exclude primes dividing the multiplicities. In these
+charts extension by zero of the twist is universally locally
+acyclic over the parameters, being étale locally pulled back
+from a fixed model times the parameter space. The same holds
+in the interior by smoothness of the model and the lisse twist.
+Proper direct image preserves this property. Thus the compactly
+supported complexes have lisse cohomology there, also for the
+required direct summands and triangles.
+
+Apply the Fourier--Deligne transform with shift $[9]$ without
+Tate twist. It takes perverse sheaves to perverse sheaves, is
+an equivalence and adds nine to the weight of a pure perverse
+sheaf. For the weight assertion one can use the compact support
+bound and Fourier inversion. On $U$ the transforms in question
+therefore have cohomology only in degree $-9$. In the unshifted
+integrals this is compactly supported degree zero. For
+$\mathcal I$ that cohomology is pure of weight eight and, if
+nonzero, geometrically irreducible as a local system by simplicity
+of the transform. Twist by $(4)$ to define $\mathcal V_p$.
+For the kernel the weights are at most seven. The rank of
+the kernel contribution is uniformly bounded by the total
+Betti bound for the original constant sheaf integral
+\cite[Theorem 2.1]{fk} and exactness on $U$. This proves the
+trace estimate, pending independence of $R$.
+
+\subsection{The rank from one linear projection}
+
+Take the projection $f_v(x)=v\cdot x$ and
+$K_v=R(f_v)_!\mathcal I$ on the affine line. After shrinking
+the same conical open set, the following assertions apply for
+every $v$ in it.
+\begin{enumerate}
+\item The complex is tame, including at infinity, on the
+complement of finitely many marked values. Its Euler function
+is constant there. The values, viewed over the general parameter,
+are described by a finite étale cover and the Euler jumps on
+its components are independent of the good prime.
+\item All vanishing cycles at finite values come from isolated
+points on $Y$. The cycle complex on the line at each such value
+is concentrated in degree $-1$.
+\end{enumerate}
+
+Here are the details of these two uses of specialization.
+Work first over the field of the generic projective direction,
+choosing an affine chart for the directions. Scaling back simply
+rescales the target line. For the first assertion apply
+constructibility and generic base change to the family of
+$K_v$, using the spread intersection complex above and base
+change for compact supports. On the target line one needs just
+a dense open and finitely many sections after a finite separable
+extension. The sections can be made disjoint and étale over an
+open of the parameter space. Ranks of the ordinary cohomology
+sheaves there and on the complementary open spread out. This
+gives the asserted Euler data, allowing marks with zero jump.
+
+For tameness, use the smooth resolution over $Y$ and compactify
+the graph of its projection to $\mathbb P^1$. Resolve the boundary
+and the finitely many exceptional fibres, including infinity,
+over the generic direction. More explicitly, outside finitely
+many values one first has a smooth proper map with relative
+normal crossings boundary, by generic smoothness applied to a
+resolution and to its boundary strata. Over the remaining
+values resolve their union with the boundary to normal crossings.
+If this last modification changes the interior it is an
+isomorphism over the punctured neighbourhoods in question,
+which suffices for tameness. Spread the diagrams out. On the
+punctured base use the boundary intersection complex of the
+inclusion--exclusion resolution of extension by zero, that is,
+the alternating complex of constant sheaves on the ambient
+space and intersections of the horizontal boundary components.
+Each proper family in this complex has normal crossings special
+fibre with multiplicities prime to the residue characteristic.
+Thus its cohomology has tame local monodromy by the normal
+crossings nearby cycles theorem \cite{near}. The assertion
+passes to the open integral and to the summand $\mathcal I$.
+All these constructions require only a further fixed shrinking.
+
+For the second assertion, compactify the graph with target the
+\emph{finite} line, on the earlier models of
+\eqref{eq:boundary}. Over infinity of the source only the
+second chart can meet the graph at a finite target $s$, and
+there its equation is $z=sT$. The pair with the boundary is
+locally a product over $s$, so extension by zero contributes
+no vanishing cycles there. By proper base change for vanishing
+cycles and the direct summand description the same is true
+for $\mathcal I$ on the graph of $Y$. In the interior use a
+smooth stratification for singular support, so critical points
+belong to the union of its conormals. One can take a fixed
+finite list in characteristic zero and spread it out, by
+the relative singular support theorem \cite{hy} as used in
+\cite[Appendix A]{bbgw}, or by stratifying the proper smooth
+resolution over $Y$ by submersions onto smooth pieces of $Y$.
+In the latter description, wherever $df_v$ does not annihilate
+the image tangent, the pullback is smooth on the resolution,
+and vanishing follows by proper pushforward. Each affine
+conormal has dimension nine. Its projection to frequency
+space either misses the general direction or is generically
+finite and separable, with this description preserved on
+shrinking. Thus the vanishing cycles are punctual on $Y$.
+Since vanishing cycles shifted by $[-1]$ preserve perversity
+\cite{near}, their only degree is $-1$. Proper pushforward
+to the target does not change this degree for finite support.
+
+At a mark $s$, the jump
+$\chi(K_{v,s})-\chi(K_{v,\mathrm{gen}})$ is therefore a
+nonnegative integer, equal to the dimension in degree $-1$
+by the vanishing cycles triangle. For every $\lambda\ne0$,
+Grothendieck--Ogg--Shafarevich gives
+\[
+ \chi_c(\mathbb A^1,K_v\otimes\mathcal L_{\psi(\lambda s)})
+       =\sum_s\big(\chi(K_{v,s})-\chi(K_{v,\mathrm{gen}})\big).
+\]
+Indeed the tensor of a tame lisse sheaf by the linear
+Artin--Schreier sheaf has Swan conductor its rank at infinity,
+and no finite Swan conductor. The left side equals the rank
+of the compactly supported degree-zero integral just computed.
+Hence $R$ is fixed. Each general critical point from the
+smooth affine locus contributes one by the ordinary quadratic
+vanishing cycle calculation. In fact the corresponding
+conormal projection is étale there, exactly the nondegeneracy
+of the restricted second differential.
+
+\subsection{One surviving value}
+
+If $R=1$ there is a single mark with nonzero jump, defined over
+$\Q(v)$ by the invariance of the Euler data. Denote it by $h(v)$.
+It is homogeneous of degree one by scaling the projection.
+On any contributing conormal branch with point $x(v)$,
+differentiation of $h(v)=v\cdot x(v)$ gives
+\begin{equation}\label{eq:grad}
+                     \nabla h(v)=x(v)
+\end{equation}
+since $v$ kills the tangent to the stratum. These statements
+about the generic marks and conormals can be read in
+characteristic zero. Indeed all the marked values and the
+images from the finitely many dominant conormals spread out,
+and distinct values stay distinct on shrinking. In particular
+a contributing value cannot be missing from these images
+in characteristic zero.
+
+Only rationality and degree-one homogeneity of this unique
+value are required in Section~\ref{sec:phase}. The argument
+applies also if the contributing conormal comes from a
+singular stratum.
+
+Finally $K_v$ is lisse in each cohomological degree away from
+$h(v)$, since zero jump here implies zero vanishing cycles,
+and the whole complex is tame there and at infinity.
+After translating $h(v)$ to zero the lisse parts on the
+punctured line have geometrically Kummer constituents by the
+tame fundamental group of the twice punctured projective line.
+Equivalently these are rank-one tame characters, allowing
+$\ell$-adic characters before imposing arithmetic descent.
+Fourier integration in the scalar $\lambda\ne0$ gives tame
+constituents again, by changing the scalar variable on the
+punctured line. A punctual contribution at zero is constant
+in $\lambda$. Thus after removing the factor
+$\mathcal L_{\psi(h)}$, the rank-one sheaf on $U$ restricts
+to a tame character along every scaling orbit.
+
+This character is the same on all orbits. Geometrically its
+prime-to-$p$ finite quotients come from Kummer theory on $U$,
+since $\operatorname{Pic}(U_{\ol{\mathbb F}_p})=0$ for this open
+of affine space. Each unit restricts under scaling to a fixed
+power of $\lambda$ times a unit on $U$, as is seen on
+$\mathbb G_m\times U$. The $p$-part is trivial on the tame
+orbits. Passing to the limit proves equality of the geometric
+characters. On a rational orbit Frobenius invariance makes the
+character have order dividing $p-1$. Its arithmetic constant is
+fixed by the trace at $\lambda=1$. This gives exactly
+\eqref{eq:one} and completes Proposition~\ref{prop:rank}.

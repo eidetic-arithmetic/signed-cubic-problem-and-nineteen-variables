@@ -1,0 +1,224 @@
+\section{The real integral and the limit}\label{sec:circle}
+
+Suppose $C$ has a nonzero zero in every completion. At a singular
+nonzero local point $u$, the expansion along a line reads
+\[
+         C(u+t y)=t^2\big(\tfrac12 y^tM(u)y+t C(y)\big).
+\]
+Both coefficients can be made nonzero since the radical vanishes.
+This gives a smooth point by taking the simple root. A smooth local
+patch is Zariski dense by local coordinates and absolute
+irreducibility, so we may take a smooth point of Hessian rank
+at least seven by Lemma~\ref{lem:rank}. At finite places scale
+to integrality. At the primes of $S$ choose sufficiently small
+residue balls and combine them by CRT to give $x_0+W\Z^9$ as
+in Section~\ref{sec:powers}. In particular $F$ has a smooth
+integral point at every prime.
+
+Choose a smooth nonnegative weight $w$ on a small box around a
+smooth real zero of $F_3=W^3 C$ of Hessian rank at least seven.
+Take it positive at that point and supported away from zero.
+On an enlarged box a first derivative stays away from zero.
+Choose seven rows and seven columns giving a nonsingular minor.
+Shrink the box so that for fixed remaining coordinates the
+seven selected gradient components give a uniformly bi-Lipschitz
+map in the seven selected variables, by proximity of the derivative
+to a fixed invertible matrix. These properties persist for
+\[
+             f_P(z)=P^{-3}F(Pz)=F_3(z)+O(P^{-1})
+\]
+as $P\to\infty$, with convergence in every fixed smooth norm.
+
+\subsection{The zero frequency}
+
+The series $\mathfrak S=\sum_q q^{-9}S_q(0;F)$ converges
+absolutely. At good primes the bounds at $p,p^2$ in the proof
+of Proposition~\ref{prop:levels} give summable errors. At
+higher powers, $v=0$ forces the first digit of $y$ to be singular by
+\eqref{eq:taylor}. Lemma~\ref{lem:mass} with its singular
+improvement gives a summable bound for any finite range of
+exponents. For $e\ge9$, two differencings give uniformly
+for units $\alpha$ modulo $q=p^e$
+\[
+ \left|q^{-9}\sum_{x\bmod q}\e_q(\alpha C(x))\right|^4
+       \le q^{-18}\#\{h,k\bmod q:M(h)k=0\bmod q\}\ll q^{-9/2}.
+\]
+Indeed, for fixed $k$, subdivide the box for $h$ into boxes of
+side $L=c\sqrt q$ and take differences in each occupied box.
+Then do the same in $k$ for fixed short $h$. This costs
+$O((q/L)^{18})$ times the number of pairs of size at most $L$
+satisfying the congruence. For sufficiently small fixed $c$ the
+equations are exact. The count is $O(L^9)$ by \eqref{eq:rat}
+and projection on a kernel of dimension $9-i$. Including the
+scalar sum now gives $O(q^{-1/8})$, summable over $p^e$,
+$e\ge9$. At $S$ use \eqref{eq:bad}.
+The series is multiplicative in its coefficients by CRT.
+The local factor at $p$ is
+$\lim_{h\to\infty}p^{-8h}\#\{x\bmod p^h:F(x)=0\bmod p^h\}$
+by orthogonality and is positive by the smooth integral point
+and Hensel lifting. Thus $\mathfrak S>0$.
+
+\subsection{A smooth divisor identity}
+
+We include the normalization and the tails of the delta formula,
+since an arbitrary power loss at the largest moduli would be
+problematic. Choose $\omega\in C_c^\infty((1/2,1))$ nonnegative
+of integral one. Put $Q=P^{3/2}$ and
+\[
+  h(x,y)=\sum_{j\ge1}(xj)^{-1}
+                \big(\omega(xj)-\omega(|y|/(xj))\big).
+\]
+For integer $n$,
+\[
+ \mathbf1_{n=0}=\frac{\gamma_Q}{Q^2}
+     \sum_{q\ge1}\sum_{a\bmod q}^*
+          \e_q(a n) h(q/Q,n/Q^2),
+ \qquad \gamma_Q=\frac{Q}{\sum_{k\ge1}\omega(k/Q)}\longrightarrow1 .
+\]
+Indeed group by $k=qj$ to use orthogonality of all characters
+modulo $k$ and pair the divisors of $|n|$ when $n\ne0$.
+
+Let $\chi$ be a smooth compactly supported cutoff equal to one
+near zero and all the $f_P$ values in the box. Write $p(x,t)$
+for the Fourier transform in $y$ of $\chi(y)h(x,y)$ with
+negative sign. For $x$ in a bounded positive interval,
+\begin{equation}\label{eq:deltabound}
+  |p(x,t)|\ll_A(1+x|t|)^{-A},
+         \qquad \lim_{x\to0}p(x,t)=1\quad(t\text{ fixed}).
+\end{equation}
+For $|y|\le x$, the $k$th derivative of $h$ is $O_k(x^{-1-k})$.
+For $|y|>x$ in the bounded range, compare the two sums to
+their integrals by Poisson summation at scales $1/x$ and
+$|y|/x$. The integrals are equal by inversion, and at derivative
+order $k$ the errors are
+$O_{k,N}(x^{-1-k}(1+|y|/x)^{-N})$ for every $N$.
+This follows by rescaling the second summand using the smooth
+compactly supported function $\omega(1/u)/u$ on $u>0$.
+Integration by parts gives the bound. To see the limit, test
+against any fixed smooth compactly supported $\phi$.
+In the second sum the integrals give $\sum_{j\ge1}H(xj)$ with
+$H(t)=\int_\R\omega(|u|)\phi(tu)\,du$. Its integral term
+cancels the first sum's integral term. The endpoint correction
+in the difference is $H(0)/2=\phi(0)$ by Euler summation.
+Take $\phi(y)=\chi(y)\e(-ty)$.
+
+Poisson summation in residue classes gives exactly
+\begin{align}\label{eq:formula}
+ \frac{\sum_{x\in\Z^9,\ F(x)=0}w(x/P)}{\gamma_Q P^6}
+  &=\sum_{q\ll Q} q^{-9}\int_\R p(q/Q,t)
+                 \sum_{v\in\Z^9} S_q(v;F)J_P(t,Pv/q)\,dt,\\
+ J_P(t,b)&=\int_{\R^9}w(z)\e(t f_P(z)-b\cdot z)\,dz .\notag
+\end{align}
+The support in $q$ follows from the definition of $h$ on the
+bounded $y$ range. The zero frequency tends to
+$\mathfrak S\mathfrak J$, where
+\[
+           \mathfrak J=\int_{F_3=0} w(z)\,\frac{d\sigma(z)}
+                                         {\|\nabla F_3(z)\|_2}>0 .
+\]
+Indeed $J_P(t,0)$ has uniform rapid decay by the first derivative,
+so dominated convergence and Fourier inversion apply.
+
+\subsection{Uniform summation away from the main scale}
+
+For $q\asymp X$ set $u=tq/X$, and take $1+|u|\asymp T$ dyadically
+with $T\ge1$. Write
+\[
+    Y=Q/X,\quad B=X^{1/3},\quad V=XT/P,\quad V_0=V/\sqrt T .
+\]
+Thus $Y\gg1$, $V/B=T/Y^{2/3}$. Up to constants the contribution
+of each block of nonzero frequencies in \eqref{eq:formula} is
+bounded by
+\begin{equation}\label{eq:arch}
+ T(1+T/Y)^{-A}\sup_u
+   \frac1{XB^9}\sum_{q\asymp X}\sum_{v\ne0}
+                A_q(v)\,|J_P(uX/q,Pv/q)|.
+\end{equation}
+Here $q^{-4}\asymp(X B^9)^{-1}$. This exact balance is specific
+to nine variables.
+
+For use below, uniformly in the block,
+\begin{equation}\label{eq:stationary}
+ |J_P(uX/q,Pv/q)|
+    \ll_N\int_{\mathcal B}
+       (1+|v-(uX/P)\nabla f_P(z)|/V_0)^{-N}\,dz
+       =: I_N(v),
+\end{equation}
+where $\mathcal B$ is the enlarged box. To obtain the inequality,
+partition the support smoothly into cubes of side $T^{-1/2}$
+of bounded overlap. After rescaling, the derivatives of the phase
+of order at least two are bounded and the first derivative has
+size comparable to the indicated ratio, up to bounded additive
+error and constant factors. Repeated integration by parts on
+each cube and summation give the estimate.
+
+For $V\ge B$ tile frequency space with boxes of side $B$.
+The sum of the suprema of $I_N$ in these boxes is
+\begin{equation}\label{eq:boxes}
+          \ll T^{-7/2}(1+V/B)^7(1+V_0/B)^2 .
+\end{equation}
+For $T$ bounded this follows directly from the decay.
+Otherwise fix the complementary two spatial variables and
+first restrict the ratio in \eqref{eq:stationary} to be at most
+$R_1\ge1$. In the seven selected rows there are
+$O((1+(V+R_1V_0)/B)^7)$ projected boxes. Within one, the
+seven spatial coordinates range over a set of diameter
+$O((B+R_1V_0)/V)$ by the inverse Lipschitz estimate. Thus
+the two remaining frequency coordinates meet at most
+$O((1+R_1 V_0/B)^2)$ boxes by the forward estimate. For
+each individual $v$ the volume in the seven spatial coordinates
+is $O((R_1 V_0/V)^7)$. Take suprema before integrating over
+the two fixed coordinates. Summing dyadic shells proves
+\eqref{eq:boxes} and accommodates the additional weight
+$(1+|v_0|/B)^\eps$ on box centres at cost $O_\eps(T^\eps)$.
+
+Apply Proposition~\ref{prop:tight} in \eqref{eq:arch}. Summing
+over $T\ge Y^{2/3}$ costs
+\[
+ \ll\sum_T (1+T/Y)^{-A}T^{-5/2+\eps}
+       (1+T/Y^{2/3})^7(1+\sqrt T/Y^{2/3})^2
+               \ll_\eps Y^{-1/6+\eps}
+\]
+for $A$ large, with dyadic $T$. For $Y$ bounded the tail in
+$T$ is uniformly small as well.
+
+If $V<B$, the same seven-coordinate inverse estimate in
+\eqref{eq:stationary} gives the pointwise bound
+$O_N(T^{-7/2}(1+|v|/V)^{-N})$ after changing $N$.
+Sum in boxes about the origin with radii $2^j V$, $j\ge0$,
+using \eqref{eq:smallbox} up to radius $B$ and tiling beyond.
+Since $v\ne0$, radii below one contribute nothing. This gives
+for \eqref{eq:arch} a bound
+\[
+         \ll T^{-5/2}\big((V/B)^9+X^{-\sigma}\big)
+                       \min(1,V)
+\]
+by taking sufficiently many integrations by parts. The first
+term summed over $T<Y^{2/3}$ is $O(Y^{-5/3})$. The second
+sums to $o(1)$ over all $X,T$ as $P\to\infty$ by domination by
+the summable $T^{-5/2}X^{-\sigma}$ and $V\to0$ at fixed $X,T$.
+
+\subsection{The remaining frequencies}
+
+It now suffices to take $\eta Q\le q\le C_1 Q$ at fixed $\eta>0$
+and $C_1$, with $|t|$ bounded. The frequency tails
+$|v|\ge C_2 Q^{1/3}$ are uniformly small for $C_2$ large
+by the rapid decay of $J_P$ there and Proposition~\ref{prop:tight}
+on boxes. On the remaining compact range put $s=q/Q$,
+$y=v/Q^{1/3}$. The weight multiplying $q^{-5} S_q(v;F)$,
+after removal of $Q^{-4}$, is
+\[
+               s^{-4} p(s,t)\,J_P(t,y/s).
+\]
+This converges uniformly to a continuous function there
+since $P=Q^{2/3}$. Integrate over the fixed $t$ interval
+and apply Proposition~\ref{prop:cancel} with $X=Q$.
+The contribution tends to zero. Removing the cutoffs in
+the order justified above proves that the full nonzero
+frequency contribution is $o(1)$.
+
+Equation \eqref{eq:formula} therefore gives
+$(\mathfrak S\mathfrak J+o(1))P^6$ integer zeros with the
+specified weight. Since the support is away from zero, the
+coset map gives nonzero integral zeros of $C$ for large $P$.
+This contradicts anisotropy and proves Theorem~\ref{thm:main}.

@@ -1,0 +1,231 @@
+\section{Two estimates at high powers}\label{sec:powers}
+
+Enlarge the exceptional set $S$ of primes to include $2,3$ and
+all primes required in the geometric arguments. We explain the
+minor change at $S$ once. Fix a coset $x_0+W\Z^9$, with $W$
+supported on $S$, on which some first derivative and some order-seven
+Hessian minor of $C$ have fixed finite valuation at each prime of $S$.
+The choices can differ between primes. The local hypothesis and
+Lemma~\ref{lem:rank} permit this choice, as detailed in
+Section~\ref{sec:circle}. Put
+\[
+      F(x)=C(x_0+Wx),\qquad H(x)=\nabla^2 F(x).
+\]
+The same fixed-valuation conditions hold for $F$. Write
+$S_q(v;F)$ for the sums with $C$ replaced by $F$, and use
+\[
+        a_q(v)=q^{-5} S_q(v),\qquad
+        A_q(v)=q^{-5}\max_{\lambda\bmod q}^*|S_q(\lambda v;F)|.
+\]
+Here $A_q$ is multiplicative, and $A_q=|a_q|$ when $q$ is
+prime to $S$, by the change of variables and homogeneity.
+In local estimates we work with $C$ at good primes and with
+$F$ at the remaining ones.
+
+\subsection{Taylor expansion and the mass on classes}
+
+For $q=A^2T$ with $\rad T\mid A$ the Taylor estimate
+\cite[Lemma 5.7]{bbgw} is
+\begin{equation}\label{eq:taylor}
+ q^5 A_q(v)\le A^{10}T\sum_{\alpha\bmod A}^*
+     \sum_{\substack{y\bmod A,\ F(y)\equiv0\bmod A\\
+                 \alpha\nabla F(y)\equiv-v\bmod A}} G(y),
+\end{equation}
+where $G(y)$ is the maximum over $d$ and unit $\gamma$ of
+\[
+ \left|\sum_{z\bmod T}\e_T\left(d\cdot z+
+       \gamma\big(\tfrac12 z^t H(y)z+A F_3(z)\big)\right)\right|
+\]
+and $F_3$ is the top form. We use the local convention above
+also in this formula. To see it, split the scalar and the
+vector modulo $AT$ and sum their lifts, enforcing the displayed
+congruences and giving $A^{10}$. Write the vector modulo $AT$
+as $y+A z$ and count the $T$ scalar lifts of $\alpha$. A unit
+multiple of $v$ only permutes the $\alpha$ in the congruence
+after division by the unit. At odd primes if $A=p^a$ and
+$T=p^t$, $t\ge2$, each term can also be restricted to
+\begin{equation}\label{eq:extra}
+       \frac{v+\alpha\nabla F(y)}{p^a}\bmod p
+                \ \in\ \im H(y)+\langle\nabla F(y)\rangle.
+\end{equation}
+Indeed before bounding the $z$-sum, its linear coefficient is
+a unit times the vector on the left plus a scalar multiple of
+$\nabla F(y)$. Translation by $p^{t-1}$ times arbitrary vectors
+gives the necessity by orthogonality. This is the extra digit
+argument in \cite{tools}.
+
+Take now a good prime and $e=3a+j\ge3$, $j=-1,0,1$. Put
+$t=a+j$ so that $2a+t=e$. Each term on the right of
+\eqref{eq:taylor} belongs to a unique class of $v$ modulo
+$p^a$. Its mass is the full term including $A^{10}T$, counted
+once, even when we retain \eqref{eq:extra}. We record bounds
+for sums of these masses.
+
+\begin{lemma}\label{lem:mass}
+Up to a factor $K^e$ for a fixed $K$, the masses divided by
+$p^{9e}$ are bounded as follows. Write $u=\rank H(y)\bmod p$,
+meaning the rank over the residue field.
+\[
+ \begin{array}{c|c|c}
+ \text{terms}&\text{normalized mass}&\text{support in the next digit}\\\hline
+ e=5 & p^{-1/2} &\\
+ j=-1,\ e\ge8 &p^{-1}&\\
+ j=0 &p^{-3/2}&\\
+ j=1,\ u\ge6 &p^{-4}&\\
+ j=1,\ u\le5 &p^{-3}&\text{at least three equations}
+ \end{array}
+\]
+For terms singular modulo $p$ the first two bounds can both
+be replaced by $p^{-3/2}$.
+\end{lemma}
+\begin{proof}
+Let $h_i$ count the elementary divisors of $H(y)$ with valuation
+at most $i$ for $0\le i<a$, so $h_0=u$. Then
+\[
+     G(y)\le p^{9t-\frac12\sum_{i<a}h_i-jh_{a-1}/2}.
+\]
+For $t\le a$ the cubic term drops out, and quadratic differencing
+gives the estimate from the kernel size. For $t=a+1$ set
+$z=w+p x$ with $w\bmod p$. The inner sum modulo $p^a$ is
+quadratic with matrix $\gamma pH(y)$ and linear coefficient
+$d+\gamma H(y)w$. It vanishes unless this coefficient is
+in the image of $pH(y)$ modulo $p^a$, by translation in the
+kernel. Smith coordinates leave at most $p^{9-h_{a-1}}$ choices
+of $w$. Differencing on the inner sum proves the claimed bound.
+
+Count $y$ with a fixed profile. The first digit costs
+$O(p^{D_0(u)})$ and each subsequent digit with $h_i=h$ costs
+$O(p^{D(h)})$, with
+\[
+ \begin{array}{c|cc}
+           &D_0(u)&D(h)\\ \hline
+  \text{smooth}&\Delta(u)&\min(8,h+3)\\
+  \text{singular}&\min(4,9-u,\max(0,2u-3))&\min(9,h+3).
+ \end{array}
+\]
+For the singular row use the proof of \eqref{eq:sing}, with
+the origin included. All fixed strata spread out. For the
+later digits, diagonalize the old symmetric matrix by
+congruence over $\Z_p$ at any chosen lift. At an odd prime
+one can split off a vector of minimal valuation, testing sums
+of two vectors as well. On adding $p^i z$, eliminate the
+$h_{i-1}$ entries of valuation below $i$. The correction on
+the lower block vanishes modulo $p^{i+1}$ since $2i-(i-1)>i$.
+After division by $p^i$, this block modulo $p$ is a constant
+plus the restriction of $M(z)$ to the remaining space.
+Its rank is $h_i-h_{i-1}$. Apply \eqref{eq:block}, and for
+smooth points also the nontrivial equation from lifting $C=0$.
+
+After summing over $\alpha$ and dividing by $p^{9e}$ the
+exponent is bounded by
+\[
+    -6a+j+ f(u)+\sum_{i=1}^{a-1}g_1(h_i)-j h_{a-1}/2,\qquad
+ f(u)=D_0(u)-u/2,\quad g_1(h)=D(h)-h/2 .
+\]
+In the two rows the bounds on $(f,g_1)$ are respectively
+$(9/2,11/2)$ and $(5/2,6)$. For $j=0$ these suffice.
+For $j=-1$ the last term of the sum with its correction
+costs at most $8$ or $9$, respectively. This gives both
+first lines and the singular improvement. For $j=1$, $a=1$,
+use $D_0(u)-u\le2$, at most one when $u\ge6$.
+For $a\ge2$ the corrected last term costs at most three,
+and at most two for smooth $u\ge6$ since $h_{a-1}\ge u$.
+This proves the bounds. For $j=1$ and $u\le5$,
+\eqref{eq:extra} imposes at least $9-u-1\ge3$ independent
+affine equations in the next digit. The number of profiles
+and all implied constants are absorbed by $K^e$.
+\end{proof}
+
+At the finitely many primes of $S$ take $a=\lceil e/3\rceil$,
+$t=e-2a$ for $e\ge3$. The first derivative condition gives
+$O_p(p^{8a})$ choices of $y$ with $F(y)=0\bmod p^a$ by fixing
+eight coordinates and splitting the last into classes modulo
+$p^{k+1}$ for the fixed derivative valuation $k$. Two solutions
+in one class agree modulo $p^{a-k}$ by Taylor expansion.
+The Hessian minor gives $G(y)\ll_p p^{(9-7/2)t}$ by differencing.
+Thus the normalized mass is
+\begin{equation}\label{eq:bad}
+               \ll_p p^{a-(5/2)t}\ll_p p^{-e/2}.
+\end{equation}
+Here and below a fixed prime subscript allows constants
+depending on the coset as well. For exponents one and two
+at $S$, use a constant bound and no class restriction.
+
+\subsection{The shorter dual sum}
+
+Let $r$ have only exponents at least three away from $S$,
+with arbitrary factors at $S$. Temporarily delete the factors
+of exponent one or two at $S$, a bounded change. Write
+\[
+ r=c^2 b,\qquad b\ \text{squarefree},\quad b\mid c,\qquad
+ b=b_1 b_2,\qquad b_1=\prod_{p^3\Vert r}p,\qquad m'=c/b.
+\]
+Here primes of $b_2$ occur to exponent at least five in $r$.
+
+\begin{lemma}\label{lem:gauss}
+For a box of radius $B\gg r^{1/3}$ about any centre, put
+$D=B^3/r$. Then
+\[
+ \frac{1}{B^9}\sum_{v\text{ in box}} A_r(v)
+ \ll_\eps r^{1/2+\eps}
+ \min\left\{ b_2,\
+        1+(m'/D)^{2/3}+b_2 D^{-3/2}\right\}.
+\]
+The first bound also holds upon restricting to any progression of
+modulus $d$ prime to $r$, with the denominator changed to
+$(B/d)^9$, provided $B/d\gg r^{1/3}$.
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:taylor} with $A=c$, $T=b$ and
+$G(y)\le b^{9/2} N_b(y)^{1/2}$, where $N_b(y)$ counts the kernel
+of $H(y)$ modulo $b$. Here one may work with the same $F$ at
+all primes, since the good prime estimates are unchanged by the
+invertible affine substitution. Retain $F(y)=0\bmod b$.
+Majorize the box by a Gaussian of scale $B$. Poisson summation
+on its residue class modulo $c$ gives
+\begin{align*}
+ B^{-9}\sum_v A_r(v)
+ &\ll r^{-5} c^{10} b^{11/2} c^{-9}
+   \sum_{\alpha\bmod c}^* \sum_{h\in\Z^9}
+       e^{-\pi^2 |h|_2^2 B^2/c^2}|\sigma(h,\alpha)|,\\
+ \sigma(h,\alpha)&=\sum_{\substack{y\bmod c\\ F(y)=0\bmod b}}
+       N_b(y)^{1/2}\e_c(\alpha h\cdot\nabla F(y)).
+\end{align*}
+The centre contributes only a phase. For a progression put
+$v=v_1+d z$ first. The same inequality holds with scale $B/d$
+and $\alpha$ multiplied by a unit.
+
+For every $h$ the trivial bound on $\sigma$ is $O_\eps(c^{9+\eps})$.
+Indeed $\Delta(i)+(9-i)/2\le9$ for all ranks by
+Lemma~\ref{lem:bounds}, so the first digit with its kernel weight
+costs at most $O(p^9)$, and the remaining digits cost $p^9$ each.
+Small primes in $S$ require only a fixed factor.
+There is also the bound
+\begin{equation}\label{eq:sigma}
+ |\sigma(h,\alpha)|\ll_\eps
+    (cb)^{9/2} b_2 c^\eps\, |\ker(M(h)\bmod m')|^{1/2}.
+\end{equation}
+Use the trivial bound at $b_1$. For the rest write $c_2=c/b_1$
+and apply Cauchy--Schwarz to classes of $y$ modulo $b_2$.
+The first squared factor is bounded by
+$\sum_{y\bmod b_2}N_{b_2}(y)\ll_\eps b_2^{11+\eps}$ since
+$\tau(i)\le i+2$. For the second, difference the inner sum
+with increments $b_2 z$ and sum over all classes. Orthogonality
+leaves at most $c_2^9|\ker(W^3 M(h)\bmod m')|$. The fixed
+factor $W^3$ changes the kernel bound by a constant. This proves
+\eqref{eq:sigma}.
+
+For $|h|\le L$, $L\ge1$, and rational rank $i$, a nonvanishing
+minor gives
+$|\ker(M(h)\bmod m')|\ll (m')^{9-i}L^i$. Thus by
+\eqref{eq:rat} the total of \eqref{eq:sigma} at this rank is
+\[
+              \ll_\eps c^{9+\eps} b_2 (L^3/m')^{i/2}.
+\]
+For $L_0=c/B\gg1$, sum Gaussian shells starting at $L_0$.
+Since $L_0^3/m'=1/D$, this proves the first estimate.
+For the second use the trivial bound at ranks zero through
+two, costing $O_\eps(c^{9+\eps}(1+L_0^2))$, and the displayed
+bound at all higher ranks. If $L_0<1$ the trivial bound
+summed with the Gaussian suffices. Substitution gives the result.
+\end{proof}

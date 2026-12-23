@@ -1,0 +1,163 @@
+\tools{Singular local points and the image of a fixed quadratic}\label{sec:localdecision}
+
+We collect three decision rules for later use. The local secant
+and the rank-five image argument are from the earlier cubic
+papers \cite{eid,pencils,nineteen}. Rank four needs extra care at
+zero and at anisotropic primes.
+
+\subsection{The permissible reductions}
+Factor over $\Q$. Solubility of a reducible cubic is a disjunction
+of linear and quadratic decisions. For a rationally irreducible
+but geometrically reducible cubic, the normalized factors form
+one orbit of three affine linear forms. The normalization uses
+a coefficient nonzero on the whole orbit. A rational zero must
+annihilate all conjugates. Expand one linear equation in a
+field basis and solve over the integers by Smith form. We can
+test these factorizations over number fields effectively.
+
+A rational affine bijection on a full lattice sends it to a
+coset of a full lattice in a fixed denominator grid. Any such
+coset is a finite union of products of scalar residue classes
+by taking a common sublattice $M\Z^n$ after clearing denominators.
+When an auxiliary coordinate is the value of a fixed rational
+polynomial on this grid it too lies in a fixed denominator grid.
+A restriction by finitely many polynomial congruences is again
+a finite union of boxes of this type. When making one quadratic
+decision, linear equalities can be imposed first by Smith form.
+One can also impose strict signs of individual coordinates in
+a box, by parametrizing each signed half of its progression
+and using the positive-integer quadratic algorithm \cite{gs}.
+More generally an intersection with a rational polyhedron has
+an effective finite union of linear-set parametrizations by
+nonnegative integers, by Presburger arithmetic. Substitution
+preserves degree at most two.
+
+\begin{lemma}[A singular prime decides the whole input]\label{lem:singularlocal}
+Let $F$ have degree at most three. If one prime has no smooth
+integral local point then an integral zero can be decided.
+Consequently on any class where smooth integral points at all
+primes imply an integer zero, solubility is decidable by two
+parallel searches.
+\end{lemma}
+\begin{proof}
+Use the decision procedure for $\Q_p$ \cite{mac} to test for
+smooth points, and for any integral points at all. In the
+nonempty singular-only case write $S$ for the zeros in
+$\Z_p^n$. The line through two distinct points of $S$ lies
+in the hypersurface. Its restriction has two double zeros.
+Thus the integral portion of the line belongs to $S$.
+Inductively the same holds for the affine span of any finite
+subset. Indeed join a new point to integral points of the
+previous span in an open ball there. Polynomial continuation
+on that ball and on the lines gives vanishing on the enlarged
+span. Every integral point so obtained is again singular.
+It follows that
+\[
+                    S=L\cap\Z_p^n,\qquad L=\operatorname{aff}_{\Q_p}S.
+\]
+
+Here is an effective way of using that description over $\Z$.
+There is an affine basis in $S$ with coordinates algebraic
+over $\Q$. To see density of such points in $S$, stratify the
+reduced zero variety over $\Q$ into smooth locally closed sets
+by taking successive smooth loci in characteristic zero.
+At any local point on its stratum a coordinate projection is
+étale after shrinking on that stratum. Its image contains a
+local open box. Choose rational parameters there, arbitrarily
+close to the original ones. The lifted point on the local
+branch is algebraic since the étale fiber has dimension zero,
+and integrality persists. Independence of a chosen affine
+basis is open.
+
+Enumerate irreducible rational polynomials $P$ and lists of
+coordinate polynomials in a root $\theta$. Test in $\Q_p$
+that some root gives integral zeros whose affine span contains
+every integral local zero. This is a first-order test, and
+the primitive element theorem and the preceding density give
+termination. Compute equations of the span over $\Q[\theta]$
+and expand in the power basis, now taking the unknowns in
+$\Z$. The resulting rational linear equations are equivalent
+to membership in the local span, since the selected embedding
+is injective. Smith form decides them and every such integer
+point is a zero of $F$.
+
+The two searches enumerate integer points and primes lacking
+a smooth local point. In the second search apply the decision
+just proved, which may itself answer yes. Neither search
+needs a uniform bound on the exceptional primes.
+\end{proof}
+
+\subsection{Uniformity with the lattice held fixed}
+\begin{lemma}[Fixed values in a coset]\label{lem:cosetvalues}
+Let $q$ be a fixed nondegenerate rational form of rank $r\ge4$
+on a fixed full rational lattice coset $\mathcal L=M+v$.
+On any fixed denominator grid the rational numbers $N$
+represented in $\mathcal L_p$ at all finite primes form a
+computable finite union of scalar residue classes.
+\begin{enumerate}
+\item If $q$ is indefinite every such $N\ne0$ is represented
+in $\mathcal L$. For $r\ge5$ this includes zero. For $r=4$
+the zero-level conclusion holds if every local coset has a
+nonzero isotropic vector.
+\item If $q$ is positive definite and $r\ge5$, all sufficiently
+large positive such numbers are represented.
+\item If $q$ is positive definite of rank four, the same conclusion
+holds in the classes sufficiently close at the anisotropic primes
+to any fixed \emph{nonzero} locally represented target. This fixed
+target may have either real sign.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Normalize the grid and form by clearing fixed denominators.
+Outside the primes of twice the determinant, denominators and
+coset modulus, a unimodular ternary block gives a hyperbolic
+plane locally. At the remaining primes the image is compact
+and is open at each value having a nonzero representative,
+by the implicit function theorem. If the origin belongs to
+the coset and $q$ is locally isotropic, a small nonzero
+isotropic vector belongs to the coset. This always handles
+zero in rank at least five. In the anisotropic quaternary
+case $q$ represents every nonzero element $a$ of $\Q_p$
+over the field, since $q\perp\langle-a\rangle$ is isotropic
+and the last coordinate cannot vanish. A sufficiently small
+neighborhood of zero in the lattice then represents a
+neighborhood of zero in the target. Indeed the compact annulus
+of valuations zero and one has representations of bounded
+norm by local inversion and a finite subcover. Scale these
+representatives by powers of $p$. This proves openness also
+in this case. Enumerate residue moduli and check the proposed
+images by quantifier elimination. Compactness and openness
+give termination.
+
+For indefinite forms and nonzero levels use \cite[Theorem 4.10]{co}.
+At zero, in either stated case, the form is isotropic over
+every local field. Hasse--Minkowski gives a rational isotropic
+vector. The smooth cone has weak approximation,
+for instance by the rational parametrization on the open chart
+of a split plane, which is locally dense at each smooth point.
+Choose a rational vector approximating smooth local representatives
+at the finitely many primes of the lattice conditions, in
+coordinates for $M$. Clear all remaining denominators by a
+multiplier congruent to one to sufficient precision at those
+primes. This preserves the coset and the zero level.
+
+For positive forms use \cite[Theorem 4.9]{co}. In rank four
+we explain the primitivity hypothesis in that theorem.
+At each anisotropic prime choose $x_p\in M_p+v$ representing
+the fixed nonzero target. Choose $k_p$ large enough that
+$x_p\notin p^{k_p} M_p$. Restrict the local coset to
+$x_p+p^{k_p}M_p$. Every vector in it is primitive in
+$p^{k_p}M_p+\Z_p x_p$, since $x_p$ generates the nontrivial
+cyclic quotient by $p^{k_p}M_p$. The restricted coset represents
+a neighborhood of the fixed target by local inversion. The
+Chinese remainder theorem implements all these restrictions
+by a single full subcoset, unchanged elsewhere. Apply part (2)
+of the cited theorem on this subcoset. The size threshold is
+never needed by a decision procedure below.
+\end{proof}
+
+\flag{Two distinct uses of openness.}
+The unrestricted image at zero is needed for a finite decision
+about a starting point. The later infinite sequence of targets
+can be confined to a smaller class around a nonzero target
+before invoking the rank-four asymptotic.

@@ -1,0 +1,198 @@
+\section{The complete frequency bounds}\label{sec:levels}
+
+At a good prime $p$ put $Z_j$ equal initially to the closed
+cone of frequencies with affine contact dimension at least
+$j$ in \eqref{eq:inc}. Include zero, with assigned level six.
+All constructions are over $\Q$ and spread out at good
+primes. The proof of \cite[\S6]{affine} gives at nonzero
+reduction of level $j$
+\begin{equation}\label{eq:level}
+                  A_{p^e}(v)\ll p^{ej/2},\qquad e=1,2.
+\end{equation}
+It uses only absolute irreducibility and the leading
+hypersurface for the incidence, with the affine normal
+graph at the square. At zero, the projective closure of
+$F=0$ has singular locus of dimension at most four by
+Proposition~\ref{prop:ranks} and $\sigma(C)\le5$, and
+the same holds for the boundary. Hooley--Katz \cite{hk}
+therefore gives
+\begin{equation}\label{eq:zero}
+ \#\{F=0\bmod p\}=p^8+O(p^{13/2}),\qquad
+                 |S_p(0)|\ll p^{15/2}.
+\end{equation}
+At the square a zero reduction forces singular first digit,
+so the stationary estimate has at most $O(p^5)$ terms
+after the factor $p^{10}$. Thus \eqref{eq:level} holds
+also with the indicated convention at zero.
+
+\begin{proposition}\label{prop:levels}
+After the modifications below, the following bounds hold:
+\[
+\begin{array}{c|rrrrrrr}
+ j&0&1&2&3&4&5&6\\ \hline
+ c_j&0&1&2&3&5&6&8\\
+ \rho_j&0&11/6&3+1/25&5&7&\infty&\infty .
+\end{array}
+\]
+Here $c_j$ is a lower bound on the geometric codimension
+of the closed reduction condition at level at least $j$.
+For rational vectors of exact level $j$, excluding zero,
+the count in any box of radius $L\ge1$ and centre $v_0$
+on any progression of modulus $m$ is
+\begin{equation}\label{eq:prog}
+          \ll_\eps (2+L+|v_0|)^\eps
+                              (1+L/m)^{9-\rho_j}.
+\end{equation}
+Infinity means there are no such vectors. The lists of
+closed cones can depend on a fixed finite subdivision of
+the rational vectors. The first reduction condition $Z_1$
+is common to all lists. For each list the bounds
+\eqref{eq:level} hold on the corresponding integer vectors,
+and the reduction level at a good prime is at least the
+rational level.
+\end{proposition}
+
+\begin{proof}
+Let $B'$ be an irreducible frequency cone in level $j$,
+of positive dimension and codimension $c$. At general
+$v\in B'$ the contact lies in $L=(T_v B')^\perp$
+by \eqref{eq:inc}, and in the singular locus of $C|_L$
+since $L\subset v^\perp$. Thus $c\ge j$.
+For a component of the closure of the rational points
+we may take a general rational $v$, giving rational $L$.
+For $j\ge3$ this forces $c\ge5$. Indeed $c=j\ge3$
+would make $L$ a zero space, and in dimension four
+a three-dimensional singular cone would require a
+repeated, necessarily rational, linear factor unless the
+restriction vanishes. For $5\le c\le7$ use
+$\sigma(C|_L)\le\lfloor(2c-1)/3\rfloor$ by \cite{tools},
+section \emph{Too many singular points expose a thin
+coefficient}. At $c=8$ use Lemma~\ref{lem:sigma}.
+This proves the rational entries from level three up,
+by finite linear projection.
+
+\subsection*{Geometric codimensions}
+
+If $c=j$ the contact fills $L$ and $g(L)\subseteq\langle
+v\rangle$. If this image is nonzero, the family of pairs
+$([v],y)$ with $y\in L$ and $g(y)\ne0$ has dimension eight
+and injects into the leading hypersurface by projection
+to $y$. Therefore the general rank on the leading
+hypersurface is at most $10-j$, since $M(y)L$ is in a
+line. With zero radical this excludes $j\ge4$. The other
+case $g(L)=0$ is also impossible at $j\ge4$ with zero
+radical, by weights $-2,1$ of total at most $-3$.
+
+For $d>0$ a smooth contact requires $v$ to annihilate
+the radical, and the same rank argument gives $j\le4$.
+A singular space in the active quotient has dimension
+at most three when $d=1$, two when $d=2$, by the weights
+$-2,1$ and the lower bounds $-1,0$ on their total.
+Thus a singular $L$ of dimension at least four has dimension
+four and contains the radical as well. In either case
+a codimension-four component at level four lies inside
+the hyperplane annihilating a chosen passive coordinate
+with nonzero square in \eqref{eq:pas}. Use the one finite
+coordinate proposition of \cite{tools}, section
+\emph{A finite map improves an entire frequency subspace}.
+There are common bounds \eqref{eq:level} on this hyperplane
+with exceptional conditions of codimension at least $j$
+\emph{inside} the hyperplane. This follows by the finite
+projection in that coordinate for the prime and imposing
+the stationary derivative in it at the square. In particular
+the locus still requiring level four there has codimension
+at least five in the full space. Replace the level-four
+component by its intersection with this locus and keep
+level five. We will also use this improvement at level two
+if a component of codimension two lies in the hyperplane.
+
+Finally if $c=j+1$, $j\ge6$, then $C|_L$ is nonzero since
+weights $-1,2$ would have total $18-3c\le-3$, impossible
+under descent even allowing two radical directions.
+As above there must be a repeated linear factor, now over
+the algebraic closure. Thus a $j$-space $W\subset L$
+is filled by contact, and $\Phi(W,W,v^\perp)=0$.
+Weights $-2,1,4$ on $W$, the rest of $v^\perp$, and
+a complement give total $12-3j\le-6$, again impossible
+since at most two negative weights of magnitude at most
+two survive descent. This proves the geometric table and
+excludes nonzero frequencies at level seven.
+
+\subsection*{The first two rational levels}
+
+For a rational linear component of codimension exactly
+$j=1,2$ in $Z_j$, the fixed annihilator is a singular
+$j$-space. Indeed its gradients must lie in every
+general frequency line in the component. The theorem in
+\cite{tools}, section \emph{Sum along a whole singular
+space at two precisions}, gives the estimate at level
+$j-1$ on a nonempty open of the component. Its hypotheses
+are absolute irreducibility and absence of dead directions.
+Retain only its proper exceptional cone and the old
+$Z_{j+1}$ from that component. All changes of this kind
+retain the other components and can be performed from
+higher to lower levels, keeping the sets nested.
+
+For level one it suffices to count points on geometrically
+integral nonlinear hypersurface components defined over
+$\Q$. Other components either have codimension at least
+two or are intersected with their distinct conjugates on
+rational points. In the progression coordinates used in
+Proposition~\ref{prop:dual}, use the uniform theorem of
+Vermeulen \cite[Theorem 1.2]{ver} in degree at least three.
+A geometrically integral nonlinear homogeneous hypersurface
+cannot be cylindrical over a curve, since a binary homogeneous
+form factors over the algebraic closure. This property
+persists under translation and dilation. For degree at least
+four one gets exponent seven up to $\eps$, and for degree
+three $6+2/\sqrt3<9-11/6$.
+
+For a quadratic use fixed integral linear readings diagonalizing
+the form over $\Q$, preserving the progression property and
+increasing the radius by only a constant factor. Reserve
+two nonzero squares last. For a nonzero prescribed value
+the binary equation has $O_\eps((2+L+|v_0|)^\eps)$ solutions
+in the original range by factoring a split product or
+counting ideal divisors in the fixed quadratic field and
+units in a bounded region with fixed nonzero norm.
+In the real quadratic case there are only logarithmically
+many such units for each ideal, since both embeddings of
+a nonzero solution are bounded above polynomially and
+below by the reciprocal of a polynomial. At zero level
+the first seven readings satisfy one nonzero equation
+since the rank is at least three, and the last two lie on
+at most two lines. This gives \eqref{eq:prog}.
+
+At level two consider a codimension-two component with
+dense rational points. Its general annihilator $L$ is
+a rational plane. If singular, it is the unique rational
+singular plane, as in Proposition~\ref{prop:sixspace}.
+Hence the component is linear and has already been treated.
+Otherwise the family argument above identifies the component
+with the leading dual. For $d>0$ it is removed except for
+a locus of codimension at least three by the passive
+hyperplane improvement. For $d=0$ apply
+Proposition~\ref{prop:dual}. Components of the rational
+closure of smaller dimension satisfy the required estimate
+by Pila for nonlinear components of dimension six, and
+finite projection below that, with one remaining exception.
+
+The exceptions are finitely many rational linear six-spaces
+in the original second level, including those from
+Proposition~\ref{prop:dual}. On each use
+Proposition~\ref{prop:sixspace}. To describe the lists
+precisely, keep the list so far on vectors outside these
+spaces. Assign each vector in their union to the first
+space containing it in some ordering. On that space
+intersect the second level with the proper exceptional
+cone given by Proposition~\ref{prop:sixspace}, still
+retaining level three and all higher levels. This gives
+\eqref{eq:prog} since the remaining subset of the space
+has dimension at most five, and leaves the first level
+unchanged. Reduction of a vector in that space still lies
+in its reduction. Thus the improved list is valid for every
+prime under consideration on the assigned vectors.
+All defining equations and proper closed exceptional
+sets may be chosen over $\Q$ and spread out. This proves
+the proposition.
+\end{proof}

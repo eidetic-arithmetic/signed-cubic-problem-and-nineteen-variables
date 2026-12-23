@@ -1,0 +1,135 @@
+\tools{Sum along a whole singular space at two precisions}
+\label{sec:verticallevels}
+
+Let $F$ be an absolutely irreducible cubic on
+$m$ variables with leading form $C$, and suppose
+$F$ has no dead rational direction. Let $U$ be a
+rational vector space of dimension $1\le b<m$
+on which $\nabla C$ vanishes. Use the complete
+Fourier sums of Section~\ref{sec:planetest}.
+The method below includes both a singular
+point at infinity and a projective line there.
+
+In coordinates $(t,z)$ with $t$ along $U$,
+polarization makes the quadratic part in $t$
+constant. Split off its nonsingular part of rank
+$r$ and complete the square. Thus the fiber
+count at fixed $z$ is given by
+\begin{equation}\label{eq:verticalform}
+        Q(t')+B(z)\cdot t''+D(z)=0,\qquad
+        \dim t'=r,\quad \dim t''=l=b-r .
+\end{equation}
+The shift in $t'$ may be quadratic in $z$.
+Put
+\[
+      Z=\{B=0\},\quad Z_0=Z\cap\{D=0\},
+      \quad \delta=\operatorname{codim} Z,\quad
+                         \delta_0=\operatorname{codim} Z_0
+\]
+in $\A^{m-b}$, allowing infinite codimension for
+the empty set. For $l=0$ take $Z$ to be the
+whole base.
+\begin{theorem}[A common drop in level]\label{thm:verticallevels}
+Set
+\[
+                        j_*=\max(0,l-\delta,l+1-\delta_0).
+\]
+There is a proper closed cone $E\subset U^\perp$
+over $\Q$ such that for all large primes and
+$v\bmod p$ in $U^\perp\setminus E$,
+\[
+                  S_{p^e}^*(v)\ll
+                           (p^e)^{(m+1+j_*)/2},\qquad e=1,2 .
+\]
+No restriction on the lift of $v$ is needed at
+the square. Always $j_*\le b-1$.
+\end{theorem}
+\begin{proof}
+Use fixed rational coordinates at good primes
+and write $v=(0,w)$ on reduction, excluding zero.
+For a prime we have
+$S_p(v)=p\sum_z e_p(w\cdot z)N(z)$ with $N$
+the fiber count, by scalar orthogonality.
+The constant count $p^{b-1}$ contributes zero.
+Away from $Z$ this is the exact count. We list
+the corrections on $Z$. The generic bound for
+each Fourier sum in $z$ is the square root of
+the dimension bound on its count in powers of
+$p$, by Lemma~\ref{lem:finiteprime}. We can take
+the union of the finitely many exceptional cones.
+
+If $r=0$ the correction is
+\[
+                    -p^{l-1}1_Z+p^l1_{Z_0}.
+\]
+After the outer $p$ the two exponents are at
+most $(m+1+l-1-\delta)/2$ and
+$(m+1+l+1-\delta_0)/2$ respectively.
+For positive even $r$, the ordinary quadratic
+representation formula gives the correction
+\[
+             \pm p^{l+(r-2)/2}(p1_{Z_0}-1_Z),
+\]
+with the same two exponents. For odd $r$ the
+correction is
+\[
+              \pm p^{l+(r-1)/2}1_Z\,\chi(-D).
+\]
+Here $\chi$ is the quadratic character extended
+by zero. Take the difference between the count
+on the finite cover $s^2=-D(z)$ over $Z$ and
+the count on $Z$. This gives exponent at most
+$(m+1+l-\delta)/2$. The formulas follow as
+well by one Gauss sum per nonsingular coordinate,
+then summing over the nonzero scalar. Empty
+sets contribute zero.
+
+For the square split $(a,x)$ into two digits
+as in Section~\ref{sec:planetest}. Up to a factor
+$p^{m+1}$ the required count is that of
+\[
+                F=0,\qquad \partial_t F=0,\qquad
+                  -a\partial_z F=w,\qquad a\ne0
+\]
+modulo $p$. The first two conditions correspond
+exactly to $t'=0$, $z\in Z_0$ and $t''$ free
+in \eqref{eq:verticalform}. The change in the
+$z$ derivative under the square completion
+vanishes on $\partial_tF=0$. Before fixing $w$
+the dimension, including $a$, is at most
+$m-b-\delta_0+l+1$. Discard nondominant images
+and the jumping loci for the remaining components
+over the $(m-b)$-dimensional space of $w$. The
+generic fiber has dimension at most $j_*$ or is
+empty. This persists at good primes and gives
+the assertion by the bounded-degree point bound.
+The exceptional loci can be taken conical by
+the free scaling of $a$.
+
+Finally if $l>0$ we have $\delta\ge1$ by the
+condition on dead directions. When $r=0$ we
+have also $\delta_0\ge2$, since a common prime
+divisor of all coefficients and $D$ over the
+algebraic closure would divide $F$. Thus
+$j_*\le b-1$ when $l>0$. When $l=0$ we have
+$j_*\le1$, and in rank one $D$ cannot be
+identically zero by absolute irreducibility.
+This proves the bound also for $b=1$.
+\end{proof}
+
+\subsection{Using the drop on a frequency component}
+
+If $B\subset Z_b$ is a rational linear component
+of codimension $b$ and $\dim B\ge2$, the contact
+fills the fixed $U=B^\perp$ for each general
+$v\in B$. Thus $\nabla C(U)$ lies on every such
+line $\langle v\rangle$, giving zero. The theorem
+applies. For $b=1$ remove the whole component
+except its proper exceptional cone and the old
+$Z_2$. For $b=2$ retain its exceptional cone and
+the old $Z_3$. Make these replacements in the
+old sets, so the new ones are still nested.
+Outside a fixed finite set of primes the same
+decompositions hold on reduction. The new
+estimates apply to every unit multiple of a
+frequency since the excluded sets are cones.

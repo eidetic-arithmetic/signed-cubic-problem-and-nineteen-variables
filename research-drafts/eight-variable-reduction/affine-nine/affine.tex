@@ -1,0 +1,153 @@
+\input{preamble}
+\hypersetup{pdftitle={Integral zeros of affine cubics with anisotropic nonary leading form},pdfauthor={OpenAI Codex, research notes for Jason Gray}}
+\title{Integral zeros of affine cubics with anisotropic\\ nonary leading form}
+\author{Research notes by OpenAI Codex for Jason Gray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proof for review of a decision procedure for
+cubics in nine variables whose leading form has no nonzero rational
+zero. The quadratic, linear
+and constant terms are arbitrary. We use the critical-scale
+estimates of the companion paper on homogeneous cubics.
+To handle the ordinary prime factors we prove a first moment
+saving by comparing fourth moments over extension fields.
+When the generic Fourier rank is one, the phase is rational.
+In that case we vary its linear part to reduce the number of
+exact coincidences, then take high moments over reciprocal primes. For determinant
+forms we separate primes from prime squares and use divisibility
+of the dual determinant. The criterion
+applies on arbitrary full lattice cosets.
+\end{abstract}
+
+\section{The criterion}\label{sec:local}
+
+\begin{theorem}\label{thm:main}
+Let $F\in\Z[x_1,\ldots,x_9]$ have cubic leading form $C$
+anisotropic over $\Q$. Fix a coset of a full rank sublattice.
+\begin{enumerate}
+\item If $F(x)=C(x-z)$ with $z\in\Q^9$, the only possible
+integral point in the coset is $z$ itself.
+\item In every other case $F=0$ has an integer solution in
+the coset if and only if it has a solution in the corresponding
+coset over $\Z_p$ for every prime $p$. When the criterion holds,
+the integer solutions in the coset are Zariski dense on $F=0$.
+\end{enumerate}
+\end{theorem}
+
+By \cite[Proposition 2.1]{nonary} the anisotropic leading forms
+with singular cone of dimension five are geometric determinants,
+that is, linearly equivalent over the algebraic closure to the
+determinant of a three by three matrix. All others have singular
+cone of dimension at most four. We measure dimensions of cones
+including the radial dimension, over the algebraic closure.
+Anisotropy is decidable by \cite[Theorem 1.1]{nonary}. After the translate test, alternating
+a search for integer zeros with a search for an impossible
+congruence gives a decision algorithm by compactness.
+This leaves the general problem for a single signed cubic open.
+
+\subsection{Smooth local points}
+
+Parameterize the coset with an integral basis. This preserves the
+hypotheses, so we take the full lattice. Suppose there is a
+singular integral local zero $z$ at $p$ and no smooth integral
+local zero. Write
+\[
+                F(z+x)=Q_2(x)+C(x)
+\]
+with $Q_2$ quadratic homogeneous. If $Q_2$ is nonzero, on the
+dense set of $y\in\Z_p^9$ with $C(y)Q_2(y)\ne0$ we must have
+$v_p(Q_2(y))<v_p(C(y))$, since otherwise $-Q_2(y)y/C(y)$
+gives a smooth zero in the translated coordinates. By continuity
+and homogeneity every $\Q_p$-zero of $Q_2$ is a zero of $C$.
+An isotropic nondegenerate quotient of $Q_2$ would imply
+$Q_2\mid C$ by density, using both hyperplanes for split rank two.
+This is impossible by absolute irreducibility of $C$, as in
+\cite{nonary}. An anisotropic quotient has dimension at most
+four. Hence on a space of dimension at least five the gradient
+of $Q_2$ vanishes and $C=0$. All its integral vectors must also
+annihilate $\nabla C$, by the assumption of no smooth point.
+This contradicts the weight test of
+\cite[\S2]{nonary}. A linear space in the singular cone has
+dimension at most three, using weights $-2,1$ on that
+space and a complement.
+
+Thus $\nabla^2 F(z)=0$. Since the linear map
+$x\mapsto\nabla^2 C(x)$ is injective, these equations determine
+$z$ uniquely over $\Q$. The polynomial is $C(x-z)$. Test this case first by solving
+the linear Hessian equations and checking the polynomial
+identity. Anisotropy proves the first assertion. In particular
+one must test integrality of the centre itself. At a prime
+where $C$ is isotropic, local points need not be centres.
+
+\subsection{The other inputs}
+
+In the absence of a rational translating centre, every integral
+local zero can therefore be replaced by a smooth one. Choose
+the fixed exceptional set of primes as in
+Section~\ref{sec:transfer}. In the smooth local patches the
+Hessian has rank at least seven on a dense open. For a geometric determinant
+this is Lemma~\ref{lem:detaff} below. Otherwise a
+minor of the leading Hessian nonzero generically on $C=0$
+exists by \cite[Lemma 3.1]{nonary}. Its affine counterpart
+cannot vanish identically on $F=0$ by taking leading terms.
+Thus by density of smooth local patches one can pass to an
+integral subcoset $x_0+W\Z^9$, $W$ supported on the exceptional
+set, on which one derivative and one order-seven minor have
+fixed finite valuations at each of those primes, preserving
+a smooth integral point there. The choice is made separately
+at each prime and combined by CRT. The real place poses no
+condition since $C$ changes sign and has smooth real zeros.
+
+Sections~\ref{sec:values}--\ref{sec:phase} treat the cancellation
+needed for one rational phase. Sections~\ref{sec:fourier}
+and~\ref{sec:fourth} identify when such a phase occurs and
+prove an alternative estimate at higher rank.
+Sections~\ref{sec:transfer}--\ref{sec:limit} give the asymptotic
+on the selected subcoset. For Zariski density choose any prime
+and a smaller smooth patch avoiding a prescribed proper closed
+subset before parameterizing the initial coset. The same
+argument produces an integral point there.
+
+\input{values}
+\input{reciprocals}
+\input{fourier}
+\input{fourth}
+\input{transfer}
+\input{determinants}
+\input{limit}
+
+\begin{thebibliography}{99}
+\bibitem{bbd} A.~Beilinson, J.~Bernstein and P.~Deligne,
+\emph{Faisceaux pervers}, Ast\'erisque 100 (1982).
+\bibitem{bbgw} D.~Bonolis, T.~Browning, J.~Glas and V.~Y.~Wang,
+\emph{The Artin--Davenport conjecture on cubic forms},
+\href{https://arxiv.org/abs/2610.08226v2}{arXiv:2610.08226v2}.
+\bibitem{del} P.~Deligne, \emph{La conjecture de Weil II},
+Publ.\ Math.\ IH\'ES 52 (1980), 137--252.
+\bibitem{fk} \'E.~Fouvry and N.~M.~Katz, \emph{A general
+stratification theorem for exponential sums, and applications},
+J.\ reine angew.\ Math.\ 540 (2001), 115--166.
+\bibitem{hk} C.~Hooley, \emph{On the number of points on a
+complete intersection over a finite field}, with appendix by
+N.~Katz, J.\ Number Theory 38 (1991), 338--358.
+\bibitem{hy} H.~Hu and E.~Yang, \emph{Relative singular support
+and the semi-continuity of characteristic cycles for étale sheaves},
+Selecta Math.\ 24 (2018), 2235--2273.
+\bibitem{lau} G.~Laumon, \emph{Transformation de Fourier, constantes
+d'\'equations fonctionnelles et conjecture de Weil},
+Publ.\ Math.\ IH\'ES 65 (1987), 131--210.
+\bibitem{near} SGA 7, \emph{Groupes de monodromie en g\'eom\'etrie
+alg\'ebrique}, Lecture Notes in Mathematics 288, 340, Springer,
+1972--1973. See also L.~Illusie, \emph{Autour du th\'eor\`eme
+de monodromie locale}, Ast\'erisque 223 (1994), 9--57, and
+\cite[\S4]{bbd} for perverse vanishing cycles.
+\bibitem{nonary} OpenAI Codex, research notes for J.~Gray,
+\href{https://github.com/Jason1649/Math/tree/95f13a5d/papers/10-Signed-Cubic-Equations/nonary}{\emph{The Hasse principle for nonary cubic forms}},
+December 2026. Companion paper for review.
+\bibitem{twelve} OpenAI Codex, research notes for J.~Gray,
+\href{https://github.com/Jason1649/Math/tree/95f13a5d/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/Ramanujan-challenges/breakthrough-secant-real-s2/twelve}{\emph{Affine cubic equations in twelve variables}},
+December 2026.
+\end{thebibliography}
+\end{document}

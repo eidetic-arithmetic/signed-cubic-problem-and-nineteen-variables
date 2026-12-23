@@ -1,0 +1,176 @@
+\section{Cancellation with a rational phase}\label{sec:phase}
+
+We use $\e_m(x)=\exp(2\pi i x/m)$, also on rational inputs
+with denominator prime to $m$ by reduction modulo $m$.
+The following result permits arbitrary bounded scalar factors and
+arbitrary local weights. In particular it requires no estimates
+for short incomplete trace sums at large prime moduli.
+
+\begin{theorem}\label{thm:phase}
+Let $h$ be as in Proposition~\ref{prop:values} or a rational
+linear form. Let $b$ be a fixed positive integer containing
+all fixed denominator primes, and $\mathcal S$ a fixed finite
+set of excluded primes. For every other prime take a complex
+function $u_p$ on $\mathbb F_p^9$ with $|u_p|\le1$. For
+squarefree $k$ prime to $b$ and $\mathcal S$, put
+$u_k(v)=\prod_{p\mid k}u_p(v\bmod p)$. Let $c_k$ be arbitrary
+functions of $v\bmod b$ of absolute value at most one.
+Write $B=X^{1/3}$. In any fixed bounded box for $v/B$ and
+fixed compact interval in $(0,\infty)$ for $k/X$ we have
+\begin{equation}\label{eq:phase}
+ \sum_k\sum_v c_k(v\bmod b)\,u_k(v)\,\e_k(\ol b h(v))=o(XB^9)
+\end{equation}
+if $h$ is nonlinear. Omit terms with the denominator of the
+given homogeneous presentation a nonunit modulo $k$.
+
+For linear $h$ the same conclusion holds with the additional
+condition $|\mathbb E_p u_p|\ll p^{-1/2}$, where $\mathbb E_p$
+denotes the complete average. In this case it is enough that
+the condition hold outside a fixed finite set of primes.
+\end{theorem}
+
+\begin{proof}
+An integral linear shift $l$ of coefficient size $O(B^{19/10})$
+can be made freely, since
+\[
+    \e_k(\ol b l(v))
+       =\e\big(l(v)/(bk)\big)\e_b(-\ol k l(v))
+\]
+and the first factor converges uniformly to one. For a rational
+linear shift the same identity uses a larger fixed period on $v$
+after clearing denominators, with the same $k$ prime to that
+period. We allow such an enlargement of the period of $c_k$.
+Thus in the linear case we can take $h=0$. Otherwise use the
+shift of Proposition~\ref{prop:values}, still writing $h$ for
+the phase. Exclude the exceptional points there at a cost
+$O(\epsilon_1 XB^9)$, with constants allowing for the fixed box.
+The order of the limits below keeps the gcd cutoff fixed.
+The chosen shift is independent of $k$ within the whole interval.
+The periodic coefficients may vary with $X$.
+We write $h=P_1/P_2$ for the resulting presentation, including
+any fixed scalar in the integer coefficients.
+
+Fix $0<a<c<1$ and mark primes in
+\[
+                  (\log X)^a<p\le(\log X)^c.
+\]
+Their reciprocal sum $M$ tends to $\log(c/a)$. As in
+\cite[Section 7]{nonary}, multiply the summand by
+$\omega(k)/M$, where $\omega$ counts these prime divisors.
+The cost, divided by $XB^9$, is $O(M^{-1/2})+o(1)$ by
+Cauchy--Schwarz and the variance over all integers in the
+interval. The errors from the endpoints of the interval in
+the second moment are $O((\log X)^{2c}/X)$ after averaging.
+All marked primes are eventually outside any fixed exceptional
+set.
+
+Group the marked primes into dyadic intervals $p\asymp L$
+with possible truncation at the ends. Write $k=pm$. Discard
+the terms for which $m$ has any prime in the same group.
+Their total cost before division by $M$, normalized by $XB^9$,
+is
+\[
+   \ll\sum_L\Big(\sum_{p\asymp L} p^{-1}\Big)^2=o(1),
+\]
+since the sum in each group is $O(1/\log L)$ and $M$ stays
+bounded as $X\to\infty$ for fixed $a,c$.
+The remaining $m\asymp X/L$ are coprime to the product $s$
+of the fixed period and all primes in the group, with
+$s\le\exp(O((\log X)^c))=X^{o(1)}$.
+
+For linear phase, for each $m$ sum over $v$ by
+Cauchy--Schwarz after taking out $u_m$. The normalized second
+moment of the sum over allowed $p$ is $O(N_L+N_L^2/L)+o(1)$,
+where $N_L$ counts the primes in the group. Indeed, on each
+fixed residue class for the coefficients, diagonal terms are
+bounded and off-diagonal means factor by CRT. Completion errors
+for a pair are $O_b(L^2/B)$ on the scale $B^9$. Thus the
+contribution divided by $XB^9$ is $O_b(L^{-1/2})+o(1/L)$
+and these bounds sum to $o(1)$.
+
+For the rest of the proof assume the phase nonlinear.
+By CRT, after removing $u_m(v)$ by absolute values, the inner
+expression on a fixed class of $v\bmod s$ is bounded by
+\begin{equation}\label{eq:shortsum}
+ \left|\sum_{p\asymp L} d_p
+             \e_m(\ol p\, t)\right|,\qquad
+             t=\ol b\,h(v)\bmod m,\qquad |d_p|\le1.
+\end{equation}
+The coefficients depend on the class and on $m$, absorbing
+the scalar factors, $u_p$, the factor
+$\e_p(\ol{bm}\,h(v))$ and all restrictions on $p$.
+In particular the denominator condition at $p$ is fixed
+by this class. At the primes of $m$ it is independent of $p$
+and retained in counting $t$.
+
+\subsection*{The collisions after taking residue classes}
+
+Let $V_0=(B/s)^9$. In each fixed class let
+$\mu_m(t)$ count the surviving $v$ of residue $t$, divided by
+$V_0$. These are nonnegative weights with bounded total. We
+claim that, uniformly in the class, for $M_1=X/L$,
+\begin{equation}\label{eq:collision}
+ \frac1{M_1}\sum_{\substack{m\asymp M_1,\ (m,s)=1\\m\ {\rm squarefree}}}
+        m\sum_{t\bmod m}\mu_m(t)^2
+                        \ll (\log X)^{C_1}
+\end{equation}
+for a fixed $C_1$ independent of $a,c$.
+
+A collision of $v,w$ requires divisibility by $m$ of
+\[
+             D(v,w)=P_1(v)P_2(w)-P_1(w)P_2(v).
+\]
+For $D=0$ use Proposition~\ref{prop:values}. There are
+$O(B^{73/5})$ pairs even if we omit the class restrictions
+on both vectors. Their contribution is
+$O(M_1 B^{73/5}/V_0^2)=O(B^{-2/5}s^{18})=o(1)$.
+
+For $0<|D|\ll X^{O(1)}$ the number of eligible $m$ is at most
+\[
+  O\left(\sum_{\substack{d\mid D,\ d\le B^{1/2}\\
+            (d,s)=1,\ d\ {\rm squarefree}}} C_2^{\omega_0(d)}\right)
+\]
+for a constant $C_2$, where $\omega_0$ counts all distinct primes.
+Indeed only boundedly many prime factors of $D$ exceed $B^{1/4}$.
+Pack the remaining distinct prime factors coprime to $s$
+greedily into a bounded number of groups with product at most
+$B^{1/2}$, since each finished group other than the last has
+product exceeding $B^{1/4}$. A group containing the most primes
+pays for all subsets by taking $C_2$ large enough.
+By the uniform observation after Proposition~\ref{prop:values},
+the polynomial $D$ has at most
+$C_3^{\omega_0(d)}d^{17}$ zeros modulo such a $d$ by finite-field
+point counts, including the fixed exceptional primes in $C_3$.
+Now $ds\ll B$. Completing in the two boxes by CRT costs
+$O(V_0^2 C_3^{\omega_0(d)}/d)$ pairs in the specified class.
+The Euler product of $1+C_2 C_3/p$ up to $B^{1/2}$ is bounded
+by a fixed power of $\log X$. This proves \eqref{eq:collision}.
+
+\subsection*{The high moment of reciprocal primes}
+
+For any fixed positive integer $H$, the $2H$th moment of
+\eqref{eq:shortsum} averaged over all $t\bmod m$ is at most
+$H! N_L^H$ for large $X$. Orthogonality requires a congruence
+between two sums of $H$ reciprocal primes. After clearing
+denominators this is equality over $\Q$, since the numerator
+has size at most $O_H((2L)^{2H})=o(m)$. Reducing at each prime,
+eventually larger than $H$, recovers all multiplicities.
+
+For each $m$, H\"older's inequality against $\mu_m$ followed by
+Cauchy--Schwarz bounds the weighted first moment of
+\eqref{eq:shortsum} by
+\[
+       O_H\left(N_L^{1/2}
+                    \left(m\sum_t\mu_m(t)^2\right)^{1/(2H)}\right).
+\]
+Average over $m$ by \eqref{eq:collision} and sum over the $s^9$
+classes. The contribution on the scale $XB^9$, before dividing
+by $M$, is
+\[
+        \ll_H L^{-1/2}(\log X)^{C_1/(2H)} .
+\]
+Choose $H>2C_1/a$. Summing over the dyadic groups gives $o(1)$.
+Let $X$ tend to infinity first, then $a$ decrease to zero at
+fixed $c$, and finally let $\epsilon_1$ decrease to zero.
+This proves the theorem.
+\end{proof}

@@ -1,0 +1,90 @@
+
+\section{A dimension-free elimination for singular local points}
+The following is a reprise of Gray's \cite[Lemma 25]{eid},
+including the linear description implicit in its Smith reduction.
+It also applies well below twelve variables. It avoids assumptions on the dimension or linearity of
+the \emph{geometric} singular locus.
+
+\begin{theorem}\label{thm:chord}
+Let $f\in\Q[x_1,\ldots,x_n]$ have degree at most three. At any
+prime $p$ where $f=0$ has no nonsingular $\Z_p$-point, either
+$X=f^{-1}(0)\cap\Z_p^n$ is empty or there is an affine $\Q_p$-space
+$A$ with
+\[
+                X=A\cap\Z_p^n,\qquad f|_A=0.
+\]
+There is a uniform algorithm, given $f,p$ satisfying this hypothesis,
+to return the entire integer solution set as either the empty set or
+a translate of a subgroup of $\Z^n$ given by a basis. The hypothesis
+can itself be tested. Full lattice cosets can be imposed throughout.
+\end{theorem}
+\begin{proof}
+For $x,y\in X$ the polynomial $f((1-t)x+ty)$ has double zeros
+at both $0$ and $1$, hence is identically zero. Consequently
+$X$ is closed under all such combinations with $t\in\Z_p$. Its
+Zariski closure over $\Q_p$ is closed under these combinations
+with $t\in\Q_p$, by density in the product of two copies of the
+closure and the affine line. A nonempty such set is an affine
+space. Indeed after translating one point to zero it is closed
+under scalar multiplication and taking midpoints. Call this
+closure $A$. This proves the assertions about $X$.
+
+Use the decision procedure for the first-order theory of $\Q_p$
+with the valuation ring predicate to test emptiness and smooth
+solubility. If $X$ is nonempty, first-order conditions on a matrix
+$B$ and column $b$ express
+\[
+ (\forall x\in\Z_p^n)\ (f(x)=0\ \Longleftrightarrow\ Bx=b).
+\]
+Use at most $n$ equations, allowing zero rows. Some such coefficients
+are algebraic over $\Q$: the field of elements of $\Q_p$ algebraic
+over $\Q$ is an elementary subfield. For instance use Macintyre
+quantifier elimination in the language with power predicates for
+$p$-adically closed fields. This subfield is henselian (by relative
+algebraic closedness in $\Q_p$), with the same value group and
+residue field and the same power predicates on its elements as
+$\Q_p$. Equivalently one can take a maximal affinely independent
+tuple of algebraic integral local points by the same transfer.
+
+Enumerate irreducible $g\in\Q[T]$ and tuples of polynomial
+expressions in $T$ for the entries of $B,b$, of degree less than
+$\deg g$. Test the displayed sentence with an existential quantifier
+on $T$ and $g(T)=0$. Some test succeeds by the primitive element
+theorem. No choice of embedding or numerical root recognition is
+then needed. For integer $x$, $Bx=b$ at that root is equivalent to
+vanishing of each rational coefficient in the power basis, since
+$g$ is irreducible. Clear denominators and use Smith normal form.
+Every integer solution belongs to $X$ and every integer point of
+$X$ solves the original equation since $\Q\hookrightarrow\Q_p$.
+Parametrize a prescribed full coset before applying the argument.
+\end{proof}
+
+In particular one may run the test over successive primes in
+parallel with any method valid under smooth local solubility
+everywhere. This eliminates the singular-only branches of dimension
+reductions without a classification by the rank of a tangent
+quadric. The degree bound matters: a quartic on a chord can have
+two distinct double roots without vanishing identically.
+
+\begin{corollary}[One open ball suffices]\label{cor:ball}
+Suppose some open ball in $\Z_p^n$ meets the zero set but contains
+no smooth zero. Then the \emph{entire} set of singular points over
+$\Q_p$ is an affine subspace. In particular all singular integer
+solutions can be computed. Existence of such a ball is decidable
+at a specified $p$.
+\end{corollary}
+\begin{proof}
+Take a smaller residue ball containing one zero $x$ inside it.
+The same chord argument on the ball gives an affine Zariski
+closure $A$ on which $f$ and all its derivatives of order one
+vanish. For any singular $y\in\Q_p^n$ the line joining $x$ to $y$
+lies on $f=0$ and has infinitely many points in that ball if
+$y\ne x$. Hence $y\in A$. The linear system can be recovered by
+the argument above, using the entire singular locus in place of
+$X$. Ball existence is first order by quantifying a centre and
+a nonzero radius parameter in $\Z_p$.
+\end{proof}
+This permits a search with local open side conditions. If a global
+point fails to give a nearby smooth point at one required place,
+it lies on the computable affine singular set. Conversely a negative
+test for singular integer points only excludes that branch.
