@@ -18,6 +18,7 @@ Jason Gray.
 - [Locally indistinguishable integral cubic models](research-drafts/locally-isomorphic-integral-models/README.md): the prescribed singleton/empty pair, globally distinct locally isomorphic models, and a decision under the invariant larger-lattice condition, with proof sources and finite checks.
 - [Small generator indices in a single cubic field](research-drafts/cubic-orders-local-genus/README.md): locally identical orders, simultaneous small generator minima and the joint Gaussian law for distinct represented indices; original proof chapter, finite checker and four SMT obligations.
 - [Simultaneous local selection on integral cubic fibres](research-drafts/simultaneous-cubic-fibres/README.md): the general two-root inert-prime avoidance theorem and regular local Zariski density under the stated hypotheses, with the proof through §13 and finite checkers. Separate local witnesses do not give a common integral point; arbitrary three-shift avoidance remains open.
+- [What the last record reveals: arithmetic observations and higher interactions in a sieve](research-drafts/arithmetic-records/README.md): an asymptotic arithmetic secret-sharing threshold, entropy of a missing pattern, and seven of eight cubic-field obstruction patterns. Separate written-proof research draft; the unrestricted clean three-shift lower bound remains open.
 
 ## Where nineteen comes from
 

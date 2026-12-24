@@ -1,0 +1,2745 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{125673}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\textcolor{ink}{JASON GRAY}}\fancyhead[R]{\small Arithmetic records and higher interactions}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Lx}{\log X}
+\title{\textbf{What the last record reveals}\\[4pt]\large Arithmetic observations and higher interactions in a sieve}
+\author{Jason Gray\thanks{With assistance from OpenAI Codex.}}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A record gives prime divisors of several shifts of one integer and
+residues of the corresponding cofactors. For integers drawn from a
+sifted set we construct $m$ exchangeable records. All $m$ recover
+the integer with probability tending to one. Any $m-1$ give
+asymptotically zero information about any prescribed finite-valued
+statistic, uniformly over adaptive readers. For a sieve of dimension
+$\kappa$ we allow $m^{2+\kappa}=o(\log\log X)$. The proof uses a
+second moment for one new observation conditional on the previous
+congruences. We also give a quantitative entropy test for a missing
+binary pattern when all proper marginals are fixed, and compute
+the exact least mutual information in a lower-order explanation
+of such a law. We determine the leading change in this cost when
+the missing atom returns. For any non-Galois
+cubic field we prove that each of the seven patterns with at
+least one obstruction occurs on the scale $X/\log X$ after a
+common sieve on three shifts. For a single failed position we
+can also specify an inert prime with a small aggregate error.
+We relate the eighth pattern to the total change in the
+information cost under individual prime deletions. Allowing
+one prime in a fixed set of arbitrarily small reciprocal mass
+gives a lower bound with a further iterated logarithmic loss.
+The unrestricted clean lower bound remains open.
+\end{abstract}
+
+\section{The question}
+How well can one know an integer without learning whether it has
+a particular property? Consider a prime $p$ dividing $t-h$.
+The pair
+\[
+    \left(p,\ \frac{t-h}{p}\bmod p^{a-1}\right)
+\]
+gives $t$ modulo $p^a$. Several such observations can determine
+$t$ exactly. Yet if the prime is drawn from among the divisors
+of the integer, the number of choices, the prime labels and
+the cofactor residues can all depend on the property in question.
+
+Our first result places the transition at a single record.
+For example, take three shifts and two records. Each gives
+three actual prime divisors and sufficient digits to specify
+$t$ modulo a number just above $\sqrt X$. Either observation
+alone has vanishing statistical dependence on a prescribed
+colouring of the integers in a fixed number of colours.
+Together they recover $t$ with high probability.
+
+The threshold terminology is familiar from secret sharing
+\cite{shamir}. The experiment here starts with an integer
+distributed on a set of positive relative density in a sieve.
+The colour is fixed before sampling the divisors. There is no
+assertion of secrecy for a chosen individual integer, and the
+one observation can contain a great deal of information about
+$t$ itself. All logarithms are natural.
+
+The application concerns $t,t-1,t-2$ and the inert primes of
+$\Q(\sqrt[3]2)$. First remove the inputs where any position
+has a small inert prime divisor. Which of the eight remaining
+patterns of obstruction must occur often? Sections~\ref{sec:cubic}--\ref{sec:single} treat the more general problem of any
+three fixed shifts and any non-Galois cubic field.
+Section~\ref{sec:consequence} gives the information bounds.
+All arithmetic estimates needed for the application are proved
+here from external results. The joint lower bound at shift two
+remains open.
+
+\section{A threshold for arithmetic records}\label{sec:threshold}
+
+\paragraph{Population.}
+Fix a modulus $M$, one progression modulo $M$ and a cutoff
+$X^\theta$, $\theta>0$ fixed. At each prime $p\nmid M$ forbid
+a fixed set of $\nu(p)<p$ residues with $\nu(p)$ bounded.
+Allow $\nu(p)=0$. Assume for some fixed $\kappa\ge0$ that
+\[
+ \prod_{p\le y,\ p\nmid M}(1-\nu(p)/p)\asymp
+                  (\log y)^{-\kappa}\qquad(y\ge 2).
+\]
+Write $S$ for the survivors in $(X,2X]$ and $H_X=X/(\Lx)^\kappa$.
+The distribution $\pi$ of $t$ may be arbitrary on $S$ provided
+$\max_t\pi(t)\le C/H_X$ for fixed $C$. Thus the theorem includes
+selection on the basis of the complete factorizations if the
+resulting uniform population still has size $\gg H_X$.
+
+Fix $r\ge2$ distinct integral shifts $h_i$. Let $T=\log\log X$.
+Use a pool $\mathcal A$ of primes outside $M$ with $\nu(p)=0$,
+\[
+  T/2\le \log\log p\le 3T/4,\qquad
+  \mu=\sum_{p\in\mathcal A}p^{-1}\asymp T .
+\]
+All implied constants may depend on the fixed data, including
+the comparison constants. Each pool prime is eventually larger
+than all nonzero shift differences.
+
+\paragraph{Sampling.}
+Take $m\ge2$, possibly depending on $X$, and put
+\[
+ b=\frac{1+1/T}{rm},\qquad
+ a(p)=\left\lfloor\frac{b\Lx}{\log p}\right\rfloor .
+\]
+At each shift sample an ordered list of $m$ distinct pool prime
+divisors of $t-h_i$, uniformly without replacement, independently
+across shifts given $t$. If any list is impossible give $m$
+null records. Record $j$ consists of the $j$th prime and the
+above cofactor residue with $a=a(p)$ at every shift. The exponent
+is known from the label. As reference law $\mathcal U_i$ for
+one entry, choose a prime with probability $1/(p\mu)$ and a
+uniform cofactor residue given the prime. Use independent such
+entries for the reference records, including across shifts.
+Reference draws can repeat a prime.
+
+\begin{theorem}[One record short]\label{thm:sharp}
+Suppose $m^{2+\kappa}=o(T)$. With probability
+$1-O(1/T)$ all $m$ records recover $t$ by the Chinese remainder
+theorem. Let $B$ be any function of $t$ with at most $K$ values.
+For any procedure querying at most $m-1$ distinct records, let
+$R$ be its transcript, including any independent coins. Let
+$R^*$ be the same procedure on reference records independent
+of $t$. Then
+\[
+ d_{\TV}\big(\law(B,R),\law(B)\otimes\law(R^*)\big)
+ \ll \sqrt{K m^{2+\kappa}/T}.                         \tag{1}
+\]
+The choice of the procedure may depend on the colouring.
+In particular $I(B;R)=o(1)$ for fixed $K$, whereas all the
+records give $H(B)-o(1)$ nats of information about $B$.
+\end{theorem}
+
+Here $I$ is mutual information, $H$ is Shannon entropy and total
+variation is half the $\ell^1$ distance for discrete laws.
+The result also holds when label probabilities for $B$ are
+specified conditionally on $t$, with independent sampling coins.
+Taking one label shows that even the joint law of the partial
+records approaches the explicit product reference law.
+
+\subsection{Transferring a square on one progression}
+A history of $j$ entries, read in a predetermined order, gives
+a residue $u$ modulo $Q=\prod p^{a(p)}$ when its labels are
+distinct. Say it is valid if each residue has the required
+divisibility and all labels are distinct. Every such history
+has reference probability $1/(\mu^j Q)$. We include $Q=1$
+for the empty history.
+
+\begin{lemma}\label{lem:one}
+Let $0\le j<r(m-1)$ and fix a valid history. At the next shift
+$i$, omit all primes already used. Attach any coefficients
+$|v(p,c)|\le1$ to possible answers, extended by zero on omitted
+labels. Put
+\[
+ V(t)=\sum_{\substack{p\in\mathcal A\\p\mid t-h_i}}
+ v\left(p,\frac{t-h_i}{p}\bmod p^{a(p)-1}\right),\qquad
+ \bar v=\EE_{\mathcal U_i} v .
+\]
+Uniformly in the history and coefficients,
+\[
+ \sum_{\substack{t\in S\\t\equiv u\bmod Q}}
+          |V(t)-\mu\bar v|^2 \ll \frac{H_X}{Q}\,m^\kappa\mu .
+                                                               \tag{2}
+\]
+For $j=0$ the factor $m^\kappa$ can be dropped.
+\end{lemma}
+
+\begin{proof}
+In the model of independent uniform residues at the unused
+prime powers, the mean is $\mu\bar v$ and the variance is at
+most $\mu$, by summing the second moments of the prime terms.
+For the transfer use the upper bound sieve, in its pointwise
+divisor-sum form \cite{opera}, at level $D=X^{1/(16m)}$
+and cutoff $D^{1/u_0}\le X^\theta$ for a sufficiently large
+fixed $u_0$. The dimension assumption gives the required
+upper product bound on all subintervals with a fixed constant.
+Equivalently one may use the Selberg square at level $D$:
+its normalized denominator is the probability that the product
+of primes chosen independently with probabilities $\nu(p)/p$
+through the cutoff is at most $\sqrt D$. The expected logarithm
+is $O((\log D)/u_0)$ by the prime harmonic sum, so that
+probability is bounded below. The main multiplier is therefore
+$O((m/\Lx)^\kappa)$ and the divisor coefficients are bounded by
+$3^{\omega(d)}$, where $\omega$ counts distinct prime factors.
+
+All test moduli, the history and the sieve primes are mutually
+coprime across these three groups. Thus the main term on
+expanding the square is the independent-model variance times
+the sieve multiplier and $X/(MQ)$. Two tests at the same prime
+give either a single residue or an empty intersection,
+exactly as in the model. The sum of absolute coefficients
+of the expanded square is at most
+\[
+ \left(\mu+\sum_{p\in\mathcal A}p^{a(p)-1}\right)^2
+ \le (\mu+\mu X^b)^2 .
+\]
+Counting each compatible residue with error at most one,
+including the $O(1)^{\omega(d)}$ sieve roots, gives total error
+$\ll D X^{2b}(\log X)^{O(1)}$ by the elementary divisor sum.
+For large $X$,
+\[
+ QD X^{2b}\le X^{(r(m-1)+1)b+1/(16m)}
+               \le X^{1-1/(4m)} .
+\]
+Here $r\ge2$ and $m=o(T)$. This proves (2). For the empty
+history take $D=X^{1/16}$ since $2b\le(1+1/T)/2$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:sharp}}
+Let $A_i$ be the number of pool divisors at shift $i$.
+Taking $v=1$ at the empty history gives
+$\EE_\pi|A_i-\mu|^2\ll\mu$. In particular the chance of a
+null record is $O(1/T)$. Otherwise all $rm$ primes are
+distinct and their powered product is at least
+\[
+ X^{1+1/T}\exp(-rm(\Lx)^{3/4})>X .
+\]
+The recorded classes determine $t$ uniquely in the interval.
+
+For the statistical bound restrict once to the good event
+$\mathcal D$ where $A_i\ge\mu(1-1/(4rm))$ for every $i$.
+The deleted mass is $O(m^2/T)$. Work with subprobabilities,
+without renormalizing the surviving inputs. Given $t\in
+\mathcal D$, a valid history of length $j$ has probability
+\[
+ \ind_{t\equiv u\bmod Q}\prod_i (A_i)_{j_i}^{-1}
+      \le C_r\mu^{-j}\ind_{t\equiv u\bmod Q},            \tag{3}
+\]
+where $j_i$ is the number read at that shift and $(a)_l$
+is the falling factorial. The bound follows from $j\le rm$
+and $m^2/\mu=o(1)$. A prime at a different shift cannot
+divide $t-h_i$.
+
+Compare the law of the first $r(m-1)$ entries with the
+reference law by replacing one entry at a time, keeping a
+real prefix and independent reference suffix. For a test
+bounded by one of the entries and the colour, integrate
+out the suffix. At a given prefix this leaves one test
+$v_c$ of the next entry per colour $c$. Zeroing the used
+primes changes the reference mean by at most
+$rm\exp(-e^{T/2})/\mu$. The real conditional mean given
+$t$ and the history is $V_B(t)/(A_i-j_i)$.
+Replacing its denominator by $\mu$ costs at most
+$(|A_i-\mu|+rm)/\mu$ since $|V_B|\le A_i-j_i$.
+After averaging over all real histories and inputs this is
+$O(T^{-1/2}+m/T)$ per step.
+
+For the remaining difference put $Z_c=V_c-\mu\bar v_c$.
+Under the restricted law of the real prefix, (3) and (2)
+give
+\[
+ \EE_{\pi}\big[\ind_{\mathcal D}|Z_B|^2\big]
+ \ll \sum_{\text{valid histories}}\frac{\mu^{-j}}{H_X}
+       \sum_{c=1}^K\frac{H_X}{Q}m^\kappa\mu
+ \le C' K m^\kappa\mu .
+\]
+The expectation includes the random history. The last
+inequality uses the total reference mass bound. Cauchy--Schwarz
+and division by $\mu$ give an error $O(\sqrt{K m^\kappa/T})$
+per entry. Summing and restoring the deleted mass proves
+(1) for the first $m-1$ records.
+
+The records are exchangeable given $t$, including on the null
+event. Hence an adaptive reader can be simulated by assigning
+successive fresh records in order to its successive new
+indices and caching repeated answers. The reference law has
+the same symmetry. This proves (1) without a union bound over
+strategies. Marginalization and the triangle inequality give
+independence in total variation from the actual transcript
+up to twice the bound. For fixed $K$, continuity of entropy
+on the $K$-point simplex applied to the conditional laws
+gives the mutual information assertion. On the recovery
+side the conditional entropy is at most $O((\log K)/T)$
+since null records are visible.
+\hfill$\square$
+
+\subsection{The size of a record}
+A single entry has at most $1+\mu X^b$ possible values.
+Consequently each record takes at most
+$(1+o(1))(\Lx)/m$ nats to store with fixed-length coding.
+Conversely, for any observation scheme with $m$ equal-size
+alphabets of size $A$ and recovery probability $1-o(1)$,
+\[
+  1-o(1)\le A^m \max_t\pi(t)\le A^m C/H_X .
+\]
+For each output the contribution to success is bounded by
+the largest input mass, also for randomized encoders and
+decoders. Thus the leading storage cost is optimal even
+without imposing (1). A single prime per record would leave
+no slack in the displayed second-moment estimate at the
+last step. The use of two or more shifts provides that slack.
+
+\section{The price of explaining a missing pattern}\label{sec:information}
+
+For $B\in\{0,1\}^d$, $d\ge2$, let $P$ be its law, $p=P(0)$
+and $O,E$ the products of its odd and even atom masses,
+respectively. Write $s=2^{d-1}$ for the number of odd atoms.
+A lower-order model has positive probabilities with logarithm
+a sum of functions each omitting at least one bit. We allow
+limits of these models and denote the resulting closed set
+by $\mathcal M$. For $d=3$ this is the closed pair model.
+
+\subsection{Two measures with different meanings}
+The highest-order connected information \cite{schneidman} is
+\[
+ J(P)=\max_{\text{same proper marginals}} H(P')-H(P).
+\]
+It quantifies the entropy lost after fixing all lower-order
+observations. The second quantity asks how much information
+a further variable must supply before lower-order models suffice:
+\[
+ W(P)=\inf\{I(B;R):\ \law(B\mid R)\in\mathcal M
+                               \text{ almost surely}\}.
+\]
+All couplings are allowed in this infimum. In particular $R$
+may be generated using $B$ and independent randomness.
+An arithmetic observation is more restricted. In dimension
+two $W$ is Wyner's common information \cite{wyner}. The
+minimization over allowed supports below is an instance of
+convex corner entropy \cite{corner}. We derive it directly
+and then follow the cost into the interior, where the support
+alone no longer determines the constraint.
+
+\begin{lemma}\label{lem:fibre}
+The laws with the same proper marginals are exactly
+$P_t(x)=P(x)+(-1)^{|x|}t$ on the closed interval of
+nonnegativity. In the interior of a nondegenerate interval,
+\[
+ \frac{d}{dt}H(P_t)=\log(O_t/E_t).
+\]
+Moreover $\mathcal M=\{P:O=E\}$ and
+$D_{\KL}(P\Vert Q)\ge J(P)$ for every $Q\in\mathcal M$.
+\end{lemma}
+\begin{proof}
+A difference of laws with zero proper marginals changes
+sign on each bit flip. Conversely this alternating direction
+has zero proper marginals. Differentiation gives the formula.
+For a positive table the only Walsh character involving all
+bits is $(-1)^{|x|}$. Its coefficient in the logarithm
+vanishes precisely at $O=E$. Equality persists in the closure.
+If both products are zero choose a missing even and a missing
+odd atom. Assign mass $\delta$ to every other zero, leaving
+the positive entries unchanged for now. If the products
+excluding the two chosen atoms are $A$ on the even side
+and $D$ on the odd side, give these atoms masses $\delta D$
+and $\delta A$, respectively. Normalize and let $\delta$
+decrease to zero. Finally a positive model has the same
+expected log likelihood under every law on the interval.
+Subtract the divergences for $P$ and an entropy maximizer
+and pass to the limit, treating infinite divergence separately.
+\end{proof}
+
+\subsection{An exact formula in all dimensions}
+Index the odd atoms by $i$ and put $a_i=P(i)$. Define
+\[
+ L(a)=\min_{\substack{q_i\ge0\\\sum q_i=1}}
+                \sum_i a_i\log\frac1{1-q_i},
+\]
+with zero-weight terms ignored. Let $h$ be binary entropy.
+\begin{theorem}\label{thm:price}
+If $p=0$, then $W(P)=L(a)$. If all $a_i>0$, the unique
+minimizer is
+\[
+ q_i=(1-a_i/\lambda)_+,\qquad
+              \sum_i(1-a_i/\lambda)_+=1 .
+\]
+If any $a_i=0$, the minimum is zero. For all $P$,
+\[
+ L(a)-h(e)-e\log s\ \le W(P)\le L(a)+h(p),
+ \qquad e=\min(1/2,p^{1/s}).
+                                                        \tag{2a}
+\]
+In particular $W(P)-L(a)\to0$ uniformly as $p\to0$ in fixed
+dimension, and $L(a)\ge\min_i a_i$.
+\end{theorem}
+
+\begin{proof}
+First ask for the least mutual information of a random odd
+index $Y$ subject to $Y\ne B$ whenever $B$ is odd. For any
+channel with that constraint and any reference output law
+$q$, the average divergence from $q$ of the output laws
+given the input is
+\[
+ I(B;Y)+D_{\KL}(\law(Y)\Vert q).
+\]
+Minimize jointly over channels and $q$. For fixed $q$ the
+best channel uses $q$ at even inputs and $q$ conditioned on
+avoiding $i$ at odd input $i$. This follows by splitting
+the divergence on the allowed support. Its cost is exactly
+the displayed objective, including the limit at zero masses.
+Strict convexity and the multiplier equations give the stated
+solution in the positive case. The sum on the left increases
+strictly from zero to $s$ once $\lambda>\min a_i$.
+The remaining claims about $L$ follow by concentrating on a
+zero-weight index or by $-\log(1-q_i)\ge q_i$.
+
+If $p=0$, almost every admissible conditional law misses the zero
+atom and hence some odd atom by Lemma~\ref{lem:fibre}.
+Report one such index as a function of $R$. Data processing
+gives the lower bound. Conversely any avoiding channel
+gives conditional laws missing both parities, so the
+minimum is attained. For $p>0$ first report the zero event,
+and off it use the optimal avoiding channel. The zero law
+is a point mass. Homogeneity of $L$ gives the upper bound.
+
+For the lower bound, given $R$ choose a least likely odd
+atom $Y$ of its conditional law. The conditional error
+probability of $B=Y$ is at most the geometric mean of the
+odd probabilities. Their product equals the even product,
+at most the conditional zero probability. Jensen's inequality
+bounds the error probability by $p^{1/s}$. If this is below
+$1/2$, replace $Y$ on error by a different index to get an
+always avoiding output $Y'$. Then
+\[
+ L(a)\le I(B;Y')\le I(B;R)+H(Y'\mid R)
+                      \le I(B;R)+h(e)+e\log s .
+\]
+For $p^{1/s}\ge1/2$ the lower bound is trivial by taking
+$q$ uniform in the objective, which gives $L(a)\le\log 2$.
+\end{proof}
+
+The formula also gives the limiting lower bound for approximate
+conditional models. If $p=o(1)$ and the mean conditional
+distance to $\mathcal M$ tends to zero, the mean conditional
+odd product tends to zero by continuity and the product
+identity. The same repair then costs $o(1)$ nats.
+The condition $p=o(1)$ may be replaced throughout by the
+disappearance of any one specified atom after flipping bits.
+
+\paragraph{Example.}
+For the uniform law on the odd atoms the proper marginals are
+uniform. Here $J=\log2$ while $W=\log(s/(s-1))$ by the
+formula. In increasing dimension the two costs differ by
+an unbounded factor. The two quantities answer different
+questions even for the simplest parity constraint.
+
+\begin{corollary}\label{cor:no}
+In Theorem~\ref{thm:sharp} let the colour be a fixed-length
+binary vector. If $p\to0$ and $\min_i a_i$ stays bounded
+below, no transcript of $m-1$ records can give approximate
+lower-order conditional models in mean total variation.
+All $m$ records do so.
+\end{corollary}
+\begin{proof}
+The required positive information contradicts (1). On
+recovery the conditional law is a point mass, which belongs
+to $\mathcal M$, and the exceptional probability tends to zero.
+\end{proof}
+
+\subsection{When the missing atom returns}\label{sec:return}
+The repair bound in (2a) loses a fractional power. If the
+other atoms remain positive, the change in cost is of order
+$p\log(1/p)$ and its coefficient can be computed.
+
+Let $\pi$ be a law missing only zero and write $a_i=\pi(i)$
+on the odd atoms. Use $\lambda,q$ from Theorem~\ref{thm:price}.
+Define weights on the nonzero atoms by
+\[
+ b_i=\max(a_i,\lambda)\quad(i\text{ odd}),\qquad
+ b_j=\pi(j)\quad(j\ne0\text{ even}),\qquad
+ c(\pi)=\lambda\,
+ \frac{\prod_{j\ne0\ \mathrm{even}}b_j}{\prod_{i\ \mathrm{odd}} b_i}.
+\]
+Then $\sum_{j\ne0}b_j=1+\lambda$, since $b_i-a_i=\lambda q_i$.
+
+\begin{theorem}[First variation at a missing atom]\label{thm:expansion}
+For $P=(1-p)\pi+p\delta_0$ we have
+\[
+ W(P)=W(\pi)-c(\pi)\,p\log(1/p)+O(p).
+\]
+The error is uniform for fixed $d$ and $\min_{j\ne0}\pi(j)\ge
+\eta>0$. No lower bound on the nonzero $q_i$ is imposed.
+\end{theorem}
+
+\begin{proof}
+For the upper bound start with components indexed by
+$i$ with $q_i>0$, of joint masses $q_i b_j$ on $j\ne0,i$
+and zero elsewhere. They give $\pi$ since
+$(1-q_i)b_i=a_i$ at odd atoms, and each conditional law has
+sum one since $b_i=\lambda$ at an active index. This is the
+optimal avoiding channel of Theorem~\ref{thm:price}.
+Choose the two largest weights $q_i,q_l$ in decreasing order.
+Both are bounded below in terms of $d,\eta$: $q_i\ge1/s$,
+$\lambda=b_i\le1$ since the other weights sum to one
+and include $b_l=\lambda$, and $1-q_i\ge\eta$.
+
+Multiply all joint masses by $1-p$. In component $i$
+insert mass $p$ at zero and mass $c(\pi)p$ at $i$.
+Take the latter mass from atom $i$ of component $l$, where
+there is enough for small $p$. The resulting input law is
+$P$. In component $i$ the two parity products agree exactly:
+the common scale on the old entries occurs $s-1$ times
+on each side and $b_i=\lambda$. Component $l$ still misses
+an atom of each parity. Normalization preserves these
+equalities. In the joint entropy the two new entries contribute
+$(1+c(\pi))p\log(1/p)+O(p)$. The entropy of the component
+index changes by $O(p)$, as the changed components have
+weights bounded below before perturbation and common scaling
+of the other masses costs $O(p)$ in fixed dimension.
+The same scaling bound applies to old joint entries.
+The input entropy gains $p\log(1/p)+O(p)$. Subtraction gives
+the desired upper bound.
+
+For the reverse inequality consider any $Q\in\mathcal M$,
+put $x=Q(0)$, and define
+\[
+ G(Q)=\sum_{j\ne0} Q(j)\log\frac{Q(j)}{b_j}.
+\]
+We prove the uniform supporting inequality
+\[
+ G(Q)\ge -c(\pi)x\log(1/x)-O(x).                         \tag{2b}
+\]
+At $x=0$ some odd $i$ is absent. By the log-sum inequality
+$G(Q)\ge-\log(1+\lambda-b_i)\ge0$, with equality only
+when $b_i=\lambda$ and all other nonzero coordinates equal
+$b_j$. In particular the missing odd atom is then unique.
+
+Here are details ensuring uniformity near these equality
+cases. The permitted $\pi$ form a compact set, and the
+unique solution of the multiplier equation varies continuously
+there by uniqueness and compactness. Away from a neighbourhood
+of the equality cases $G$ is strictly positive for all
+sufficiently small $x$, by compactness. For $x$ bounded
+away from zero enlarge the constant in (2b). Near an equality
+case use its index $i$, put $u=Q(i)$, $v=b_i-\lambda$ and
+$\Delta^2=\sum_{j\ne0,i}(Q(j)-b_j)^2$. The coordinates in
+this sum are bounded below by $\eta/2$ in a sufficiently
+small neighbourhood. Parity equality gives
+\[
+ u=x\frac{\prod_{j\ne0\ \mathrm{even}}Q(j)}
+              {\prod_{j\ne i\ \mathrm{odd}}Q(j)}
+   =x\big(c(\pi)+O(v+\Delta)\big),
+\]
+and $u/x$ for $x>0$ is bounded above and away from zero.
+Since $t\log(t/b)$ has second derivative $1/t\ge1$ for
+$0<t\le1$, expansion at each $b_j$ gives
+\[
+ G(Q)\ge u\log(u/b_i)+v-x-u+\tfrac12\Delta^2 .
+\]
+Substitute the ratio bound. The error $O(vx\log(1/x))$
+is absorbed by $v$, and the term $O(\Delta x\log(1/x))$
+by $\Delta^2/2+O(x^2\log^2(1/x))$. This proves (2b).
+
+Average over conditional laws $Q$ of mean $P$. We have $\EE x=p$ and
+$\sum_{j\ne0}\pi(j)\log(b_j/\pi(j))=L(a)$.
+Expansion of mutual information gives
+\[
+ I(B;R)=(1-p)L(a)+h(p)+\EE\big[G(Q)+x\log x\big].
+\]
+Apply (2b) and concavity of $x\log(1/x)$ and take the
+infimum. This proves the uniform lower bound.
+\end{proof}
+
+\section{Three shifts in a non-Galois cubic field}\label{sec:cubic}
+
+Let $K$ be any non-Galois cubic field with normal closure $L$.
+Choose distinct fixed integers $h_1,h_2,h_3$ and a fixed
+progression $t\equiv a\bmod M$. Require $M$ to contain the
+prime divisors of $6$, the discriminant of $L$ and all
+nonzero shift differences. At each $p\mid M$ assume
+$v_p(a-h_i)<v_p(M)$ for every $i$. Thus
+\[
+ g_i=(a-h_i,M),\qquad n_i=(t-h_i)/g_i,\qquad Q_i=M/g_i
+\]
+give three unit progressions modulo $Q_i$, with every prime
+of $M$ still dividing each $Q_i$. The example to keep in
+mind is $K=\Q(\sqrt[3]2)$, shifts $0,1,2$, $a=3$ and
+$M=108$. The splitting field has group $S_3$ by Eisenstein
+and the nonsquare discriminant $-108$. In this example the
+normalized forms are $t/3,(t-1)/2,t-2$.
+
+Let $\cP$ be the inert primes of $K$ outside $M$. A position
+is \emph{clean} if no prime of $\cP$ divides its value. This
+is the strict prime-divisor test. It does not allow even a
+third power of an inert prime. Define
+\[
+ V_j(y)=\prod_{\ell\in\cP,\ \ell\le y}(1-j/\ell),\quad
+ z=X^{1/32},\quad w=X^{1/4},\quad H_*=(X/M)V_3(z).
+\]
+Let $S$ consist of the progression in $(X,2X]$ avoiding
+the three roots $h_i$ at all primes of $\cP$ through $z$.
+Write $N=|S|$, $C$ for the number of completely clean triples,
+and $P$ for the uniform law on $S$ pushed forward by the bits
+$B_i=\ind_{\{i\text{ is not clean}\}}$. Thus $p=P(000)=C/N$.
+
+\begin{theorem}[Pair survival and multiple failures]\label{thm:seven}
+For all sufficiently large $X$ we have
+\[
+ .99H_*<N<1.01H_*,\qquad H_*\asymp X/\log X .
+\]
+For every permutation $i,j,k$ of the positions,
+\[
+ \begin{split}
+ P(B_i=B_j=0)&>.004,\\
+ P(B_i=0,\ B_j=B_k=1)&>.018,\\
+ P(111)&>.09 .
+ \end{split}
+\]
+The estimates hold separately
+for the named positions.
+\end{theorem}
+
+We prove this result from standard external inputs below.
+For orientation, the two different cutoffs are essential to
+our estimates. The pair under test is sifted through $w$,
+leaving the third cutoff at $z$. After marking a failure
+on one member of the pair, the Selberg denominator involves
+a sum of two independent variables at scales $1$ and $1/8$.
+We need a lower bound for this denominator with a small
+constant loss.
+
+\subsection{Prime and integer means}
+We spell out the analytic inputs. Inert primes have Frobenius
+a three-cycle, of density $1/3$ by Chebotarev. We use the
+fixed-field prime theorem with arbitrary logarithmic saving,
+also for a fixed compositum with a cyclotomic field. For
+moduli coprime to its discriminant we use the logarithmic
+modulus consequence of the Chebotarev progression theorem
+of Murty and Petersen as recorded in \cite[(1.8)]{thorner}.
+In particular for any fixed $A,B>0$, a nonprincipal primitive
+character modulo $q\le(\log x)^A$ prime to that discriminant
+has twisted sum $O_{A,B}(x/(\log x)^B)$ on any given
+Frobenius class of primes through $x$. Sum the progression
+estimate against the character with extra savings to cover
+$\varphi(q)$, discard prime powers and use partial summation.
+This argument also covers fixed residue restrictions included
+in the compositum. Partial summation at fixed modulus yields
+$V_j(y)\sim c_j(\log y)^{-j/3}$ with $c_j>0$.
+
+Write $\rho(n)$ for the clean indicator and set
+$C_0(u)=e^{-\gamma u}/\Gamma(1+u)$, where $\gamma$ is
+Euler's constant. For any $Q=Q_i$ and fixed unit class $b$,
+\[
+ \sum_{\substack{n\le Y\\n\equiv b\bmod Q}}\rho(n)
+ \sim \frac YQ C_0(-1/3)V_1(Y).                         \tag{3a}
+\]
+Indeed apply Selberg--Delange \cite[Theorem 1.2]{bt} to
+$\rho$ twisted by each character modulo $Q$. The coefficients
+are bounded, the prime harmonic majorant has parameter one,
+the prime-power square summability conditions hold with
+any exponent between $1/2$ and one, and the prime deviations
+from the fixed Chebotarev mean have arbitrary logarithmic
+saving. For a nonprincipal twist the real part of the mean
+is strictly below $2/3$. Equality would require the character
+to be one on every allowed Frobenius element. Triviality on
+the kernel of restriction to $L$ forces the character to
+factor through $S_3$, and the allowed transpositions rule
+out the sign. Thus all such twists contribute
+$o(Y(\log Y)^{-1/3})$.
+
+For the principal term the Euler product for the coefficient
+of $Y(\log Y)^{-1/3}$ is
+\[
+ \frac{\varphi(Q)}{Q\Gamma(2/3)}
+ \lim_{u\to\infty}V_1(u)\prod_{\ell\le u}
+                               (1-1/\ell)^{-1/3}.
+\]
+This follows by multiplying the local series by the local
+factor of $\zeta(s)^{-2/3}$ at one, with convergence from
+the prime estimate. Mertens' product formula and division
+by $\varphi(Q)$ give (3a). The same argument without a
+progression and partial summation yield
+\[
+ \sum_{n\le Y}\rho(n)\ll Y(\log(2Y))^{-1/3},\qquad
+ \sum_{n\le Y}\rho(n)/n\ll(\log(2Y))^{2/3}.              \tag{3b}
+\]
+
+For fixed $s>1$ put $y=X^{1/s}$. At a single position
+require that no prime of $\cP$ through $y$ divides $n_i$.
+Let $j(n_i)$ count its remaining inert factors with multiplicity.
+In units $(X/M)V_1(y)$ the count with $j(n_i)=j$ tends to
+\[
+ b_j(s)=\frac{C_0(-1/3)s^{-1/3}}{3^j j!}
+ \int_{\substack{u_l>1/s\\\sum u_l<1}}
+ (1-\textstyle\sum u_l)^{-1/3}\prod_{l=1}^j\frac{\dd u_l}{u_l}.
+                                                               \tag{4}
+\]
+The empty integral is one and the integral is zero if $j\ge s$.
+To prove this, discard squares of primes above $y$ at cost
+$O(X/y+\sqrt X)$ and write $n_i=p_1\cdots p_j b$ with $b$
+clean. For $\prod p_l\le X^{1-\eta}$ use (3a) on the cofactor
+in its prescribed unit class. Its interval length is
+$X/(g_i\prod p_l)$, so division by $Q_i$ gives the desired
+normalization. Mertens' formula gives the factor
+$s^{-1/3}(1-\sum u_l)^{-1/3}$ at $u_l=\log p_l/\log X$.
+Partial summation gives the measure in (4), with the factorial
+removing the order. In the remaining range fix $b\ll X^\eta$
+and all but the last prime. The prime upper bound and the
+bounded reciprocal sums over the other primes give
+$O_s(X(\log(2X^\eta))^{2/3}/\log X)$ by (3b).
+Let $\eta\downarrow0$. This also disposes of the boundary
+$j=s$ when $s$ is integral.
+
+\subsection{Distribution after marking one factor}\label{sec:mark}
+Here and below a sum over $n=n_i$ has the interval and unit
+progression just specified. Consider
+\[
+ A(n)=\sum_{p b=n}\alpha_p\beta_b ,
+\]
+where $p$ lies in a fixed Frobenius class of $L$, in a fixed
+subinterval of $[X^\eps,X^{1-\eps}]$, with coefficient one
+or $(\log p)/\log X$. The coefficient $\beta_b$ is bounded
+by one in modulus. Require both factors to be units at the
+sieve primes, a subset of $\cP$ outside $M$. In the uses
+below the prime range or the Frobenius class already ensures
+this for $p$. Let $A_*=\sum_n A(n)$. For any fixed
+$\delta,D_0,B>0$, over squarefree products of sieve primes,
+\[
+ \sum_{d\le X^{1/2-\delta}} D_0^{\omega(d)}
+ \max_{(c,d)=1}\left|\sum_{n\equiv c\bmod d}A(n)
+                         -\frac{A_*}{\varphi(d)}\right|
+                 \ll \frac X{(\log X)^B}.                \tag{5}
+\]
+We give the details since the choice of weight matters.
+
+First take $D_0=1$. Split both factors into their finitely
+many unit classes modulo $Q_i$ and dyadic ranges $p\asymp P_0$,
+$b\asymp B_0$, with $P_0B_0\asymp X$. Character orthogonality
+subtracts the principal term exactly. A character of conductor
+$q>1$ dividing $d=q l$ acts by its primitive character on the
+supported factors. If $q\le(\log X)^A$, where $A$ is a large
+fixed constant, fix $b$ and use the twisted prime estimate
+above with the product interval imposed. The prime sum saves
+arbitrary powers of $\log X$ since $P_0\gg X^\eps$ and the
+discriminant of the compositum is supported on $M$.
+Summing with the normalization $1/\varphi(d)$ over multiples
+costs $O(\log X/\varphi(q))$, so this suffices.
+
+For $q\asymp U>(\log X)^A$ fix $l$. On a rectangle,
+Cauchy--Schwarz and the multiplicative large sieve for
+primitive characters \cite{ik} give, up to logarithmic factors,
+\[
+ \frac{\sqrt{(P_0+U^2)P_0(B_0+U^2)B_0}}{U\varphi(l)}
+ \ll\frac{X/U+X/\sqrt{P_0}+X/\sqrt{B_0}+\sqrt X\,U}{\varphi(l)} .
+\]
+Indeed $1/\varphi(q)$ costs at most a logarithmic factor
+times $1/U$, and enlarging the nonnegative quadratic sums
+to all primitive characters only increases them. To impose
+the product endpoints, move each to a half-integer and use
+truncated Perron at real part $1/\log X$ and height $X^4$.
+The factors then separate, with bounded moduli and logarithmic
+integral loss. The individual truncation error is $O(X^{-3})$
+by the distance of at least $1/2$ to the nearest product.
+Summing the bound using $\sum_{l\le X}1/\varphi(l)\ll\log X$
+proves (5) without weights on choosing $A$ large. Finally
+$|A(n)|\ll_\eps1$ since only primes above $X^\eps$ are
+marked. Cauchy--Schwarz with the trivial discrepancy
+$O_\eps(X/\varphi(d))$ and the Euler product for the squared
+divisor weight proves (5).
+
+Two applications will suffice.
+\begin{enumerate}
+\item To count failure beyond $y$, mark inert $y<p\le X^{1-\eta}$
+and take $\beta_b=\ind_{\{b\text{ passes through }y\}}/(1+j(b))$.
+This weight counts each failure once except for discarded
+squares or endpoint primes, for which it undercounts.
+For lower bounds (4) controls the missing mass before sieving.
+For the pair upper bound at $y=w$ we also need control
+after sieving the neighbours. If $p>X^{1-\eta}$ with
+$\eta<1/32$, fix the clean $b\ll X^\eta$ and sieve the
+prime variable through a small fixed power below $z$.
+Exclude zero at all primes outside $M$ and the other two
+shift roots at inert primes. They are distinct and nonzero
+there because $b$ is clean. The dimension $5/3$ upper sieve
+gives $O_M(X/(b(\log X)^{5/3}))$ uniformly, using level
+$X^{1/3}$ and the elementary class count. Thus (3b) bounds
+the limiting loss by $O_M(\eta^{2/3}H_*)$.
+\item To count a clean position from below, use on clean $n$
+the weight
+\[
+ \frac{1}{\log X}
+ \sum_{\substack{p\mid n\\X^\eps<p\le X^{1-\eps}}}\log p.
+\]
+It is at most $1+O(1/\log X)$, and is the sum of the two
+allowed prime types against $\rho(b)$. Before the other
+tests its limiting mass in units $(X/M)V_1(z)$ tends to
+$b_0(32)$ as $\eps\downarrow0$. Indeed start with
+$(\log n)/\log X$. Removing the first powers of primes
+up to $X^\eps$ costs $O(\eps)$ in these units by (3b)
+on $n/p$ and the prime harmonic estimate with logarithms.
+For powers $p^a$, $a\ge2$, through $X^{1/2}$ the cost is
+$O(1/\log X)$ by convergence of
+$\sum_{p}\sum_{a\ge2}(\log p)/p^a$ with $p$ prime and $a\ge2$.
+Above $X^{1/2}$ the reciprocal tail saves a power by
+factoring out $(X^{1/2})^{-1/4}$ and summing with exponent
+$3/4$. The upper endpoint costs $O(\eps^{2/3})$ by fixing
+the cofactor as in (4).
+\end{enumerate}
+
+\section{The two-cutoff calculation}\label{sec:calculation}
+
+We use the classical linear sieve in the form of \cite{opera}.
+At level $D$ and cutoff $y$, for dimension one and the usual
+product estimate with relative upper error $O(1/\log v)$ on
+$[v,y]$, the lower and upper main multipliers at limiting
+parameter $s=\log D/\log y$ are $f(s),F(s)$. They increase
+and decrease respectively towards one. Here
+$F(s)=2e^\gamma/s$ through three, $f(s)=0$ through two,
+and $(sf(s))'=F(s-1)$, $(sF(s))'=f(s-1)$ above those
+initial ranges. The remainder costs absolute progression
+errors with bounded divisor weights. The numerical bounds
+used below are
+\[
+ f(4)>.978,\qquad f(5)>.997,\qquad F(5)<1.01 .
+\]
+Our comparison density $3/\ell$ on inert primes has the
+required product estimate by the fixed-field prime theorem.
+
+\paragraph{Padding.}
+If the actual bad density $g_\ell$ is smaller, independently
+impose rejection at each active prime with probability
+$(3/\ell-g_\ell)/(1-g_\ell)$, regardless of the residue.
+The expected count of survivors equals the true count times
+the product of the additional survival probabilities.
+Apply the linear sieve in expectation to the union of actual
+and additional bad events. For a divisor $d$ the joint main
+density is $\prod_{\ell\mid d}3/\ell$ by expansion.
+The error at an original index $e\mid d$ is multiplied by
+at most $\prod_{\ell\mid d/e}3/\ell$. Thus the aggregate
+cost over padded multiples and division by the extra survival
+product lose only fixed logarithmic powers, in addition to
+fixed divisor weights. This permits both bounds, including
+after (5). On the unweighted progression the CRT error
+at $e$ is at most $3^{\omega(e)}$ and level $X^{1-\delta}$
+is available. With a marked position the remaining roots
+are distinct unit classes of $n_i$ at every active prime.
+The density for $a$ remaining roots is $a/(\ell-1)$,
+at most $3/\ell$ for $a\le2$. The identity
+\[
+ (1-1/\ell)(1-a/(\ell-1))=1-(a+1)/\ell
+\]
+accounts for the normalization. All limiting levels below
+are obtained by first fixing $\delta>0$ and then taking
+$\delta\downarrow0$.
+
+\subsection{Lower bound for a prescribed pair}
+First require the chosen pair to pass through $w$ and the
+third position through $z$. In units
+\[
+ D_* = H_*\prod_{\ell\in\cP,\ z<\ell\le w}(1-2/\ell)
+                    \sim H_*/4
+\]
+the lower limit is at least $f(4)$. Subtract each possible
+failure at a member of the pair. By (4) at $s=4$ its mass
+before the other tests, in units $(X/M)V_1(w)$, is at most
+$.43609$ in the limit. Use the first weight of
+Section~\ref{sec:mark}, including its endpoint bound.
+For the two remaining tests the densities at inert primes
+are $2/(\ell-1)$ through $z$ and $1/(\ell-1)$ from $z$
+to $w$. Their product with the marked-position normalization
+gives $D_*$.
+
+For this subtraction use the Selberg upper sieve at level
+$X^{1/2-\delta}$. We include the denominator calculation.
+For independent Bernoulli variables $\xi_\ell$ with means
+$g_\ell$ equal to the remaining bad densities, the denominator
+$\sum_{d\le X^{1/4-\delta/2}}\prod_{\ell\mid d}
+g_\ell/(1-g_\ell)$ on squarefree sieve indices times the
+survival product is
+\[
+ \PP\left(\sum_\ell \xi_\ell\frac{\log\ell}{\log w}
+                                        \le 1-2\delta\right).
+\]
+Its reciprocal bounds the normalized multiplier, with error
+controlled by (5) since the Selberg square costs at most
+$3^{\omega(d)}$. The sum converges in law to $U+V/8$ for
+independent copies of a nonnegative variable with transform
+\[
+ \EE e^{-tU}=\exp\left(\frac13\int_0^1
+                         (e^{-tu}-1)\frac{\dd u}{u}\right).
+\]
+Indeed the quadratic terms in the logarithm of the transform
+vanish by dominated convergence. Partial summation on inert
+primes gives the two integrals for one class through $w$
+and one through $z$, whose logarithmic ratio is $1/8$.
+
+For clarity this law is the sum of the points of a Poisson
+process of intensity $\dd u/(3u)$ on $(0,1]$, finite almost
+surely by its first moment. For $0<x\le1$ the sum can be
+at most $x$ only if there is no point above $x$.
+Independence and rescaling give
+$\PP(U\le x)=c x^{1/3}$. There are no atoms, by conditioning on
+at least one point in $[a,1]$ and letting $a\downarrow0$.
+As $t\to\infty$ the transform is asymptotic to
+$e^{-\gamma/3}t^{-1/3}$ by the integral for Euler's constant.
+Integrating the distribution on $[0,1]$ therefore gives
+$c=C_0(1/3)>.92384$. The transform gives
+$\EE V=1/3$ and $\EE V^2=5/18$. The binomial series gives
+$(1-y)_+^{1/3}\ge1-y/3-2y^2/3$ for $y\ge0$, since the
+terms of degree at least two have negative coefficients
+summing to $-2/3$. Hence at the limiting level
+\[
+ \PP(U+V/8\le1)\ge .92384(1-1/72-5/1728).
+\]
+The lower limit for the clean pair with the third position
+sifted, in units $D_*$, is at least
+\[
+ .978-\frac{2(.43609)}{.92384(1-1/72-5/1728)}>.0177.
+\]
+The linear sieve at parameter 32 gives
+$.99H_*<N<1.01H_*$ eventually. This proves the pair bound
+in Theorem~\ref{thm:seven}.
+
+\subsection{Three failures and two specified failures}
+Each failed position has lower limit in units $H_*$ at least
+\[
+ f(16)\sum_{j\ge1} b_j(32)\ge f(16)(f(32)-b_0(32)).
+\]
+For the first bound use the first weight of Section~\ref{sec:mark}
+and the padded lower sieve on the remaining positions through
+$z$. For the second apply the padded lower sieve on one
+position through $z$ before subtracting its clean count.
+Since $b_0(32)=b_0(4)/2<.282$, the probability of three
+failures has lower limit at least
+$3(.997)(.997-.282)/1.01-2>.09$.
+
+Now fix the clean position and use its second weight from
+Section~\ref{sec:mark}. On the other two positions write
+$W_{ab}$ for the weighted count with cutoffs $a,b$ chosen
+from $z$ and $v=X^{1/11}$. With $R=(11/32)^{1/3}$,
+the main term before sieve multipliers in units $H_*$
+tends to $b_0(32)R^j$ for $j$ occurrences of $v$ in the
+iterated limit. Each increase of a cutoff contributes that
+factor by Mertens, since the extra quadratic local errors
+sum to $o(1)$ above $z$. Both padded multipliers lie between
+$.997$ and $1.01$, as the limiting parameter is at least
+$11/2$. The nonnegative difference
+$W_{zz}-W_{zv}-W_{vz}+W_{vv}$ requires an inert prime
+in $(z,v]$ at each neighbour. Dividing by $N$ and using
+the weight upper bound gives probability lower limit at least
+\[
+ \frac{b_0(32)}{1.01}\big(.997(1+R^2)-2.02R\big)>.018 ,
+\]
+since $.700<R<.701$ and $b_0(32)>.28$.
+This finishes the proof of Theorem~\ref{thm:seven}.
+\hfill$\square$
+
+
+\section{Forcing a single failed position without a hypothesis}
+\label{sec:single}
+The pair theorem still counts fully clean triples. We now
+separate them off, even if they are abundant. A second use
+of least-prime subtraction saves enough to specify a prime
+at the remaining position. In this section put $a=33/1000$, $y=X^a$ and
+\[
+ \mathcal A_*=\{q\in\cP:z<q\le y\},\qquad
+ D_y=(X/M)V_3(y)\prod_{y<\ell\le w,\ \ell\in\cP}(1-2/\ell).
+\]
+For a specified position $k$, let $T_k(q)$ count parameters
+with both other positions clean and $q$ the only member of
+$\cP$ up to $y$ dividing $n_k$. Further divisors from $\cP$
+above $y$ are unrestricted.
+
+\begin{theorem}\label{thm:singleton}
+For each $k$ we have
+\[
+  \sum_{q\in\mathcal A_*}
+       \left(\frac{.003 D_y}{q-3}-T_k(q)\right)_+=o(H_*).
+                                                               \tag{6}
+\]
+In particular the probability of each specified singleton
+is greater than $10^{-5}$ for all sufficiently large $X$.
+Every nonzero pattern therefore has count $\gg X/\log X$
+unconditionally. The same assertion (6) holds with $q$
+required to occur simply.
+\end{theorem}
+
+\subsection{A two-step improvement to the lower multiplier}
+Fix $q\in\mathcal A_*$. First impose $t=h_k\bmod q$
+besides the progression, sieve all three positions through
+$y$ omitting $q$, and extend just the other two positions
+through $w$. The other two roots at $q$ are automatically avoided.
+The nominal count is
+\[
+       (X/(Mq))\frac{M D_y/X}{1-3/q}=\frac{D_y}{q-3}.
+\]
+We show that the lower multiplier is at least $.9865$
+uniformly in $q$, for large $X$. Use level $D=X^{1-a-\delta}$
+in addition to $q$, for small fixed $\delta>0$. All CRT
+errors with fixed divisor weights cost
+$O(D(\log X)^{O(1)})$ per $q$, negligible even at the
+largest $q$. Put $s=\log D/\log w$, $s_0=\log D/\log y$,
+and $\beta=2/3$.
+
+Here is the calculation of the saving. For $u\ge2$ write
+$d_-(u)=1-f(u)$ and for $u>1$ write $d_+(u)=F(u)-1$.
+We use $d_-=1$ below two. The delay equations give
+\[
+ d_-(u)=\frac{v_0}{u}d_-(v_0)+
+              \frac1u\int_u^{v_0}d_+(v-1)\dd v
+              \qquad(v_0\ge u\ge2)
+\]
+and the same identity with signs interchanged for $u\ge2$.
+The gaps at parameters at least 20 are less than $10^{-12}$.
+Indeed $u(F-f)(u)=2e^\gamma\rho_D(u-1)$ for $u\ge1$,
+where $\rho_D=1$ on $[0,1]$ and
+$v\rho_D'(v)=-\rho_D(v-1)$ thereafter, by the same equations.
+Integration gives $v\rho_D(v)=\int_{v-1}^v\rho_D(t)\dd t$
+and hence $\rho_D(v)\le1/\lfloor v\rfloor!$ by monotonicity.
+
+Start the lower sieve at $y$ with the padded multiplier
+$f(s_0)$. Subtract according to the first new forbidden prime
+$r$ in $(y,w]$. At either of its two roots we need an upper
+bound for the count sieved up to but excluding $r$, at
+remaining level $D/r$. Start that upper estimate at $y$
+with padded $F(\log(D/r)/\log y)$, and subtract the first
+new forbidden prime $l$ between $y$ and $r$ using the
+padded lower multiplier $f(\log(D/(rl))/\log l)$.
+Both starting parameters exceed 20 for small $\delta$.
+The remaining levels exceed a fixed power of $X$ and
+when the last lower parameter is below two use zero.
+The primes fixed in these decompositions are distinct.
+Grouping all error terms by their product with the sieve
+index costs only a fixed divisor weight. The omission of
+$q$ does not affect the dimension estimates, since
+$q>z$ and its inverse survival factor is $1+O(1/z)$.
+
+For precision, in either subtraction let the current level
+be $D'$, the upper cutoff $x$, and $u=\log D'/\log x$,
+$v_0=\log D'/\log y$. The normalized contribution of a
+nonnegative local error $g(v-1)$ at the new prime $p$ is
+\[
+ \int_u^{v_0} g(v-1)\frac{\beta}{v}(v/u)^\beta\dd v+o(1).
+\]
+Indeed its coefficient before summation is $2/p$ times the
+ratio of survival products between $p$ and $x$, asymptotic
+to $(\log x/\log p)^\beta$. Partial summation gives the
+formula with $v=\log D'/\log p$. The main terms telescope
+exactly by subtracting successive survival products.
+The estimates are uniform over these compact ranges by
+Mertens and continuity, or by first dividing the parameter
+ranges into fixed small intervals and then refining them.
+
+Since $(v/u)^\beta/v\le1/u$, the inner upper excess is
+at most $\beta d_+(u)+10^{-10}+o(1)$ for $u\ge s-1$,
+using $v_0/u\le\log w/\log y<8$ and the interchanged
+identity. The outer lower deficit is therefore at most
+$\beta^2 d_-(s)+10^{-8}+o(1)$. At $s=4(1-a)=3.868$ we
+have $f(s)=2e^\gamma\log(s-1)/s>.9702$. By continuity
+we may take $\delta$ sufficiently small for the asserted
+$.9865$ lower multiplier.
+
+\subsection{The upper cost with the extra prime}
+Sum over any subset of $\mathcal A_*$, allowed to depend
+on all the counts. For failure at either designated clean
+position use the first weight of Section~\ref{sec:mark}
+at cutoff $w$. The congruence at $q$ is a single unit
+class for the marked position, of density $1/(q-1)$.
+Omit $q$ from the remaining sieve. Together with the marked
+product this gives exactly $D_y/(q-3)$ as normalization.
+Indeed $(1-1/q)/(q-1)=1/q$ at $q$.
+Use level $X^{1/2-a-\delta}$ for the remaining Selberg
+sieve. Summing its errors over $q$ is justified by (5):
+the combined index is squarefree, below $X^{1/2-\delta}$,
+and grouping by that index adds at most a divisor weight.
+Squares and the endpoint can be discarded once in aggregate,
+since the tested $q$ is unique on the population before
+subtraction. The endpoint estimate in Section~\ref{sec:mark}
+uses just the other tests through $z$, still present here.
+
+The reciprocal of the Selberg upper multiplier at the limiting level is
+now $\PP(U+4aV\le1-2a)$, uniformly for the omitted prime:
+the individual change in transform is $O(1/z)$.
+Write $Y=2a+4aV$. The cubic truncation of the binomial
+bound gives
+\[
+ \PP(U+4aV\le1-2a)\ge
+ .92384\left(1-\frac{\EE Y}3-\frac{\EE Y^2}9
+                      -\frac{5\EE Y^3}9\right)>.8871 .
+\]
+Here $\EE V^3=1/9+1/6+1/27$ by differentiating the
+transform. The polynomial is nonpositive for $Y\ge1$.
+As $.9865-2(.43609)/.8871>.003$, taking the subset of
+primes with positive shortfall proves (6), after sending
+the endpoint loss to zero. The extra cost of $q^2$ summed
+over all $q$ is $O(X/z+y)=o(H_*)$ by the elementary
+progression count, proving the assertion for simple marks.
+
+Finally $D_y/H_*\to(32a)^{-1/3}/4$ and
+$\sum_{q\in\mathcal A_*}1/(q-3)\to\log(32a)/3$.
+The sets counted at different $q$ are disjoint. Thus the
+probability lower limit for the named singleton is at least
+\[
+ \frac{.003}{4(1.01)}(32a)^{-1/3}\frac{\log(32a)}3>10^{-5}.
+\]
+This proves Theorem~\ref{thm:singleton}.\hfill$\square$
+
+\paragraph{The remaining atom.}
+There is now a two-sided comparison $O\asymp1$ and
+$E\asymp p$ over the entire sequence, without a hypothesis
+on $p$. Thus $\log(O/E)=\log(N/C)+O(1)$ whenever $C>0$.
+The lower bound $C\gg X/\log X$ is equivalent to boundedness
+above of this interaction, assigning value $+\infty$ at
+$C=0$. Counting the seven alternatives alone supplies no
+such upper bound.
+
+\section{Information in the three shifts}\label{sec:consequence}
+The following statements concern only the strict clean count.
+For the record construction take the pool of completely
+split primes in the interval of Section~\ref{sec:threshold}.
+The prime harmonic estimate gives $\mu\sim T/24$.
+The population has dimension one and its uniform law
+meets the mass hypothesis by Theorem~\ref{thm:seven}.
+
+\begin{theorem}\label{thm:application}
+If $p\le10^{-8}$ then
+\[
+ J(P)>1.3\cdot10^{-7},\qquad O-E>5\cdot10^{-9}.
+\]
+For $0<p\le10^{-8}$ the logarithmic odds interaction satisfies
+\[
+ \log(1/p)+\log(5\cdot10^{-9})\le\log(O/E)
+              \le\log(1/p)+\log(.018^{-3}).
+\]
+If $C=o(X/\log X)$ along a sequence, every auxiliary
+variable explaining the bits by conditional pair models
+even up to vanishing mean total variation satisfies
+\[
+ \liminf I(B;R)\ge .012\log(3/2)>.00486
+\]
+in nats. For $m^3=o(\log\log X)$, reading any $m-1$ of the
+arithmetic records cannot give such an explanation on that
+sequence, whereas reading all $m$ can.
+\end{theorem}
+\begin{proof}
+The three singleton masses exceed $.004-p$. For
+$0<t\le10^{-7}$ the alternating perturbation of
+Lemma~\ref{lem:fibre} is feasible. It has odd product at least
+$.00399^3(.08999)$, while the other three even atoms have
+total mass below $.91$. Thus $E_t\le(p+t)(.91/3)^3$
+and $O_t/E_t>2\cdot10^{-7}/(10^{-8}+t)$.
+Integrating the logarithm gives more than $1.3\cdot10^{-7}$,
+also when an even atom starts at zero. At zero the same
+product bounds give the difference claimed, and
+$E\ge p(.018)^3$ proves the upper logarithmic bound.
+The interaction equals the log odds ratio of the first
+two bits given that the third fails, minus that given
+that the third passes, by expansion of the cross products.
+
+For the cost $L(a)$ use coordinatewise monotonicity and
+the lower vector $(.004-p,.004-p,.004-p,.09)$.
+For this vector and small $p$ the minimizing $q$ in
+Theorem~\ref{thm:price} is $(1/3,1/3,1/3,0)$.
+Apply the approximate version there and
+Corollary~\ref{cor:no}.
+\end{proof}
+
+\paragraph{Sensitivity to a rare clean triple.}
+For $0<p<1$ let $\pi$ be the law conditioned on at least
+one failure. By Theorems~\ref{thm:seven} and~\ref{thm:singleton}
+its nonzero atoms are uniformly bounded below. Thus along
+any sequence with $0<C=o(N)$, Theorem~\ref{thm:expansion}
+gives the uniform relation
+\[
+ W(\pi)-W(P)=c(\pi)\frac CN\log\frac NC+O(C/N).
+\]
+Here $c(\pi)$ is computable from the seven obstructed
+frequencies and stays bounded above and away from zero.
+The divergent log odds and the vanishing change in
+information cost measure different effects of the same
+rare event.
+
+\paragraph{A four-sample test.}
+Draw four independent parameters and condition on each bit
+appearing twice as a one and each bit pair appearing jointly
+as ones once. The only tables of counts are the even and odd
+tables with each atom of the indicated parity once. Indeed
+subtract the odd table and use the integer alternating
+direction in Lemma~\ref{lem:fibre}. The event has probability
+$24(O+E)$ and the even share is $E/(O+E)$.
+A uniform positive lower bound on this share when $p\le
+10^{-8}$ would imply $C\gg X/\log X$ since $O$ is bounded
+below there and $E\le p$. Equality of the two tables'
+pair counts gives no such bound on their probabilities.
+
+\paragraph{The unresolved arithmetic question.}
+If $p=0$ the logarithmic interaction is infinite. Along a
+sequence with $p\to0$ through positive values it grows as
+$\log(N/C)+O(1)$. The entropy lost at fixed marginals is
+bounded by $\log 8$. A bound on that entropy alone therefore
+cannot be used as a bound on the logarithmic interaction.
+The arithmetic records establish an information threshold
+whether or not the clean atom persists. They do not resolve
+the lower bound for the three clean shifts.
+
+\section{How often can one prime change the answer?}\label{sec:pivot}
+The mark in Theorem~\ref{thm:singleton} need not be the only
+obstruction above the cutoff. For a sensitivity test we need
+a mark whose removal actually makes a clean triple. Put
+$Z=X^{1/5}$ and retain the original population $S$ at $z$.
+For $q\in\cP$, $Z<q\le3X$, let $P^{(q)}$ be the law on
+the same inputs obtained by ignoring $q$ everywhere. Define
+\[
+ d_q=P^{(q)}(000)-p,\qquad
+ e_q=\PP_S(q\mid\textstyle\prod_i n_i),\qquad D=\sum_q d_q.
+\]
+In particular $D$ counts a proportion of inputs, since the
+sets newly admitted by different single deletions are disjoint.
+
+\begin{theorem}\label{thm:pivot}
+For all sufficiently large $X$ we have
+\[
+ 2p+D>.0029,\qquad
+ 0\le d_q\le e_q\ll (\log X)/q,\qquad \sum_q e_q\le15.
+\]
+Along any sequence with $p\to0$, for some fixed $\eta>0$
+the primes $Z<q\le X^{1-\eta}$ with $d_q\ge .001/q$
+have reciprocal mass bounded below by a positive constant.
+\end{theorem}
+\begin{proof}
+Let $H_5=(X/M)V_3(Z)$ and consider the inputs passing through
+$Z$ at all three positions. Let $j_i$ count remaining
+inert factors with multiplicity. The weight
+$2-\sum_i\min(j_i,2)$ is at most twice the clean indicator
+plus the indicator of exactly one inert factor. Thus its
+sum is at most $N(2p+D)$. The initial population has lower
+limit at least $.997$ in units $H_5$ by the linear sieve.
+
+For a cost at position $i$ use (5) with the first weight
+of Section~\ref{sec:mark} at $Z$, multiplying its cofactor
+coefficient by $\min(1+j(b),2)$. On squarefree large marks
+the division by $1+j(b)$ counts the desired cost exactly
+when all marks are retained. Squares cost $o(H_5)$ and the
+endpoint argument there costs $O(\eta^{2/3}H_5)$, with
+the harmless factor two. The single-position normalized
+mass is at most
+\[
+       \sum_{j=1}^4\min(j,2)b_j(5)<.55537 .
+\]
+For reproducibility use the upper recurrence of
+Appendix~\ref{sec:cert} through $5J$ and $j=4$, replacing
+the base by $C_0(-1/3)/\sqrt[3]5$. The respective upper
+bounds are $.397656,.075183,.003653,.000021$.
+
+Sieve both neighbours through $Z$. As in
+Section~\ref{sec:calculation}, the reciprocal of the Selberg
+upper multiplier at limiting level is the probability that
+a Poisson sum with intensity $\beta\,\dd u/u$ on $(0,1]$
+is at most $5/4$, now with $\beta=2/3$. For $1<x<2$ the
+probability at $x$ is
+\[
+ C_0(\beta)\left(x^\beta-
+        \beta\int_1^x (x-u)^\beta\frac{\dd u}{u}\right).
+\]
+Indeed extend the process to $(0,x]$ and scale by $x$.
+For the sum to be at most $x$, at most one additional point
+can occur. Separate the two cases, using the probability
+$x^{-\beta}$ of no additional point and the power law
+below one proved by the same rescaling as in Section~\ref{sec:calculation}.
+At $5/4$ this gives at least
+$.7538(1.1603-(2/5)(.0993))>.844$ by replacing $1/u$
+in the integral by one. The product estimate of the
+appendix at $2/3$ uses tail bound $4/900000$.
+Consequently the lower limit for the signed weight in
+units $H_5$ is at least
+$2(.997)-3(.55537)/.844>.019$. Since $H_5/H_*\to5/32$
+and $N<1.01H_*$ this gives the first inequality.
+
+Each shift has at most five marked prime factors by size,
+and elementary counting in the three classes gives the
+bound for $e_q$. For the reciprocal mass assertion the
+endpoint argument bounds $\sum_{q>X^{1-\eta}}d_q$ by
+$O(\eta^{2/3})$ in the limit. In the remaining range fix
+$q$ and its position, and sieve the other conditions
+through $\min(z,X^{\eta/10})$ on this progression.
+Level $X^{\eta/2}$ and the CRT error give
+$e_q\ll_\eta1/q$ uniformly by the dimension-one upper
+sieve. Choose $\eta$ so the tail costs less than $.0005$.
+The primes below the stated threshold for $d_q$ cost at
+most $.001((\log5)/3+o(1))$ by Mertens. The remaining
+positive mass implies the assertion.
+\end{proof}
+
+\section{Summing the first variation over primes}\label{sec:response}
+The error $O(p)$ in Theorem~\ref{thm:expansion} cannot
+simply be summed over primes. We need an estimate at
+increments much smaller than $p$. Define $g(0)=0$ and
+$g(x)=x\log(1/x)$ for $0<x\le1$.
+
+\begin{lemma}\label{lem:secant}
+Use $P=(1-p)\pi+p\delta_0$ in the setting of
+Theorem~\ref{thm:expansion}. For $0\le p<p+h\le1/4$,
+\[
+ W(P)-W((1-p-h)\pi+(p+h)\delta_0)
+ =c(\pi)\big(g(p+h)-g(p)\big)+O(h).
+\]
+At any fixed $p\le1/4$, changing $\pi$ within the indicated
+compact set changes $W$ by at most a uniform constant times
+the total variation of that change.
+\end{lemma}
+\begin{proof}
+Write $A(P)=H(P)-W(P)$. It is the supremum of the mean
+component entropy over representations of $P$ by laws
+in $\mathcal M$. Mixing representations proves concavity,
+and $0\le A\le d\log2$. In the direction parallel to
+the zero face one can extend the line in either direction
+by a fixed distance in total variation, since all nonzero
+coordinates are bounded below. Thus concavity gives the
+claimed Lipschitz bound for $A$, and the entropy itself
+has the same property along this line.
+
+On the radial line write $A(x)=A((1-x)\pi+x\delta_0)$.
+Theorem~\ref{thm:expansion} gives
+$A(x)=A(0)+(1+c(\pi))g(x)+O(x)$ uniformly.
+For $0<x\le1/4$ both one-sided derivatives are between
+the slopes on $[x/2,x]$ and $[x,2x]$, hence equal
+$(1+c(\pi))\log(1/x)+O(1)$. The expansion can be used up
+to $1/2$ by increasing the uniform constant. Integrate
+on compact subintervals, then use continuity at zero.
+Subtract the exact entropy change. This proves the lemma.
+\end{proof}
+
+Define the signed response and total absolute response
+\[
+ R_X=\sum_q\big(W(P)-W(P^{(q)})\big),\qquad
+ R_X^*=\sum_q\big|W(P)-W(P^{(q)})\big|.
+\]
+Here each test uses the original population and deletes
+only the indicated prime, with no successive modifications.
+
+\begin{theorem}\label{thm:susceptibility}
+For $p\le1/8$, uniformly as $X$ grows,
+\[
+ R_X^*=R_X+O(1)
+      =c(\pi)\sum_{d_q>0}d_q\log\frac1{p+d_q}+O(1),
+ \qquad \pi=P(\,\cdot\mid B\ne0).
+\]
+Consequently along every sequence with $p\to0$,
+\[
+ R_X^*\asymp R_X\asymp
+          \min\{\log(1/p),\log X\},
+\]
+with $\log(1/0)=+\infty$. In particular $C\gg X/\log X$
+is equivalent to $R_X=O(1)$ and also to $R_X^*=O(1)$.
+\end{theorem}
+\begin{proof}
+The two laws have total variation at most $e_q=o(1)$
+uniformly. By Sections~\ref{sec:calculation}--\ref{sec:single}
+each nonzero atom stays uniformly positive before and after
+the change. Apply the lemma radially through $d_q$ and
+then tangentially at cost $O(e_q)$. Since
+\[
+ g(p+d_q)-g(p)=d_q\log(1/(p+d_q))-p\log(1+d_q/p),
+\]
+the second term costs at most $d_q$, also by continuity
+when $p=0$. The leading terms are nonnegative. Sum using
+Theorem~\ref{thm:pivot}. The coefficient $c(\pi)$ stays
+bounded above and below by positive constants.
+
+For the lower bound $D$ stays positive along failure and
+$d_q\ll X^{-1/5}\log X$ uniformly. For the upper bound
+$D\le1$ and every positive $d_q$ is at least $1/N$.
+If $p$ is bounded below then all atoms stay in a compact
+subset of the interior. There $H$ and $A$ are Lipschitz
+by the same extension of line segments, so $R_X^*=O(1)$.
+The subsequence criterion proves both equivalences.
+\end{proof}
+
+Thus the test asks for a bound on a sum of changes in
+bounded quantities. In the rare regime the singular parts
+of these changes have the same sign. Cancellation among
+them cannot provide the bound.
+
+\section{The response one record before recovery}\label{sec:penultimate}
+Apply the sampling rule of Section~\ref{sec:threshold} with
+$r=3$, the split pool of Section~\ref{sec:consequence} and
+$m^3=o(T)$. Let $U$ be a transcript of exactly $m-1$ distinct
+queries. Use the conditional distribution of the integer
+given $U$ in every definition of
+Sections~\ref{sec:pivot}--\ref{sec:response}, denoting
+the new quantities by $p_U,D_U,d_{q,U},e_{q,U},P_U,R_U,R_U^*$.
+In particular conditioning precedes deletion, and a deletion
+never changes the distribution used for conditioning.
+Write $L_m=(\log X)/m$. All probabilistic assertions below
+are uniform over adaptive orders of reading, by exchangeability.
+
+\begin{theorem}\label{thm:before}
+Along any sequence with $p\to0$, with probability $1-o(1)$,
+\[
+ R_U^*\asymp R_U\asymp
+               \min\{\log(1/p_U),L_m\}.
+\]
+In particular $R_U$ tends to infinity in probability.
+If $m\ge5$, there is the more precise formula
+\[
+ R_U=c(\pi_U) D_U\min\{\log(1/p_U),L_m\}
+                        +o_{\PP}(L_m),
+ \qquad \pi_U=P_U(\,\cdot\mid B\ne0).
+\]
+Here $o_{\PP}(L_m)/L_m$ tends to zero in probability.
+On sequences with $p$ bounded below, $R_U^*$ is bounded
+with probability tending to one. With all $m$ records the
+response vanishes with probability tending to one in
+either case.
+\end{theorem}
+
+\begin{proof}
+Use Theorem~\ref{thm:sharp} with the fixed alphabet consisting
+of the three bits together with the indicator that some
+single deletion makes a previously obstructed input clean.
+It follows that
+\[
+ \|P_U-P\|_{\TV}+|D_U-D|=o_{\PP}(1).
+\]
+Indeed this is convergence in mean by the joint total
+variation estimate and marginalization. Under failure the
+seven nonzero probabilities and $D_U$ thus have fixed
+positive lower bounds with high probability. Markov's
+inequality also gives $p_U\le\sqrt p$ with high probability,
+with $p_U=0$ almost surely when $p=0$.
+
+We need a simultaneous estimate for many more than a fixed
+number of colours. Let $Q$ be the product of the powers in
+the observed records. Outside a null record,
+\[
+ \log(X/Q)=(1+o(1))L_m
+\]
+uniformly, by the floor error $O(m(\log X)^{3/4})$ and
+$m/T=o(1)$. We claim that, with probability tending to one,
+\[
+ \max_t\PP(t\mid U)\le\exp(-(1-o(1))L_m).                \tag{7}
+\]
+By the total variation estimate with one colour the actual
+prefix probability is at least half its reference mass
+$1/(\mu^{3(m-1)}Q)$ with high probability. In fact on
+prefixes violating this inequality the reference mass
+exceeds the actual mass by at least the actual mass.
+For a fixed integer the chance of any prefix is at most
+one, so Bayes' formula bounds the maximum by
+$2\mu^{3(m-1)}Q/N$. This gives (7) since
+$m\log T+\log\log X=o(L_m)$. The argument is for the
+ordered prefix. Conditioning on independent coins, the
+adaptive transcript is obtained from that prefix by the
+simulation in Section~\ref{sec:threshold}, with its successive
+answers recoverable from the transcript.
+
+Each large $q$ is coprime to $Q$. Among the $O(1+X/Q)$
+remaining progression points at most $3(1+X/(Qq))$
+can contribute to $e_{q,U}$. Hence simultaneously
+\[
+ \max_q e_{q,U}\le
+ \exp\{-\min((\log X)/5,L_m)+o(L_m)\}.
+\]
+The elementary bound $\sum e_{q,U}\le15$ still holds.
+Thus the proof of Theorem~\ref{thm:susceptibility} applies
+on the high probability event, with uniform constants,
+giving
+\[
+ R_U^*=R_U+O(1)=c(\pi_U)
+   \sum_{d_{q,U}>0}d_{q,U}\log\frac1{p_U+d_{q,U}}+O(1).
+\]
+The sum is at least
+\[
+ D_U\big(\min\{\log(1/p_U),(\log X)/5,L_m\}
+                                       -o(L_m)-\log2\big).
+\]
+For the order estimate when $\log(1/p_U)$ grows slowly,
+keep the error inside the minimum. The lower bound is
+$D_U(\min\{\log(1/p_U),L_m/4\}-\log2)$ for large $X$,
+since $m\ge2$. In the other direction at most
+$1+X/Q$ primes can have positive $d_{q,U}$ because their
+newly clean sets are disjoint. Entropy of the normalized
+weights $d_{q,U}/D_U$ bounds the sum above by
+\[
+ D_U\min\{\log(1/p_U),\log((1+X/Q)/D_U)\}.
+\]
+This proves both estimates. For $p$ bounded below use
+interior Lipschitz continuity as in Section~\ref{sec:response}.
+On full recovery all laws before and after deletion are
+point masses and have zero cost.
+\end{proof}
+
+\paragraph{What the threshold can and cannot force.}
+There is an exact way to check the uniformity issue. On
+the same integers take the uniform distribution on the
+obstructed inputs only. Its size is $\gg H_*$ by the
+three-failure bound, so it obeys the same record theorem.
+Its law is exactly $\pi$ and its clean probability is zero.
+Along hypothetical failure the total variation distance
+between these two input distributions is just $p$, and
+no common randomized observation can increase that distance.
+Yet both responses can diverge before the last query and
+both vanish on recovery. In particular the last query
+does not give a bounded change estimate for the response
+by virtue of its storage size or the earlier independence
+estimate. The obstructed subpopulation is not the uniform
+law on the entire sieve. No example of failure for that
+uniform law follows from this comparison.
+
+\section{One fixed exceptional set across all scales}\label{sec:sparse}
+We give an arithmetic consequence of the single-deletion
+estimate, together with a converse explaining precisely
+where this relaxation stops. Keep the common sieve $S$.
+For a fixed subset $A\subset\cP$ let $C_A$ count inputs
+in $S$ for which every remaining obstruction belongs to
+$A$. Thus an allowed prime still has to exceed $z$.
+Let $C_A^{(1)}$ count the clean inputs together with
+those having exactly one inert factor with multiplicity,
+belonging to $A$ and exceeding $Z=X^{1/5}$.
+
+\begin{theorem}\label{thm:sparse}
+Let $0<b_n\le1$ be nonincreasing and summable. For every
+$\epsilon>0$ there is a single set $A$ with
+$\sum_{q\in A}1/q<\epsilon$ and relative prime density
+zero in $\cP$ such that for all sufficiently large real $X$,
+\[
+ C_A^{(1)}(X)\gg
+   b_{\lceil\log_2\log(3X)\rceil}\frac{X}{\log X}.
+\]
+On the other hand for every $A$, with
+$r_X=\sum_{q\in A,\ z<q\le3X}1/q$,
+\[
+ 0\le\frac{C_A-C}{H_*}
+             \ll r_X^{2/3}+(\log X)^{-1/3}.          \tag{8}
+\]
+In particular, for any fixed set of finite reciprocal mass,
+$C_A\gg X/\log X$ holds if and only if $C\gg X/\log X$.
+\end{theorem}
+
+\begin{proof}
+Use the proof of Theorem~\ref{thm:pivot} on the interval
+$(Y,3Y/2]$ with $X$ replaced by $Y$. All main terms in
+that proof acquire the factor $1/2$: in (3a) one subtracts
+the new endpoints, (4) uses that same length for the cofactor,
+(5) permits either product endpoint, and the CRT remainder
+is unchanged. Keep the strict count $C'$ there and let
+$M_q$ count precisely one factor, simple, at $q>Y^{1/5}$.
+The signed weight proof gives for some fixed $c_0>0$
+\[
+ 2C'+\sum_q M_q\ge c_0 Y/\log Y,\qquad
+ \max_q M_q\ll Y^{4/5}.
+\]
+The second bound follows by counting in three classes.
+Only $q\le 2Y$ occur for large $Y$.
+
+For all sufficiently large primes independently include
+$q\in\cP$ with probability
+$b_{\lceil\log_2\log q\rceil}$, omitting smaller primes.
+The expected reciprocal mass is finite by grouping primes
+in these blocks and using Mertens. Thus the realized sum
+is finite almost surely. The relative prime density is zero
+almost surely: among the first $l^2$ inert primes the
+expected proportion tends to zero and the variance is
+at most $1/l^2$. Apply Chebyshev and Borel--Cantelli,
+then interpolate between successive squares.
+
+Take $Y=(4/3)^j$ and $n=\lceil\log_2\log(2Y)\rceil$.
+We may first enlarge $b_n$ to $\max(b_n,1/n^2)$, which
+preserves the hypotheses. If $C'\ge c_0Y/(4\log Y)$
+nothing more is needed. Otherwise the random sum
+$\sum_{q\in A} M_q$ has mean at least $c_0 b_n Y/(2\log Y)$
+for large $Y$. Its variance is at most its mean times
+$\max M_q$. The probability of falling below half the
+mean is $O(Y^{-1/5}(\log Y)n^2)$, summable in $j$.
+Almost surely all sufficiently large grid intervals therefore
+satisfy the desired lower estimate. Delete a finite initial
+segment to reduce reciprocal mass below $\epsilon$. This
+preserves the eventual conclusions since $q>Y^{1/5}$.
+For real $X$ take the least grid point $Y\ge X$. Then
+$(Y,3Y/2]\subset(X,2X]$, the admissible single prime
+exceeds $X^{1/5}$, and $2Y\le3X$. Monotonicity proves
+the real-variable statement.
+
+To prove (8) write $L=\log X$. If $z<q\le X^{1-1/64}$,
+sieve in the progression at a specified root of $q$ through
+$(X/q)^{1/64}$, at level $(X/q)^{1/2}$. This cutoff lies
+below $z$. The CRT error is absorbed, giving
+$O(X/(qL))$ uniformly and hence $O(H_* r_X)$ in all.
+If $q>X^{1-1/\sqrt L}$, the cofactor is clean and at
+most $O(\exp(\sqrt L))$. The prime-variable sieve of
+Section~\ref{sec:mark} and (3b) cost $O(H_* L^{-1/3})$
+in total. Both estimates apply also to inputs with several
+remaining obstructions.
+
+In the intervening range fix a position and mark $q\in A$
+at that position. The cofactor $b=n_i/q$ is clean since
+$b\ll X^{1/64}<z$. We claim that the number in $S$ with
+this mark is at most
+\[
+ \ll H_*\sum_q \frac{1}{q(1-\log q/L)^{1/3}}
+              +O(H_*L^{-2}),                              \tag{9}
+\]
+where the sum is restricted to the indicated primes.
+We give details since $A$ need not satisfy any progression
+estimate. Apply (5) with $\alpha_q=\ind_A(q)$ on the
+intervening range, $\beta_b=\rho(b)$, and sieve indices
+supported on $\cP$ through $z$. This extension of (5)
+needs a new small conductor argument. In the large conductor calculation
+the only changes are arbitrary coefficients on the prime
+and a lower bound $\gg\exp(\sqrt L)$ instead of a power
+of $X$ for the cofactor. Both still give every logarithmic
+saving. There is at most one such large prime per integer.
+
+For small primitive conductors $1<r\le L^{A_0}$ with $A_0$
+any fixed constant, put $Y_0=\exp(L^{1/4})$.
+On any subinterval of $[U,2U]$ with $U\gg\exp(\sqrt L)$,
+the clean cofactor sum in a fixed unit class modulo $Q_i$
+twisted by the primitive character is $O_B(UL^{-B})$
+for arbitrary fixed $B$. Indeed integers having all prime
+factors at most $Y_0$ cost
+\[
+ \ll U^{1-1/\log Y_0}
+ \prod_{l\le Y_0,\ l\ {\rm prime}}
+       (1-l^{-1+1/\log Y_0})^{-1}
+ \ll U\exp(-cL^{1/4})
+\]
+by Rankin's bound and Mertens. Otherwise write $b=dl$
+with largest prime $l>Y_0$. For fixed clean $d$, this
+prime lies in an interval with the extra lower bound
+given by the largest prime of $d$ (one if $d=1$).
+It is split or of transposition type and lies in a fixed
+unit class. The twisted estimate of Section~\ref{sec:cubic}
+applies because $r\le(\log l)^{4A_0}$ and the conductor
+is coprime to the fixed discriminant. It gives
+$O_B((U/d)L^{-B-2})$ after choosing the saving exponent
+large enough. Sum over $d$, then apply the resulting bound
+for each marked prime, as in the small conductor argument
+of (5). Thus (5) holds with the asserted changes.
+
+Before the neighbour tests, (3b) bounds the mass by
+$O(\sum_q (X/q)(\log(X/q))^{-1/3})$.
+The two unit roots at each sieve prime have combined
+density $2/(l-1)$. The padded linear upper sieve at level
+$X^{1/3}$ gives a multiplier $O(L^{-2/3})$ including its
+survival product, proving (9).
+
+To sum (9), write $v_q=1-\log q/L$. For
+$L^{-1/2}\le u\le1/64$, the reciprocal mass in
+$u\le v_q<2u$ is $O(u)$ by partial summation of the
+prime upper bound. For $v_q\le \max(r_X,L^{-1/2})$
+sum the resulting geometric series of $O(u^{2/3})$.
+Above that threshold use the total mass $r_X$ times
+the maximum weight. Since $r_X$ is bounded by Mertens,
+this proves (8).
+\end{proof}
+
+For example, with any $\tau>0$ choose, after adjusting
+finitely many terms,
+$b_n=1/(n(\log n)^{1+\tau})$. The lower bound is then
+\[
+ C_A^{(1)}(X)\gg_\tau
+ \frac{X}{\log X\,\log\log X\,(\log\log\log X)^{1+\tau}},
+\]
+with fixed arithmetic data understood. The exception set
+is independent of $X$. Neither this estimate nor (8)
+allows the loss to be removed by a limiting choice of $A$.
+
+\paragraph{A quantitative restriction on such constructions.}
+Take $X_j=\exp(64^j)$. The windows $(X_j^{1/32},3X_j]$
+are eventually disjoint. Raising (8) to the power $3/2$
+and summing shows that for every finite-reciprocal-mass set
+\[
+ \sum_{j\ \mathrm{large}}
+ \left(\frac{C_A(X_j)-C(X_j)}{H_*(X_j)}\right)^{3/2}
+ <\infty .
+\]
+In particular the additional mass itself cannot stay
+uniformly positive in these units. The eighth pattern
+for the original field and shifts remains open.
+
+\section{The response at each prime scale}\label{sec:trunc}
+Return to $Z=X^{1/5}$ and the single deletions of
+Section~\ref{sec:response}. Put $L=\log X$, $h=\log(1/p)$
+with $h=\infty$ if $p=0$, and
+$w_q=W(P)-W(P^{(q)})$. The logarithm of the actual number
+of repairs can be eliminated with a bounded total error.
+
+\begin{theorem}
+Uniformly for $p\le1/8$,
+\[
+ \sum_{Z<q\le3X,\ q\in\cP}
+ \big|w_q-c(\pi)d_q\min(h,\log q)\big|\ll1.                \tag{10}
+\]
+In particular for $p\ge X^{-1/5}$ in this range,
+$R_X=c(\pi)D h+O(1)$. The error in (10) remains bounded
+after arbitrary selection of the primes, even by the
+values of the responses themselves.
+\end{theorem}
+\begin{proof}
+Write $b_q=q d_q$. The pointwise error from the secant
+argument of Section~\ref{sec:response} costs $O(e_q)$.
+For $d_q>0$ replacing $\log(1/(p+d_q))$ by
+$\min(h,\log q)$ costs at most $\log 2+|\log b_q|$.
+We prove the stronger estimate
+\[
+     \sum_{d_q>0}d_q\exp(\alpha|\log b_q|)\ll_\alpha1
+                         \quad(0<\alpha<2/3).               \tag{11}
+\]
+For $b_q\le1$ sum $b_q^{1-\alpha}/q$ using Mertens.
+On the other side $b_q\ll L$ by elementary counting.
+For $t\ge1$ take $A_t=\{q:b_q>t\}$ and
+$m_t=\sum_{q\in A_t}d_q$. This set has reciprocal mass
+at most $m_t/t$. All these repairs are included in the
+gain in (8). The proof of (8) is uniform for arbitrary
+sets at each scale. It gives
+\[
+ m_t\ll (m_t/t)^{2/3}+L^{-1/3},
+ \qquad m_t\ll t^{-2}+L^{-1/3}.
+\]
+For the full range in (11) we sharpen the final term.
+In the proof of (9), replace the endpoint parameter
+$L^{-1/2}$ by $L^{-1+\delta}$ for any fixed
+$0<\delta<1$. The cofactor length is then at least a
+constant times $\exp(L^\delta)$, which still absorbs
+every fixed logarithmic loss in the large sieve.
+Take $Y_0=\exp(L^{\delta/2})$ there. Rankin's error is
+$O(U\exp(-cL^{\delta/2}))$, and the small conductors are
+at most $(\log l)^{2A_0/\delta}$, still a fixed power.
+The dyadic prime sums are valid to this endpoint since
+$L^{-1+\delta}\gg 1/L$. Thus the residual term becomes
+$L^{-2(1-\delta)/3}$.
+
+Choose $\delta$ with $2(1-\delta)/3>\alpha$.
+Integrating $\alpha t^{\alpha-1}m_t$ from one to
+$O(L)$ now costs $O_\alpha(1)$, proving (11) and (10).
+\end{proof}
+
+\begin{corollary}
+If the signed response is unbounded then there is a
+subsequence and a fixed $K>1$ on which the primes satisfying
+\[
+ K^{-1}\le qd_q\le K,\qquad q e_q\le K
+\]
+have reciprocal mass bounded below and already give
+unbounded positive response. Conversely boundedness on
+this restricted set for every fixed $K$ suffices for
+the matching lower bound.
+\end{corollary}
+\begin{proof}
+Pass to $p\to0$. By (11) with $\alpha=1/2$ the discarded
+tails of $qd_q$ cost $O(K^{-1/2})$ in repair mass.
+The primes with $q e_q>K$ have reciprocal mass at most
+$15/K$ and hence repair mass $O(K^{-2/3}+L^{-1/3})$
+by (8). Choose $K$ so the remaining mass exceeds $.001$
+using Section~\ref{sec:pivot}. Divide by $K$ for the
+reciprocal mass. On each retained prime the secant error
+is $O_K(1/q)$ and the main term is
+$\gg_K\min(h,L)/q$, proving the claim.
+\end{proof}
+
+\section{The entire response under random prime deletion}
+\label{sec:noise}
+Let $A$ include each prime of Section~\ref{sec:response}
+independently with probability $t$. Use the same set on
+every integer. Write $P^A$ for the resulting table,
+$p_A=P^A(000)$, and put
+\[
+             F_X(t)=\EE_A W(P^A).
+\]
+We average the cost after forming each table. This is a
+polynomial and $-F_X'(0)=R_X$ exactly. The problem with
+bounding the derivative from the average cost is confined
+to one end of the interval.
+
+\begin{theorem}
+For an absolute sufficiently small $t_0>0$ and $p\le1/8$,
+uniformly over $0\le t\le t_0$,
+\[
+ -F_X'(t)=c(\pi)\sum_q d_q
+          \min\left(\log\frac1{p+t},\log q\right)+O(1).    \tag{12}
+\]
+The same formula holds for the sum of expected absolute
+changes in the derivative expansion. In particular for
+$t\ge X^{-1/5}$ in this interval the main term is
+$c(\pi)D\log(1/(p+t))$.
+\end{theorem}
+
+\begin{proof}
+At zero use (10). For positive $t$, differentiation of
+the finite product law gives
+\[
+ -F_X'(t)=\sum_q\EE\big[W(P^{A\setminus\{q\}})
+                         -W(P^{A\cup\{q\}})\big].
+\]
+Denote the increase in clean probability between these
+two tables by $b_q(A)$, and the final clean probability
+by $x_q=p_{A\cup\{q\}}$. These variables ignore the
+original coin at $q$. For an input passing all tests
+except those in a set of $j\ge1$ distinct marked primes,
+the chance of contributing to $b_q$ for one specified
+member is $t^{j-1}$. Other inputs with a permanent
+obstruction contribute nothing. Thus $d_q\le b_q\le e_q$,
+$x_q\ge p+d_q$, $\EE x_q\le p+d_q+t$, and
+$\sum_q\EE(b_q-d_q)\le15t$.
+Also $\EE(p_A-p)\le t$.
+
+Put $U=\sum_{q\in A}e_q$. Each table differs from the
+original by at most $U+\max e_q$ in total variation.
+Choose a fixed small $\delta>0$ using the seven uniform
+atom bounds. On $U\le\delta$ the nonzero atoms remain
+bounded below and the zero mass remains below $1/4$.
+For $15t_0<\delta/2$ the complementary probability is
+$\ll\exp(-c/\max e_q)$ by the bounded independent sum
+inequality, since $\sum e_q^2\le15\max e_q$.
+For completeness, the log moment generating function of
+each centered summand has second derivative at most
+$e_q^2/4$ by the variance bound on an interval under
+exponential tilting. Sum, integrate twice and optimize
+the exponential Markov bound. This exceptional probability
+absorbs even the number of primes times $\log X$, by
+Section~\ref{sec:pivot}.
+
+On the good event apply Lemma~\ref{lem:secant} to each
+difference. The result is
+\[
+ c(\pi)b_q\log(1/x_q)+
+ O\left(e_q+U b_q\log(1/x_q)\right).
+\]
+Indeed use the table before adding $q$ for the radial
+coefficient. Its distance from the original is at most
+$U$. The coefficient is Lipschitz on this compact set:
+the multiplier $\lambda$ of Theorem~\ref{thm:price}
+equals the minimum of $\sum_{i\in J}a_i/(|J|-1)$ over
+subsets of odd indices of size at least two, by summing
+the positive parts and using the active set for equality.
+The products and ratios in Theorem~\ref{thm:expansion}
+then preserve Lipschitz continuity. Terms with $b_q=0$
+are understood as zero. Nonzero increments have $x_q\ge1/N$,
+so we can now extend the estimates in expectation to all
+sets at negligible cost.
+
+The essential control on the small denominators comes
+from charging newly clean integers back to the same
+random set. For any nonnegative function $f$,
+\[
+ \sum_q\EE[b_q f(x_q)]
+ =t^{-1}\EE\left[f(p_A)\sum_{q\in A}b_q\right]
+ \le 15t^{-1}\EE[(p_A-p)f(p_A)] .                        \tag{13}
+\]
+An input newly cleaned by $A$ can be charged at most
+once per offending prime. In particular the left side
+for $f(x)=\log_+^2(t/x)$ is bounded absolutely by
+$\sup_{0<u\le1}15u\log^2(1/u)$. It follows that
+\[
+ \sum_q\EE[b_q\log^2(1/x_q)]\ll1+\log^2(1/t).
+\]
+Cauchy--Schwarz bounds the total secondary contribution
+from $b_q-d_q$ by $O(\sqrt t(1+\log(1/t)))$. The same
+bound handles the coefficient error since $U\le15$,
+$\EE U\le15t$ and $\sum b_q\le15$ pointwise.
+
+It remains to evaluate $\sum d_q\EE\log(1/x_q)$.
+Jensen gives the lower bound with $x_q$ replaced by
+$p+d_q+t$. For the reverse bound the excess is at most
+$\log 2+\log_+(t/x_q)$ termwise before weighting,
+since $x_q\ge p+d_q$. Its weighted sum is bounded by
+(13). Replacing $\log(1/(p+d_q+t))$ by the minimum
+in (12) now costs $O(1)$ by (11). All errors were
+bounded in absolute mean against nonnegative leading
+terms, proving both claims.
+\end{proof}
+
+\begin{corollary}
+For every fixed $1\le r<\infty$,
+$\int_0^{t_0}|F_X'(t)|^r\dd t\ll_r1$ unconditionally.
+Along any sequence with $p\to0$ the response nevertheless
+diverges at every $t=t(X)\to0$. For fixed
+$0<t\le t_0$ on such a sequence,
+\[
+ F_X(0)-F_X(t)=c(\pi)D\,t\log(1/t)+O(t)+o_{X\to\infty}(1).
+\]
+\end{corollary}
+\begin{proof}
+For $p\le1/8$ use (12), the integrability of every fixed
+power of $\log(1/t)$ and the positive lower bound for
+$D$ along failure. For the last formula integrate (12)
+using dominated convergence on the truncated logarithm,
+uniformly in $q>Z$. For $p>1/8$ the same good event
+keeps all atoms uniformly positive and interior Lipschitz
+continuity bounds the derivative directly.
+\end{proof}
+
+Thus even simultaneous bounds for all fixed finite moments
+of this derivative, with constants allowed to depend on
+the moment, leave a logarithmic singularity possible.
+What remains is to exclude that singularity for the
+original uniform arithmetic population.
+
+\paragraph{Exact growth of the uniform moment constants.}
+Let $A$ be the supremum of subsequential limits of $c(\pi)D$
+along $X\to\infty$ with $p\to0$, taking zero if there
+is no such sequence. For any sufficiently large fixed $X_0$,
+\[
+ \lim_{r\to\infty}\frac1r\sup_{X\ge X_0}
+      \|F_X'\|_{L^r(0,t_0)}=\frac A{\exp(1)} .
+\]
+Indeed for any $\epsilon>0$, outside a bounded range of
+$X$, either $p$ is bounded below by a positive constant
+depending on $\epsilon$ or $c(\pi)D\le A+\epsilon$.
+Otherwise a diagonal sequence contradicts the definition
+of $A$. In the former case the derivatives are uniformly
+bounded, and the latter gives the upper bound by (12).
+Bounded ranges have boundedly many primes and hence
+bounded derivatives. For the lower bound take any sequence
+defining a limit in $A$'s supremum. For each fixed $r$
+the main term in (12) converges in $L^r$ to that limit
+times $\log(1/t)$ by dominated convergence. The uniform
+additive error costs $O(t_0^{1/r})$ in norm. Finally the
+norm of $\log(1/t)$ divided by $r$ tends to $1/\exp(1)$
+by the gamma integral and Stirling's formula. This proves
+the equality. By Section~\ref{sec:pivot} and positivity
+of $c$ on the compact family, even a sublinear uniform
+moment bound along an unbounded sequence of orders would
+therefore imply the matching lower bound.
+
+
+\section{What a change of prime class must reveal}\label{sec:exchange}
+
+Instead of deleting a prime, keep its cofactor and compare two
+classes of primes. We shall estimate only the difference on
+inputs where a neighbour fails. This removes the clean count
+from the sum to be estimated. We give two versions, one with
+a sign and one with a positivity constraint. The difference
+between their ranges is sharp for a specified class of tests.
+
+Fix $0<\delta<1/20$. Use small fixed $\eta,\epsilon>0$,
+in that order, and put
+\[
+ y=X^\epsilon,\qquad L_0=X^{1/2-\delta}.
+\]
+A row consists of $i,t,q$ with $t$ in the original interval
+and progression, $n_i=bq$, $b$ clean, $Z<q\le X^{1-\eta}$,
+and $q$ inert or completely split. Both neighbours must pass
+through $y$. Write $A$ for the set of distinct inert primes
+dividing either neighbour, $r(A)=\prod_{\ell\in A}\ell$,
+and give the row weight $\sigma=1$ for inert and $-2$ for
+split. Repeated rows for different marks are counted separately.
+The rows are drawn from the actual three shifts. We allow
+$\epsilon<1/32$, so a failed row need not belong to $S$.
+
+\begin{theorem}[Two forced discrepancies]\label{thm:exchange}
+For each fixed $\delta$ above, take $\eta$ sufficiently small
+and then $\epsilon$ sufficiently small. Put
+\[
+ T_R(A)=\sum_{d\mid r(A),\ d\le R}\mu(d).
+\]
+For either choice
+\[
+ (R,U)=(L_0,T_{L_0})\quad\text{or}\quad
+ (\sqrt{L_0},T_{\sqrt{L_0}}^2)
+\]
+we have for all sufficiently large $X$
+\[
+  26p+\frac1N\sum_{r(A)>R}(-\sigma)U(A)>.0025.          \tag{13}
+\]
+Thus along failure there must be $\gg_{\delta,\eta,\epsilon} N$
+rows with positive contribution in each test. In the second
+test all such rows have a split mark. In the first they can
+also have an inert mark with negative truncated sum.
+\end{theorem}
+
+In particular an upper bound $.0024N$ for either signed
+sum on all large intervals would prove the matching lower
+bound and bound the total response. Both sums omit every
+row having two clean neighbours. The sign in the first test
+cannot be dropped in drawing this conclusion.
+
+\subsection{Cancelling before estimating}
+We prove a uniform form of the cancellation. For each $i$
+allow an arbitrary real function $|v_i(b)|\le1$. For squarefree
+$d\le L_0$ supported on inert primes above $y$ take
+$|\lambda_{i,d}|\le K^{\omega(d)}$ for fixed $K\ge1$.
+Then
+\[
+ \lim_{\epsilon\downarrow0}\limsup_{X\to\infty}
+ \sup_{v,\lambda}\frac1N
+ \left|\sum_{\rm rows}\sigma v_i(b)
+                   \sum_{d\mid r(A),\,d\le L_0}\lambda_{i,d}\right|=0 .
+                                                               \tag{14}
+\]
+Here $\eta,\delta$ are fixed. In particular for a fixed choice
+of divisor coefficients one can sum absolute discrepancies
+over cofactors, by choosing their signs afterwards. Conversely
+one can fix the cofactor weights and sum absolute discrepancies
+over divisors. This does not permit arbitrary weights on
+the pairs $(b,d)$.
+
+\begin{proof}
+Split $v_i$ into positive and negative parts. For a nonnegative
+part let $M_\tau$ be the mass before either neighbour test
+for type $\tau$, with this cofactor weight and $i$ fixed.
+We have
+\[
+ M_{\rm inert}-2M_{\rm split}\ll_B X/(\log X)^B,\qquad
+ M_\tau\ll X/(\log X)^{1/3}.
+\]
+Indeed for each $b$ the prime is in one unit class modulo
+$Q_i$ in an interval with lower endpoint at least $Z$.
+The intersection of the splitting field with the cyclotomic
+field lies in the quadratic subfield since the abelianization
+is of order two. The identity and both three-cycles restrict
+trivially there. Thus Chebotarev in the fixed compositum gives
+the ratio two, or both classes are absent. The prime error is
+$O_B((X/b)(\log X)^{-B-2})$ by increasing the saving.
+Sum over $b$, using (3b) and the ordinary prime upper bound
+for the second assertion.
+
+At $d$ the marked integer $n_i$ lies in $2^{\omega(d)}$
+unit classes. In each, sieve the neighbours through $y$
+at additional level $X^{\delta/2}$. The sum over the classes
+has main quantity
+\[
+ M_\tau\,\frac{2^{\omega(d)}}{\varphi(d)}
+       \prod_{\ell\in\cP,\,\ell\le y}(1-2/(\ell-1)).
+\]
+The lower and upper factors are $f(s),F(s)$ at
+$s=\delta/(2\epsilon)$ by padding as in
+Section~\ref{sec:calculation}. The aggregate remainders are
+$o(N)$ by (5), since the combined index is at most
+$X^{1/2-\delta/2}$, its two parts are separated by $y$,
+and all class counts and coefficient losses are covered by
+fixed divisor weights and logarithms.
+
+There is one unit issue in this use of (5). An inert marked
+prime may itself divide the combined index $m$. In the
+character proof of (5) the cofactor is always a unit.
+Replacing induced characters by primitive ones can therefore
+add only terms with $q\mid m$. For these terms one must
+retain the character average. For clarity, for a fixed such
+$q$ and a unit target $c$, the normalized sum over characters
+modulo $m$ whose conductor omits $q$ is
+\[
+ \frac1{q-1}\ind_{\{bq\equiv c\bmod m/q\}}
+\]
+when evaluated on $bq$ via their primitive characters against
+the conjugate character at $c$. This follows by orthogonality
+modulo $m/q$, including the principal character. The correction
+to the principal main term alone costs at most
+$O(X/(q\varphi(m)))$. The displayed correction costs
+$O((X/m+1)/(q-1))$ by counting $b$ in one class.
+Summing both bounds with any fixed divisor weights costs
+$O(X Z^{-1}(\log X)^{O(1)})$ by $q>Z$ and $m<X$.
+Thus we may use primitive characters throughout the
+nonprincipal sum before splitting by conductor, as required.
+
+Finally the small prime product is $\ll(\epsilon\log X)^{-2/3}$
+and the sum of $(2K)^{\omega(d)}/\varphi(d)$ is
+$\ll_K\epsilon^{-2K/3}$ by the Euler product and Mertens.
+After cancellation of the common main term, the normalized
+limiting error is therefore at most
+\[
+ O_K\big(\epsilon^{-(2+2K)/3}(F(s)-f(s))\big).
+\]
+This tends to zero by the factorial estimate in
+Section~\ref{sec:single}. This proves (14).
+\end{proof}
+
+\subsection{The price of positivity}
+\begin{proof}[Proof of Theorem~\ref{thm:exchange}]
+On $A=\varnothing$ the inert mass is at least
+$ND-O(\eta^{2/3}N)-o(N)$ by Section~\ref{sec:pivot}.
+Indeed a repeated marked prime costs $O(X/Z+\sqrt X)$,
+and the remaining cofactor is clean. The split mass here
+is at most $12Np+o(N)$. Indeed six distinct primes above
+$Z$ at one position are impossible for large $X$, and five
+such factors require all five to lie in $(Z,3Z]$ and
+the residual integer to be at most three. Their total
+count per position is $O((Z/\log Z)^5)=o(N)$.
+Each remaining clean triple supplies at most twelve marks.
+By Section~\ref{sec:pivot} the signed empty mass divided
+by $N$ exceeds $.0029-26p-O(\eta^{2/3})-o(1)$.
+
+Both filters equal one at the empty set and vanish for
+$1<r(A)\le R$ by M\"obius inversion. In the square, collect
+terms by the least common multiple of the two divisors.
+It is at most $L_0$ and each prime has three possible
+memberships, so (14) applies with $K=3$. Take the endpoint
+loss and cancellation error each below $.00015$ in the
+limit. Subtracting the empty mass gives (13).
+Since $|A|\le 3/\epsilon$ eventually, both filters are
+bounded in terms of $\epsilon$, proving the count assertion.
+\end{proof}
+
+The square has an exact optimality property. On all subsets
+of a finite prime alphabet consider real tests
+$U(A)=\sum_{d\mid r(A),\,d\le L_0}\lambda_d$ with $U(\varnothing)=1$.
+Demand zero on every nonempty set of product at most $R$.
+Without a sign condition one can take $R=L_0$.
+With nonnegativity one can take $R=\sqrt{L_0}$, and one
+cannot include two distinct singleton primes $u,v\le R$
+with $uv>L_0$ in the required zeros. Indeed each singleton
+forces coefficient $-1$ (or is already impossible if above
+level), leaving value $-1$ on the pair. On our alphabet
+Mertens gives such pairs for any fixed increase in the
+exponent above the square root. Even allowing error, one
+of the singleton values must be at least $1/2$ if the pair
+value is nonnegative. This obstruction uses a common test
+on three sets. It does not establish that those sets occur
+at the same cofactor in the arithmetic problem.
+
+There is a further exact test of the limitation of (14).
+Take two primes as above below level. Put unit mass at
+$\varnothing,\{u,v\}$ on one side and at $\{u\},\{v\}$
+on the other, with the same cofactor label. Every allowed
+divisor reading agrees, including its product with every
+cofactor weight. The empty masses differ by one. Thus even
+zero error in (14) cannot by itself settle (13). One needs
+control on the occurrence of the joint configurations for
+the actual two neighbours, or another input beyond these
+linear readings. The matching lower bound remains open.
+
+\section{Reading the cofactor and divisor together}\label{sec:joint}
+
+Can one choose a different correction for each cofactor?
+There are two different costs. Below the scale of the marked
+prime even an arbitrary joint table works in the cancellation
+argument. Further up, a table of small real rank still works.
+We exhibit actual rows where the two conclusions separate.
+
+Keep the notation of Section~\ref{sec:exchange}, with
+$0<\eta<1/10$. Restrict the marks to
+$X^a<q\le X^{a'}$, where $1/5\le a<a'\le1-\eta$.
+Record also the assignment $j$ of each prime of $d$ to the
+neighbour it divides. This is unique since the shift differences
+are supported on $M$. Write $j_d$ for the observed assignment.
+The column for $d=1$ has empty assignment.
+
+\begin{theorem}[Joint tests]\label{thm:joint}
+Put $\kappa=\min(\delta,\eta)/4$. For each $i$ use real
+matrices $H_i(b,(d,j))$ with entries bounded by
+$K^{\omega(d)}$, for fixed $K\ge1$. Then
+\[
+ \lim_{\epsilon\downarrow0}\limsup_{X\to\infty}
+ \sup_H\frac1N\left|\sum_{\rm rows}\sigma
+   \sum_{d\mid r(A),\,d\le L_0} H_i(b,(d,j_d))\right|=0       \tag{15}
+\]
+if the columns with $d>X^{a-\delta}$ have rank at most
+$X^\kappa$ for each $i$. The other columns are unrestricted.
+\end{theorem}
+
+\begin{proof}
+We detail the change to (5). First work before the small
+neighbour sieve, at combined squarefree modulus
+$m\le X^{1/2-\delta/2}$. For each $m$ take one unit target
+$c_m$ for $bq$ and a weight $h_m(b)$ of modulus at most one,
+supported on clean cofactors. Split into fixed unit classes
+modulo $Q_i$ and dyadic blocks $b\asymp B$, $q\asymp P$,
+$BP\asymp X$. For either prime class subtract the main
+term obtained by dropping the congruence and dividing by
+$\varphi(m)$. The unit correction in Section~\ref{sec:exchange}
+holds unchanged since its count used only $|h_m|\le1$.
+
+We show that the sum of absolute errors over $m$ saves
+arbitrary powers of $\log X$ against $X$ if $h_m$ is
+unrestricted for $m\le X^{a-\delta/2}$ and the remaining
+matrix has rank at most $2X^\kappa+2$. One can treat
+the two groups separately. Write $m=rl$ with $r>1$
+the conductor. The small conductors $r\le(\log X)^C$ are
+handled for each $b$ separately as in (5). For larger
+$r\asymp U$ separate the product interval by the same
+Perron integral as there. Write $S_\chi$ for the resulting
+prime sum with primitive character $\chi$ and bounded
+coefficients. All estimates below allow fixed powers of
+$\log X$ from this integral, dyadic sums and totients.
+
+For fixed $l$ we may take absolute values \emph{after}
+summing the characters at each $b$. Up to logarithmic
+factors the cost is at most
+\[
+ \frac1{U\varphi(l)}
+ \sum_{r\asymp U}\sum_{b\asymp B}
+ \left|\sum_{\chi\bmod r}^{*}
+       \overline{\chi(c_{rl})}\chi(b)S_\chi\right|
+ \ll \frac{\sqrt{B(1+B/U)(P+U^2)P}}{\varphi(l)} .          \tag{16}
+\]
+Here and below omit inadmissible indices. Indeed Cauchy
+costs $\sqrt{UB}$ and the sum of squares over $b$ for
+each $r$ is at most
+$(1+O(B/r))\varphi(r)\sum_\chi^*|S_\chi|^2$ up to an
+absolute factor, by complete residue blocks. Apply the
+multiplicative large sieve to the prime sums.
+Relative to $BP/\varphi(l)$ the squared bound is
+\[
+ \ll B^{-1}+U^{-1}+U^2/(BP)+U/P.
+\]
+Thus for $U\le X^{a-\delta/2}$ we can take arbitrary
+weights, choosing $C$ as large as needed. This is where
+the size of the marked prime enters.
+
+For $U>X^{a-\delta/2}$ decompose the remaining matrix
+of rank $k$ into $k$ products of functions bounded by
+one. Indeed take $k$ rows and columns maximizing the
+absolute minor. Express every row in those basis rows
+using the selected columns. Cramer's rule bounds every
+coefficient by one. For each product the two large sieve
+bounds in (5) give relative cost, up to logarithms,
+\[
+ U^{-1}+P^{-1/2}+B^{-1/2}+U/\sqrt X.
+\]
+The restrictions on $U,P,B$ save at least
+$X^{-\min(\delta,\eta)/2}$ up to constants, so the rank
+loss is harmless. In both calculations summing $1/\varphi(l)$
+costs only logarithms.
+
+For clarity, an arbitrary number of assignments per modulus
+does not require a common choice of maximizing rows.
+Order the assignments of $m$ in any fixed way and treat
+one index at a time, putting absent columns equal to zero.
+For the first $(\log X)^J$ indices use the preceding bound
+with extra savings. Larger indices require
+$2^{\omega(m)}>(\log X)^J$. For these use the trivial
+$O(X/\varphi(m))$ bound per target, since an integer has
+boundedly many marks. Even with any fixed weight
+$D^{\omega(m)}$ the tail saves arbitrary logarithms on
+taking $J$ large, by inserting $2^{\omega(m)}/(\log X)^J$
+and using the Euler product. The same argument handles
+fixed divisor weights on the first indices by truncating
+those weights at a sufficiently large logarithmic power.
+
+Now divide the original columns by $K^{\omega(d)}$ and
+add one, subtracting the constant table separately, to
+sieve nonnegative weights. Rescale to entries at most one.
+At combined index $m=de$ the primes through $y$ form $e$
+and $e\le X^{\delta/2}$. For each assignment the column
+is copied from $(d,j)$, with $j$ the restriction of the
+assignment. For $m>X^{a-\delta/2}$ this copies only
+rank-restricted columns. Duplicating columns, deleting
+columns or multiplying them by scalars does not increase
+rank. The addition of one costs at most one. The padded
+sieve therefore has the required aggregate remainder.
+The main terms cancel to arbitrary logarithmic accuracy
+for each $b$ by the fixed-compositum argument of
+Section~\ref{sec:exchange}, now on the restricted interval.
+The same bound
+$O_K(\epsilon^{-(2+2K)/3}(F(s)-f(s)))$ for the limiting
+error proves (15).
+\end{proof}
+
+\subsection{Where the two readings separate on actual integers}
+
+Fix $a'<u<v<1/2-\delta$, a position $i$ and one of its
+neighbours $j$. Count incidences with a prime
+$d\in\cP\cap(X^u,X^v]$ dividing $n_j$. For each fixed
+sufficiently small $\epsilon$ there are
+$\gg\epsilon^{-2/3}N$ incidences of each mark type,
+with implied constant independent of $\epsilon$.
+Indeed before testing the neighbours each type has mass
+$\gg X/(\log X)^{1/3}$. To see this, choose a compatible
+prime residue class (one modulo $Q_i$ suffices), then
+apply (3a) to the corresponding cofactor interval for
+each prime. Its length is $\asymp X/q$ and its endpoints
+grow at least as a fixed power of $X$. Sum by Chebotarev.
+Apply the preceding unsigned distribution estimate with
+one root at $d$, and the lower sieve through $y$.
+The further factors are
+\[
+ \sum_{X^u<d\le X^v,\,d\in\cP}\frac1{d-1}
+     \longrightarrow \tfrac13\log(v/u),\qquad
+ \prod_{\ell\le y,\,\ell\in\cP}(1-2/(\ell-1))
+       \asymp(\epsilon\log X)^{-2/3},
+\]
+and the lower multiplier tends to one as $\epsilon$
+decreases. Each input supplies boundedly many incidences
+by the fixed lower powers for $q,d$.
+
+On these incidences the two readings determine $q$ exactly.
+Indeed
+\[
+       q\equiv(h_j-h_i)(g_i b)^{-1}\pmod d,\qquad 0<q<d.
+\]
+Consequently the table that returns the sign of $\sigma$
+on occupied entries and zero elsewhere has rank exceeding
+$X^\kappa$ for sufficiently small fixed $\epsilon$ and
+all sufficiently large $X$. The same holds for \emph{every}
+extension with entries in $[-1,1]$ agreeing on the occupied
+entries. Otherwise (15) restricted to these columns would
+bound a sum of absolute weights by $o_{\epsilon\to0}(1)N$
+in the iterated limit. In particular a rule in which $b$
+sends one of at most $X^\kappa$ messages and the receiver
+uses that message and $d$ cannot always recover the class.
+Its output table would have at most that many distinct rows.
+The argument also excludes any fixed positive correlation
+relative to total absolute weight by such tables for
+sufficiently small $\epsilon$.
+
+\subsection{A necessary test for arithmetic corrections}
+
+Take the full mark range again. Give each cofactor a choice
+from at most $X^\kappa$ divisor tests per position, with
+coefficients bounded by $K^{\omega(d)}$ and constant
+coefficient one. The choice may use the entire data set.
+Even more generally allow arbitrary coefficients within
+the same bounds through $X^{1/5-\delta}$, keeping the menu
+restriction only above that point. Write $U$ for the
+chosen sum on a row. The empty mass argument of (13)
+and (15) give
+\[
+ 26p+\frac1N\sum_{A\ne\varnothing}(-\sigma)U>.0025          \tag{17}
+\]
+for $\eta$ and then $\epsilon$ sufficiently small and $X$
+large. Indeed the high columns have at most $X^\kappa$
+distinct rows. Thus under failure, even if nonnegativity
+is required only on \emph{occupied} rows, every such
+nonnegative choice leaves split rows with $A\ne\varnothing$
+of total test value greater than $.0012N$ eventually
+along the failing sequence. A construction driving this
+value below $.0012N$ would prove the desired lower bound.
+
+The four-set example of Section~\ref{sec:exchange} cannot
+be copied literally at a fixed cofactor with the same
+assigned neighbour for a repeated prime above the mark
+range. The congruence just proved would force the two
+opposite marks to coincide. But (15) shows why this local
+incompatibility need not yield a usable correction.
+The class can be read exactly on that range while every
+bounded table of the indicated rank has negligible
+relative correlation in the iterated limit. This leaves
+open whether one can suppress the split contribution in
+(17) without decoding individual classes.
+
+\section{How much split mass a square must leave}\label{sec:leak}
+
+There is a trap in the sufficient condition following (17).
+A square can leave too much mass on the failed split rows
+even when the desired lower bound holds. We can price this
+loss on the actual rows without knowing the clean count.
+
+Use the full mark range. Fix $0<r<1/4$ and write $R=X^r$.
+Use tests
+\[
+ V=\sum_{d\mid r(A),\,d\le R} H_i(b,(d,j_d)),\qquad
+ H_i(b,1)=1,\qquad U=V^2 ,
+\]
+where the letter $r$ in $r(A)$ still denotes the radical.
+Take $|H_i|\le K^{\omega(d)}$ for fixed $K\ge1$, and require
+the whole matrix for each position to have rank at most
+$X^{\min(1/2-2r,\eta)/10}$. Let $J_X(r)$ be the minimum
+sum of $U$ on split rows with $A\ne\varnothing$. Let $E_X$
+count split rows with $A=\varnothing$. Define
+\[
+ B_X=\sum_i M_{{\rm split},i}
+           \prod_{\ell\in\cP,\,\ell\le Z}(1-2/(\ell-1)),
+\]
+where $M_{{\rm split},i}$ counts the marked clean cofactors
+before either neighbour test, with unit weight.
+
+\begin{theorem}\label{thm:leak}
+For fixed sufficiently small $\eta$,
+\[
+ J_X(r)+E_X=
+ \frac{B_X}{C_0(2/3)}\left(\frac{1/5}{r}\right)^{2/3}
+ +o(N),                                                     \tag{18}
+\]
+where the normalized error tends to zero as first $X\to\infty$
+and then $\epsilon\downarrow0$ in the limsup sense.
+In particular at $\delta=.049$ every such square with
+$R=\sqrt{L_0}$ leaves more than $.003N$ on the failed split
+rows for sufficiently small fixed $\epsilon$ and large $X$,
+unconditionally.
+\end{theorem}
+
+\begin{proof}
+Put $g_\ell=2/(\ell-1)$ and $W(t)=\prod_{\ell\le t,\,
+\ell\in\cP}(1-g_\ell)$. Model the primes in $(y,R]$ by
+independent trials with hit probabilities $g_\ell$, assigning
+each hit to either neighbour with equal probability.
+The actual total split sum of $V^2$ equals, up to $o(N)$
+in the stated sense, the sum over the pre-sieve split marks
+of $W(y)$ times the model expectation at that cofactor.
+
+Indeed collect the square by least common multiple, keeping
+the induced assignment. Each resulting column is a sum of
+coordinatewise products of two original columns, hence the
+rank is at most the square of the original rank by expanding
+in a basis. The entries are bounded by $(3K^2)^{\omega(d)}$.
+Apply the unsigned main term calculation in the proof of
+(15) with level $X^{2r}$, taking
+$\delta'=\min(.049,1/2-2r)$ and zero columns above that
+level. For $1/2-2r>.049$ the stated rank still fits since
+$\eta<1/20$. Each prescribed hit contributes $1/(\ell-1)$.
+The two-sided sieve error after summing absolute coefficients
+is bounded as in (14), including for signed coefficients
+by separating the constant shift of the normalized table.
+This proves the comparison uniformly before minimization.
+
+Average first over assignments. Jensen's inequality reduces
+the minimum to unassigned polynomials, since any such
+polynomial can also be used on assigned hits. Write $I_\ell$
+for a hit indicator. The products
+$\psi_d=\prod_{\ell\mid d}(1-I_\ell/g_\ell)$ for squarefree
+$d\le R$ supported in the trial interval form an orthogonal
+basis of the divisor span by triangular expansion. Each is
+one on the empty configuration and has squared norm
+$1/h(d)$ where $h(d)=\prod_{\ell\mid d}g_\ell/(1-g_\ell)$.
+Thus the least squared norm with empty value one is
+$1/G$, $G=\sum_d h(d)$, by Cauchy--Schwarz. It is attained
+by $\sum_d h(d)\psi_d/G$. Its ordinary divisor coefficient
+at $e$ has magnitude
+\[
+ \frac{\prod_{\ell\mid e}(1-g_\ell)^{-1}}{G}
+ \sum_{\substack{f\le R/e\\(f,e)=1}}h(f)\le1
+\]
+with the same support convention, since multiplying each
+$f$ by every divisor of $e$ gives distinct indices in $G$.
+This single rank-one choice works for all cofactors.
+
+Now $G W(R)/W(y)$ is the probability that the product of
+the hit primes is at most $R$. By the Laplace transform
+calculation of Section~\ref{sec:calculation} the normalized
+logarithm tends in the iterated limit to the Poisson sum
+of intensity $(2/3)\dd u/u$ on $(0,1]$. The omitted interval
+$(0,\epsilon/r]$ costs $O(\epsilon/r)$ in first moment.
+The probability therefore tends to $C_0(2/3)$ by continuity
+and the power law at one. Mertens gives
+$W(R)/W(Z)\to((1/5)/r)^{2/3}$. Since every square pays
+exactly $E_X$ on empty rows, this proves (18).
+
+Finally $B_X/N>.058$ eventually. Indeed each inert pre-sieve
+mass in units $(X/M)V_1(Z)$ tends, as the endpoint loss
+vanishes, to $b_1(5)$ by (4), and the split mass is half
+as large by Section~\ref{sec:exchange}. We have
+$b_1(5)\ge b_0(4)(4/5)^{1/3}(\log 5)/3>.27$.
+Take $\eta$ small enough to retain $.13$ per split position.
+Use $V_1(Z)W(Z)=V_3(Z)$ and $H_5/N>.15$.
+Subtract (18) at $r=.249$ from its value at $.2255$.
+The same unknown $E_X$ cancels, and $J_X(.249)\ge0$.
+Since $C_0(2/3)\le1$ and
+\[
+ .058\big((.2/.2255)^{2/3}-(.2/.249)^{2/3}\big)>.0034 ,
+\]
+the asserted strict bound follows.
+\end{proof}
+
+Thus at this level the $.0012N$ sufficient condition cannot
+be reached by these squares, even with the indicated
+cofactor dependence. This does not bound the signed
+difference in (17) from below, since inert failures also
+contribute. In particular no contradiction to the matching
+lower bound follows. The estimate leaves open the signed
+comparison, general tests positive only on occupied rows,
+and squares arbitrarily close to the limiting level.
+
+
+\section{Which families of corrections can work?}\label{sec:families}
+
+We classify corrections of (17) by two independent choices.
+Which observations and coefficients may be used? How much
+cancellation between favourable and unfavourable rows will
+the estimate retain? These questions have different answers
+even for the same test. All statements below concern
+corrections of this identity. They do not classify proofs
+of the arithmetic conjecture by other means.
+
+\subsection{The invariant for signed comparisons}
+Write $F$ for the list of failed rows ($A\ne\varnothing$),
+retaining multiplicity, and $w=-\sigma$, so the weights
+are $2$ on split rows and $-1$ on inert rows. A correction
+takes the value one on empty rows. Put
+\[
+ D(U)=\sum_F wU,\quad
+ P(U)=\sum_F(wU)_+,\quad Q(U)=\sum_F(-wU)_+,\quad
+ D_0=\sum_{A=\varnothing}\sigma .
+\]
+For \emph{any} such correction, including a nonlinear one,
+\[
+ D(U)=D_0-\sum_{\rm rows}\sigma U,\qquad P(U)=D(U)+Q(U).
+                                                               \tag{19}
+\]
+Consequently on any family satisfying the uniform transfer
+bound $|\sum_{\rm rows}\sigma U|\le eN$, the whole range
+of signed answers has diameter at most $2eN$. This also
+holds for unions with a common bound, even after selection
+using all the data. In particular (15) makes the diameter
+$o(N)$ in its iterated limit. Changing the test alone
+cannot improve the true signed answer by a fixed fraction
+of $N$ within that union. It can still change how easily
+one proves an upper bound for it.
+
+Suppose a proof keeps fraction $0\le t\le1$ of every
+favourable contribution. Its bill is
+\[
+ P(U)-tQ(U)=tD(U)+(1-t)P(U).
+\]
+Thus for every nonempty uniformly transferable family
+$\mathcal U$ its infimum differs from
+$tD_0+(1-t)\inf_{\mathcal U}P$ by at most $teN$.
+This includes discarding all favourable terms, taking
+the exact signed sum, and every intermediate fraction.
+For $U\ge0$ on occupied rows, $P$ is twice the failed
+split mass of Section~\ref{sec:leak}. For signed tests
+it charges negative values on inert rows as well.
+
+\subsection{An exact certificate for every convex family}
+Fix $X$ and the failed list. Use the vector of values on
+that list, with the empty values already fixed. Write the
+allowed vectors as $\mathbf1+K$ with $K$ nonempty compact
+convex, and $h_K(v)=\max_{k\in K}v\cdot k$. This includes
+constraints imposed only on occupied rows. Set
+\[
+ \mathcal B_t=\{z: 2t\le z_f\le2\text{ on split rows},
+                     \ -1\le z_f\le-t\text{ on inert rows}\}.
+\]
+\begin{theorem}[Simultaneous obstruction]\label{thm:simultaneous}
+The least bill equals
+\[
+ \min_{U\in\mathbf1+K}(P(U)-tQ(U))
+ =\max_{z\in\mathcal B_t}
+       \left(\sum_F z_f-h_K(-z)\right).                      \tag{20}
+\]
+In particular a family fails to beat a strict target $T$
+exactly when one such $z$ certifies a value at least $T$.
+\end{theorem}
+\begin{proof}
+The bill is the maximum of $z\cdot U$ over the box by
+choosing endpoints independently. To see the interchange
+directly, list its vertices $z_j$. For any $s$ below the
+minimum, the compact convex set of vectors $(z_j\cdot U)_j$
+is disjoint from the closed orthant of vectors with every
+entry at most $s$. Strict separation gives a nonnegative
+normal (the orthant is unbounded downwards). Normalize
+its entries to sum to one. The resulting mixture of the
+$z_j$ has minimum pairing greater than $s$. Take a limit
+in the compact box as $s$ increases to the minimum.
+The reverse inequality follows by testing any $U$.
+\end{proof}
+
+For a union of compact convex families take the infimum
+of their separate maxima. A defeating certificate may
+depend on the chosen family. This covers every family
+of finite real tests by allowing singleton pieces, but
+the useful decompositions retain the free parameters.
+For example a menu fixes a partition of cofactors by
+chosen action at each position, then leaves one coefficient
+vector free per part. Enumerate partitions into at most
+the permitted number of parts. For rank at most $k$ fix
+a column space of dimension at most $k$, then vary all
+columns in it subject to their bounds. Take the infimum
+over spaces. For squares fix the polynomial before squaring
+or use the more efficient optimization of (18).
+Randomizing tests and averaging their bills cannot lower
+the infimum. Averaging their values before charging the
+bill instead admits the convex hull, where (20) requires
+one common certificate. These operations can differ. For the
+present bill at $t=0$, take $(1,-1),(-1,1)$ on two split
+rows. Both bills are two and the average vector costs zero.
+
+\subsection{Computing the obstruction on divisor records}
+Let $A_{fj}$ now denote a real observation matrix on $F$,
+with column index $j$. For divisor tests its entries are
+indicators of the assigned divisor and the relevant
+cofactor part, excluding the constant column. For
+$U=\mathbf1+A c$, $|c_j|\le L_j$, (20) becomes
+\[
+ \max_{z\in\mathcal B_t}
+ \left\{\sum_F z_f-\sum_j L_j
+                      \left|\sum_F A_{fj}z_f\right|\right\}.    \tag{21}
+\]
+This is a finite linear program by introducing upper
+bounds on the absolute values. If arbitrary coefficients
+are allowed at $t=0$, the exact answer is
+\[
+ \max_{0\le s_f\le2,\ 0\le i_f\le1}
+ \left\{\sum_{\rm split}s_f-\sum_{\rm inert}i_f:
+               A_{\rm split}^{\,t}s=A_{\rm inert}^{\,t}i\right\},
+                                                               \tag{22}
+\]
+where superscript $t$ here means transpose and variables
+are indexed only on their own type. Indeed send all
+$L_j$ to infinity together. The zero vector is feasible,
+so maximizing penalties stay bounded and every limit
+point satisfies the equalities. Conversely each balanced
+pair gives its displayed lower bound for every box.
+The primal infima decrease to the unrestricted infimum.
+If nonnegativity on occupied rows is required, impose
+$\mathbf1+Ac\ge0$ in the primal linear program. Equivalently
+in (22) replace the lower bounds on both signed coordinates
+$z_f$ by $-\infty$ while retaining the upper bounds $2,0$
+on split and inert rows respectively. Indeed the primal
+then minimizes twice the split sum, and subtracting
+nonnegative multipliers times $\mathbf1+Ac$ gives exactly
+these signed coordinates by linear programming duality.
+The primal is feasible at zero coefficients and bounded
+below by zero.
+
+These formulas account for all functions of a chosen
+finite set of assigned hits and the cofactor. With every
+subset available, extend the function arbitrarily to
+missing configurations, fixing its empty value at one.
+The coefficient of a nonempty assigned set $D$ is
+$\sum_{E\subseteq D}(-1)^{|D|-|E|}U(E)$ at that cofactor,
+by Boolean inversion. A missing column requires that
+coefficient to vanish for some simultaneous extension.
+For bounded values of modulus at most one the full
+coefficients cost at most $2^{|D|}$. In particular the
+full alphabet and unrestricted products allow the exact
+empty indicator. Transfer of this test is an additional
+arithmetic assertion by (19).
+
+\subsection{Removing rows before solving the program}
+For incidence columns in (22), repeatedly delete every
+row touching a column occupied by only one type among
+the remaining rows. Each deletion is exact. Balance
+forces zero weight on every such row, and a certificate
+on the remainder extends by zeros. The process stops in
+at most $|F|$ strict rounds. A surviving list alone does
+not certify a positive excess. One still needs the mass
+inequality in (22). For instance identical single hits
+on both sides allow only equal masses. A split singleton
+at each of two primes against one inert double hit allows
+excess one if only singleton columns are available.
+
+With individual cofactor columns this removal has a
+concrete arithmetic effect. In a fixed mark interval
+ending at $X^{a'}$, every available assigned product
+$d>X^{a'}$ determines $q$ by the Chinese remainder
+theorem applied to the congruences of Section~\ref{sec:joint}.
+All rows touching that column have the same type. Thus
+every surviving row has \emph{no} available divisor in
+$(X^{a'},L_0]$ when all assigned products through $L_0$
+are supplied. If $X^{a'}<L_0$, either its radical is
+at most $X^{a'}$ or it contains a prime exceeding
+$L_0/X^{a'}$. Indeed multiply the primes until first
+crossing $X^{a'}$. This conclusion uses actual rows and
+also applies to products spanning both neighbours.
+The unrestricted individual columns above the mark
+are precisely where (15) gives no general transfer.
+Applying this deletion to a pooled column without
+checking its types would lose the obstruction.
+
+For (17) the target is $.0024N$ for the bill, since
+beating it gives $26p>.0001$. Equations (20)--(22)
+classify the finite alternatives. They give no uniform
+bound below that target for a transferable family.
+In particular the invariant (19) eliminates the hope
+of changing the signed value by optimizing within (15),
+while leaving open an estimate of that value by new
+arithmetic information.
+
+\appendix
+\section{Reproducing the numerical bounds}\label{sec:cert}
+We give the full finite prescription so that the accompanying
+\texttt{records.py} is optional. For $u=\pm1/3$ use
+\[
+ \log C_0(u)=\sum_{j=1}^{100000}
+       \big(\log(1+u/j)-u/j\big)+R,\qquad
+ -1/900000\le R\le0
+\]
+by the Euler product and the quadratic bound on the tail.
+This gives $C_0(1/3)>.92384$ and $.560<b_0(4)<.564$.
+For the linear sieve let $g=2e^\gamma$. The delay equations
+give $4f(4)=g\log3$ and
+\[
+ \frac{5f(5)}g=\log4+
+ \int_2^3\frac{\log(x-1)}x\log\frac4{1+x}\dd x,\qquad
+ \frac{5F(5)}g=1+\int_2^4\frac{\log(x-1)}x\dd x .
+\]
+Use the harmonic sum to $n=10^5$ minus $\log n$ and subtract
+between $1/(2n+2)$ and $1/(2n)$ to enclose $\gamma$.
+On the mesh $1/J$, $J=20000$, use the left endpoint for
+the increasing factor and right endpoints for decreasing
+factors in the lower integral, reversing these choices in
+the upper integral. This gives respectively $f(4)>.97801$,
+$f(5)>.99701$ and $F(5)<1.00999$.
+
+To check (4) put $h_j(s)=b_j(s)/b_0(s)$ with $h_0=1$.
+For $j\ge1$ use zero through $j$, then
+\[
+ h_j(s)=\frac12\int_j^s
+           \frac{h_{j-1}(t-1)}{t^{2/3}}\dd((t-1)^{2/3}).
+\]
+Indeed differentiating the lower faces $u_l=1/s$ gives
+$j$ equal contributions with factor $1/s$ after including
+$\dd u_l/u_l$. Rescale the remaining coordinates by
+$1-1/s$ and include the factor $(1-1/s)^{-1/3}/3$.
+This also proves monotonicity. For an exact upper recurrence
+take $D=10^{15}$, $R_i=\lfloor(D^3i^2/J^2)^{1/3}\rfloor$,
+and $A_{0,i}=D$ for $0\le i\le4J$. For $j=1,2,3$ take
+$A_{j,i}=0$ through $i=jJ$, then for $i>jJ$, $t=i-J$ put
+\[
+ A_{j,i}=A_{j,i-1}+
+ \left\lceil\frac{A_{j-1,t}(R_t+1-R_{t-1})}{2R_{i-1}}\right\rceil.
+\]
+The right numerator, left denominator and upper increment
+bound $D h_j(i/J)$ from above. Multiplying $A_{j,4J}/D$
+by the upper product bound for $C_0(-1/3)$ divided by
+$\sqrt[3]4$ gives
+\[
+ b_1(4)<.382712,\quad b_2(4)<.052427,\quad
+ b_3(4)<.000949 .
+\]
+Their sum is below $.43609$. For a rational implementation
+of the elementary functions take 80 terms of
+$\log x=2\sum_{k\ge0}v^{2k+1}/(2k+1)$,
+$v=(x-1)/(x+1)$ after reducing to $[1,2]$ by powers of two,
+and bound the tail by a geometric series. For the exponential
+on $[-1,1]$ use degree 40 and error $3/41!$.
+The script instead uses 50-digit decimal arithmetic with
+correctly rounded logarithm and exponential. Before the
+Euler product is exponentiated the outward allowance is
+$10^{-25}$, also used after exponentiation. Indeed each
+summand's error is below $10^{-46}$ by the derivative bound
+for the logarithm on $[2/3,4/3]$ and rounding at unit
+scale. The partial sums have modulus below one. The harmonic
+and integral sums have fewer than $10^6$ operations on
+quantities below $10^6$ with divisors at least one, so
+even $10^{-25}$ is negligible against the displayed slack.
+
+\begin{thebibliography}{9}
+\bibitem{opera} J. Friedlander and H. Iwaniec,
+\emph{Opera de Cribro}, AMS Colloquium Publications 57, 2010.
+\bibitem{shamir} A. Shamir, How to share a secret,
+\emph{Commun. ACM} 22 (1979), 612--613.
+\bibitem{schneidman} E. Schneidman, S. Still, M. J. Berry II
+and W. Bialek, Network information and connected correlations,
+\emph{Phys. Rev. Lett.} 91 (2003), 238701.
+\bibitem{bt} R. de la Bret\`eche and G. Tenenbaum,
+\href{https://arxiv.org/abs/2010.12929}{Remarks on the
+Selberg--Delange method}, Theorem 1.2.
+\bibitem{thorner} J. Thorner,
+\href{https://arxiv.org/abs/1405.5486}{A variant of the
+Bombieri--Vinogradov theorem in short intervals with applications},
+equation (1.8).
+\bibitem{ik} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+AMS Colloquium Publications 53, 2004.
+\bibitem{wyner} A. D. Wyner, The common information of two
+dependent random variables, \emph{IEEE Trans. Inform. Theory}
+21 (1975), 163--179.
+\bibitem{corner} I. Csisz\'ar, J. K\"orner, L. Lov\'asz,
+K. Marton and G. Simonyi, Entropy splitting for antiblocking
+corners and perfect graphs, \emph{Combinatorica} 10 (1990), 27--40.
+\end{thebibliography}
+\end{document}

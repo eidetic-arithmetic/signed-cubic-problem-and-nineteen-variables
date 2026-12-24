@@ -91,7 +91,7 @@ dbfba3b56aa2cc70256c174c19a88b7cffe5ab3a1db189e206d6e90bf90d8a94  ./drafts/Three
 2272e3a0e1e370638f7ba43f3b69d8f5c3269f6b995b77e754783a577fde4e31  ./drafts/Two-Local-Obstructions-on-a-Column-of-the-Fifth-Cubic.tex
 ca81dd55d44c14c66283591afe0f042957145671b1fca13a2a2fb3bcf8907d89  ./drafts/verify_eisenstein.py
 8b156e526a9af8fc961caf274a2823d690fb20a8ea282b552d1cda6c8bb12bf3  ./drafts/verify_fibre_quintic.py
-20ef96c11916557b6362b394012bf1168fc34c967179c607e3b15e9cc543a76c  ./README.md
+8bb3cb3d4aa58c0cb22aa8c8f15d88d9e4d8912f8738460273c75cda3c0ff009  ./README.md
 3198ebc281f33d094664e19050f1cc2b5960cd4b2ffaafdd4ef2e7a9a68656bf  ./research-drafts/cubic-orders-local-genus/checks/genus.py
 5191d2bc180d136f7739f86b7e569a474e333678299eaebe577063d97127a68d  ./research-drafts/cubic-orders-local-genus/checks/replay_orbit_smt.py
 b722fc6bf4e0d4df33e7ac95fd213db01e85ff3b3a6a28e1adecb2cdbebb59e1  ./research-drafts/cubic-orders-local-genus/evidence/smt/orbit-base.smt2
@@ -237,3 +237,10 @@ e080065bc1fa38d7d401b956cfa27d23e98e8e67916464a81be3aee7788e7838  ./research-dra
 d6948e9157ee8ba18626ebc98dc39adddbb6df1baa7a91f92bab4bbb08ee3064  ./research-drafts/standalone-nonary/Hasse.pdf
 3a220da16ee13f0791a0ea20d3066d57faacfc33f329cbcf9285f4f494ea8e5f  ./research-drafts/standalone-nonary/Hasse.tex
 217a87c0b19f5c963a4fa14a8ab8e2856c14d0622747dba32173fc50d961f63d  ./research-drafts/standalone-nonary/README.md
+4af94685b6be4a7e51301e789e75a08dcffcc4b718da072259a36d80b960f6b6  ./research-drafts/arithmetic-records/Arithmetic-Records.pdf
+a6f39bce4d3ee019b58e709818698911891a4bb8eb89f33e5675c9504a1fc24b  ./research-drafts/arithmetic-records/Arithmetic-Records.tex
+841f9f531710c35efabd8d31f3de4b7f5af0fb682f7cda87a889b2abf8446dbb  ./research-drafts/arithmetic-records/checks/records.py
+2f1f40a3dc767b4ef77148eeab6a6a557481c9d4311a4c692946741405d99be0  ./research-drafts/arithmetic-records/README.md
+2fbdfe03f81f5f253bd5196e9947ef51c72843032f354f00211a92293955647b  ./research-drafts/arithmetic-records/VERIFICATION.md
+8764a8c864059b9507c8433130c581d4cae3853dde796fe5d2b3ceb55d0cdbba  ./research-drafts/arithmetic-records/SOURCE-BLOBS.tsv
+8cb7ebd1fdd7f6f7b5bff46dd0d48a65cb5c91b75b020f31ef5ed3144f62a654  ./research-drafts/arithmetic-records/SHA256SUMS
