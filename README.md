@@ -22,7 +22,7 @@ Jason Gray.
 
 - [Three consecutive cubic norms](research-drafts/three-consecutive-cubic-norms/README.md): surface geometry, arithmetic sieve and divisor-history results, plus fixed-depth failed prime-replacement trees and collision constraints. Exact manuscript and finite checker; unrestricted three-shift matching lower bound remains open.
 
-- [Pell contact primes and two signed cubic benchmarks](research-drafts/pell-contact-primes/README.md): nine simultaneous moving prime-support tests, an explicit empty level passing every tested prime, and effective-abc simple-prime bounds. Written-proof draft; first integral witness remains open.
+- [Pell contact primes and two signed cubic benchmarks](research-drafts/pell-contact-primes/README.md): nine simultaneous moving prime-support tests, an explicit empty level passing every tested prime, effective-abc simple-prime bounds, and a shared approximate-root exactness criterion under effective Vojta. Written-proof draft; first integral witness remains open.
 
 ## Correction to the fifth-cubic finite-window census
 
