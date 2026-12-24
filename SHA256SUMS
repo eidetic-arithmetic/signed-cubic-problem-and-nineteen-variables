@@ -91,7 +91,6 @@ dbfba3b56aa2cc70256c174c19a88b7cffe5ab3a1db189e206d6e90bf90d8a94  ./drafts/Three
 2272e3a0e1e370638f7ba43f3b69d8f5c3269f6b995b77e754783a577fde4e31  ./drafts/Two-Local-Obstructions-on-a-Column-of-the-Fifth-Cubic.tex
 ca81dd55d44c14c66283591afe0f042957145671b1fca13a2a2fb3bcf8907d89  ./drafts/verify_eisenstein.py
 8b156e526a9af8fc961caf274a2823d690fb20a8ea282b552d1cda6c8bb12bf3  ./drafts/verify_fibre_quintic.py
-4fc7cf798f82f5047929a2b10c9628074c5d4363bebf014bddbe6164f2739ae0  ./README.md
 3198ebc281f33d094664e19050f1cc2b5960cd4b2ffaafdd4ef2e7a9a68656bf  ./research-drafts/cubic-orders-local-genus/checks/genus.py
 5191d2bc180d136f7739f86b7e569a474e333678299eaebe577063d97127a68d  ./research-drafts/cubic-orders-local-genus/checks/replay_orbit_smt.py
 b722fc6bf4e0d4df33e7ac95fd213db01e85ff3b3a6a28e1adecb2cdbebb59e1  ./research-drafts/cubic-orders-local-genus/evidence/smt/orbit-base.smt2
@@ -256,3 +255,13 @@ d93e4a48526062f76f849180af2aaa07251fd9fbedc310e20633b0efb1e7af4b  ./research-dra
 65f003401ee478ddc66873ca4f019c137d0c29c79db01f4eff7e8bc7c0cb531e  ./research-drafts/three-consecutive-cubic-norms/VERIFICATION.md
 4e19520464265e3868c3b12431db5087e8347c415240c06b16e0534183161bc2  ./research-drafts/three-consecutive-cubic-norms/SOURCE-BLOBS.tsv
 db0af82cd9592a91af8fe7f7fc17c1843f455d8ba074c0f42b58e2faf0ac4b45  ./research-drafts/three-consecutive-cubic-norms/SHA256SUMS
+0d784277add01365147dd9ab41b65577dc774efa4159bf6751fb2ef23bcbef64  ./research-drafts/pell-contact-primes/fiber166/CONTACTS.md
+31cc530ffa8dbb8f59d0ca706ac32891b0f68cca0d929cc41b76cd2a2278210b  ./research-drafts/pell-contact-primes/fiber166/check_contacts.py
+dcdd6f22417c107a305442d86c2cae33f45b6ee34cbd0c84510fc221dc012171  ./research-drafts/pell-contact-primes/descent/contact-primes.md
+955b19d3724f22ece92daaa68be9fa374a5c263ba08e3e0c0753569ef6cc31e4  ./research-drafts/pell-contact-primes/check_primes.py
+91f6e636f5febb3294ae9603c79840a5d852016218d2a76d639f9a86cb551468  ./research-drafts/pell-contact-primes/README.md
+7b8434376b3e2af3cd489df010b2de9abe939a80814a34c81b0fb0e869c3097f  ./research-drafts/pell-contact-primes/PROOF-CONTEXT.md
+bb50fe159d5d645294510532e72ab66ae8736303e2eb9f218597b51961b14508  ./research-drafts/pell-contact-primes/SOURCE-BLOBS.tsv
+70c8b6f1bf80bc77c5cf53750d9c07313765f5372b76fbd72096d9d7721a1f42  ./research-drafts/pell-contact-primes/VERIFICATION.md
+e63d9e4543d0e2532098a3b9ffb72c4aac13379725756bab1b35700e6bab9cbf  ./research-drafts/pell-contact-primes/SHA256SUMS
+6e0a77147c0e07891521f7784d8408ecc09d749c0560e62b7bcca673355ce8d5  ./README.md

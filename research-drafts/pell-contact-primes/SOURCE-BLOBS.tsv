@@ -1,0 +1,4 @@
+source_commit	git_blob_sha	original_path	public_relative_path
+b3add2b10568814ef4824be327fc3ba8287d01ae	562e423da1e2793cd4aa5b52924807416253d7c7	papers/10-Signed-Cubic-Equations/fiber166/CONTACTS.md	fiber166/CONTACTS.md
+b3add2b10568814ef4824be327fc3ba8287d01ae	015f7f7cc2e2257512d360d31f82f5a71b2b324c	papers/10-Signed-Cubic-Equations/fiber166/check_contacts.py	fiber166/check_contacts.py
+b3add2b10568814ef4824be327fc3ba8287d01ae	c83f79b63add76e5a74840277a2c957976c44def	papers/10-Signed-Cubic-Equations/descent/contact-primes.md	descent/contact-primes.md
