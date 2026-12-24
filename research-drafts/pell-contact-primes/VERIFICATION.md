@@ -45,3 +45,7 @@ quartic remainder, division by the level and parity passed
 ```
 
 The branch and split scripts check finite residues and polynomial identities; the parity script checks finite arithmetic and irreducibility/local-choice certificates. They do not reproduce the sieve estimates, global descent or Mordell–Weil argument, conjectural simultaneous prime values, or effective line-height inequality. The exact [split-direction proof](fiber166/SPLIT.md) and its checker are enclosed because the explicit cutoff (5) of PARITY §7 uses it. General bound (6) depends on the effective Vojta argument in SHARED; the Schinzel-H assumption is confined to claims about infinitely many simultaneous prime values and the ensuing full passes.
+
+## Typeset edition
+
+The December 24 source revision `36b9ecb5b60c1e8e81663dace2ec7be68109acf0` adds the 14-page PARITY PDF and links it in PELL.md. The Markdown PARITY proof is byte-identical to the prior reviewed release. The PDF was decoded and its text extracted successfully, matching the title, nine-section narrative, assumptions, bounds, open problem and verification scope of the source. SHA-256: `1bbd15d9a7b1bc0e9bb45b44a729b0f7b68422b379d2863ba265976ed7385971`. This is a typeset edition rather than a new mathematical result or fresh proof certification. The previous finite checker receipts remain applicable to the unchanged sources.
