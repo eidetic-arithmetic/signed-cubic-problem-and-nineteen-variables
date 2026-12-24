@@ -20,6 +20,8 @@ Jason Gray.
 - [Simultaneous local selection on integral cubic fibres](research-drafts/simultaneous-cubic-fibres/README.md): the general two-root inert-prime avoidance theorem and regular local Zariski density under the stated hypotheses, with the proof through §13 and finite checkers. Separate local witnesses do not give a common integral point; arbitrary three-shift avoidance remains open.
 - [What the last record reveals: arithmetic observations and higher interactions in a sieve](research-drafts/arithmetic-records/README.md): an asymptotic arithmetic secret-sharing threshold, entropy of a missing pattern, and seven of eight cubic-field obstruction patterns. Separate written-proof research draft; the unrestricted clean three-shift lower bound remains open.
 
+- [Three consecutive cubic norms](research-drafts/three-consecutive-cubic-norms/README.md): surface geometry, arithmetic sieve and divisor-history results, plus fixed-depth failed prime-replacement trees and collision constraints. Exact manuscript and finite checker; unrestricted three-shift matching lower bound remains open.
+
 ## Where nineteen comes from
 
 The essential dimension counts variables of the top form after removing its translation radical. The preliminary reductions treat singular local zeros, divisor constraints, and ternary quadratic blocks. Subject to the stated arithmetic inputs, at most two passive variables remain. For essential dimension at most seventeen this gives the bound directly.

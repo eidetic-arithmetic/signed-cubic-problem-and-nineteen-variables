@@ -91,7 +91,7 @@ dbfba3b56aa2cc70256c174c19a88b7cffe5ab3a1db189e206d6e90bf90d8a94  ./drafts/Three
 2272e3a0e1e370638f7ba43f3b69d8f5c3269f6b995b77e754783a577fde4e31  ./drafts/Two-Local-Obstructions-on-a-Column-of-the-Fifth-Cubic.tex
 ca81dd55d44c14c66283591afe0f042957145671b1fca13a2a2fb3bcf8907d89  ./drafts/verify_eisenstein.py
 8b156e526a9af8fc961caf274a2823d690fb20a8ea282b552d1cda6c8bb12bf3  ./drafts/verify_fibre_quintic.py
-8bb3cb3d4aa58c0cb22aa8c8f15d88d9e4d8912f8738460273c75cda3c0ff009  ./README.md
+4fc7cf798f82f5047929a2b10c9628074c5d4363bebf014bddbe6164f2739ae0  ./README.md
 3198ebc281f33d094664e19050f1cc2b5960cd4b2ffaafdd4ef2e7a9a68656bf  ./research-drafts/cubic-orders-local-genus/checks/genus.py
 5191d2bc180d136f7739f86b7e569a474e333678299eaebe577063d97127a68d  ./research-drafts/cubic-orders-local-genus/checks/replay_orbit_smt.py
 b722fc6bf4e0d4df33e7ac95fd213db01e85ff3b3a6a28e1adecb2cdbebb59e1  ./research-drafts/cubic-orders-local-genus/evidence/smt/orbit-base.smt2
@@ -244,3 +244,15 @@ a6f39bce4d3ee019b58e709818698911891a4bb8eb89f33e5675c9504a1fc24b  ./research-dra
 2fbdfe03f81f5f253bd5196e9947ef51c72843032f354f00211a92293955647b  ./research-drafts/arithmetic-records/VERIFICATION.md
 8764a8c864059b9507c8433130c581d4cae3853dde796fe5d2b3ceb55d0cdbba  ./research-drafts/arithmetic-records/SOURCE-BLOBS.tsv
 8cb7ebd1fdd7f6f7b5bff46dd0d48a65cb5c91b75b020f31ef5ed3144f62a654  ./research-drafts/arithmetic-records/SHA256SUMS
+38eff3e1e6e681bec51a2b3e01afb29a035af4514ab232f24a120f8ac5546b5a  ./research-drafts/three-consecutive-cubic-norms/Three-Consecutive-Cubic-Norms.pdf
+eaaf96c75a32d3525a473d3913b59b1731d050de60251ce01f848e814944f7d9  ./research-drafts/three-consecutive-cubic-norms/Three-Consecutive-Cubic-Norms.tex
+5ffe839539f91af66daac24b3aedb2212786359f9e6ff1078794bb681245b468  ./research-drafts/three-consecutive-cubic-norms/Iterating-Prime-Replacement.md
+d904e53571d1d618eb8a66a6dd722a83205409bb364d0d16b5518cdfb22c1314  ./research-drafts/three-consecutive-cubic-norms/Three-Consecutive-Cubic-Norms/README.md
+df2479f27104471dbda0fc6e7a08b47df7c5ddc2461b9273e4da4f1881439152  ./research-drafts/three-consecutive-cubic-norms/Three-Consecutive-Cubic-Norms/check.py
+afd0343be1ebff8f0de23cae676231731c7d8911715c0cb60dae39ed42258349  ./research-drafts/three-consecutive-cubic-norms/Three-Consecutive-Cubic-Norms/counts.cpp
+8b07c4f319f5af9e23456a91f71cc607d08c3f43a7de36efb92f07e03469c50f  ./research-drafts/three-consecutive-cubic-norms/Three-Consecutive-Cubic-Norms/counts.csv
+d93e4a48526062f76f849180af2aaa07251fd9fbedc310e20633b0efb1e7af4b  ./research-drafts/three-consecutive-cubic-norms/Simultaneous-Cubic-Fibres/incidence/counts.csv
+502197b426e8f5459da8134bdef1d73245056c47f47089467bc1383daae22e14  ./research-drafts/three-consecutive-cubic-norms/README.md
+65f003401ee478ddc66873ca4f019c137d0c29c79db01f4eff7e8bc7c0cb531e  ./research-drafts/three-consecutive-cubic-norms/VERIFICATION.md
+4e19520464265e3868c3b12431db5087e8347c415240c06b16e0534183161bc2  ./research-drafts/three-consecutive-cubic-norms/SOURCE-BLOBS.tsv
+db0af82cd9592a91af8fe7f7fc17c1843f455d8ba074c0f42b58e2faf0ac4b45  ./research-drafts/three-consecutive-cubic-norms/SHA256SUMS
