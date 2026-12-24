@@ -24,6 +24,10 @@ Jason Gray.
 
 - [Pell contact primes and two signed cubic benchmarks](research-drafts/pell-contact-primes/README.md): nine simultaneous moving prime-support tests, an explicit empty level passing every tested prime, and effective-abc simple-prime bounds. Written-proof draft; first integral witness remains open.
 
+## Correction to the fifth-cubic finite-window census
+
+[December 23 correction notice](drafts/FIFTH-CUBIC-WINDOW-CORRECTION.md): the historical optional mod-53 fast screen used the wrong character. The unchanged public default-mode rerun through $10^{10}$ has zero hits on both signs and supplies the replacement finite-window evidence. Do not rely on the original optional `fast` mode for exhaustiveness. The full surface remains open.
+
 ## Where nineteen comes from
 
 The essential dimension counts variables of the top form after removing its translation radical. The preliminary reductions treat singular local zeros, divisor constraints, and ternary quadratic blocks. Subject to the stated arithmetic inputs, at most two passive variables remain. For essential dimension at most seventeen this gives the bound directly.

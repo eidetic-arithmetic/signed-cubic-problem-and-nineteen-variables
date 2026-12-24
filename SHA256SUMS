@@ -264,4 +264,7 @@ dcdd6f22417c107a305442d86c2cae33f45b6ee34cbd0c84510fc221dc012171  ./research-dra
 bb50fe159d5d645294510532e72ab66ae8736303e2eb9f218597b51961b14508  ./research-drafts/pell-contact-primes/SOURCE-BLOBS.tsv
 70c8b6f1bf80bc77c5cf53750d9c07313765f5372b76fbd72096d9d7721a1f42  ./research-drafts/pell-contact-primes/VERIFICATION.md
 e63d9e4543d0e2532098a3b9ffb72c4aac13379725756bab1b35700e6bab9cbf  ./research-drafts/pell-contact-primes/SHA256SUMS
-6e0a77147c0e07891521f7784d8408ecc09d749c0560e62b7bcca673355ce8d5  ./README.md
+a1a230aac7ea01580acac6dda69b6f90fed9617c46f907c3fe5edeed1156ab03  ./drafts/FIFTH-CUBIC-WINDOW-CORRECTION.md
+21ae400ac9cc47f3c7fd065a2cbf5979dfbe9179003cb10333178a9c97a94ac9  ./drafts/check_column53.py
+c72fc06e8589cb9260b9d433cf4ba6d9a7a3351099dbf35aef077b1e3bb7a10f  ./drafts/fifth-window-public-replay.txt
+d71042a04c21b436566edb406e4866e5cc39ab73b4f44aa6cf850d308dd59131  ./README.md
