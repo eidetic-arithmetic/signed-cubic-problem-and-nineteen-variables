@@ -1,0 +1,573 @@
+\section{Forcing an integer solution from a finite window of local data}
+\label{threecuts}
+
+We return to the distinction between actual integers and
+hypothetical prime products. In Section~\ref{shortshifts}
+the hidden integer was an input to the proof. Here it need
+not exist in advance. We allow a solution modulo a single
+large integer and separate tables whose entries need only
+agree with it to their \emph{current} precisions. They may
+include products from an infinite support. The conclusion
+is an ordinary integral solution in a computable box.
+Everything in this section is unconditional.
+
+The idea comes from the two times in
+\href{https://github.com/Jason1649/Math/blob/main/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/Ramanujan-challenges/breakthrough-secant-real-s2/useful-tools-on-cubic/six-inventions/29-gap.md}{Chapter 29 of the six tools}.
+There the times already carry accurate real samples. Here
+we use a different pair of times for each shift, selected
+\emph{immediately before} two changes. A bound on the number
+of different offsets at these times substitutes for all real
+accuracy assumptions. We need no common time of change and
+no condition on the ultimate products.
+
+\subsection{Three scales and two lists}
+
+Take finitely many integral polynomial equations in $r\ge1$
+variables of degree at most $d\ge1$. Fix
+\[
+  \alpha=1/(d+1),\qquad R=4(d+1),\qquad
+  q=8R^2(d+1),\qquad \delta=\alpha/(4q).
+\]
+Use three integers $A_0\mid A_1\mid A_2$ with
+\[
+          2^{T_i}\le A_i\le 2^{T_i+1}T_i^2,\qquad
+               T_i=R^i T,\qquad i=0,1,2
+\]
+for a sufficiently large integer $T$. Intermediate moduli
+are permitted in a divisibility chain. One may take the
+first powers of two times a fixed positive integer meeting
+each lower bound, or the first $L_n$ reaching each
+lower bound, by $L_n\ge2^n/(n+1)$ and $L_n/L_{n-1}\le n$.
+
+For $a=1,\ldots,3r-2$ put
+$\ell_a(X)=\sum_{k=1}^r a^{k-1}X_k$.
+Require $A_0$ divisible by every nonzero determinant of
+$r$ of these rows. The condition holds for the lcm choice
+for large $T$, or use the lcm of these determinants as
+the fixed multiplier of powers of two.
+Start with a solution $P$ modulo $A_2$. For a direction
+$a$ write $v=\ell_a(P)$ using any integral representative.
+Call scale $i$ good for it if
+\[
+            v\equiv c\bmod A_i,\qquad |c|\le 2^{\alpha T_i}
+                                                        \tag{G}
+\]
+for some integer $c$. This property is directly testable.
+
+\begin{theorem}\label{twolists}
+For each direction allow any set of distinct integral shifts
+$|j|\le 2^{\delta T}$. For each of these shifts supply two
+signed integers $b_j,b'_j$, subject to
+\[
+ \begin{split}
+ b_j&\equiv v+j\bmod A_0,\quad
+ b'_j\equiv v+j\bmod A_1,\\
+ |b_j|&\le 2^{3T_1},\qquad |b'_j|\le 2^{3T_2},\qquad
+ b_j\mid b'_j .
+ \end{split}                                                \tag{W}
+\]
+We allow $0\mid0$. In case of equality $b_j=b'_j$ require
+also $|b_j|\le2^{3T_0}$ or $b'_j\equiv v+j\bmod A_2$.
+Write $m$ for the number of supplied shifts in this
+direction and $K_1,K_2$ for the numbers of distinct
+offsets $b_j-j,b'_j-j$ respectively.
+Assume in each direction that
+\[
+                         m>(q-1)K_1K_2 .                    \tag{W1}
+\]
+Then some scale is good for $r$ independent directions.
+One can recover an integral solution $U$ of the system
+congruent to $P$ modulo that scale divided by the
+absolute determinant of the selected rows, with
+\[
+                     \|U\|_\infty\le C_r 2^{\alpha T_2}
+\]
+for an explicit constant depending only on $r$.
+The threshold on $T$ is effective from the equations.
+\end{theorem}
+
+\begin{proof}
+Suppose all three scales are bad for a direction.
+Equality in (W) is impossible. The first equality option
+gives a small representative $b_j-j$ at scale one.
+For the second, equality and $|b_j|\le2^{3T_1}$ give
+a small representative at scale two. Also none of the
+first entries can vanish, by failure of (G) at zero.
+
+By (W1) take $q$ distinct shifts with the same two offsets
+$c,c'$. Thus $c\ne c'$, and
+\[
+     c+j\mid c'-c,\qquad |c+j|\ge 2^{\alpha T}/2
+\]
+since $c\equiv v\bmod A_0$. The gcd for two different
+shifts divides their difference. Comparing prime orders,
+the lcm of the $q$ absolute values is at least
+\[
+   \frac{(2^{\alpha T}/2)^q}
+        {(2^{1+\delta T})^{q(q-1)/2}}
+         \ >\ 2^{3R^2T+2} \ >\ |c'-c|.
+\]
+Indeed the coefficient of $T$ in the base-two logarithm
+on the left is at least $7q\alpha/8=7R^2$.
+This is impossible. Each direction therefore has a good
+scale, and among $3r-2$ directions at least $r$ share one.
+
+Use the resulting square Vandermonde matrix $D$.
+For the vector $c$ of these representatives put
+$w=\operatorname{adj}(D)c$ and $h=\det D$. Then
+$w\equiv hP\bmod A_i$. By assumption $|h|\mid A_i$.
+Consequently $U=w/h$ is integral and congruent to $P$
+modulo $A_i/|h|$. Take $C_r$ to be the maximum of one
+and all row sums of absolute entries of the finitely many
+inverse matrices. Then $\|U\|_\infty\le C_r 2^{\alpha T_i}$.
+Each equation evaluated on $U$ has absolute value at most
+its coefficient sum in absolute value times
+$C_r^d2^{d\alpha T_i}$. This is strictly less than
+$A_i/|h|$ for large $T$, since $d\alpha<1$. Divisibility
+gives zero. The proof uses only the residues to recover
+$U$ once the table condition is guaranteed.
+\end{proof}
+
+\subsection{When the two lists are forced}
+
+Take a strictly increasing chain $M_s$ under divisibility
+from $A_0$ to $A_2$ through $A_1$. For each direction
+and shift suppose there is a sequence of signed integers
+$z_{j,s}$ satisfying
+\[
+ z_{j,s}\equiv v+j\bmod M_s,\qquad
+ \text{either }z_{j,s+1}=z_{j,s}
+ \text{ or } z_{j,s+1}=z_{j,s}(1+k M_s)
+                         \quad(k\in\Z_{>0}).                \tag{J}
+\]
+Zero rows may be constant. This is a finite test.
+Different rows need not come from common prime choices.
+Let $s_0$ be the initial index. Only impose size
+bounds at the start and immediately after changes:
+\[
+ |z_{j,s_0}|\le A_0^2 B,\qquad
+ |z_{j,s+1}|\le M_s^2 B\quad(z_{j,s+1}\ne z_{j,s}).          \tag{B}
+\]
+In the second inequality the modulus is the one
+\emph{before} the change.
+
+\begin{theorem}\label{profilewindow}
+Suppose $1\le B\le 2^{\delta T/4}$. In each direction
+suppose that for at least
+\[
+          1+(q-1)\big( (2R^2T+2)(4B+4)\big)^2              \tag{M}
+\]
+distinct shifts of absolute value at most $2^{\delta T}$
+there are rows as in (J), (B). Then the conclusion of
+Theorem~\ref{twolists} holds.
+\end{theorem}
+
+\begin{proof}
+In each of the two intervals, including both endpoints,
+use the term immediately before the first change. If there
+is no change, use the term at the left endpoint.
+These are $b_j,b'_j$. They satisfy (W) by divisibility,
+the scale bounds and the congruences. In case of equality
+the first interval had no change, since each change strictly
+increases absolute value. Thus $|b_j|\le A_0^2B\le2^{3T_0}$.
+
+If a term selected in this way precedes a change at
+modulus $M_s$ to the next term, then
+\[
+                 |z_{j,s}|(1+M_s)\le M_s^2 B.
+\]
+It follows that $z_{j,s}-j$ lies in $[-(B+1)M_s,(B+1)M_s]$
+and has prescribed residue $v$ modulo $M_s$. At most
+$2B+3$ different offsets occur for each such $s$.
+In the absence of a change the term agrees with $v+j$
+modulo the right endpoint, and has size at most
+$2^{3T_i}$ for the left endpoint $A_i$. Thus there is
+at most one such offset per interval. The chain has
+at most $2R^2T+2$ terms since each step at least doubles.
+This proves (W1), including when unused rows or their
+positions differ between the directions.
+\end{proof}
+
+\begin{corollary}\label{windowpower}
+Let $\epsilon=\delta/(8R^2)$. A sufficient condition is
+(J) with
+\[
+                 |z_{j,s}|\le M_s^{2+\epsilon}
+\]
+at the initial term and the same bound with $M_s$ for
+the changed term $z_{j,s+1}$ at each change. It suffices
+that this hold on any half of the shifts in
+$[1,\lfloor2^{\delta T}\rfloor]$ in each direction.
+With exponent two times a fixed power of $\log M_s$
+in place of the power excess, a polynomial number of shifts
+in $T$ suffices. With any fixed exponent strictly below
+two, a \emph{constant} number of shifts suffices.
+\end{corollary}
+
+\begin{proof}
+For the first claim use $B=2^{\delta T/4}$, since
+$\log_2 A_2\le2R^2T$. The number (M) is
+$O_d(T^2 2^{\delta T/2})$. For the second, $B$ is
+polynomial in $T$. For the last, write the exponent
+as $2-\eta$ with $0<\eta<1$. Before a change the
+selected entry has size at most $M_s^{1-\eta}$.
+Group the indices $s$ by putting $\log_2 M_s$ in
+geometric bands starting at $T$ with ratio $1+\eta/2$.
+In a band with left endpoint $t$ all these offsets
+have magnitude at most
+\[
+               2^{(1-\eta)(1+\eta/2)t}+2^{\delta T}
+                       < 2^{t-1}.
+\]
+They agree modulo the first modulus in the band so
+are identical. Thus the number of possible offsets
+in each list is at most
+$K=2+\lceil\log(2R^2)/\log(1+\eta/2)\rceil$.
+Take $(q-1)K^2+1$ positive consecutive shifts.
+\end{proof}
+
+\subsection{Prime products and an alternative with no initial charge}
+
+Take $M_s=L_n$, omitting repetitions. On each reading
+$\ell_a+j$ use the signed exposed product through conductor
+$n$ as in Section~\ref{visibility}. With the unit
+identities, the signed value agrees modulo $L_n$ with the
+local reading. At a change the newly exposed powers are
+individually one modulo the previous lcm, giving (J).
+The proof needs these comparisons only up to the end of
+the window. For a genuine integer tuple one can also
+use a constant zero row for a vanishing reading.
+
+Thus if such local data with (B) are present, a search
+through the displayed box of Theorem~\ref{twolists} finds
+an actual solution. Conversely emptiness of that box
+rules out \emph{all} these local tables, even with infinite
+continuations. This differs from a height bound on
+solutions already known to satisfy a test. The recovered
+point need not generate the given tables or satisfy their
+original budget. To use the result with a supplied
+constant $C$ multiplying the bounds at exponent
+$2+\epsilon/2$, take $T$ large enough also that
+$C\le 2^{\epsilon T/2}$. No height of a point or real
+sample is needed to choose the window.
+
+There is a second sufficient test in which no bound on
+the initial products or on the intervening products is
+needed. For each counted row require \emph{some} change
+in each interval, with the term immediately after that
+change at most $M_s^2 B$ in magnitude. Even changes
+violating every cost bound may occur elsewhere. Select
+the terms just before the two specified changes. The
+same offset count applies and equality is impossible.
+This proves the same conclusion with (M). A row that
+has already stabilized need not offer either change.
+
+\subsection{A false table with no changes at all}
+
+We now give a limitation with actual factorizations.
+Use $r=d=3$ and the seven directions above. In this
+subsection $A_i$ are the lcm choices, $A=A_0$ and $D=A_2$.
+In particular $D=A^{O(1)}$ and every prime power exactly
+dividing $D$ is $O(\log A)$.
+
+\begin{theorem}\label{stationaryfake}
+On either benchmark fix \emph{any} solution modulo $D$.
+For all sufficiently large $T$ there is an integer triple
+$V$ in that class with $F(V)\ne0$, at distance $O(D)$
+from a real solution, such that for every direction and
+\emph{all} $|j|\le 2^{\delta T}$ the entire positive
+integer $\ell_a(V)+j$ is already exposed at $A$.
+Its table is constant throughout the window, with just
+one offset in each direction. The height is comparable
+to $\exp(\sqrt A)$.
+\end{theorem}
+
+The false table passes the modular equation and all the
+within-window divisibility, residue and shift requirements
+apart from size. This is a finite-window assertion.
+It does not assert that all its prime orders extend to
+exact local solutions at every prime.
+
+\begin{proof}
+Write $X=\exp(\sqrt A)$. Choose representatives of the
+prescribed class as follows. On the product cubic fix
+$x,y$ positive and at most $D$ and vary $z=t$ in
+$[X,2X]$ in the given class modulo $D$. The nearby real
+solution keeps $x,t$ and uses the small root of
+$Yt(Y+t)=6x^3+x^2+1$, of size $O(D^3/X^2)$.
+On the conic cubic fix $1\le y\le D$, put $x=t$,
+$z=t+c$ with $0\le c<D$ chosen to match the class,
+and again vary $t$ in the prescribed progression.
+Use the positive real square root of
+$t^2-3y^2+(y^2-2)/t$ in place of $z$ to get a real
+solution. In each case the residual is a nonzero
+polynomial in $t$. For the conic its coefficients of
+$t^2,t$ are $2c,c^2+3y^2$. Only boundedly many choices
+are actual solutions.
+
+Every shifted reading now has the form $w=l t+b$
+with $l$ a bounded positive integer and $|b|=O(D)$.
+We bound the proportion of choices for which $w$ has
+a prime power divisor $u>1$ with $u\equiv1\bmod A$.
+All bounds are uniform in the progression and the shift.
+
+For $u\le\sqrt X$, since $\gcd(u,lD)=O(\log A)$
+for prime powers, this proportion summed over $u$ is
+\[
+       \ll (\log A)\frac{\log X}{A}+\frac{D}{\sqrt X}.
+\]
+Indeed each congruence on the progression has proportion
+at most $\gcd(u,lD)/u+O(D/X)$, and we can sum the
+reciprocals over $1+kA$, $k\ge1$. For prime powers
+above $\sqrt X$ of exponent at least two we may even
+forget the progression first. There are
+$O(\sqrt Y\log Y)$ such powers up to $Y$. Summing
+$O(X/u+1)$ up to a fixed multiple of $X$ in dyadic
+ranges and dividing by the progression length gives
+$O(D X^{-1/4}\log X)$.
+
+It remains to count primes $p>\sqrt X$, $p\equiv1\bmod A$,
+with $w=mp$. Put $L=lD$ and let $w_0$ be a representative
+of the fixed residue of $w$ modulo $L$. Write
+$g=\gcd(w_0,L)$, $L'=L/g$, $m=gm'$ since $p\nmid L$.
+Then $m'$ is a unit modulo $L'$ and
+\[
+ m'p\equiv w_0/g\bmod L',\qquad
+ m'\equiv w_0/g\bmod B_0,\qquad B_0=\gcd(A,L').
+\]
+For each admissible $m'$ the prime lies in one reduced
+class modulo $Q=AL'/B_0$. It is at most $C X/(gm')$
+for an absolute $C$, and we may restrict to $gm'\le C\sqrt X$.
+Since $Q$ is polynomial in $A$, Brun--Titchmarsh gives
+$O(X/(gm'\varphi(Q)\log X))$ primes. The sum of $1/m'$
+in that progression is $O(1+\log X/B_0)$, allowing its
+first term in full. After division by the number of
+choices for $t$ the bound becomes
+\[
+ \ll \frac{D}{g\varphi(Q)\log X}
+                 (1+\log X/B_0)
+ \ll \log(2A)\left(\frac1{\log X}+\frac1A\right).
+\]
+Here $D/g=L'/l$, $B_0\le A$ and
+$Q/\varphi(Q)\ll\log(2Q)$. This also covers $L'=1$.
+
+The sum over all directions and shifts is
+$O(A^{\delta-1/2}\log A)=o(1)$. Avoid these choices
+and the exact roots of the residual. No prime power
+in any reading can still be hidden, as claimed.
+\end{proof}
+
+Thus even a long finite interval with no errors in
+the affine relations of the products and no large
+\emph{new} factors can entirely miss the size of the
+initial entries. The distance to a real solution divided by
+height in the example is $H^{-1+o(1)}$. The need for a
+rule selecting a suitable window from the equation alone
+remains open. For example, every genuine point supplies
+a window satisfying (B) once $T$ is large enough relative
+to its height. Conversely a computable choice of $T$
+guaranteeing one such table whenever a solution exists
+would give a decision procedure by Theorem~\ref{profilewindow}.
+This last equivalence does not assume that arbitrary
+modular solutions are globally realizable.
+
+\subsection{One common integral adele for the false products}
+\label{commonfalse}
+
+In fact we can retain the actual local equations and the
+prime orders, including at primes beyond the last conductor.
+We use the all-level pencil observation in
+\href{https://github.com/Jason1649/Math/blob/main/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/Ramanujan-challenges/breakthrough-secant-real-s2/useful-tools-on-cubic/six-inventions/36-shell.md}{Chapter 36}.
+The directions can be any seven distinct positive integer
+parameters $a$ in the preceding Vandermonde construction
+subject to a finite exclusion. Theorems~\ref{twolists}
+and~\ref{profilewindow} hold unchanged with their determinant
+and inverse matrix constants adjusted.
+
+\begin{theorem}\label{samefalse}
+There is one effective choice of seven directions for
+both benchmarks with the following property. Put
+$J=\lfloor2^{\delta T}\rfloor$, $Y=A^{1/16}$.
+For every sufficiently large $T$, on either benchmark
+there exist a false integer triple $V$ and an integral
+adele $(P_\infty,(P_p)_p)$ on the surface. With
+$H=\|V\|_\infty\asymp\exp(\sqrt A)$ they satisfy
+\[
+ F(V)\ne0,\qquad \|V-P_\infty\|_\infty=H^{o(1)} .
+\]
+For \emph{all} $f=\ell_a+j$, $|j|\le J$, simultaneously,
+\begin{enumerate}
+\item $f(V),f(P_\infty)>0$ and
+$v_p(f(P_p))=v_p(f(V))$ at every prime.
+\item Every prime power in $f(V)$ is exposed by $A$.
+Thus the signed product through every conductor in
+the window is exactly $f(V)$.
+\item The unit identities of Section~\ref{visibility}
+hold through every prime power at most $Y$, including
+the precision after removing the local prime power.
+\end{enumerate}
+The integral adele may also pass the full ambient Brauer
+and finite \'etale descent tests.
+\end{theorem}
+
+The quantifiers matter. The finite places are common to
+all the readings in a window. We choose a new adele when
+the window changes. We do not impose all precisions on
+one adele with these finite supports.
+
+\begin{proof}
+Exclude any $a$ for which $\ell_a=0$ at infinity hits
+the mark of a geometric affine line of either cubic.
+There are finitely many such lines on the smooth projective
+cubics, and each mark excludes at most two parameters.
+The only boundary line on the conic model is not contained
+in any of the planes, and the product model has none.
+Consequently every affine level cuts out a geometrically
+integral plane cubic. Otherwise a line occurs. This persists
+outside finitely many primes, by constructibility of a level
+and a line contained in that plane section. The infinity
+line of the plane is not a component. Thus for large $p$
+there are $p+O(\sqrt p)$ smooth affine points on each
+level, uniformly in its constant, by Hasse or the
+genus-zero normalization in the singular case.
+Distinct level planes meet each such curve in at most
+three points unless the planes coincide.
+
+First prescribe a simultaneous local approximation at
+each $p\le Y$. Write $k_p=\lfloor\log_p Y\rfloor$,
+$h_p=\lceil\log_p(A^{1/8})\rceil$.
+Choose a smooth integral local point so that
+\[
+                   v_p(f(P_p))<h_p\quad\text{for all }f.
+                                                               \tag{L}
+\]
+Here are the uniform details. For all sufficiently large
+$p$ choose a residue point at which all seven directions
+are submersive on the surface. The excluded loci have
+bounded degree and dimension at most one by spreading
+out, and the surface has $p^2+O(p^{3/2})$ points by
+Lang--Weil. On the residue ball, for each direction
+the fraction giving any fixed residue modulo $p^{h_p}$
+is at most $p^{1-h_p}$ by smooth lifting. For the
+finitely many other primes take a smaller fixed ball
+on which the seven differentials are nonzero. This is
+possible by local solubility, smoothness over $\Q_p$
+and Zariski density of an open chart. For each direction
+analytic coordinates using it as one coordinate give
+the bound $O_p(p^{-h_p})$ with respect to normalized
+chart measure on the ball. Shrink the balls at two
+and 53 on the conic model to the positive-sign branch
+of \cite[Theorem 19.1]{reciprocitynew}. Since
+$J\le A^\delta$ and $p^{1-h_p}\le A^{-1/16}$ for
+$p\le Y$, the union bound gives (L) for each prime.
+
+Use the modulus
+\[
+                  D_*=\prod_{p\le Y}p^{k_p+h_p}.
+\]
+It contains $D$ for large $T$, and
+$\log D_*=O(Y\log A)$. Matching the chosen triple
+modulo $D_*$ fixes all these orders and all required
+local units. None of the positive powers so fixed
+exceeds $A^{1/8}$.
+
+Use the same lines with parameter $t$ as in
+Theorem~\ref{stationaryfake}, with the new residue class.
+Before fixing the two transverse coordinates (respectively
+$x,y$ and $y,c$), arrange that the univariate readings
+$w_i=l_i t+b_i$ have nonzero pairwise resultants.
+Indeed for distinct directions equality of the two
+roots is a nontrivial affine condition on the transverse
+coordinates by independence. For a single direction
+the shifts have distinct roots. A grid of side larger
+than the number of pairs in the prescribed progressions
+avoids all the forbidden lines. We can use positive
+coordinates of size $O((J+1)^2D_*)$ there.
+
+For every prime above $Y$ dividing any of these nonzero
+resultants impose a residue on $t$ making all readings
+units there. This is possible because the slopes are
+fixed positive integers and the number of readings
+is $O(J)<Y$. Enlarge the progression modulus to $D'$
+by multiplying $D_*$ by these distinct primes. Then
+\[
+           \log D'\ll (J+1)^2Y\log A=o(\sqrt A).
+\]
+No prime above $Y$ can now divide two different readings.
+
+Apply the counting argument in Theorem~\ref{stationaryfake}
+to this progression with $D'$ in place of $D$.
+For clarity, powers of primes dividing $D'$ cannot be
+hidden: they are either excluded or controlled by (L).
+Thus in the small-divisor count we need only powers
+coprime to $D'$ and the slopes, since all slope primes
+are below $Y$. Both remainder terms involving $D'$
+are negligible. In the large-prime count $Q\le A l D'$
+has logarithm $o(\log X)$, sufficient for the same
+Brun--Titchmarsh estimate. Use
+$Q/\varphi(Q)\ll\log\log(3Q)\ll\log A$ here.
+The union bound therefore still tends to zero, and
+the chosen $V$ can miss the cubic. The real solution
+in that proof now has distance $O((J+1)^2D_*)$
+from $V$, as required.
+
+For each $p>Y$ dividing a reading, take its plane
+section modulo $p$. Choose a smooth affine point of
+it outside all other planes, possible by the counts
+above since $J=o(Y)$. At this point the plane and
+surface equations have independent differentials.
+Lift on the surface prescribing the reading equal
+to its value at $V$ in $\Z_p$. The other readings
+stay units. At each remaining prime above $Y$ avoid
+all the sections on the surface modulo $p$, possible
+by the same counts, and lift. This proves the exact
+prime-order assertions with a single point at each
+prime. The signed product is now $f(V)$, so the
+congruences at the small primes give the stated unit
+identities. The real $x$ on the conic model is positive
+and large. The chosen local branches therefore give
+the last assertion by \cite[Theorem 19.1]{reciprocitynew}.
+\end{proof}
+
+In particular for the constant-length tables at a fixed
+exponent below two, one can preselect the shifts first
+and then realize this failure at arbitrarily late finite
+windows. Deleting the size bound at the initial term in
+Theorem~\ref{profilewindow}, while keeping \emph{every}
+upper bound at subsequent changes, would allow these
+false tables. They do not by themselves disprove an
+existence implication about the whole surface: there
+could be a different integral solution. They disprove
+identification of the stabilized tuple even with common
+exact local points.
+
+\paragraph{Finite examples.}
+For a smaller experiment use $a=1,\ldots,7$ and $j=1,2$
+without first testing the generic pencil condition.
+The following triples in order $U_3,U_4$ are \emph{false}
+with all fourteen readings fully exposed from 13 through 23:
+\[
+ \begin{split}
+ &(31099822117,\ 8720217544,\ 23074116342619),\\
+ &(387156351485554,\ 297323083046,\ 387421109915097).
+ \end{split}
+\]
+Run \texttt{python3 check\_threecuts.py}. It checks nonzero
+residuals, factors the positive readings, and verifies a
+nonsingular local residue up to each required unit precision
+at primes through 23. Above 23 the readings have respectively
+35 and 32 distinct support primes. For each it gives a
+transverse contact with the unique relevant plane, so the
+exact valuation lifts by the two-equation Hensel lemma.
+The code also checks the two special conic branches and
+avoids the planes at the remaining primes through 300.
+Beyond 300 outside the support, fix the first coordinate.
+On $U_3$ at least $p-3$ choices give smooth plane cubics
+with at least $p+1-2\sqrt p-3$ affine points each. On $U_4$
+at least $p-5$ give smooth conics with at least $p-1$
+affine points each. In either case this exceeds the combined
+exclusion of at most $14\cdot3p$ points by the planes,
+using the elementary polynomial zero bound on each plane.
+These points lift. Use a real solution with positive readings
+as in the proof. This verifies the stated finite comparisons,
+without requiring the large asymptotic threshold on $T$.

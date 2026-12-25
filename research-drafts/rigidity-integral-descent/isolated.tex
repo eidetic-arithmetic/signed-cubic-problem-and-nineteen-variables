@@ -1,0 +1,283 @@
+\section{Algebraic separation of isolated witnesses}\label{isolated}
+
+Call an integral point \emph{mobile} if it lies on the
+image of a nonconstant rationally defined morphism from
+$\A^1$ or from the complement in $\PP^1$ of a real
+quadratic conjugate pair, at a rational parameter. In
+the second case we require that the pair is not rational
+pointwise. Such a point gives infinitely many integral
+points, even in its prescribed congruence class. Indeed
+put the parameter at zero on the line, or at the origin
+of the norm-one torus on the twice punctured curve.
+Use integer multiples or powers of a norm-one unit in
+the real quadratic field, clearing denominators as in
+Section~\ref{thin}. Call the other integral points
+\emph{isolated}. This definition does not require a
+decision procedure for mobility.
+
+\begin{theorem}\label{separation}
+Assume V. Take either benchmark twice, or one of each.
+Given any nonzero $J\in\Q[X_1,X_2]$, one can compute $C$
+with the following property. If two isolated witnesses
+have levels $x_1,x_2$ satisfying $J(x_1,x_2)=0$ and
+$\min(|x_1|,|x_2|)>C$, then the surfaces are the same,
+$x_1=x_2$ and the witnesses belong to one orbit under
+the symmetries of Theorem~\ref{rigid}.
+\end{theorem}
+
+Thus on either surface, beyond a computable cutoff there
+is at most one isolated orbit per level. The gaps between
+distinct occupied \emph{isolated} levels tend effectively
+to infinity, by using $\prod_{j=-k}^k(X_2-X_1-j)$ for
+any given $k$. The same holds for absolute levels using
+also sums. If the surface has only finitely many integral
+points, these conclusions apply to \emph{all} its points,
+with the very same cutoffs and no need to certify finiteness
+to compute them.
+
+\subsection{Two reductions}
+
+First, any computed proper closed subset of one surface
+costs just an effective bound for its isolated points.
+Use the integral curve procedure of Section~\ref{sec:consequence}.
+More explicitly, remove singular points and use the smooth
+completion with all branches at infinity marked. For positive
+log degree use V on the curve. For degree zero or less only
+genus zero with one or two marks is possible since the
+curve is affine. With a rational point the completion is
+a projective line. The mobile cases have been specified
+above. Two rational marks or an imaginary quadratic pair
+give effective finiteness here. For instance a split torus
+parameter or a norm-one parameter and its inverse are
+integral up to bounded denominators on the normalization,
+by their monic equations over the affine coordinate ring
+after clearing constants. This bounds the split rational
+numerator and denominator, or leaves an imaginary quadratic
+lattice on the unit circle. Nongeometric components cost
+only intersections of conjugates.
+
+Apply this observation first to the level curve $J=0$.
+Constant projections cost bounded levels. If a nonconstant
+projection has degree greater than one, apply the linear
+reading theorem \cite[Theorem 19]{linearcover} to the
+normalization, with reading $x$ on the corresponding
+surface. Singularities and conjugate intersections cost
+only finitely many more levels. Two projections of degree
+one give a fractional linear transformation. If its
+denominator is nonconstant, at integral pairs the denominator
+after clearing coefficients divides the fixed nonzero
+determinant. Hence only
+\[
+                         x_2=a x_1+b,\qquad a\ne0
+\]
+remains, with $a,b$ rational.
+
+Second, the threefold of such pairs gives a computable
+proper closed exception containing all the integral pairs,
+as in Theorem~\ref{levelcap}. Here are the checks for
+unequal levels. The two relative forms again acquire one
+factor each of the base parameter at infinity, since
+$x_2^{-1}=t/(a+bt)$ for $t=1/x_1$. A pair of critical
+points of two conics still gives an ordinary double point
+with zero, one or two marks through it. The same quadric
+calculation applies, with simple pole allowed in the
+two-mark case. At one mark the residue order is zero.
+Two product cubics can have simultaneous critical points
+only for identical levels. Indeed $P(X)=6X^3+X^2+1$ is
+irreducible by the rational root test and has a unique
+real root. An affine permutation of its roots over $\Q$
+fixes this irrational real root, forcing the identity.
+Nor can it transport a root to a conic critical value.
+The irrational critical values there are the roots of
+$X^3-2$, whereas the depressed cubic of $P$ has a nonzero
+linear term. This accounts for all mixed cases. The
+height and truncation bounds are unchanged. The same
+method on sign levels was developed in
+\cite[Theorem 7.8]{signpair}.
+
+Resolve each remaining surface component dominating both
+surfaces, discarding smaller images by the first reduction.
+Write $f_i:Y\to X_i'$ for the maps to the ordinary smooth
+projective cubics and $G$ for the reduced inverse boundary
+from \emph{both}, with normal crossings. Here $X_i'$ denotes
+the compactification for entry $i$. The two forms
+\[
+           f_i^*\omega_i,\qquad \omega_i=dx_i\wedge\eta_i
+\]
+with $\eta_i$ as in Section~\ref{multiplicity} are nonzero
+sections of $K_Y+G$, by adjunction on the ordinary cubic and
+logarithmic pullback. The points lift on a dense open and
+the boundary count there is bounded by integrality of both
+entries.
+
+If the quotient of these forms is nonconstant, resolve its
+pencil with connected fibers after Stein factorization.
+Use the same reduced boundary convention. Let $F$ be a
+general geometric fiber. If $(K_Y+G)\cdot F>0$, the log
+canonical class is big by the pencil argument of
+Section~\ref{sheets}. Apply V and the first reduction.
+Otherwise adjunction forces $F$ rational with two marks,
+since each projection is generically finite and a moving
+fiber must meet the boundary. Remove finitely many bad
+fibers and fibers contracted by either projection.
+A rational point on a remaining fiber makes it a projective
+line. A real quadratic pair makes both points mobile.
+
+For the other specializations one needs a bound uniform
+in the fiber. Let $h_B$ be an ample height of its base
+point. Pass to the at most quadratic base change labeling
+the marks, so that they are disjoint sections over a
+smaller open. On the generic fiber choose a function $v$
+with divisor their difference. It is a coordinate by
+genus zero. For the second projection as well as the
+first, affine coordinates are Laurent polynomials in $v$
+over this base field. At finite places the sum of absolute
+logarithms of $v$ in the normalized height convention
+is $O(1+h_B)$. Indeed both $v$ and $v^{-1}$ are integral
+over the algebra generated by the affine entries over the
+generic base field. The map of the punctured fiber to
+the paired affine image is finite by properness of the
+complete curve map and the definition of the marks.
+Specialize the two monic equations off finitely many
+base points. Their coefficients as polynomials in the
+entries have base coefficients of height $O(1+h_B)$,
+also on the finite labeling cover. Use integrality of
+the entries and the nonarchimedean root bound.
+
+For rational marks the parameter is rational when the
+labeling specializes over $\Q$, so the product formula
+bounds the remaining absolute logarithm. For imaginary
+marks the parameter is in an imaginary quadratic field
+and its two archimedean absolute values agree, with the
+same conclusion. Hence the Laurent expressions give
+$h(x_1)\ll 1+h_B$. On the other hand the pencil and V
+give $h_B\le\delta h(x_1)+O_\delta(1)$ outside effective
+proper subsets for arbitrary $\delta>0$. Indeed take
+the base height from the finite map to the pencil line,
+and the big height from the first projection, which is
+$O(1+h(x_1))$ at integral points. This bounds these
+levels effectively. All discarded curves have already
+been allowed for. We are left with proportional forms.
+
+\subsection{Constant quotient}
+
+On each geometric generic component over $x=x_1$ take
+the smooth projective normalization. It maps nontrivially
+to both level curves by generic finiteness. On this curve
+the two pulled back relative differentials are proportional
+by a nonzero rational constant, since $dx_2=a\,dx$.
+A mixed pair is impossible. The elliptic differential is
+regular and the conic differential has genuine simple poles,
+which keep nonzero residues under finite pullback.
+
+For two product cubics scale the entries by the respective
+cube roots of $P(x_i)$. The curves then become the fixed
+elliptic curve $uv(u+v)=1$ with invariant differential
+scaled by $P(x_i)^{-1/3}$. The proportionality factor
+between pullbacks of the \emph{fixed} differential is
+constant. Indeed over a small complex disk of smooth
+parameters after finite base change, take a locally
+constant homology cycle with nonzero period for the first
+pullback. Such a cycle exists since the differential is
+nonzero and holomorphic. Both images of the cycle in the
+fixed curve have locally constant periods. Thus
+$P(ax+b)/P(x)$ is constant and $x_2=x$ by the root
+argument above.
+
+Now the rational ratio on the identical elliptic fibers
+gives a relation $[m]P_1+[n]P_2=T$ with fixed nonzero
+coprime integers $m,n$ and $T$ constant along the geometric
+fiber. Here $P_i$ denotes the point in the elliptic group
+with a common mark as origin. The differential of the
+left side is zero. The image curve in the product is the
+whole translate of the connected kernel, since the row
+$(m,n)$ completes to a unimodular matrix. Both projections
+are therefore \'{e}tale on the complete geometric generic
+curve. The finite normalizations over either surface have
+only vertical affine branching. If a projection has degree
+greater than one, Theorem~\ref{everyvertical} and the first
+reduction suffice. Degree one gives a rational map handled
+below.
+
+For conics put
+\[
+       d_i=1/x_i-3,\quad N_i=(x_i^3-2)/x_i,\quad
+       t_i=z_i+\sqrt{d_i}\,y_i,\qquad
+       t_i\bar t_i=N_i .
+\]
+Here the bar reverses the square root. The relative
+differential is $d\log t_i/(2x_i\sqrt{d_i})$.
+Compare residues at any pole of the first pulled back
+logarithmic differential. The orders of the two parameters
+are nonzero integers there, so
+$x_2^2d_2/(x_1^2d_1)$ is constant. Comparing the roots
+$0,1/3$ gives the identity or $x_2=1/3-x$, the latter
+impossible at integers.
+
+With identical levels, we can assume that $\Q(x)$ is
+algebraically closed in the component field. Otherwise
+apply the linear reading theorem to the nontrivial
+intermediate curve. Adjoin $\sqrt d$ for the common $d$.
+The relation of logarithmic differentials yields
+\[
+             t_2^n=c\,t_1^m,\qquad
+             c\in\Q(x,\sqrt d)^\times,\qquad
+             c\bar c=N^{n-m}
+\]
+for coprime nonzero integers $m,n$. Indeed the quotient
+is constant on the geometrically integral generic curve
+and the norm follows by conjugation.
+At the prime $x^3-2$ the quadratic extension is inert,
+since the residue of $d$ is negative at the real root.
+Consequently the order of $c$ there is $(n-m)/2$.
+
+Apply Theorem~\ref{private} on the first surface to the
+affine divisor over $x^3-2$. It is integral over $\Q$
+by this same nonsplitting and has multiplicity one.
+Outside computable curves and bounded levels there is
+a good prime $p$ with $v_p(x^3-2)=1$. We can require
+that the order of the specialized $c$ is $(n-m)/2$ at
+each choice of the square root, since after dividing by
+that power of $x^3-2$ it is a unit along the whole closed
+point on the base cover, also after spreading out away
+from finitely many primes. At this prime $d$ is a unit
+and must split locally, since an unramified nonsplit
+norm cannot have odd order. Choose one square root.
+Integrality and the norm give $v_p(t_i)\in\{0,1\}$.
+Thus
+\[
+             n(2v_p(t_2)-1)=m(2v_p(t_1)-1),
+\]
+forcing $|m|=|n|=1$. The relation now defines a rational
+map over the split base, which descends by the norm
+identity, or by geometric degree one of the projection.
+
+Finally in either degree-one case a pole of an output
+entry gives a proper closed exception by
+Theorem~\ref{poles}. Otherwise the dominant regular map
+is one of the listed symmetries by Theorem~\ref{rigid}.
+This finishes the proof of Theorem~\ref{separation}.
+
+\begin{corollary}\label{boundedmobile}
+For each input of Theorem~\ref{separation} we can compute
+both a cutoff and a degree bound. Every pair above the
+cutoff outside the symmetry case has at least one entry
+on a parametrization in the definition of mobility of
+at most that degree, measured in the ordinary projective
+cubic. The coefficients need not be bounded.
+\end{corollary}
+\begin{proof}
+Keep the finitely many curves in the first reduction
+and the finitely many rulings used in the proof. For the
+former take the degrees of the image curves, since their
+parametrizations come from normalization. For the latter
+take the intersection numbers of the pulled back plane
+classes with a general ruling fiber. The smooth fibers
+used above have those same numbers by flatness, and
+all discarded fibers were included in the first reduction
+or have bounded levels. The maximum suffices.
+\end{proof}
+
+The argument leaves the first isolated orbit untouched.
+Even a single such orbit arbitrarily far out would be
+compatible with all the pair exclusions above.

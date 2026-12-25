@@ -1,0 +1,63 @@
+\subsection{A degree bound when no multiple moves}
+\begin{lemma}\label{cap}
+If no multiple of $L$ moves, the single elliptic component
+above $D$ has degree $e<3n$ over $D$, where $n$ is its
+ramification index. In particular $N<3n^2$ in this case.
+\end{lemma}
+\begin{proof}
+Work geometrically. As in Lemma~\ref{moving}, $Y$ is rational,
+$G=C+T$ with $C$ elliptic and $T$ the reduced union of
+the remaining components. Use the effective divisor
+$R=\operatorname{div}(f^*\omega)+G$ for $L$.
+The logarithmic residue vanishes over every closed point
+of the smooth $D$, so $R_0=R-T\sim K_Y+C$ is effective.
+Its support misses $C$, by adjunction and the nonzero residue
+on $C$.
+
+We give the contractions in detail, always using the images
+of $C,T,R_0$ and discarding contracted components. We contract
+only curves in the support of the original $R$.
+On any resulting surface no effective divisor supported on
+the image of $R$ has a moving multiple. Otherwise pull it
+back. Its pullback is supported on $R$, hence bounded above
+by a multiple of $R$, a contradiction. The pushforward of
+$f^*D$ remains big since its square cannot decrease and it
+is effective.
+
+As long as $R_0\ne0$, there is a component $E$ with
+$R_0\cdot E<0$. Indeed otherwise $R_0$ is nef and has square
+zero by rigidity and Riemann--Roch. Its intersection with
+every component $J$ of the image of $T$ must also be zero,
+since otherwise $aR_0+J$ has positive square for large $a$.
+Then $R_0$ is orthogonal to the pushforward of $f^*D$,
+supported on $C$ and the image of $T$, contrary to Hodge
+index. Now $E^2<0$ and $K\cdot E<0$ since $E$ misses $C$.
+Adjunction makes $E$ a smooth rational $(-1)$-curve. Contract
+it. The new $R_0$ is still effective, disjoint from $C$, and
+linearly equivalent to $K+C$ by pushforward. This terminates
+with $K+C\sim0$.
+
+If any image of $T$ remains, connectedness gives an irreducible
+component $J$ meeting $C$. Then $J^2<0$. Otherwise
+Riemann--Roch gives at least two sections of $J$ since
+$J^2+C\cdot J>0$ and $K-J\sim-C-J$ has none.
+Adjunction now forces $J^2=-1$, $C\cdot J=1$ and $J$ smooth
+rational. Contracting it keeps $C$ smooth and anticanonical.
+Continue until no component remains.
+
+Write $\pi:Y\to Y_0$ for this sequence, with elliptic image
+$C_0$. Now $\pi_*f^*D=nC_0$. On the rational surface $Y_0$
+we have $C_0^2=K_{Y_0}^2\le9$, so
+\[
+       3ne=(f^*D)^2\le n^2 C_0^2\le9n^2 .
+\]
+Equality in the first inequality would make $f^*D$ orthogonal
+to all contracted curves. By ampleness $f$ then descends to a
+morphism on $Y_0$ with boundary pullback $nC_0$. Its log form
+has no zeros as a section of $K_{Y_0}+C_0\sim0$. Hence
+over $U$ the morphism is proper and \'etale. This would give
+a connected finite \'etale cover of degree $N>1$ of $U$,
+impossible by the line and meridian argument in Section~4
+(a geometric line on a smooth cubic meets the smooth plane
+cubic transversely once). This proves the strict bound.
+\end{proof}

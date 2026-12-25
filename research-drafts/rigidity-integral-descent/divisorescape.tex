@@ -1,0 +1,278 @@
+\section{Independent divisors of general readings}
+\label{divisorescape}
+
+In this section and the next assume V in the precise
+form of Section~\ref{sec:poles}. Heights of integers
+in inequalities involving powers are ordinary absolute
+values. We call a point isolated in the sense of
+Section~\ref{isolated}. Use either benchmark.
+
+\begin{theorem}\label{independentdivisors}
+Given integers $s,k\ge1$ and rational $\alpha>0$,
+compute a nonempty Zariski open in the space of
+$s$ affine linear forms in three variables, a rational
+$\delta>0$ and $H_0$. Take an integral tuple of forms
+$f_i$ in this open with coefficients at most $H^\delta$
+in absolute value. At any isolated integral point $P$
+of height $H>H_0$, write
+\[
+              f_i(P)=d_i e_i,\qquad
+       d_i,e_i\in\Z,\qquad |d_i|,|e_i|\ge H^\alpha.
+\]
+Then every integral polynomial of degree at most $k$
+and coefficient size at most $H^\delta$ vanishing on
+$(P,d_1,\ldots,d_s)$ vanishes identically on
+$U\times\A^s$.
+\end{theorem}
+
+No coprimality or primality hypothesis on either part
+of the split is needed. The open and the exponent can
+depend on the requested test degree and power saving.
+We first give details about uniformity in the parameters.
+
+\subsection{Moving parameters and height estimates}
+
+Use the total space method of Section~\ref{mixedgap}.
+The parameter tuple initially contains the coefficients
+of the readings and of the relation. Stratify by the
+condition that the relation is not an identity. Write
+$h=\log H$ and $u$ for one plus an ample logarithmic
+height of the parameters on a projective base model.
+On the initial model $u\ll 1+\log B$ on the good open,
+where $B$ bounds all the coefficients and is at least
+two. The estimates below allow a cost
+\[
+                         \tau h+O_\tau(u)                 \tag{E}
+\]
+with arbitrarily small prescribed rational $\tau>0$.
+All big heights used for V are $O(h+u)$ off proper
+exceptions. Indeed $d_i,e_i$ have this logarithmic
+size by integrality and the product equations. We
+take the big class from the coordinates and parameters
+on each image, changing models over dense opens.
+
+We induct on closed loci of the original data, starting
+with the product equations, the nonidentity relation
+and the indicated nonvanishings. Resolve each locus
+and use a smooth projective model of its parameter
+image, taking the Stein base to ensure geometric
+integrality of the generic fiber. All work on models
+is over dense isomorphism opens or on images carrying
+the actual rational points. Proper exceptions are
+pulled back and restart the induction on smaller loci.
+Nongeometrically integral components contribute rational
+points only in intersections of conjugates. If projection
+to the original reading coefficients is not dominant,
+exclude the closure of that projection. Thus even after
+enlarging the parameters the reading coefficients at
+the geometric generic point are algebraically independent
+over $\overline{\Q}$. If the image of $P$ over the
+parameters has dimension below two, Section~\ref{mixedgap}
+gives $h\ll u$ by the curve argument and isolation.
+Throughout, a bound $h\ll u$ suffices.
+
+We spell out some details of (E) which will be useful
+also in the next section. A divisor supported over a
+proper subset of the parameter base has height cost
+$O(u)$ by domination by the pullback of a base divisor,
+off the supports. A form on the generic fiber can be
+wedged with a fixed top differential from the parameter
+space. Poles over smaller base sets are cleared by a
+fixed base twist. The same applies to powers of the
+canonical class. On a smooth total model take as boundary
+the reduced union of pullbacks of the polar loci of the
+integral coordinates, resolving to normal crossings.
+The truncated count for this boundary is bounded by
+integrality, by spreading out the projective maps.
+In particular if $\Omega$ is a nonzero relative top
+form logarithmic along this boundary, its effective
+log zero divisor, with a base twist as necessary,
+has height at most (E), by V. Projective ratios of
+such sections have the same bound. Boundary components
+above infinity of an integral coordinate have bounded
+total finite proximity, including the fixed bad places
+by the height comparison with the coordinate poles.
+
+We also need the following two estimates on the point
+image over the parameters:
+\begin{enumerate}
+\item each $|f_i(P)|$ has logarithm at least $h$ minus
+a cost (E), when nonzero,
+\item the total logarithmic mass in the nonzero $f_i(P)$
+at primes of combined order greater than one, counted
+with multiplicity, is at most (E).
+\end{enumerate}
+For these estimates assume all readings nonzero, as
+we may by the smaller point image case. Here are
+details of the moving version of Theorem~\ref{private}.
+The generic point image is the product of the surface
+with the base. Each generic affine section is reduced
+and geometrically integral and its closure is a
+hyperplane section. We can and do exclude the closed
+bad coefficient loci for smooth distinct sections.
+On the product, the divisor of the homogenized reading
+has height $h+O(u)$, by bidegree. Resolve the sections
+and the boundary on the generic surface and spread
+out. The log zero divisor $R$ of the original volume
+includes all exceptional curves over the affine part
+or smooth boundary points. Over crossings on the conic
+surface the pullback of the boundary line $L$ covers
+the remaining ones and has bounded height by
+\eqref{ht}. Thus every exceptional contribution costs
+at most (E) by the first application of V. Apply V
+again with the strict sections added. The sum of the
+truncated counts from these sections is at least
+$sh$ minus (E). Outside fixed bad primes each counted
+prime divides the product of the evaluated readings,
+by the maps to the original projective models.
+The sum of all $\log|f_i(P)|$ is at most $sh+O(u)$,
+and each is at most $h+O(u)$. Comparing with the
+single truncated count of the union gives both
+estimates, since $a\le2(a-1)$ for $a\ge2$.
+As usual any fixed multiples of costs are absorbed
+by decreasing the tolerance.
+
+\subsection{A monomial on a finite extension}
+
+Here is the main consequence of Section~\ref{rigidfamily}.
+Suppose on the current locus
+\[
+                        z=\prod_i d_i^{a_i}
+\]
+is algebraic over the field of the point and parameters,
+with fixed integers $a_i$, not all zero. We claim this
+forces $h\ll u$ for the splits of the theorem.
+
+Pass to the image retaining the parameters, $P$ and
+$z$. On a smooth projective model of the generic surface
+use the generically finite morphism to $X$. Resolve also
+the maps given by the two integral functions
+\[
+             z\prod_i f_i^{|a_i|},\qquad
+             z^{-1}\prod_i f_i^{|a_i|}.
+\]
+Both are integral by the product equations even for
+signed exponents. Let $G'$ include their polar divisors
+and the inverse boundary, with reduced normal crossings.
+The effective log zero divisor $R'$ of $\omega$ for
+$G'$ costs at most (E).
+
+If a multiple of $K+G'$ moves on the generic surface,
+use two independent sections to obtain a nonconstant
+pencil. Its logarithmic height is at most (E), by V
+on the total space and a fixed base twist. Adjoin the
+pencil value to the parameters. The point image now
+has dimension at most one over these enlarged parameters,
+so $h\ll u$ by the curve argument after taking a small
+enough tolerance. Independence of the sections is over
+the base field and persists by geometric base change.
+
+Otherwise the same nonmovement holds with just the
+inverse boundary, since the extra boundary is effective.
+Theorem~\ref{rigidbertini} gives exactly one prime of
+multiplicity one over each affine section. Consequently
+for suitable fixed integers $c_i$ the rational function
+\[
+                          w=z\prod_i f_i^{-c_i}
+\]
+has divisor on the generic surface supported on
+$G'$ and $R'$. Indeed take $c_i$ equal to the order
+of $z$ over the section. Off the sections and the
+boundary both displayed integral functions are regular
+on the model away from their poles, so $z$ is a unit
+there. Divisors contracted to affine points are covered
+by the Jacobian zeros. On the total model allow also
+vertical divisors over proper subsets of the base.
+The affirmative alternatives are effective. Search in
+parallel for moving sections or for the divisorial support
+statement for $w$, testing orders over the generic field.
+
+The sum over finite places of the absolute orders of
+$w$ weighted by $\log p$ is at most (E), by this support
+statement, the finite proximity of $G'$ and the height
+of $R'$. Here one may remove the supports of the
+divisors on the rational open being estimated. For
+a nonzero rational number this finite sum bounds its
+logarithmic height by the product formula. At a prime
+dividing exactly one reading simply, its contribution
+is $|a_i-c_i|\log p$ if the prime divides $d_i$, and
+$|c_i|\log p$ if it divides $e_i$. The two estimates
+above show that each part has at least $\alpha h$
+minus (E) in such primes. For any $i$ with $a_i\ne0$
+at least one of the two integer coefficients has
+absolute value at least one. Taking the tolerance
+small proves the claim.
+
+
+\subsection{Reducing arbitrary relations to monomials}
+
+\begin{proof}[Proof of Theorem~\ref{independentdivisors}]
+Over the parameters and $P$ let the dimension of the
+remaining locus be $l$. It is less than $s$, since
+the relation is not identically zero on the product
+and the generic point image is the whole surface.
+Here $e_i$ are determined by $P,d_i$ and the forms.
+If $l=0$ apply the monomial argument directly.
+Otherwise take the $l$-plane of vertical tangent vectors
+in the coordinates $d\log d_i$, as a point in the
+Grassmannian. Its Pl\"ucker height is at most (E).
+
+In detail, on a total resolution with boundary given
+by poles of $P,d_i,e_i$, take the top forms
+\[
+        \omega\wedge\bigwedge_{i\in I}d\log d_i,
+                                  \qquad |I|=l,
+\]
+wedged also with a parameter differential of top degree.
+They have at most logarithmic poles over the boundary
+after a base twist. At any other divisor where some
+$d_i$ has a zero, the base and surface map lands in
+$f_i=0$, since the corresponding $e_i$ is regular
+there. The apparent residue is zero. Indeed write every
+$d_i$ as a power of a common uniformizer times a unit.
+Only one copy of its logarithmic differential can
+survive, and the residue includes the top base and
+surface differential restricted to a proper image.
+This proves regularity, also at divisors where several
+$d_i$ vanish. The projective ratios give precisely the
+vertical Pl\"ucker coordinates, so the height assertion
+follows.
+
+Adjoin that plane to the parameters, as in
+Section~\ref{frames}. If the point image drops use
+the curve argument. If the vertical dimension drops,
+repeat. Otherwise the plane is constant along a dense
+open of a geometric generic vertical component and
+equals its logarithmic tangent space. Such a component
+is a translate of a subtorus. For completeness, its
+stabilizer is an algebraic subgroup of the split torus.
+Every vector of the fixed plane defines an invariant
+derivation preserving the ideal of the component,
+by tangency on the dense smooth open. It therefore
+lies in the Lie algebra of the stabilizer. In
+characteristic zero the stabilizer has dimension at
+least $l$, hence its identity component has the whole
+component as one orbit. Since $l<s$, a nontrivial
+integral character is constant on this orbit. This
+gives a monomial algebraic over the field of the
+enlarged parameters and $P$. It suffices that the
+character have this property on one geometric generic
+component, by conjugacy and its integral exponents.
+One can find it by enumerating exponents and testing
+algebraic dependence relative to that field.
+
+There are at most $s$ drops. The monomial argument
+finishes the dimension reduction. For precision about
+effectivity, fix the generic maps before choosing
+tolerances. Estimates for the enlarged base are of
+the form $u'\le \tau h+O_\tau(u)$. Choose the
+tolerances backwards starting from the last curve
+or monomial estimate. Pull back each exceptional
+locus to a proper closed locus on the initial data
+under consideration, and apply the original induction
+there with fresh tolerances. This terminates by dimension.
+Only finitely many proper coefficient images have been
+excluded. Remaining bounds have the form
+$h\le C(1+\log B)$, so a sufficiently small $\delta$
+and then a sufficiently large $H_0$ suffice.
+\end{proof}

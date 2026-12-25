@@ -1,0 +1,251 @@
+\section{Descent by truncating positive quadratics}
+\label{quadraticcost}
+
+We next give a different stopping theorem. We change
+the readings, and now ask only about genuine integral
+points. This permits descent to a smaller solution by
+discarding prime powers. The smaller point inherits the
+same tests. The argument works in all dimensions, even
+for arbitrary polynomial systems, and uses no V.
+
+For a positive integer $v$ write $[v]_n$ for the product
+of all prime powers $p^{v_p(v)}$ with $p\mid v$ exposed
+through $n$ in Section~\ref{visibility}. Put $[v]_0=1$.
+Then
+\[
+     [v]_n\equiv v\pmod{L_n},\qquad [v]_n\mid v,
+             \qquad [[v]_n]_j=[v]_{\min(n,j)} .
+\]
+The last identity uses whole prime powers. A power is
+either kept with its full exponent or omitted.
+
+\begin{theorem}\label{descentbudget}
+Let a finite system of integral polynomials of degrees
+at most $d\ge1$ in $r\ge1$ variables be given. Set
+\[
+ m=\max(6,2d),\quad \delta=\frac1{40(r+d+1)},\quad
+ S=1+\sum_{i=1}^r X_i^2,\quad V_0=S,\quad V_i=S+X_i.
+\]
+Use the $(r+1)(m+1)$ positive quadratic readings
+$V_i+j$ for $0\le i\le r$, $0\le j\le m$.
+Given rationals $C\ge1$, $0\le\rho\le 2+\delta$ and
+a starting index $n_0\ge1$, it is decidable whether
+there is a common integral zero $P$ with
+\[
+                  [f(P)]_n\le C L_{n-1}^{\rho}
+                 \quad(n\ge n_0,\ \text{all readings }f).
+\]
+Above an effective height every such solution lies
+on a nonconstant integral polynomial line of solutions.
+Discarding prime factors gives a strictly smaller
+solution satisfying the same tests.
+\end{theorem}
+
+\begin{proof}
+Write $P=(x_i)$ and $H=\sqrt{S(P)}$. In the proof take
+$H$ sufficiently large, with effective thresholds. All
+readings are between $H^2/2$ and $2H^2$. For the value
+$v$ of each reading write $n_v$ for its last jump,
+which must exceed $n_0$ once $H^2/2>C L_{n_0-1}^\rho$.
+Set
+\[
+                h=\min_v n_v-1,\qquad A=L_h,\qquad
+                B=H^{2\delta}.
+\]
+Then
+\[
+                 H^{1-\delta}\le A,\qquad
+                   H^2/A^2\le B .
+\]
+Indeed $H^2/2\le C A^{2+\delta}$ and it suffices
+that $H^\delta>2C$. Every $b_v=[v]_h$ satisfies
+\[
+           v=b_v(1+a_v A),\quad a_v\in\Z_{\ge1},
+                       \qquad b_v\le 2H^2/A.
+                                                        \tag{*}
+\]
+The omitted product is nonempty and one modulo $A$.
+Call $b_v$ large if $b_v\ge A/2$. Then $a_v\le4B$.
+
+\paragraph{Recovering small rational residues.}
+For each single group $V=V_i(P)$ we find a rational
+$c$ of absolute value $O_m(H^{1/3})$, of denominator
+at most $4B$, such that $(V-c)/A$ has denominator
+dividing the same integer used to clear $c$.
+The point here is that this works even if the remainders
+in (*) are several multiples of $A$ apart.
+
+If at most one $b_{V+j}$ is large, choose $m$ of the
+others. Their differences equal the index differences,
+by congruence and size. Thus they are $c+j$ on the
+chosen indices, with $c$ integral. Each divides
+$V-c>0$. Their product divides $V-c$ times the
+product of their pairwise index differences in absolute
+value. Indeed the pairwise gcds divide these differences,
+and at each prime the sum of all orders except the
+largest is bounded by the sum of pairwise minima.
+Since $m\ge6$ and $V\le 2H^2$, this gives
+$|c|\ll_m H^{2/m}$ as required.
+
+Otherwise take two large ones, with indices $j,k$.
+Write them as $b_j,b_k$ and the multipliers as $a_j,a_k$.
+Subtracting (*) gives
+\[
+       b_j-b_k=j-k+lA,\quad |l|\le 5B,\qquad
+                      a_j b_j-a_k b_k=-l .
+\]
+We have $a_j\ne a_k$, since otherwise $1+a_j A$
+divides $j-k$. Hence
+\[
+       b_k=\frac{-l-a_j(j-k)-a_j l A}{a_j-a_k}.
+\]
+Take $c$ to be the constant term of this affine
+expression minus $k$. It has size $O_m(B)$ and
+the common denominator divides $|a_j-a_k|\le4B$.
+Equation (*) gives the claimed property for $V$.
+
+\paragraph{Ruling out every large remainder.}
+Write $c_0,\ldots,c_r$ for the results. Then
+\[
+                   x_i=u_i+t_i A,\quad
+           u_i=c_i-c_0,\quad |t_i|\ll_m H^\delta.
+\]
+All $u_i,t_i$ have a common denominator $D$ at most
+$(4B)^{r+1}$, by multiplication of the clearing
+integers. For any reading $f$ with value $v$, put
+$Q(T)=f(u+tT)$. This polynomial is strictly positive
+on the entire real line, since $1+X_i^2+X_i\ge3/4$.
+
+Suppose $b_v$ is large. Put
+$\lambda=(b_v-Q(0))/A$. This rational has denominator
+dividing $D^2$, since $D^2(Q(A)-Q(0))$ is divisible
+by $A$ and $Q(A)=v\equiv b_v\bmod A$. Also
+$|\lambda|\ll_m (r+1)B$ by (*) and
+$|Q(0)|\ll_m (r+1)H^{2/3}$. Now the polynomial
+\[
+        D^2\big[ Q(T)-(Q(0)+\lambda T)(1+a_v T)\big]
+\]
+has integer coefficients, zero constant and a root
+at $A$. Its linear coefficient is bounded by
+\[
+             O_m\big((r+1)D^2 B H^{2/3}\big)=o(A)
+\]
+since $2/3+(4r+6)\delta<1-\delta$. The linear
+coefficient is divisible by $A$, so is zero. The
+quadratic coefficient is then zero too. This would
+give $Q(-1/a_v)=0$, impossible. Thus no large
+remainder exists.
+
+\paragraph{Recovering the line and descending.}
+Recompute all $c_i$ by the first case, now with
+$b_{V_i(P)+j}=c_i+j$ on every index. Thus $u,t$ are
+integral and $|u_i|\ll_m H^{2/m}$. The identity
+$1+\sum u_i^2=c_0$ holds modulo $A$ and therefore
+exactly since $4/m\le2/3$. In particular
+$|u_i|\ll_m H^{1/m}$. The vector $t$ is nonzero
+since $P$ is large. For every input polynomial $F$,
+$F(u+tT)$ is an integer polynomial vanishing at $A$.
+If $M$ bounds the sums of the absolute coefficients
+of the input polynomials, the coefficients after
+substitution are
+\[
+                 O_{m,d}\big(M H^{d/m+d\delta}\big).
+\]
+This is smaller than $A$ for large $H$ since
+$d/m\le1/2$ and $(d+1)\delta<1/40$.
+The constant coefficient must vanish by reduction
+modulo $A$. Divide by $T$ and repeat to see that
+the polynomial is identically zero. This proves the
+line assertion.
+
+Every reading at $u$ is exactly its truncated product
+at $P$. Hence every budget is preserved, including at
+indices less than $h$, by the composition identity.
+The positive integer $S$ strictly decreases. The size
+thresholds used above are effective by power comparison,
+so repeated descent reduces existence to a finite box.
+Within it, factor and test through the last jump of
+each reading, or the starting index if later. Subsequent
+bounds are automatic by monotonicity.
+\end{proof}
+
+In particular, for a cubic in three variables there
+are 28 positive readings and exponent $2+1/280$ is
+allowed. On either benchmark there are no rational affine lines through an integral point.
+Indeed for nonconstant $x$ write the other two coordinates
+as linear polynomials in $x$. On $U_3$ the irreducible
+cubic $6x^3+x^2+1$ cannot split into linear factors.
+On $U_4$ specialization at zero would give $y^2=2$.
+At constant integral $x$ the product on $U_3$ is a
+nonzero constant, and on $U_4$ the fiber is empty or
+definite. Thus the argument bounds \emph{every}
+genuine point passing these tests on either surface.
+
+\begin{corollary}
+For fixed $d\ge2$ and fixed rational $0\le\rho\le2$,
+the budgeted problem of Theorem~\ref{descentbudget}
+for systems of degree at most $d$, starting at one, is
+NP-complete. The same holds at the dimension-dependent
+exponent $2+\delta$. Here $C\ge1$ is a binary integer,
+variables are explicitly listed, and coefficients
+are binary. Hardness already holds for a single
+quadratic, and for one geometrically integral cubic
+with smooth affine zero set when $d=3$.
+\end{corollary}
+
+\begin{proof}
+The height thresholds in the proof have polynomial bit
+length. Indeed $H^\delta>2C$ has such a threshold,
+and all the subsequent power comparisons have gaps
+bounded below by an absolute positive constant.
+The constants in those comparisons are bounded by
+fixed powers of $M,r+1$ times $O_d(1)^{r+1}$, using
+the displayed denominator bound. Thus positive instances
+have witnesses with polynomially many bits.
+Supply also the factorizations of the readings, checking
+primality in polynomial time. Use $L_n\ge 2^n/(n+1)$,
+since every binomial coefficient in row $n$ divides
+$L_n$ by the factorial valuation formula.
+A prime power $t$ first appears at the least $n$ not
+dividing $t-1$, since the first failure is a prime
+power and occurs no later than its own prime. This
+takes $O(1+\log t)$ trials by the same lower bound
+for $L_n$. All budget comparisons are exact after
+raising to the polynomially bounded denominator of $\rho$.
+
+For hardness take binary subset sum with at least one
+variable and write
+\[
+    Q(X)=\left(\sum_i w_i X_i-b\right)^2+
+                                 \sum_i X_i(X_i-1).
+\]
+Every summand is nonnegative on the integers. Hence the
+zeros are precisely the desired Boolean vectors. For
+exact degree three introduce a variable $T$ and use
+\[
+                       (3T+1)Q(X)-T=0 .
+\]
+Here $3T+1$ divides $T$ so it divides one and $T=0$.
+Conversely every desired vector gives a zero with
+$T=0$. Over any field of characteristic zero the
+coefficients $3Q-1,Q$ are coprime. The polynomial is
+primitive and linear in $T$, hence absolutely irreducible.
+Its partial derivative $3Q-1$ never vanishes on the
+hypersurface. With $r$ the resulting number of variables,
+$S\le r+1$ at every integral zero so $C=r+m+2$ makes
+all tests automatic.
+This is a polynomial time many-one reduction.
+\end{proof}
+
+There is an exact obstruction to choosing the coefficient
+in this version. Every genuine point satisfies the tests
+at some $C$, even for $\rho=0$. At each fixed $\rho\le2$
+a uniform computable choice catching some zero whenever
+there is one would therefore decide the corresponding
+unrestricted existence problem. Conversely a decision
+procedure would supply such a choice by search on
+positive inputs. For arbitrary systems of quadratics
+a uniform choice is impossible by Hilbert's tenth
+problem and the introduction of intermediate variables
+for products. For a single cubic this equivalence
+leaves the choice open.

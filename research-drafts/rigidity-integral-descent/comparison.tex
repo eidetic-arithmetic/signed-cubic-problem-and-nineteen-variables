@@ -1,0 +1,341 @@
+\section{Simultaneous comparison along all prime divisors}
+\label{comparison}
+
+Here we use the simultaneous comparison theorem and its
+first-order loss corollary in \cite{SAC}, referred to as SAC.
+We transfer the \emph{same-law} assertion to function fields.
+The resulting test concerns arbitrary tensors and all scales,
+with matrices only a special case. We then show which part
+of this argument survives even if one avoids thin sets on
+the two cubics. We give the details because it is easy to
+count one prime several times when different tensors see
+the same input.
+
+\subsection{The function field statement}
+
+Use the definitions of \cite[Section 1]{SAC}. Briefly, a
+tensor has finitely many legs placed in the Euclidean plane.
+A tensor functional is additive on tensor products, takes
+a nonzero scalar to minus its valuation, is monotone under
+integral linear restrictions grouped by position, and takes
+a direct sum on $S$ to
+$W\log\sum_i\exp(v_i/W)$ on the summand values $v_i$,
+where $W$ is half the perimeter of the convex hull of $S$,
+with the maximum convention at zero. Zero has value
+$-\infty$. The geometric functional uses the trivial valuation
+and is homogeneous in positions. Local functionals at scale
+$\lambda>0$ use $\lambda$ times the indicated valuation.
+Write $\mathbf x$ for positions. As in SAC we require
+\[
+          P_\lambda(T;\mathbf x)
+          =\lambda P_1(T;\mathbf x/\lambda).
+\]
+
+Let $X$ be smooth projective geometrically integral of
+dimension $s\ge1$ over a number field, $F$ its function
+field, and $A$ very ample. For a prime divisor $V$ over the
+ground field put $a_V=V\cdot A^{s-1}$. For a nonzero tensor
+$T$ over $F$ put
+\[
+ m_V(T)=\min_{t_i\ne0}\operatorname{ord}_V t_i,\qquad
+ h_A([T])=-\sum_V a_V m_V(T),
+\]
+where $t_i$ are its entries. This is invariant under scaling
+the entries together by $F^\times$.
+
+\begin{theorem}\label{functionsac}
+Assume SAC. There is one geometric functional $\mathcal H$
+over $F$ and for each $V$ one probability law of local
+functionals $P_1$ for $\operatorname{ord}_V$ such that
+simultaneously for every nonzero placed tensor over $F$
+\[
+ D_V(T)=\sup_{\lambda>0}
+ \frac{\mathcal H(T)-P_\lambda(T)}{\lambda}
+ =\lim_{\lambda\downarrow0}
+ \frac{\mathcal H(T)-P_\lambda(T)}{\lambda},\qquad
+ \sum_V a_V\,\mathbb E\big[D_V(T)-m_V(T)\big]\le h_A([T]).
+\]
+The summands are nonnegative. At every scale on the support
+$\mathcal H(T)-P_\lambda(T)\ge\lambda m_V(T)$. In particular
+the scale in any local lower estimate can depend on the
+divisor and the realization. The law at $V$ does not depend
+on $T$. Neither Vojta nor rational points of $X$ are required.
+\end{theorem}
+
+\subsection{Projective normalization and sampling}
+
+For an algebraic tensor $T'$ over a number field $K'$,
+write $b_w=[K'_w:\Q_p]/[K':\Q]$ at $w\mid p$. Our valuation
+is $-\log|\cdot|_w$ with $|p|_w=p^{-1}$. Let $\mu_w$ be
+the minimum entry valuation and $D'(T')$ the SAC first-order
+loss. By clearing denominators in SAC and using the product
+formula,
+\begin{equation}\label{projSAC}
+ \sum_p \mathbb E_p\big[D'(T')-\mu_w\big]
+ \le h_{\rm Frob}([T']).
+\end{equation}
+Here the height uses the Frobenius norm at infinity and
+the maximum at finite places, and $w$ is the sampled place
+restricted to $K'$, with probability $b_w$.
+The loss after subtraction is nonnegative at every scale:
+scale locally by the inverse of an entry attaining the
+minimum. For justification when the scaled tensor is
+integral only at $w$, multiply by a scalar that is a unit at
+$w$ and clears the other denominators, by weak approximation
+for ideals. The same argument gives the monotonicity of the
+loss divided by scale from the first-order corollary of SAC,
+since scalar multiplication translates that quotient by a
+constant.
+
+We specify the specialization needed for any finite list of
+rational functions and divisors. Include all components of
+the divisors of the nonzero functions. Choose a smooth
+geometrically integral section curve $C$ by $s-1$ general
+members of $|A|$, using $X$ itself for $s=1$. By Bertini
+and dimension it meets each listed divisor in smooth points,
+transversely, away from other listed divisors. We can also
+avoid any prescribed finite list of proper loci in the sense
+of not being contained in them. The degree on $C$ of each
+listed divisor is $a_V$.
+
+Take algebraic points $Q$ of $C$ of increasing height, with
+bounded proximity to the marked points at infinity and at a
+fixed finite set of bad primes. Explicitly, use any finite
+map $C\to\PP^1$ over the ground field and lift rational
+integers tending to infinity in one arithmetic progression.
+Choose the pole fiber disjoint from the marks and start
+the progression at a value avoiding their images. At the
+bad primes take its modulus sufficiently divisible so the
+values stay away from all images. Properness, or local
+height functoriality for the finite map, gives the assertion
+uniformly over the conjugates. At infinity use the limit
+$\infty$. Discard the finitely many unwanted values.
+
+Write $h=h_A(Q)/\deg_A C$, using the ordinary point height
+for $A$ in this expression. Then for each $V$ in the list
+\begin{equation}\label{samplemass}
+    M_V=\sum_{w\ {\rm meeting}\ V} b_w c_w
+         =a_V h+o(h).
+\end{equation}
+Here we use only good finite places of the field of $Q$,
+and $c_w>0$ is the valuation of the local equation of $V$
+at $Q$ in the above normalization. Indeed a divisor of degree
+$d$ on a fixed curve has height $dh+o(h)$ by comparison
+with divisors of positive degree on either side of its
+normalized class. The omitted local heights are bounded.
+The good places for distinct $V$ are disjoint after enlarging
+the bad set before choosing the progression. At such a place
+the valuation of each listed function at $Q$ is exactly
+$c_w$ times its order at $V$, by spreading out the disjoint
+marked sets and the local divisor identities on $C$.
+For each tensor of fixed format with entries from the list,
+\[
+             h_{\rm Frob}([T(Q)])=h_A([T])h+o(h).
+\]
+Indeed the induced projective map on $C$ has degree
+$-\sum a_V m_V(T)$.
+The bounded difference between archimedean norms is harmless.
+
+\subsection{One limiting law, before choosing a tensor}
+
+Exhaust $F^\times$ and the prime divisors by finite lists.
+At step $j$ take the preceding choices with normalized errors
+at most $1/j$ for all the required masses and the first $j$
+projective entry lists, and $h\ge j$. We require every
+listed nonzero function to specialize to a nonzero value.
+For each fixed tensor use the SAC geometric value of its
+specialization. For $V$ sample a good $w$ as in
+\eqref{samplemass} with probability $b_wc_w/M_V$, then
+sample the SAC law at $p$ conditional on $w$. Use the local
+functional $P'_{\lambda/c_w}$ on the specialization as the
+value at scale $\lambda$. This rescaling preserves the
+position rule and makes scalar valuations exactly
+$\lambda\operatorname{ord}_V$ on the listed data.
+
+Here are compactness details. Start with rational positions
+and positive rational scales. For a tensor with minimum
+valuation $m$ at the chosen scale, both before and after
+specialization the elementary bounds are
+\[
+                -m\ \le\ P(T)\ \le\ -m+
+                         \sum_i d_i\log q_i ,
+\]
+where $q_i$ are leg dimensions and $d_i$ distances to a
+chosen common position. For the lower bound extract an
+entry, and for the upper bound store all entries at the
+common position after scaling out the minimum, sending
+indices on diagonal identity matrices. These have value
+$d_i\log q_i$ by the direct sum rule. The same wires show
+that moving a leg a distance $l$ changes the value by at
+most $l\log q_i$, using both directions.
+
+Thus all coordinates eventually lie in fixed compact
+intervals. Fill undefined or out-of-range early coordinates
+arbitrarily within these intervals. Take a common subsequence
+with convergent geometric coordinates and weakly convergent
+joint laws for each divisor on the countable compact product.
+Each particular restriction, sum and product is tested after
+including all functions involved, including nonzero entries
+of its maps. Hence the closed identities and inequalities
+pass to the support of the limiting laws. This includes
+monotonicity of the quotient of loss by scale, and the
+lower bound by the minimum order. Extend by continuity
+in positions using the wire bounds, and to all scales by
+the position rule. The same procedure gives geometric
+homogeneity. In particular the supremum in the theorem is a
+monotone limit.
+
+For a fixed finite divisor list and positive rational scale,
+multiply the expected normalized loss less $m_V$ by $M_V/h$.
+At a sampled place it is the original normalized loss
+less $\mu_w$ divided by $c_w$, so the factor $c_w$ cancels.
+Disjointness and \eqref{projSAC} bound the sum by
+$h_{\rm Frob}([T(Q)])/h$. Pass to the limit using the
+bounded continuous coordinates, then take real positions by
+continuity at fixed scale. Finally send the scale to zero by
+monotone convergence and increase the finite divisor list.
+This proves Theorem~\ref{functionsac}.
+
+\subsection{Realization on the actual cubics}\label{realizations}
+
+Return to the two ordinary cubic models, now with function
+field $\Q(U)$. Use $\alpha_V$ of \eqref{ht} on the affine
+prime divisors over $\Q$, and $B$ of Section~\ref{thin}.
+For a tensor of regular functions set $d(T)=-m_B(T)$.
+
+\begin{theorem}\label{affinesac}
+Assume SAC. There are simultaneous functionals as above
+for the affine divisors with
+\[
+       \sum_{V\ {\rm affine}}\alpha_V\mathbb E D_V(T)
+                     \le d(T)
+       \qquad (0\ne T\text{ regular}).
+\]
+They can be obtained on a sequence of actual integral
+points over the single field $K_j$ of Section~\ref{thin}
+congruent to its seed modulo any fixed nonzero ideal.
+The sequence eventually avoids each thin set over $K_j$.
+For a matrix of generic rank $r$ with indices one unit
+apart, the left side is exactly
+\[
+       \frac1r\sum_{V\ {\rm affine}}\alpha_V
+             \min_{I,J}\operatorname{ord}_V\det T_{I,J}
+\]
+using the nonzero minors of size $r$. Thus in this case
+the formula is independent of the limiting law.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{nonthin} successively, adding finitely
+many covers and closed subsets to the avoidance list.
+There are countably many over $K_j$. For any fixed list
+of functions and divisors take the last conic $C$ avoiding
+all the finitely many intersections and singularities of
+their distinct divisor components, including the boundary,
+and not contained in any of them. For rational affine $V$,
+\[
+             C\cdot\overline V=2\alpha_V,\qquad
+             C\cdot B=2 .
+\]
+Indeed $H\cdot C=2$, and in the reducible boundary case
+$L\cdot C=0$. Use the rational classes of Section~\ref{sec:poles}.
+Transversality to $V$ is unnecessary since we sample with
+multiplicities.
+
+On the final orbit choose the initial point away from the
+listed divisors. At any finite set of bad places the powers
+can be made arbitrarily close to the initial point by imposing
+congruences. At archimedean places where the chosen unit
+has modulus one take a common subsequence of powers returning
+to one, by compactness of a product of circles. Elsewhere
+the point tends to a mark on $B$, avoiding the affine
+divisor closures there. Thus the omitted proximities for
+the affine divisors stay bounded on this subsequence.
+The finite deletions and power restrictions in the last
+step of Theorem~\ref{nonthin} permit exactly these choices.
+
+With $h$ the ordinary projective point height, the curve
+comparison now gives $M_V=\alpha_V h+o(h)$ at the affine
+divisors. At all infinite places the growth of the maximum
+entry is at most $d(T)$ times the local boundary height in
+logarithms, up to a bounded error on this conic since it
+misses $L$. Hence $h_\infty(T(Q))\le d(T)h+O(1)$.
+Clear fixed denominators before applying SAC, omitting
+their primes from the samples. Take $h$ arbitrarily large
+\emph{after} fixing the conic and all constants. The preceding
+compactness argument with the original integral SAC inequality
+instead of \eqref{projSAC} gives the claim.
+
+Over the discrete valuation ring at $V$, invertible integral
+row and column operations preserve the local functional.
+Smith reduction and the direct sum rule give the negative
+logarithm of the mean of $\exp(-\lambda s_i)$ for the
+loss, with $s_i$ the $r$ invariant orders. Its derivative
+at zero is their mean, proving the assertion.
+\end{proof}
+
+For example on \eqref{three} the three-channel matrix
+$\operatorname{diag}(y,z,y+z)$ has $d=1$ and attains
+equality, since its determinant has affine divisor of
+weight three. This saturation is compatible with avoiding
+every prescribed finite list of covers over $K_3$.
+
+More generally, suppose for each of finitely many affine
+divisors one proposes a lower bound $b_V$ on the normalized
+loss of a fixed regular tensor, deduced solely from the
+functional rules, the orders of rational functions and
+optimization over scales at that divisor. If it holds for
+every admissible simultaneous law, then
+$\sum\alpha_V b_V\le d(T)$. This holds for arbitrary arity
+and also for sums with fixed nonnegative coefficients.
+It rules out forcing a strict leading-order excess this
+way. The assertion does not transfer data linking different
+places above the same rational prime, integrality over
+$\Z$ as opposed to $\OO_K$, or tensors of growing complexity
+chosen from the digits of a witness.
+
+\begin{corollary}\label{simplesac}
+Assume in addition the number-field version of V over the
+fixed $K_j$. The sequence in Theorem~\ref{affinesac} can be
+chosen with \emph{simple} contacts alone in the sampling,
+outside any fixed finite set of primes. In particular, for
+any fixed list of nonzero rational functions $f_1,\ldots,f_l$
+on the surface and any function $\varphi:\Z^l\to\mathbb R$
+with $|\varphi(v)|\le C\sum_i |v_i|$, the same sequence satisfies
+\[
+ \lim_{Q}\frac{\sum_{\mathfrak p}
+      \varphi((\operatorname{ord}_{\mathfrak p} f_i(Q))_i)
+                    \log N\mathfrak p}{[K_j:\Q]\,h(Q)}
+       =\sum_{V\ {\rm affine}} \alpha_V
+                    \varphi((\operatorname{ord}_V f_i)_i).
+\]
+Here prime ideal orders are integers and $h$ is the ordinary
+projective point height. This permits nonlinear tests, for
+example detecting order exactly one.
+\end{corollary}
+\begin{proof}
+At each finite step also impose the open conditions of the
+two V inequalities in the proof of Theorem~\ref{private},
+over $K_j$ with the usual normalized counts. A rational
+prime divisor may split but its total height is the height
+used in that proof. The only extra term in the estimates is
+$O(h_L)$ on the ordinary second cubic. On the final conic it
+is bounded since the conic misses $L$. Choose that conic
+after imposing the open conditions and then let the height
+dominate the constants. The same subtraction as there makes
+the lost mass of nonsimple and shared contacts arbitrarily
+small relative to $h$. Omit the finitely many ramified
+rational primes and take smooth separate reductions. The
+selected orders are then exactly the prescribed orders.
+For each function the omitted absolute order mass is
+$o(h)$ by using all its affine zeros and poles, the same
+proximity estimates, and bounded bad-prime valuations along
+the chosen subsequences. Decrease the tolerances in the
+exhaustion so this holds for each fixed list. The linear
+growth assumption controls the entire omitted sum regardless
+of the particular test $\varphi$.
+\end{proof}
+
+This distinguishes the local statistics just considered
+from a test involving the rational prime \emph{below}
+different prime ideals together. The latter does not occur
+in this formula.

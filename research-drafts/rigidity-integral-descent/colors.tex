@@ -1,0 +1,152 @@
+\section{Using the addition law at the primes of the product}\label{colorsec}
+
+On \eqref{three} the balanced norm construction of
+\cite[Chapter 4]{sixnew} provides three rows with three
+conjugates each. Its power tests can all give the generic
+answer. We give a different constraint at the rational
+primes supporting those very norms, before finding any
+of the rows. The only input to the matrix is the
+factorization of $N=|6x^3+x^2+1|$.
+
+Write $N=B^3\prod_{p\in I}p^{e_p}$, with $e_p=1,2$
+the nonzero remainders of orders modulo three. For
+$p\in I$ with $p\equiv1\bmod3$ fix a nonzero character
+$\ell_p:\mathbb F_p^\times\to(\mathbb F_3,+)$.
+Form the following linear system over $\mathbb F_3$:
+\begin{equation}\label{colorrow}
+        \sum_{q\in I,\ q\ne p}
+               e_q\ell_p(q)(c_q-c_p)=0 .
+\end{equation}
+Either labeling of the two nonidentity cube roots works.
+Let $k$ be the kernel dimension. We call $c_p$ the color
+of $p$. For any vector of colors put
+\[
+             n_i=\prod_{p\in I:\ c_p=i}p^{e_p}
+                  \qquad(i=0,1,2).
+\]
+
+\begin{theorem}\label{colorbound}
+Every integral witness gives a vector in \eqref{colorrow}.
+For a fixed vector with $\max n_i>3B^6$, the absolute
+values of the three entries $y,z,-y-z$ are uniquely
+determined as an unordered triple if they exist. They
+can be recovered or ruled out in polynomial bit time
+given the factorization. All permutations of the colors
+are equivalent. For nonempty $I$ the number of nonconstant
+patterns to check up to permutation is
+$(3^{k-1}-1)/2$.
+\end{theorem}
+\begin{proof}
+Put $(m_0,m_1,m_2)=(y,z,-y-z)$ and divide by their
+positive gcd $g$. The resulting three integers are
+pairwise coprime because they sum to zero. Each $p\in I$
+therefore belongs to exactly one primitive entry, whose
+index is $c_p$. We have
+\begin{equation}\label{colorlift}
+           m_i=g n_i t_i^3,\qquad
+           g|t_0t_1t_2|=B
+\end{equation}
+for nonzero signed integers $t_i$. This is why removing
+the unknown gcd before assigning primes does not lose
+the matrix. At $p$ the other two primitive entries are
+opposite units. The character kills $-1$ and cubes.
+Their character difference in cyclic order is exactly
+\eqref{colorrow}. This uses addition at the rational
+prime and is absent from separate tests of the three
+norms.
+
+The vector $(t_i^3)$ is primitive and orthogonal to
+$n=(n_i)$. Compute a Euclidean shortest nonzero vector
+of this rank-two integer kernel by Gauss reduction.
+An initial basis consists of
+\[
+     (n_1,-n_0,0),\qquad
+     ((-n_2-n_1s)/n_0,s,1),\quad
+                 n_1s\equiv-n_2\pmod {n_0}.
+\]
+The basis property follows by first matching the last
+coordinate. If a witness exists, the shortest length
+is at most $\sqrt3 B^3$. The cross product of a shortest
+vector and the proposed cube vector has length at most
+$3B^6$. It is an integer multiple of the primitive
+vector $n$, hence zero in the stated range. Primitivity
+now gives equality up to overall sign. Check for three
+nonzero cubes and divisibility of $B$ by the product of
+the absolute roots. These tests suffice by \eqref{colorlift},
+choosing the overall sign to give product $-P(x)$.
+Finally translations by constants preserve the system
+and the remaining involution on the quotient is negation.
+Together these are all six permutations, giving the count.
+\end{proof}
+
+For example at $x=7$, $N=2108=2^2\cdot17\cdot31$.
+The row at 31 forces 17 and 31 into one entry, impossible
+since $527>\sqrt{2N}$. Indeed for any triple summing
+to zero the two smaller magnitudes sum to the largest,
+so the product is at least half its square. Yet the
+fixed-level equation has integral solutions everywhere
+locally. At primes dividing $N$ lift $(1,0)$, and at
+three use $y=1$ since $1+4N\equiv9\bmod27$. At five
+and seven use $(2,4),(3,5)$ respectively. At larger good
+primes the Hasse bound beats the three points at infinity.
+Real solubility follows by taking $y=z$.
+
+\subsection{Selection before the level is known}
+
+\begin{theorem}\label{balancedcode}
+Assume V. For every rational $0<\epsilon<1/21$ one can
+compute a finite list of actual integral witnesses such
+that, if the list is empty, every witness satisfies
+\[
+        B\le N^\epsilon,\qquad
+        N^{1/3-\epsilon}\le n_i\le N^{1/3+\epsilon}
+                  \quad(0\le i\le2),\qquad
+        \max n_i>3B^6 .
+\]
+In particular existence is then equivalent to finding
+a level whose matrix admits a three-color pattern in
+these windows passing just the shortest-vector test.
+When $k=2$ there is at most one such pattern before
+the size and cube tests. This reduction permits full
+valuation lattices and maximal odd radical degrees.
+\end{theorem}
+\begin{proof}
+Take the three readings $y,z,-y-z$. Each has reduced
+affine zero divisor of total height coefficient one.
+Indeed the corresponding plane cuts the three distinct
+lines at the roots of $P$, with no boundary component.
+These divisors have no common component. By
+Theorem~\ref{private} for each row the product of simple
+primes private to it exceeds $H^{1-\delta}$ outside
+computable curves and a bounded set, for any fixed
+small rational $\delta>0$. Here
+$H=\max(2,|x|,|y|,|z|)$. Each such prime survives in
+$n_i$. Since $N\le 2H^3$ we obtain
+\[
+       H^{1-\delta}\le n_i\le 2H,\qquad
+       B^3\le 2H^{3\delta},\qquad
+       N\ge H^{3-3\delta}.
+\]
+Taking $\delta=\epsilon/2$ and increasing the bounded
+set proves the windows. Also
+$\max n_i\ge N^{1/3}/B>3B^6$ for sufficiently large
+$N$, by $7\epsilon<1/3$.
+Apply the integral curve procedure of Section~\ref{sec:consequence}
+to every exceptional curve, keeping one point whenever
+there is any, and enumerate the bounded set. This
+proves the stated selection alternative, without claiming
+that every point on an exceptional curve passes the tests.
+\end{proof}
+
+The remaining obstruction is concrete. A level may
+have many primes $p\equiv2\bmod3$, with no cubic
+character row at those primes. A weight-balanced vector
+in the kernel is still only a candidate. No bound on the
+first level passing the cube test follows from the
+kernel dimension or from Theorem~\ref{levelcap}.
+
+The program \texttt{colors.py} searches the three-color
+short range only. The file \texttt{check\_colors.py} compares
+its patterns with brute force for $-100\le x\le100$ and
+checks recovery on all eligible triples
+$(a,b,-a-b)$ for $1\le a,b\le45$.

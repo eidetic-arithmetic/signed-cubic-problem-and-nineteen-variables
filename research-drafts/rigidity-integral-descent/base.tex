@@ -1,0 +1,82 @@
+\subsection{Tests on the base of a surviving pencil}
+\label{base}
+Once a moving pencil has been found, there are further tests
+that do not require a search along its individual fibers.
+We work in the remaining rational ruling case with equal
+indices $n$, over a base $B$ of genus zero or one. For a
+geometric point $b$ of $B$ let $m_b$ be the least multiplicity
+in $p^*(b)$ of a component \emph{outside} $G$. Such a component
+exists since $H\cdot p^*(b)=2n>0$ and vertical components
+of $G$ have zero $H$-degree. Almost all $m_b$ equal one.
+
+\begin{theorem}\label{basetest}
+Under V the conclusion of Theorem~\ref{infinity} holds if
+\[
+             2g(B)-2+\sum_b(1-1/m_b)>0 .
+\]
+In particular one fiber with $m_b>1$ suffices in genus one.
+Also, if two sections are exchanged over a real quadratic
+field $K$, the base admits a nonconstant rationally defined
+morphism to the quadratic twist of $\Pic^0 D$ by $K$.
+A certificate of rank zero for this twist suffices for the
+same conclusion. In the single double-section case with
+elliptic normalization the base must have genus zero.
+\end{theorem}
+
+\begin{proof}
+For the first test discard the bad fibers themselves and let
+$\Delta$ be the reduced divisor of the points with $m_b>1$.
+For a rational lift $Q$ over an integral point off the
+exceptional loci, write $b'=p(Q)$. Outside a fixed effective
+finite set of primes, reduction of $Q$ avoids $G$. If $b'$
+meets $\Delta$ in reduction, its local intersection order with
+the corresponding point is at least $m_b$. Indeed pull back
+the base uniformizer and use the divisor of the fiber at
+the reduction of $Q$. One can work over an unramified splitting
+extension locally, excluding primes of bad reduction, vertical
+errors in these divisor identities and collisions of distinct
+base points. Since $m_b$ is constant on Galois orbits this gives
+\[
+            N^{(1)}_S(\Delta,b')
+              \le h_{\sum_{b\in\Delta} b/m_b}(b')+O(1).
+\]
+Apply V directly on $B$ with this reduced boundary. The
+divisor $K_B+\sum(1-1/m_b)b$ has positive degree by hypothesis,
+so we may take it, after clearing denominators, as the big
+height in V with sufficiently small tolerance. This bounds
+the base height outside a computable finite set, leaving
+only computably many fibers. Their images and the previously
+excluded curves suffice. All multiplicity computations are on
+one fixed resolution.
+
+For the other assertions choose a two-form on $X$ with
+divisor $-D$, with residue $\eta$. After splitting the two
+marks over the generic base the residue theorem on the rational
+fiber gives opposite residues, as in the proof of
+Theorem~\ref{bothcuts}. Equivalently, divide the pulled back
+two-form by any base differential to get a relative one-form
+having just the two simple poles. The residue at each section
+before division is $n$ times the pullback of $\eta$.
+If $P_1,P_2:B_K\to D_K$ are the conjugate section maps,
+their sum in $\Pic^2 D$ is therefore constant, by the
+differential of addition in characteristic zero.
+The difference $[P_1-P_2]$ has nonzero differential $2P_1^*\eta$
+and changes sign under conjugation. This gives the asserted
+morphism by descent. If the twist has rank zero, enumerate its
+rational torsion by reduction bounds and division polynomials.
+Taking inverse images gives a computable finite set containing
+$B(\Q)$.
+
+Finally in the double-section case let $\iota$ be the
+involution of $C\to B$ and $\varphi:C\to D$ the given map.
+The same computation after base change gives
+$\iota^*\varphi^*\eta=-\varphi^*\eta$. If $C$ and $B$ were
+both elliptic geometrically, the one-dimensional space of
+regular differentials on $C$ would be spanned by a pullback
+from $B$, hence invariant. This is impossible.
+\end{proof}
+
+These tests leave, for instance, the possibility of a real
+quadratic twist of positive rank with $m_b=1$ everywhere.
+No general height bound for this case follows from the
+base inequality.

@@ -1,0 +1,246 @@
+\section{A change test using only differences of multipliers}
+\label{frame}
+
+There is a way of using the same nonparallel readings
+both to force agreement modulo many primes and to
+bound the height from the change. It needs no given
+modulus, bound on the initial products, or bound on
+the common size of the multipliers. We use the
+positive support implication of
+\href{https://github.com/Jason1649/Math/blob/63323d771/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/Ramanujan-challenges/breakthrough-secant-real-s2/useful-tools-on-cubic/six-inventions/38-clock.md}{Chapter 38}
+with a different list of readings. We need no splitting
+prime theorem.
+
+Take $r+1$ distinct positive odd indices and write
+$L_i(V)=f_V(t_i)$ for $0\le i\le r$ with $f_V$ as in
+Section~\ref{multiplier}. Thus $L(V)=D(1,V)^t$ with a
+fixed invertible integral matrix $D$, by Vandermonde
+interpolation. Its first column consists of $t_i^r+2$.
+Write $d_0=|\det D|$. Use the endpoints $L_i$ and the
+ordered pairs
+\[
+              L_i+t L_j,\qquad
+       i\ne j,\qquad t=b+1,\ldots,b+m,                      \tag{P}
+\]
+where $b\ge1$ is a fixed integer. The coefficients grow
+only linearly with $m$.
+
+\begin{theorem}\label{framegap}
+Let $V\ne W$ be integer vectors. Suppose every listed
+value at $V$ divides its value at $W$, allowing $0\mid0$.
+Write $q_i=L_i(W)/L_i(V)$ and
+$Q=\max_{i,j}|q_i-q_j|$. For $m\ge2$,
+\[
+          Q\ge m,\qquad
+          H(V)\le C_D (Q/m)^{r/(m-1)},                      \tag{F}
+\]
+where $H(V)=\max(2,\|V\|_\infty)$ and one can take
+$C_D=\max(2,\|\operatorname{adj}D\|_\infty)$ using maximum
+absolute row sum. In particular $Q\le 2^{cm}$ forces
+a \emph{constant} bound on the initial height for fixed
+$c$ and $D$.
+\end{theorem}
+
+\begin{proof}
+The endpoints never vanish. The $q_i$ cannot all
+coincide since the first homogeneous coordinate is one.
+Join two indices if $q_i\ne q_j$. This graph is connected:
+vertices with the same value have a common neighbor.
+On an edge write $L_i(V),L_j(V)$ as a common positive
+factor times coprime signed integers $a,c$, orienting
+so $|a|\le|c|$. By (P),
+\[
+         a+tc\mid a q_i+tc q_j,\qquad
+         a+tc\mid a(q_i-q_j).
+\]
+None of these divisors vanishes. Their least common
+multiple in absolute value is at least
+\[
+             \frac{\prod_{t=b+1}^{b+m}|a+tc|}{(m-1)!}
+                             \ \ge\ m |c|^m .
+\]
+For the first inequality choose for each prime a term
+of maximum order. A prime occurring in any term does
+not divide $c$. Thus the orders of the other terms
+are bounded by the orders of the differences of their
+indices from the selected index, whose product divides
+$(m-1)!$ in absolute value. The second inequality uses
+$|a+tc|\ge(t-1)|c|$. Consequently
+\[
+          m\max(|a|,|c|)^{m-1}\le |q_i-q_j| .
+\]
+
+Take a spanning tree and root it at any vertex.
+On each edge write the ratio of the child's value
+to its parent's as a reduced fraction. Put the product
+of all denominators at the root and replace a denominator
+by its numerator along each edge of the path to a vertex.
+The resulting integer vector $u$ is proportional to
+$L(V)$ and every entry has absolute value at most
+$(Q/m)^{r/(m-1)}$. Now $(\operatorname{adj}D)u$ is a
+nonzero integral multiple of $(1,V)^t$. This proves (F).
+\end{proof}
+
+Only the edges of one such tree are needed, with the
+orientation chosen by the initial sizes. One can use
+the geometric mean of the $r$ edge differences in (F)
+in place of $Q$. Even a common additive offset in the
+reported $q_i$ does not change the bound.
+
+\subsection{Using just the positive support bits}
+
+Suppose at every $p\le m$ with $p\nmid d_0$ we have a
+single vector $P_p$ solving a given integral system
+modulo $p$. For each listed reading $h$ require only
+\[
+               p\mid h(V)\quad\Longrightarrow\quad
+                              p\mid h(P_p).                  \tag{S}
+\]
+For an exact product list from the local observations
+this implication holds for each included support prime.
+At zero it requires the full implication explicitly.
+
+\begin{corollary}\label{framestop}
+Under (S) and the hypotheses of Theorem~\ref{framegap},
+$V$ solves the system integrally whenever
+\[
+ \prod_{\substack{p\le m\\p\nmid d_0}}p
+             > B C_D^d (Q/m)^{rd/(m-1)},                    \tag{C}
+\]
+with the degree and coefficient bounds of
+Corollary~\ref{changestop}. In particular on either
+benchmark, for all sufficiently large $m$, a change
+from a false triple forces
+\[
+                         Q>2^{m^2/32}.
+\]
+In fact, for a change from a false triple, at least two
+of the four increments $|q_i-1|$ must exceed $2^{m^2/32}$.
+\end{corollary}
+
+\begin{proof}
+At such a prime select $j$ with $L_j(V)\ne0\bmod p$,
+possible by invertibility of $D$. For each $i\ne j$
+one of the $m$ successive indices gives
+$t=-L_i(V)/L_j(V)\bmod p$. The corresponding positive
+answer forces
+\[
+             L_i(P_p)L_j(V)= L_i(V)L_j(P_p)\pmod p .
+\]
+The vectors are proportional and nonzero. Apply $D^{-1}$
+and use the first coordinate to get $P_p=V\bmod p$.
+Thus every residual is divisible by the product in (C),
+and (F) finishes the first claim. For large $m$ the
+product is at least $2^{m/2}$. Indeed
+$L_m^{\rm lcm}=\operatorname{lcm}(1,\ldots,m)\ge2^m/(m+1)$,
+and the contribution beyond the first power of each
+prime is at most $m^{\sqrt m}$. Remove also the fixed
+primes dividing $d_0$. For $r=d=3$ the exponent on the
+right under the stated bound is at most
+$9m^2/(32(m-1))+O_D(1)$, which suffices.
+
+For the last claim suppose that $|q_i-1|\le K$ on
+three indices for $K=2^{m^2/32}$. Their linear parts
+are independent. Applying the inverse to the three
+differences $L_i(W)-L_i(V)$ gives
+$\|W-V\|_\infty\ll_D K H(V)$. Since the fourth
+denominator is a nonzero integer, $Q\ll_D K H(V)$.
+Substituting in (F) yields
+\[
+                   H(V)^{m-4}\le C_D^{m-1}(O_D(K))^3 .
+\]
+Taking logarithms gives
+$3\log_2 H(V)\le 9m^2/(32(m-4))+O_D(1)$, so
+$B H(V)^3<2^{m/2}$ for sufficiently large $m$.
+All thresholds are effective.
+\end{proof}
+
+\paragraph{A numerical criterion with no asymptotic threshold.}
+For the two equations take $B=10$, $d=3$, the four
+indices $1,3,5,7$, $b=1$ and $m=64$. These choices
+are for the finite test, with no geometric exclusions
+needed. Then $\det D=-12288$, $C_D=41984$.
+Even $Q\le 2^{128}$ suffices. Indeed (F) gives
+\[
+ H(V)\le 41984 (2^{128}/64)^{3/63}<2354642,
+ \qquad \prod_{5\le p\le 64}p=19548063559901161830545.
+\]
+The product exceeds $10\cdot2354642^3$. Given the
+positive answers at each of these sixteen primes,
+choose three with independent linear parts modulo $p$.
+Such a triple exists by the construction with center
+$j$ in the proof: the three equations have a unique
+solution modulo $p$. Any independent triple of answers
+satisfied by the common local point gives those same
+coordinates. Centered CRT now recovers $V$ from just
+48 labelled contacts and the promises, without either
+product list. The routine \texttt{recover} in
+\texttt{check\_frame.py} checks the numerical criterion
+and performs the reconstruction. Its decoding examples
+are synthetic. None supplies the promised change for
+the benchmarks.
+
+The distinction between spread and increments matters.
+For example three multipliers can have spread zero
+while the fourth is far away. Take a rational center $Z$
+where the three corresponding forms vanish, and set
+$W=V+N(V-Z)$. For any fixed list and any integral $V$
+avoiding its zeros, choose $N$ divisible by a common
+denominator of $Z$ times the product of all absolute
+readings at $V$. All divisibilities hold and the three
+multipliers equal $1+N$. One can even impose (S)
+when the system has local solutions through the stated
+primes: choose $V$ in their CRT class with all coordinates
+large and positive, off any given nonzero residual.
+All multipliers then exceed one for large enough $V$
+since the finitely many linear parts are positive there.
+This finite observation concerns divisibility and (S)
+alone.
+
+\subsection{Compatibility with the two surfaces}
+
+On either benchmark choose the four initial indices as
+in Section~\ref{sharedclock}. Take $b$ sufficiently
+large. All the directions in (P) and at the endpoints
+are then pairwise nonparallel. In the projective plane
+of normals the six lines through pairs of the four
+points are distinct since any three points are
+independent. Different lines have only one intersection,
+and on one line reversing the order in (P) replaces
+the parameter by its reciprocal. Discard finitely many
+parameters for intersections. At the mark of any
+geometric affine line on the surface each endpoint
+normal is nonzero by the initial choice. Thus at most
+one parameter for each ordered pair hits that mark.
+Increasing $b$ again gives geometrically integral plane
+sections as in Section~\ref{sharedclock}. The planes
+also avoid containing the boundary line on the conic
+model, by positivity of the coefficients. All these
+choices are effective.
+
+It follows that the construction of
+Theorem~\ref{oneclock} still works if the endpoint
+readings come first and all the ordered pairs are
+added in successive rounds. In the construction use
+the names of the new active forms, freezing also
+the primes of their fixed contents at introduction.
+They grow positively on the same real path. The proof
+of Theorem~\ref{effclock} applies as well, since membership
+in each of the finitely many pencils is recognized
+by linear algebra and the integral parameter test.
+If desired retain the original $f_t$ sequence in the
+enumeration. Its normals lie on a nonsingular conic,
+meeting each of these six lines just at its endpoints.
+
+Consequently there are computable profiles for which
+the support implications hold, and after each full
+round the initial triple at the next change is false.
+They necessarily pay the spread in Corollary~\ref{framestop}.
+The larger lists are compatible with the negative
+example because the construction never bounded the
+multipliers. Conversely the corollary gives an
+unconditional way to certify a point from one such
+change with small enough differences. The outstanding
+question is how to supply a successful observation
+from the equation, allowing also genuine points whose
+products have already stopped changing.

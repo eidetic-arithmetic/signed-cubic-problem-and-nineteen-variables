@@ -1,0 +1,123 @@
+\section{The remaining directions on the sign pencils}
+\label{signslope}
+
+The local computation of \cite{localsigns} excludes
+$8275$ but exhibits one class at $-103565$ with integral
+representatives at every place despite integral failure.
+That calculation asks whether a surviving sign can give
+a short tangent. We give an exact formulation of the
+additional approximation needed. It uses no choice of
+conic seeds. The moduli here come from the coordinates
+of the point, so this is a constraint on a putative
+witness, not a computation from the sign level alone.
+
+On \eqref{four} set $l=kx-M$, $k$ any fixed integer.
+With $y z\ne0$ use the equations
+\[
+ y^2=f=kx^2-lx+2,\qquad
+ z^2=q=(1-3k)x^2+(3l+k)x-l-6 .
+\]
+Form the two-dimensional lattice
+\begin{equation}\label{tworows}
+ \begin{split}
+              x b&\equiv f_x a\pmod{2|y|},\\
+         (3x-1)b&\equiv -q_x a\pmod{2|z|}.
+ \end{split}
+\end{equation}
+Here the partial derivatives hold $l$ fixed. Write the
+Hermite basis as $(m,r),(0,n)$ with $m,n>0$, $0\le r<n$,
+and let $g$ be the affine gradient gcd of Section~\ref{charts}.
+
+\begin{lemma}\label{signhermite}
+The lattice is exactly the projection $(dx,dl)$ of the
+integral tangent lattice. Its data satisfy
+\[
+ n=\operatorname{lcm}\left(
+ \frac{2|y|}{\gcd(x,2y)},\frac{2|z|}{\gcd(3x-1,2z)}\right),
+ \qquad mn=\frac{4|yz|}{g}.
+\]
+The numbers $m,n$ are independent of $k$. Increasing
+$k$ by $j$ replaces $r$ by $r+jm$ modulo $n$.
+\end{lemma}
+\begin{proof}
+Recover $dy=(f_xa-xb)/(2y)$ and
+$dz=(q_xa+(3x-1)b)/(2z)$. The identities
+$(3x-1)f+xq=x^3-2$ and $3f+q-x^2=kx-l$
+prove tangency and the claimed value of $dl$.
+The vertical generator follows on setting $a=0$.
+The determinant of the projection of a saturated
+tangent basis is the scalar product of the primitive
+normal with $(1,0,0)\times(k+2x,-6y,-2z)$ up to sign.
+Its absolute value is $4|yz|/g$. The last assertion
+is the shear $b\mapsto b+ja$.
+\end{proof}
+
+\begin{theorem}\label{balancedresidue}
+Assume V. Fix $k$ and rational $0<\epsilon<1$.
+One can compute a finite list of actual integral points
+with the following alternative. If the list is empty,
+then every integral point on \eqref{four} satisfies
+\[
+ yz\ne0,\qquad m\le H^\epsilon,\qquad
+ H^{2-\epsilon}\le n\le H^{2+\epsilon},
+\]
+and, writing $\|\cdot\|_{\Z}$ for distance to an integer,
+\begin{equation}\label{residuebarrier}
+   1\le t\le H^{1-\epsilon}/m,\quad t\in\Z
+       \quad\Longrightarrow\quad
+        \|t r/n\|_{\Z}>H^{1-\epsilon}/n .
+\end{equation}
+Every isolated point above a computable cutoff satisfies
+these restrictions even if the list is nonempty.
+\end{theorem}
+\begin{proof}
+For any small rational $\delta>0$, off computable curves
+and bounded points we have
+\[
+  \min(|y|,|z|)\ge H^{1-\delta},\quad
+  \gcd(y,z)\le H^\delta,\quad
+  \lambda(P)\ge H^{1-\delta}.
+\]
+For the first two claims apply Theorem~\ref{private} to
+the distinct components of $y=0$ and $z=0$. The plane
+sections have no common component or boundary component
+and are reduced, as seen from their affine equations
+and the boundary line and conic. Their height weights
+each sum to one. Simple private primes of $y$ therefore
+account for at least $H^{1-\delta}$ of $|y|$ after a
+smaller tolerance, leaving at most $H^\delta$ for the
+gcd. Use Section~\ref{tanselect} for the last estimate.
+Also $\gcd(x,y)\mid 2$ and $\gcd(3x-1,z)\mid 53$
+by the equation, multiplying by 27 in the second case.
+The lemma gives $n\gg H^{2-3\delta}$,
+$n\ll H^2$ and $m\ll H^\delta$.
+
+On these points $|x|\asymp H$ by definiteness and
+$|l|\ll_k H$ by $xM=y^2-2$. Hence the inverse projection
+in the lemma has norm $O_k(H^\delta)$. A violation of
+\eqref{residuebarrier} gives the nonzero projected vector
+$(mt,rt-nu)$ of maximum norm at most $H^{1-\epsilon}$
+for a nearest integer $u$ to $tr/n$. This contradicts
+the lower bound on $\lambda$ for $\delta=\epsilon/5$
+and sufficiently large $H$.
+
+Apply the integral curve procedure to each discarded
+curve, retaining a point if possible. Enumerate all
+discarded bounded points. For the separate isolated
+assertion use the first reduction in
+Section~\ref{isolated} instead.
+\end{proof}
+
+For comparison, Dirichlet approximation always gives
+a nonzero vector of size $O(\sqrt{mn}+m)$ by taking
+$t$ up to $\lceil\sqrt{n/m}\rceil$. At full size this
+is order $H$, exactly the exponent missing in
+\eqref{residuebarrier}. The shear formula explains why
+cycling through a fixed finite list of slopes cannot by
+itself force a power saving: the associated norms on
+the same lattice differ by bounded factors. The local
+squareclass computation is a different test.
+
+The script \texttt{check\_projection.py} compares the
+Hermite calculation with both congruences directly.
+Its sample points are on translated constant levels.

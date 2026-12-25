@@ -1,0 +1,220 @@
+\section{A test at infinity for non-Galois covers}\label{sheets}
+
+There is a different way to handle a rational root choice.
+We can allow unramified sheets above \emph{every} affine branch
+divisor. The new test takes place over the generic point at
+infinity. In this section $X$ can be any smooth cubic surface over
+$\Q$ with a smooth plane section $D$ at infinity such that every
+Galois-invariant geometric divisor class has degree divisible by three.
+This includes \eqref{three} by \cite[\texttt{threeflexes.tex}]{tools}.
+Write $U=X\setminus D$ and use ordinary integral coordinates.
+
+Let $W\to X$ be a finite cover of degree $N>1$ with geometrically
+integral normal source. Over $\overline{\Q}$ record for each
+prime above $D$ the pair $(n_i,e_i)$ of ramification index
+and degree over $D$, so $\sum n_i e_i=N$. These are geometric
+components, even when a Galois orbit has several members.
+
+\begin{theorem}\label{infinity}
+Suppose some $n_i=1$. Under V all integral points on $U$
+admitting a rational lift belong to a computable proper closed
+subset. Existence of such a point is decidable in every degree.
+\end{theorem}
+
+In particular the two-component pattern $(1,k^2e),(k,e)$
+with $k\equiv2\pmod3$ requires no exception. We separate
+the geometry from the use of V.
+
+\subsection{Producing two independent sections}
+
+Resolve $W$ and the inverse image of $D$ to obtain a smooth
+projective $Y$, generically finite $f:Y\to X$ and reduced
+normal crossings boundary $G$. Put $L=K_Y+G$.
+On $X$ choose a two-form with divisor $-D$. Its pullback is
+a section of $L$, with a genuine simple pole along every
+component dominating $D$, by the residue formula in characteristic
+zero. The boundary is connected geometrically: the pullback
+of $D$ on $W$ is ample and has connected support, and a
+resolution of a normal surface has connected fibers.
+
+\begin{lemma}\label{moving}
+Under the geometric conditions of Theorem~\ref{infinity},
+$h^0(Y,mL)\ge2$ for some $m>0$.
+\end{lemma}
+\begin{proof}
+Work geometrically and suppose the contrary. Then $p_g(Y)=0$
+since the displayed log form has poles. No positive multiple
+of $K_Y$ has sections, by comparison with the corresponding
+power of that form. By the classical classification of smooth
+projective surfaces in characteristic zero $Y$ is ruled up to
+birational equivalence.
+
+Write $q$ for the irregularity. If $q=0$ the residue sequence
+\[
+ 0\longrightarrow K_Y\longrightarrow K_Y+G
+                   \longrightarrow\omega_G\longrightarrow0
+\]
+gives $p_a(G)=1$ by duality. At least one component has genus
+at least one since it maps onto the elliptic curve $D$.
+Thus the dual graph is a tree, and there is exactly one
+component dominating $D$, an elliptic curve mapping
+\'etale to $D$. Its ramification index in the surface map is
+one by hypothesis, so the degree on this elliptic curve is $N$.
+No two of its points over any given point of $D$ can coalesce
+in $W$. Indeed a connected exceptional fiber identifying them
+would give a cycle in the dual graph, counting parallel edges.
+It follows that over every geometric point of $D$ there are
+$N$ distinct points of $W$. The finite morphism is flat
+by normality in dimension two and smoothness of $X$.
+It is therefore \'etale along $D$. Purity and ampleness rule
+out any branch locus, and a smooth cubic surface is geometrically
+simply connected by rationality. This contradicts $N>1$.
+
+Here is a way of excluding positive irregularity without any
+condition on the ramification indices. Suppose $q>0$. The
+ruling $p:Y\to B$ over a curve of genus $q$ extends across
+the resolution since rational curves have constant image in
+$B$. There is a horizontal component of $G$, because a general
+ruling fiber maps onto a curve meeting the ample divisor $D$.
+Consequently the restriction
+$H^1(Y,\mathcal O_Y)\to H^1(G,\mathcal O_G)$ is injective:
+the source comes from $B$, and restriction further to the
+normalization of a horizontal component is injective by trace.
+
+In the residue sequence above, the map
+$H^1(G,\omega_G)\to H^2(Y,K_Y)$ is an isomorphism by
+connectedness. The map $H^0(G,\omega_G)\to H^1(Y,K_Y)$
+is surjective by duality and the injection just proved.
+Thus
+\[
+                  1=h^0(Y,L)=p_a(G)-q .
+\]
+Take a connected geometric \'etale double cover of $B$,
+available by a nonzero two-torsion line bundle, and pull
+back the entire pair. The new surface is connected and ruled
+over a curve of genus $2q-1$. Its boundary is still connected.
+Indeed for any generically finite projective map to $X$
+the inverse image of $D$ is connected by Stein factorization
+and connectedness of ample divisors on a normal surface.
+The new reduced boundary is \'etale of degree two over $G$,
+so its arithmetic genus is $2p_a(G)-1$ by Euler
+characteristics, also for a nodal boundary. The same
+residue calculation now gives two independent logarithmic
+forms upstairs. The invariant space has dimension one by
+descent. The square of a nonzero anti-invariant form descends
+and is independent of the square of the original form:
+otherwise their ratio upstairs would have constant square,
+hence be constant. This contradicts $h^0(Y,2L)=1$.
+\end{proof}
+
+\subsection{From a moving system to a decision}
+Search for $m$ and two independent sections as in
+Lemma~\ref{moving}. Formation of the spaces commutes with
+field extension. Resolve their pencil by point blowups,
+retaining the notation $Y,G,L$ with $G$ always the reduced
+inverse image of $D$. The pulled back sections are still
+log pluricanonical by the blowup formula. Use the Stein
+factorization $p:Y\to B$ of the pencil and let $F$ denote a
+general geometric fiber. The fixed part and a fiber divisor
+give $mL\sim p^*A_B+E$, with $A_B$ positive degree on $B$
+and $E$ effective.
+
+Work away from computable proper closed subsets, including
+the exceptional images of all modifications, and lift a
+rational point of $W$ over an integral point $P$ to $Q\in Y$.
+Use a fixed ample logarithmic height $h_Y$ and write
+$h_B=h_{A_B}$. At finite primes proximity to $G$ sums to
+$O(1)$, by $G\le f^*D$ and integrality downstairs.
+The truncated count outside fixed bad primes vanishes.
+Thus for every rational $\delta>0$, V and the pencil give
+\[
+      h_B(pQ)\le m h_L(Q)+O(1)\le\delta h_Y(Q)+O_\delta(1).
+\]
+Also $h_Y(Q)\ll h_D(P)+1$ off a proper subset by generic
+finiteness. For instance a multiple of $f^*D$ minus the
+chosen ample class has a nonzero section by bigness.
+
+If $L\cdot F>0$, then $L$ is big. Indeed $mL+j p^*A_B$
+is effective of positive square for large $j$, hence big
+by surface Riemann--Roch. Adding $jE$ proves the claim.
+Then V with sufficiently small tolerance bounds $h_Y$ off
+a proper subset by the same section comparison.
+
+Otherwise $L\cdot F=0$. The fiber is not contracted by $f$
+and $D$ is ample. Adjunction gives a rational fiber with
+exactly two geometric marks from $G$. As in the ruling
+argument, every component above $D$ is horizontal, since
+fibers of a rational ruling have only rational components,
+and every horizontal boundary component dominates $D$.
+All indices one would give degree two, impossible since the class
+of the image cycle of the general fiber is Galois invariant.
+Indeed the fibration descends and all geometric fibers of the
+fibration have the same numerical class. On the geometric cubic
+surface numerical and linear equivalence coincide. Thus the two
+marks have different indices, and are sections $T_1,T_2$
+defined over $\Q$ by that distinction.
+
+Here is why two such sections suffice. Their difference is
+principal on the generic fiber, so $T_1-T_2$ is linearly
+equivalent to a vertical divisor. The intersection of their
+supports also lies over finitely many points of $B$.
+Consequently
+\[
+ \begin{split}
+   |h_{T_1}(Q)-h_{T_2}(Q)|&\ll 1+h_B(pQ),\\
+   \min(h_{T_1}(Q),h_{T_2}(Q))&\ll 1+h_B(pQ).
+ \end{split}
+\]
+For the first comparison bound both signs of the vertical
+divisor from above by pullbacks of effective divisors on $B$.
+For the second use the same pullback bound on the common
+zero ideal at the real place, taking a power to account for
+multiplicities. The finite proximities of each section sum
+to $O(1)$ as observed above. Thus both heights are bounded
+by $O(1+h_B(pQ))$. The remaining terms of $f^*D$ are vertical,
+so $h_D(P)$ satisfies this bound as well. Taking $\delta$
+sufficiently small bounds $h_Y(Q)$ outside the stated exceptions.
+
+For effectivity, the pencil, exceptional loci, fiber degrees
+and components are computable by resolution and factorization
+over function fields. The height comparisons use generated
+sections as in Section~\ref{chains}. Positive degree comparisons
+on $B$ and bigness comparisons on $Y$ can be found by searching
+for the indicated nonzero sections. Thus all needed tolerances
+can be chosen before applying V. Images of exceptional curves
+and the bounded box give the required proper closed subset
+of $X$. On it impose the finite cover using integral generators
+as at the end of Section~5, and decide the resulting integral
+curve problems under V. This proves Theorem~\ref{infinity}.
+
+\input{profile}
+\input{branches}
+\input{base}
+\input{transport}
+
+\subsection{An application to arbitrary polynomial root choices}
+On \eqref{three}, in Theorem~\ref{decrease} we may also allow
+a root of an arbitrary monic polynomial over the rational
+function field at a generic rational stage, if each nonlinear
+geometrically integral factor satisfies Theorem~\ref{profiles},
+Theorem~\ref{bothcuts}, Theorem~\ref{basetest} or Theorem~\ref{poles}(2). Require each specialized polynomial
+at such a step to be monic with its coefficients defined.
+Use the first nonlinear choice, adding the loci discarded
+in passing to finite normalizations. Factors that add constants
+give no rational lifts off those loci. On the exceptional
+curves replace a rational root $u$ of
+$u^r+\sum_{j<r}(a_j/b)u^j$ by the integral variable $v=bu$,
+where $b\ne0$ and the $a_j,b$ are integral after evaluation.
+The monic equation for $v$ has coefficients $a_j b^{r-j-1}$
+by clearing the leading denominator. Thus the same
+finite-fiber argument works there, including subsequent
+monic choices.
+
+For example, if the coefficient of $u^j$ has pole order at
+most $(r-j)l$ on $D$, scale $u$ by the $l$th power of a local
+parameter. If the resulting monic reduction is separable,
+all components are unramified at infinity. For one irreducible
+geometrically integral polynomial of degree not divisible by six,
+even a single simple geometric root of the reduction suffices
+by Hensel's lemma. No solvability of the Galois group is needed.
+These tests still leave general signed cubic feasibility open.

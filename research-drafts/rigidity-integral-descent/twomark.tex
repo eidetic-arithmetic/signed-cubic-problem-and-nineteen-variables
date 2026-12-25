@@ -1,0 +1,343 @@
+\section{Choosing a reading on a curve with two points at infinity}
+\label{twomark}
+
+To apply the preceding test to a first point we must
+handle the smaller point images that were removed by
+isolation. A real quadratic unit orbit poses a particular
+problem. Its regulator need not be small in the
+logarithmic height of the defining curve. We give
+a method which avoids estimating the regulator.
+
+Use a birational parametrization $\phi:\PP^1\to X$
+of a curve of degree $e$ in the ordinary cubic model,
+by integral binary forms of degree $e$ without common
+zero, of coefficient size at most $M\ge2$. Suppose
+the inverse boundary consists of a real quadratic
+conjugate pair, and write $T$ for the parameter line
+with that pair removed. We use the following condition
+on an integral affine linear form $f$:
+\begin{enumerate}
+\item The hyperplane misses the two marks and cuts
+out a reduced divisor on $T$.
+\item On every geometrically connected finite \'etale
+cover of $T$ over $\Q$ its pullback is a single
+closed point over $\Q$.
+\end{enumerate}
+This includes the identity cover. We call the two
+conditions together (I). Geometric connectedness
+refers to the cover, not the zero divisor.
+
+\begin{lemma}\label{pickplane}
+Suppose the image is nonplanar. We can specify one
+class of coefficient tuples modulo a positive integer
+$J\ll_e(1+\log M)^4$ such that every form in the class
+satisfies (I). The assertion is unconditional and
+effective at each fixed degree.
+\end{lemma}
+
+\begin{proof}
+Let $K$ be the field of the marks. Over $K$ choose the
+coordinate $t$ with zero and pole at them, using the
+ratio of their linear factors. It suffices to obtain
+an irreducible section over $K$ with parameter root
+$\xi$ and the following property. At one finite place
+of $K$ the extensions to $K(\xi)$ include one with
+normalized order of $\xi$ equal to one and another
+unramified with order zero.
+
+Indeed every geometrically connected finite \'etale
+cover over $K$ is $t=c z^a$ in suitable coordinates,
+with $c\in K^\times$. By Riemann--Hurwitz the smooth
+completion has genus zero with one point over each end,
+so both points are rational over $K$. For each prime
+$q\mid a$ the element $\xi/c$ cannot be a $q$-th
+power. If the order of $c$ downstairs is not divisible
+by $q$, use the unramified place, and otherwise use
+the order-one place. The same argument at two rules
+out $-4$ times a fourth power if the downstairs place
+is odd. The binomial irreducibility criterion now
+applies in $K(\xi)$. This proves irreducibility even
+over $K$, and hence (I).
+
+We prescribe two Frobenius permutations in the section
+over $\Q$. They are an $e$-cycle and an $(e-1)$-cycle
+fixing one letter. Here $e\ge3$. They guarantee
+transitivity and then double transitivity. An index
+at most two normal subgroup is still transitive,
+since its orbits are blocks and the whole group has
+order greater than two. Thus the section stays
+irreducible over $K$.
+
+Here are details of the uniform prime choices in this
+step. In characteristic zero the sectional monodromy
+of an integral projective curve in its span is the
+full symmetric group, by the uniform position theorem
+in its monodromy form. Equivalently, ordered distinct
+pairs give an irreducible incidence space over the open
+of transverse hyperplanes, by projection to pairs of
+points. A general tangent hyperplane has one simple
+tangency and is otherwise transverse by biduality in
+characteristic zero, giving a transposition. Together
+these give the full group. We work on the normalization
+and omit singular image points. The variety of ordered
+lists of all $e$ distinct roots over the good hyperplanes
+is therefore geometrically integral.
+
+Outside primes dividing a nonzero integer of size
+$O_e(M^{O_e(1)})$ this ordered variety remains
+geometrically integral on a dense open and the root
+cover there remains finite \'etale. To see effectivity
+one may use a fixed affine chart with polynomial of
+degree $e$ and discriminant inverted, and the equations
+of the elementary symmetric functions of its roots.
+The condition that this fiber of the universal ordered
+variety is geometrically integral is constructible.
+At fixed $e$ it is given by a finite Boolean combination
+of polynomial tests in the coefficients over $\Z$,
+effectively by elimination. More explicitly one can
+instead take a separating linear combination of the
+ordered roots, with small integer weights by avoiding
+the finitely many pair equalities in the generic fiber.
+Its orbit polynomial has degree $e!$, with coefficients
+symmetric in the roots. Clear denominators, remove
+content in the hyperplane parameters, and use absolute
+irreducibility of this primitive polynomial. Fixed-degree
+factorization and elimination of possible factors
+give tests of bounded degree, including preservation
+of degree and separation. Nonzero tests have integer
+values of the stated size after clearing denominators.
+The resulting irreducible polynomial of full degree
+forces transitivity on orderings after reduction.
+One may remove fixed additional closed conditions, such
+as meeting a mark, by the same nonvanishing tests.
+
+For every sufficiently large remaining prime both
+permutations are realized by rational hyperplanes
+modulo that prime. Apply effective Lang--Weil to the
+twist of the ordered variety by the indicated permutation.
+A rational ordering on this twist has Frobenius action
+as prescribed, up to inversion which does not change
+the cycle type. The complexity is bounded in terms
+of $e$ alone, for instance by using coordinates in
+extensions of degree at most $e!$ and imposing the
+permutation on the conjugate slots. Thus we can use
+two distinct primes of size $O_e(1+\log M)$, by the
+elementary lower bound for the sum of the logarithms
+of primes. Simple reductions give the required
+permutations in characteristic zero.
+
+Use a third odd prime $\ell$ of the same size for the
+orders of $\xi$. Choose a hyperplane containing the
+two image marks. It can be chosen over $\Q$ so the
+pullback has a zero of some order $b\ge1$ at the
+first mark and also has a simple zero away from both
+marks. Indeed the system through the two images
+has a moving part by nonplanarity, even if the images
+coincide. Remove its fixed divisor and use separability
+on the line for a general member, avoiding the finite
+fixed set with the moving part. The two orders at the
+marks coincide by conjugacy. All data can be kept
+of size $O_e(M^{O_e(1)})$ by linear algebra and
+nonvanishing tests of fixed degree. In particular
+the fixed divisor is computed by a binary gcd.
+Exclude primes of bad reduction of these choices, of
+the quadratic field and of the coordinate $t$, again
+using a product of polynomial size. No splitting
+condition on $\ell$ is needed.
+
+Retain this plane modulo $\ell$ and lift modulo
+$\ell^2$ so its value at the first mark in a unit
+chart has order exactly one. A coefficient direction
+evaluating to a unit exists by good reduction, and
+varying the lift in it excludes at most one scalar
+modulo $\ell$. In coordinate $t$ the initial Newton
+segment then has endpoints $(0,1),(b,0)$. It gives
+a root of order $1/b$ downstairs, of ramification
+index exactly $b$ since there are just $b$ roots in
+this segment. The simple zero off the marks lifts
+over an unramified extension with order zero. The
+already enforced irreducibility over $K$ places both
+valuations on the one root field. The Chinese remainder
+theorem proves the lemma, with $J$ the product of
+the first two primes and $\ell^2$.
+\end{proof}
+
+\subsection{The two-factor estimate on the parameter line}
+
+\begin{lemma}\label{unitcurvepair}
+Assume V. Fix $e$ and rational $\alpha,\epsilon>0$.
+There are effective $\gamma>0,H_0$ with the following
+property. Let $P=\phi(t_0)$ be integral of height
+$H>H_0$ at a rational parameter, with the two marks
+as above. Suppose $M\le H^\gamma$ and two forms of
+coefficient size at most $H^\gamma$ satisfy (I) with
+disjoint zero divisors on $T$. For
+\[
+         f_i(P)=d_i e_i,\qquad
+         |d_i|,|e_i|\ge H^\alpha,\qquad d_i\ne1,
+\]
+we have $\gcd(d_1-1,d_2-1)\le H^\epsilon$.
+\end{lemma}
+
+\begin{proof}
+We detail the modifications to the total space argument
+of Sections~\ref{divisorescape}--\ref{early}. Use as
+parameters the binary coefficients, the two readings
+and any additional small coefficients in the relation
+test. The rational point variable is now $t_0$.
+Its logarithmic height satisfies
+\[
+                     e h(t_0)=\log H+O_e(1+\log M)
+\]
+by the binary resultant comparisons of
+Section~\ref{allcounts}. On the parameter line the
+two marks are the reduced inverse of the polar locus
+of $P$, so finite proximity there costs $O(u)$ in
+the notation of Section~\ref{divisorescape}. The
+log canonical bundle on the generic parameter line
+with these marks is trivial. Use its nonzero section
+in place of $\omega$. This section exists over the
+parameter field by degree zero on $\PP^1$. A drop
+in the parameter-line image to dimension zero gives
+$h\ll u$ directly. No isolation is required.
+
+The two private-prime estimates follow as before.
+In fact each section has degree $e$ on the line,
+has simple roots, and misses both marks. They are
+disjoint from each other. In bidegree comparison the
+height of each is $e h(t_0)+O(u)$. V for the marks
+and the two sections therefore bounds the total mass
+of repeated and shared primes by (E). Work on the
+open of these good configurations.
+
+We justify precisely the finite-extension step. For
+a monomial $z$ algebraic over the parameter line form
+the relative smooth projective curve for that field
+extension, with marks the inverse of the original
+marks and the poles of the two integral products used
+in Section~\ref{divisorescape}. Take geometrically
+connected generic fibers by a Stein base as there.
+A positive log degree supplies a pencil by
+Riemann--Roch and hence $h\ll u$, since a pencil on
+a curve gives a generically finite map. Otherwise
+Riemann--Hurwitz forces genus zero, just the two
+inverse marks and an \'etale cover off them. Indeed
+the log degree is the degree times zero plus the
+affine ramification degree and the number of extra
+marks. Spread this smooth finite cover and the
+disjoint reduced section divisors over a good base
+open. A rational specialization on the image model
+gives a cover over $\Q$ which is still geometrically
+connected and \'etale off the two marks.
+
+For each section the order of $z$ must be constant
+over its entire inverse image on the geometric generic
+fiber. Otherwise group the points there by their orders,
+which is defined over the base field. After shrinking
+the base the groups remain nonempty disjoint finite
+\'etale subschemes and their orders persist. Their
+specialization contradicts (I) at every admissible
+rational point of this open. This argument is needed
+because over algebraically closed constants a section
+of the parameter line usually has several components.
+If the orders agree, subtract the corresponding powers
+of $f_i$ as before. The resulting function has zeros
+and poles only at marks on the generic curve. The
+finite-place comparison and the private-prime estimates
+exclude the monomial for two large factors, exactly
+as in Section~\ref{divisorescape}. This uses no
+enumeration of all covers to test (I).
+
+Finally on a proper relation in the two free splitting
+variables use the same logarithmic tangent plane
+argument. The residue check works since at a zero of
+$d_i$ the base and parameter-line map lands over
+$f_i=0$. Thus proper relations are excluded, with
+small coefficients, by the monomial step. On the full
+product over the parameter line $d_1=d_2=1$ has
+codimension two, giving the gcd estimate by the log
+Jacobian argument of Theorem~\ref{twoshifts}. Proper
+exceptions, base twists and choices of tolerances are
+handled by the same dimension induction. In particular
+the constants are uniform in the parametrization and
+the sections, at each given degree.
+\end{proof}
+
+
+\begin{theorem}\label{curvecomplete}
+Assume V. Fix $e$ and rational $0<\epsilon<1$.
+Compute $\beta_e>0$, $H_e$ and $K_e$ such that the
+following holds at every integral $P$ of height $H>H_e$
+on the two-mark normalization above, for $M\le H^{\beta_e}$.
+For every integer $A>H^\epsilon$ some integral affine
+linear form $f$ with coefficient size at most
+$K_e(1+\log H)^5$ satisfies
+\[
+ |f(P)|\ge H/2,\qquad
+       q\mid f(P),\quad q>1\quad\Longrightarrow\quad
+                              q\not\equiv1\bmod A .
+\]
+\end{theorem}
+\begin{proof}
+The planar case causes no exception here. The degree
+is even by the conjugate marks. An integral planar curve
+on a smooth cubic of even degree must be a conic,
+residual to a rational line. On $U_3$ there is no
+rational line by the Picard calculation of \eqref{ht}.
+On $U_4$ the only rational line on the ordinary cubic
+is the boundary line. Indeed a line with nonconstant
+$x$ is excluded by $y^2=2$ at zero, and a line
+at a fixed rational $x$ would require a degenerate
+conic with rational component, excluded by the
+nonsplit fibers in \eqref{ht}. The other boundary
+component is a conic. A residual conic to the line
+is a constant $x$ fiber. A fiber with an integral point
+has nonzero integral $x$, hence definite quadratic
+part and no real mark at infinity. This excludes it.
+
+Take $\alpha=\epsilon/4$ in Lemma~\ref{unitcurvepair}
+and choose $\beta_e$ smaller than its $\gamma$ and
+one. Use the class modulo $J$ of Lemma~\ref{pickplane}.
+Suppose every reading in the stated range with value
+of magnitude at least $H/2$ has a divisor $d>1$
+congruent to one modulo $A$. Choose one such divisor
+whenever needed. It is automatically larger than
+$H^\epsilon$. Write $b=f(P)/d$ with its sign.
+
+Choose two forms in the class differing by the constant
+$J$, both with values of magnitude at least $H$ and
+coefficient size $O(J)$. Starting with reduced residues,
+add a suitable signed multiple of $J$ to the coefficient
+of an entry of magnitude $H$ to achieve this. The
+sections are disjoint since they differ by a nonzero
+constant on the affine part and miss both marks.
+By Lemma~\ref{unitcurvepair} one complement $b$
+has $|b|<H^\alpha$, since otherwise the common modulus
+would violate its gcd bound. Fix this $f,b$.
+
+Choose a prime $p\nmid J(f(P)-b)$ with
+$p\ll_e1+\log H$, using the same elementary prime sum
+bound. The difference is nonzero. Choose $c$ a multiple
+of $J$ with $0\le c<Jp$ and $c\equiv-b\bmod p$.
+Now use the two readings
+\[
+                      f+c,\qquad f+c+Jp .
+\]
+They are still in the class, with values of magnitude
+at least $H/2$, and again have disjoint sections.
+Their coefficient sizes are $O_e((1+\log H)^5)$,
+below $H^\gamma$ for sufficiently large $H$.
+Thus one, say $f+c'$, has a complement $b'$ of size
+less than $H^\alpha$. But
+\[
+                   b'\equiv f(P)+c'\equiv b+c'\pmod A
+\]
+implies equality by size. Then $p\mid b'$ whereas
+$p\nmid f(P)+c'$, a contradiction. All constants
+used to choose the forms can be included in $K_e$.
+\end{proof}
+
+The prime chosen last need not divide the conductor.
+The contradiction uses divisibility in the original
+integers, which would be lost by working only with
+their residues at the inspected primes.

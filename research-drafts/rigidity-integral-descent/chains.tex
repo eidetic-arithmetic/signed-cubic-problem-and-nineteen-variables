@@ -1,0 +1,302 @@
+\section{Rational intermediate points in a sequence of secants}\label{chains}
+
+Return to unconditional results. We use two recent inputs from
+the companion project. The secant test in \cite{secants} treats
+individual moves, even with a denominator on the output.
+The approximation bound of \cite[\texttt{orbitrates.tex}]{tools}
+will instead be used at both ends of an entire sequence.
+We impose no bound on the denominators between the ends.
+
+\begin{theorem}\label{word}
+Fix $N$. Start at an integral point of either surface.
+Take at most $N$ exchanges along rational directions at infinity,
+interspersed with the symmetries of Theorem~\ref{rigid}.
+On \eqref{four} require the first component of each exchange
+direction to be nonzero. On \eqref{three} all directions are allowed.
+An exchange takes the other finite intersection on the line,
+allowing a repeated root, when defined.
+Let $B\ge2$ bound the absolute values of the primitive direction
+coordinates. If the endpoint is integral, then either the
+composite rational map is one of the symmetries, or
+\[
+        \max(H_{\rm start},H_{\rm end})\le B^{C_N},
+        \qquad H=\max(2,|x|,|y|,|z|),
+\]
+with a computable exponent. In particular, a change in $x$ forces
+this bound. The directions may be chosen adaptively.
+\end{theorem}
+
+The omission on \eqref{four} matters. A direction on the line
+$L$ fixes $x$ in one step, but its insertion between two other
+rational moves is not covered unless it acts by a symmetry.
+Nor is there a bound independent of the word length.
+
+\subsection{A common resolution}
+Use the ordinary cubic on both sides for now. An allowed point
+$p$ at infinity with $x\ne0$ is on no geometric line of the
+surface. Indeed, an affine line would have $x$ as parameter.
+On \eqref{four} the slope $u$ of $y$ would be rational and
+would satisfy the line equation in Section~3 with $v=\pm\sqrt2$,
+impossible by its rational part $u^4+24$. The case of zero
+$z$ slope is excluded by $3u^2=1$.
+On \eqref{three} the three roots of $6T^3+T^2+1$ would satisfy
+$br+cs=(b+c)t$ where $b,c$ are the nonzero rational slopes
+of $y,z$. This is impossible by permuting the roots, since the
+polynomial is irreducible with discriminant $-976$.
+These are the line tests of \cite{secants}. The directions
+with $x=0$ on \eqref{three} just permute two entries of the
+triple in Theorem~\ref{rigid}.
+
+Blow up $p$. Projection from $p$ is now a finite double cover
+of the plane (a positive dimensional fiber would give a line).
+Its deck involution is regular by normality and induces the
+exchange. It preserves the strict boundary, the inverse image
+of the line of directions in the boundary plane. On \eqref{four}
+it interchanges the strict line and conic, by intersecting a
+general line through $p$ in that plane.
+
+Thus there is a smooth surface $Z$ with two presentations
+$\pi,g$ as blowups of the cubic at rational smooth points of
+the successive strict boundaries. Their strict boundaries on
+$Z$ agree. Indeed to compose, refine the two presentations
+over the middle surface by taking the longer chain at each
+proper point. The next center over a given point is unique
+on the strict boundary. The additional blowups transport across
+either isomorphism. The number of blowups on each side is at
+most $N$. Cancel any common exceptional $(-1)$-curve by
+contracting it on both sides, which deletes a last blowup on
+each. If none remain on one side, none remain on the other
+by $K^2$, and Theorem~\ref{rigid} applies. Otherwise every
+last exceptional curve maps to a curve on the opposite side.
+It cannot map onto a boundary component, since the strict
+boundaries agree.
+
+\subsection{How the heights force one chain}
+Write $d=3,4$ as in the subscripts. Let $A$ on the cubic
+be the hyperplane class $H_0$ for $d=3$ and $H_0+L$ for $d=4$.
+In the latter case this is the pullback of the hyperplane on
+$X_4$ by contraction of $L$. Indeed projection from the node
+of $D_4$ resolves on its blowup, with exceptional line mapping
+to $L$, as is seen from the two quadrics. The heights for $A$
+and $H_0$ on integral points differ by $O(1)$ by Section~4.
+
+Use total exceptional classes $E_i$ on the source side. Write
+\[
+   g^*A=\pi^*(mH_0+bL)-\sum_i b_i E_i
+\]
+with the $L$ term omitted in degree three. The class description
+in Section~4 applies. The coefficients are integers, by
+intersecting with a geometric line (skew to $L$ in degree four)
+and then with $L$. Nefness gives $b_i\ge0$ and the coefficients
+are nonincreasing down each chain by intersection with the
+strict exceptional curves. Each last coefficient is positive
+by the preceding paragraph. Also $b\le m$ by intersecting
+the pushforward with $L$. Intersecting with the common strict
+boundary gives
+\begin{equation}\label{budget}
+     0<\sum b_i=3m+b-d\le d(m-1)
+\end{equation}
+where $b=0$ for $d=3$.
+
+Here are details on uniformity in the heights used below.
+All $O(\log B)$ constants are effective for fixed $N$.
+The blowups, maps, strict transforms and line bundles above
+have bounded presentations with rational data of height
+$O(\log B)$ in logarithmic notation. One can work in families:
+use primitive direction charts as parameters, stratify by
+coincidences of transported centers and by which last curves
+coincide. Blowup charts use the ratios of generators of the
+center ideal. Transport uses the deck map, equivalently the
+closure of its graph, and cancellation simply omits the last
+center. All these operations use a bounded number of algebraic
+constructions for fixed $N$. Alternatively do them at the
+generic point of each parameter component, spread out the
+identities on an open and repeat on its closed complement.
+For divisor identities use rational equivalence on the fixed
+cubic, incorporated after stratifying by degrees. The degrees
+are bounded already by composing the quadratic exchanges.
+The invariant geometric classes used here stay in the indicated
+span for each rational specialization. In doing the generic
+calculation one may first split the fixed lines over a fixed
+number field and stratify by the intersection numbers with
+them, discarding strata with no class in that span. The lines
+generate the geometric Picard group and numerical equivalence
+is linear equivalence there.
+
+For clarity, the height rules needed from such presentations
+are additivity up to $O(\log B)$, and nonnegative local
+proximities to effective divisors up to errors summing to
+$O(\log B)$. They follow by writing a divisor as a difference
+of generated bundles, using log maxima of generating sections.
+Two generating systems for the same bundle compare on projective
+charts by polynomial ideal identities for absence of common
+zeros. Clearing denominators costs integers of size $B^{O(1)}$,
+by elimination in fixed format. The same argument bounds the
+minimum proximity to a collection with empty intersection.
+For a containment of supports use a power of the vanishing
+ideal by the Nullstellensatz. Thus simultaneous large proximities
+force proximity to their intersection, with a fixed positive
+factor. These calculations can also be made by spreading out the
+finite generating systems and identities just described, with
+the bad parameter denominators included in the error.
+For divisors supported above the source boundary, the sum of
+finite proximities at the lift of an integral point is
+$O(\log B)$: they are bounded by a multiple of the pullback
+of the boundary, avoided at every prime in the original
+coordinates. The same holds on the target side by endpoint
+integrality. The lift is the same point since the map to the
+projective target is regular on the source affine chart and
+agrees with the word wherever the exchanges are defined.
+
+Suppose that $h=\log H$ at the larger endpoint is arbitrarily
+large compared to $\log B$, reversing the word if needed.
+In the next argument $o(h)$ means a quantity bounded in absolute
+value by $\epsilon h+O_{N,\epsilon}(\log B)$ for every positive
+rational $\epsilon$, effectively. We can fix the discrete data
+by finite case division.
+Put $e_i=h_{E_i}$ at the lift. Then
+\[
+  0\le e_i\le h/d+o(h),\qquad
+  \sum_i e_i\le h+o(h)
+\]
+up to the same errors. Indeed $E_i$ is bounded by the total
+first exceptional divisor in its chain, whose real proximity
+is minus log projective distance to the proper center up to
+$O(\log B)$, by the blowup ideal. Apply the strict approximation
+rate of \cite[\texttt{orbitrates.tex}]{tools} at that rational
+point. Centers on $L$ have bounded proximity since the real
+integral directions stay away from $L$. The sum bound follows
+by subtracting the strict boundary from the total boundary.
+If $h'$ is the other logarithmic height,
+\[
+ h\ge h'=mh-\sum b_i e_i+O(\log B)
+        \ge h+o(h).
+\]
+By \eqref{budget} equality is necessary in its upper bound,
+and $e_i=h/d+o(h)$ for every $i$. Two distinct proper centers
+are separated by $B^{-O(1)}$, so all blowups lie in one chain
+of length $1\le k\le d$. The same argument applies in reverse
+since $h'=h+o(h)$. In degree four neither side blows up $L$.
+The strict $L$ therefore corresponds to $L$ on the other side:
+if it corresponded to the conic, its intersection with $g^*A$
+would be positive whereas $m-b=0$. Contract $L$ on both sides.
+
+We now have two presentations over $X_d$, with common strict
+boundary $D_*$ isomorphic to $D_d$, including its node if any.
+Write $A$ for the hyperplane class on $X_d$, $E'_i$ for the
+target total exceptional classes and $R,R'$ for the two proper
+centers regarded as points of $D_*$. On each side number
+blowups in chronological order. We have
+\[
+ g^*A=m\pi^*A-d\sum_{i=1}^k v_i E_i,\qquad
+ v_1\ge\cdots\ge v_k\ge1,\quad
+ \sum v_i=m-1,\qquad d\sum v_i^2=m^2-1.
+\]
+Indeed $g_*E_i$ has integral class $v_i A$ by the same line
+test, and the last identity is self-intersection. In reverse
+write $v'_i$ with the same $m$, by intersecting the two pullbacks.
+The heights of $D_*, E_k,E'_k$ are respectively
+$(1-k/d)h,h/d,h/d$ up to $o(h)$, all accounted for at the
+real place. For the contraction in degree four the extra
+exceptional divisor $L$ had bounded height. In particular
+if $k<d$ then $R=R'$, since $D_*$ meets the two last curves
+at those respective points.
+
+\subsection{Short chains}
+Write $\beta=A|_{D_d}-dR$ in $\Pic^0(D_*)$, using the source
+identification. A total source exceptional class restricts to
+$R$. Expressing $E'_k$ in the source basis and restricting gives
+\[
+                       R'-R=v'_k\beta .
+\]
+Here the sum of its subtracted exceptional coefficients is
+$dv'_k-1$ by intersection with $D_*$.
+For $k<d$, Cauchy gives $m\le(d+k)/(d-k)$.
+The two numerical equalities above give the following complete
+list, also valid in reverse:
+\[
+\begin{array}{c|c|c|c}
+d&k&m&(v_i)\\\hline
+3&1&2&(1)\\
+3&2&4,5&(2,1),\ (2,2)\\
+4&2&3&(1,1)\\
+4&3&5,7&(2,1,1),\ (2,2,2)
+\end{array}
+\]
+In particular $v'_k\le2$. On the smooth cubic rational torsion
+has order dividing three by Section~3. On the nodal curve
+$\beta$ is represented up to inversion by $t(R)^4$, by the
+product formula of Section~3. A torsion $t(R)$ in $\Q(\sqrt{-3})$
+is a sixth root of unity. Thus here $\beta=0$ in both cases.
+
+For $d=3$ this makes $R$ a flex, hence on a geometric line of
+$X_3$ (permute the triple and take $y=0,\ x=aw$ as in Section~3).
+Intersect its strict transform with $g^*A$. This gives
+$3v_1\le m$, false in the table.
+For $d=4$ we have $t(R)=\pm1$. After a sign change use the
+hyperplane $2x-2z-3M=0$ at $R$ with $z/x=1$.
+In coordinates $x=1$, $u=y$ the equations give
+$M=u^2-2w^2$ and $z^2=1-3u^2+u^2w-2w^3$.
+The section belongs locally to $(w^2,u^2w,u^4)$ by expansion
+at $z=1$. It has multiplicity two and after $w=uW$ and
+division by $u^2$ still has multiplicity at least two at the
+next center. Nefness therefore gives $4(v_1+v_2)\le2m$,
+again false.
+
+\subsection{Full chains}
+Let $k=d$. Write $F_i=E_i-E_{i+1}$ for the strict exceptional
+curves other than the last, and similarly $F'_i$.
+Some $F'_i$ is not among the $F_j$, since otherwise
+$v'_i-v'_{i+1}=0$ for every $i$ and the two numerical
+equalities are inconsistent. Call such a curve $T$. It is a
+$(-2)$-curve disjoint from $D_*$. In the source basis write
+$T=n\pi^*A-\sum r_i E_i$, $n=v'_i-v'_{i+1}>0$ for its original
+index $i$. Then $\sum r_i=dn$, $\sum(r_i-n)^2=2$ and
+$r_i\ge r_{i+1}$ by intersection with the $F_i$. Thus
+\[
+                  T\sim nD_*-\sum_{j<d}F_j .
+\]
+There is at most one such curve since two classes of this
+form have intersection $-2$. Restriction gives $n\beta=0$.
+
+Let $a$ be the order of $\beta$, which is also the order of
+$\mathcal O_{D_*}(D_*)$. It is one for $d=3$ (use the flex
+origin and rational torsion), and one or three for $d=4$.
+In fact $n=a$. To see this, $|aD_*|$ is a base point free
+pencil. For $0<j<a$ the restriction of $jD_*$ to $D_*$
+has no sections, being nontrivial of degree zero on an integral
+curve. Hence $h^0(jD_*)=1$, and $h^1(jD_*)=0$ by Riemann--Roch,
+rationality and $K_Z=-D_*$ (also for $j=0$).
+At $j=a$ the constant section on $D_*$ therefore lifts, giving
+the pencil without base points. Both $T$ and the $F_i$ are
+vertical, and $T$ meets $F_1$, so one member contains $T$.
+Intersection with $\pi^*A$ gives $n\le a$, as required.
+
+Thus $(v'_i)$ has just one jump, of size $a$, with $s$ larger
+entries and $d-s$ smaller entries $t\ge1$. Substituting gives
+\[
+           2(m-1)=s(d-s)a^2,\qquad dt=m-1-sa.
+\]
+Checking $1\le s<d$ leaves only $d=4$, $a=3$, $s=2$,
+$m=19$, $(v'_i)=(6,6,3,3)$. The same holds in reverse.
+In particular $R'=R$ since $v'_4=3$. Also $F_1$ is common
+since $v_1=v_2$.
+
+Finally write $E'_4=3\pi^*A-\sum r_i E_i$. Its image is a
+curve, so $r_i$ are nonnegative nonincreasing multiplicities.
+They sum to 11 and their squares to 37. The possibilities are
+$(5,2,2,2)$ and $(4,4,2,1)$. The former would give
+$E'_4\cdot F_1=3$, impossible in the target exceptional chain.
+In the latter $E'_4\cdot E_4=1$. These distinct last curves
+already meet at $R$ on $D_*$. Hence their only intersection
+is there and is transverse. Simultaneous real proximities
+$h/4+o(h)$ to both force proximity at least $h/4+o(h)$ to
+$D_*$ by the local ideal of that point. This contradicts the
+height $o(h)$ of $D_*$. All contradictions have fixed positive
+margins for fixed $N$, so taking the approximation losses
+sufficiently small gives the asserted effective exponent.
+This proves Theorem~\ref{word}.
+
+The elementary finite lists in this section can be reproduced
+with \texttt{python3 check\_chains.py}. This computation does
+not check the geometry or the approximation theorem.

@@ -1,0 +1,283 @@
+\section{Simultaneous real and finite tests for a first point}
+\label{syncsupport}
+
+Can one bound the support of just one reading, as needed
+in \cite[Theorem 20.1]{reciprocitynew}, by requiring
+compatibility with the actual sizes at the real place?
+The following construction concerns this stopping proposal.
+It extends the simultaneous reciprocity argument of
+\cite[Chapter 21]{reciprocitynew}. It uses neither V nor
+the existence of a global point.
+
+Use either benchmark $U$. Write $K_0=\Q(U)$ and choose
+$P_p\in U(\Z_p)$ generic over $\Q$ at every prime, so all
+nonzero rational functions can be evaluated. For a real
+generic point $R_j$ and a cutoff $T_j$, define the
+multiplicative map
+\[
+      n_j(f)=\operatorname{sgn}(f(R_j))
+                 \prod_{p\le T_j}p^{v_p(f(P_p))}
+                         \qquad(f\in K_0^\times).
+\]
+At polynomial readings with integral coefficients the
+answer is a nonzero integer. The question is whether these
+integers must assemble to a witness.
+
+\begin{theorem}\label{jointghost}
+On each benchmark there is a single collection $(P_p)_p$,
+an increasing sequence $T_j\to\infty$ and real points
+$R_j$ of heights $H_j\to\infty$, with the following
+simultaneous properties.
+\begin{enumerate}
+\item For every $\alpha\in\operatorname{Br}K_0$ the finite
+evaluations have finite support and
+\[
+  \operatorname{inv}_\infty\alpha(R_j)
+      +\sum_p\operatorname{inv}_p\alpha(P_p)=0
+                     \quad\text{for all sufficiently large }j .
+\]
+Every fixed finite dominant cover of degree greater than
+one with integral source fails to lift at infinitely many
+of these primes.
+\item For every fixed $f\in K_0^\times$, $n_j(f)\to f(P_p)$
+in $\Q_p$ for every $p$. The unit products converge
+independently of ordering in the sense of
+\cite[(20.1)]{reciprocitynew}. In particular the triple
+of coordinate products eventually passes every fixed
+congruence test imposed by the cubic.
+\item If $f$ generates an affine prime divisor over $\Q$,
+then
+\[
+                        |n_j(f)-f(R_j)|\le H_j^{o(1)} .
+\]
+Here a generator means a regular function with just that
+prime, of order one, as its affine zero divisor.
+For \emph{every} fixed nonzero rational function,
+\[
+                        \frac{n_j(f)}{f(R_j)}
+                                      =1+O_f(H_j^{-1+o(1)}) .
+\]
+For each affine prime generator all but finitely many
+positive orders are one, and there are infinitely many
+such orders. Distinct prime divisors have only finitely
+many common contacts. We can require $T_j=H_j^{o(1)}$.
+\item Nevertheless
+\[
+                 F(n_j(x),n_j(y),n_j(z))\ne0
+                            \qquad\text{at every stage}.
+\]
+\end{enumerate}
+\end{theorem}
+
+In particular on both benchmarks the three integer
+coordinates can miss their exact real targets by at most
+$H_j^\eta$ for every fixed $\eta>0$ eventually. The
+readings compared to real targets need not be selected
+before the profile is constructed. At any fixed tester
+the assertion is eventual, with no uniformity over
+testers varying with $j$. The real point varies, whereas
+all finite local points stay fixed.
+
+\subsection{The generators and the real path}
+
+Every rational affine prime has a generator and the
+only regular units are constants. Indeed on the ordinary
+cubic the invariant Picard space has basis the plane
+class $H_0$ on the product, and $H_0,L$ on the conic
+surface, by the calculation of \eqref{ht}. The coefficient
+of $H_0$ is integral by intersection with a geometric
+line, chosen skew to $L$ in the second case. The
+coefficient of $L$ is then integral by intersection with
+$L$. The geometric Picard group is torsion free and a
+rational divisor geometrically principal is principal
+over $\Q$ by Hilbert 90. The stated bases are generated
+integrally by the boundary components, proving both
+claims. In particular all rational functions are
+constants times products of generators to signed integer
+powers. Choose each generator to be an integral polynomial
+by clearing constants. The coordinates $x,y,z$ can be
+chosen as three of them. On $U_3$ use irreducibility of
+$P(x)$ for the last two sections and the smooth plane
+cubic at $x=0$. On $U_4$ use $y^2=2$ at $x=0$ and
+the nonsquare rational functions for $z^2$ at $y=0$
+and $y^2$ at $z=0$.
+
+Take $x=u$ large positive, $y=\alpha u$ for a fixed
+small positive transcendental $\alpha$, and take the
+positive solution for $z$. This gives a real path $R(u)$
+approaching the generic point over $\Q$ of the smooth
+boundary or of the boundary conic, in the sense that
+the limiting direction avoids every proper $\Q$-closed
+subset of that curve. On the conic surface take
+$3\alpha^2<1$. The implicit root is simple at infinity
+in scaled coordinates. For each generator $f$,
+\[
+                  f(R(u))=c_f u^{k_f}(1+O_f(1/u)),
+                       \qquad k_f\ge1,\quad c_f\ne0 ,
+\]
+with a convergent expansion in $1/u$. Indeed $k_f$ is
+the $H_0$ coefficient of the closure of the affine
+prime, positive by \eqref{ht}. The same expansion can
+be differentiated. Choose $u$ algebraically independent
+of $\alpha$ at the samples so $R(u)$ is generic.
+
+Evaluate finite lists of real Brauer classes by their
+eventual values on this path. They exist because each
+class extends to an open entered permanently by the
+path, where evaluation is locally constant. For the
+ambient classes take the compatible finite places in
+\cite[Chapter 19]{reciprocitynew}, with the positive
+branch at infinity. All that is used about these
+calculations is finiteness modulo constants and an
+ambient integral Brauer--Manin point on the indicated
+real branch.
+
+\subsection{Restoring reciprocity and filling in real sizes}
+
+We describe the induction to specify exactly what
+can be frozen. As in \cite[Section 21.3]{reciprocitynew},
+at stage $j$ retain at every affine prime divisor $D$
+the finite group $R_{j,D}$ generated by the residues
+of the first $j$ function-field Brauer classes, using
+an exhaustion. Only finitely many are nonzero. Use
+finite nested subgroups $B_j$ representing modulo
+constants all classes whose individual residues lie
+in these groups. They exist by purity, finiteness for
+the ambient group modulo constants and torsion.
+Begin with ambient representatives and compatible
+generic local points at the finitely many relevant
+places, including the eventual real evaluations.
+
+The induction maintains zero sum on $B_j$ at the
+frozen places, including infinity, and availability
+of a zero on $B_j$ individually at every unused prime.
+To pass to $B_{j+1}$, freeze the outstanding finitely
+many exceptions to availability of its zero, using old
+zeros. For every new representative with old residue
+constraints also freeze the support of the constant
+difference from its old representative, again using
+old zeros. By reciprocity for constants the outstanding
+correction functional kills all these representatives.
+It therefore factors through a subgroup of
+$\bigoplus_D R_{j+1,D}/R_{j,D}$. Extend it to the direct
+sum by divisibility of $\Q/\Z$. Use one separate fresh
+prime per nonzero summand to realize the correction.
+These choices have zero old evaluations individually.
+
+For clarity, the local realization uses the residue
+formula at a smooth transverse contact of order one
+on $D$. The finite group of residue characters gives a
+connected abelian cover on an open of $D$. Specialize
+at a closed point retaining the whole group by Hilbert
+irreducibility, and use Chebotarev in a normal closure
+to realize the required element fixing the lower field.
+Thus the specialization is rational over the residue
+field and gives the desired functional. Avoid all the
+other finitely many relevant divisors and bad reductions.
+Lift in the smooth model and choose generically in the
+resulting open ball. One can also schedule avoidance of
+one finite cover at a time, with every cover repeated
+infinitely often. Use the same specialization on a
+common open of the surface with a derangement in the
+transitive permutation group of the sheets, as in
+\cite[Section 21.3]{reciprocitynew}. This point contributes
+zero to all current classes.
+
+Here are the additional requirements for real sizes.
+Keep an increasing finite list of generators exhausting
+them all, starting with $x,y,z$. When enlarging the list
+include in the preliminary freezing step every outstanding
+bad prime for the new open obtained by avoiding these
+divisors and the current ramification loci. At all other
+primes the open admits a smooth residue point by
+Lang--Weil, giving zero evaluations and unit values on
+the listed generators. The finitely many bad primes
+for the list \emph{already retained} were used up
+before its introduction. Thus preliminary choices
+at new primes can keep all old generators units.
+All transverse corrections above can be made away
+from every listed divisor except the one being hit.
+Beyond the introduction of a generator, new contacts
+are consequently simple and private among the retained
+list.
+
+After these corrections let $C_f$ be the product of
+the frozen finite powers for each listed $f$.
+For each such divisor choose a good closed point on it
+avoiding all other active divisors. Take a common finite
+Galois extension of $\Q$ containing the fields of these
+points and splitting all the current residue characters
+specialized there. At a sufficiently large prime splitting
+completely in this field, any one of the listed generators
+can be given order exactly one, the rest order zero,
+with \emph{zero} evaluations for every current class.
+Indeed the reduction point is rational and the specialized
+residues vanish. This is also true when the chosen
+divisor carries ramification. Exclude the finitely many
+bad and already used primes.
+
+Apply Theorem~\ref{splitsmooth} to the simultaneous targets
+\[
+                         Y_f(u)=|f(R(u))|/C_f ,
+                                \qquad B\le u\le2B,
+\]
+at an arbitrarily large scale $B$ chosen after fixing
+all preceding data. Their derivative condition holds by
+the real expansions. Use $\epsilon=\theta=1/(4j)$ for
+$j\ge1$ and repeat the target for $z$ three times.
+We obtain disjoint squarefree products at a common
+generic $u$, with factors below $B^{1/(4j)}$.
+They are all greater than one for sufficiently large
+$B$. The three choices at $z$ are distinct, so after
+fixing the products for $x,y$ at least one gives a
+nonzero cubic residual, by degree at most two in $z$
+and nonzero leading coefficient. Use that choice.
+Realize all chosen factors by the zero-evaluation
+contacts. Freeze every other unused prime through
+$T_j=\lfloor B^{1/(3j)}\rfloor$ by the unit option,
+taking $B$ large enough to include all previously
+frozen primes and all current corrections. Increase
+$B$ also so that each $C_f B^{1/(4j)}\le B^{1/(2j)}$.
+
+This completes the induction. Every prime eventually
+receives a fixed generic point. The real comparisons
+follow for the generators by construction and for
+arbitrary rational functions by multiplication and
+division, since every $k_f\ge1$. Every fixed class
+eventually has the exact sum including its stable real
+value, with only finitely many nonzero finite evaluations.
+For the finite-place comparison apply this to
+$(\chi,f)$ for all Dirichlet characters of a fixed
+prime-power modulus. At every other prime the invariant
+is the character of the prime times the order, with
+the opposite unit contribution at the modulus and the
+sign contribution at infinity. Since these finitely
+many characters separate units, almost every individual
+factor is one modulo the modulus and the total gives
+the required unit. This proves Theorem~\ref{jointghost}.
+
+\subsection{What the approximation still lacks}
+
+The residual on the integer products is nonzero and
+$O(H_j^{2+o(1)})$ by the coordinate errors. The same
+profiles give the correct limiting prime masses. For
+example, for every fixed generator the logarithm of the
+product of its simple primes up to the cutoff, even
+after excluding those shared with any fixed list of
+other prime generators, is
+$k_f\log H_j+O_f(1)$ with the constant also depending
+on the list and profile. This follows from the expansion
+and eventual private simple contacts.
+
+A sufficient extra test would be exact addition on the
+finitely many intermediate readings in an arithmetic
+circuit evaluating the cubic, together with its final
+equality. Multiplication is already exact. For example,
+on $U_4$ use the two quadrics with $M$ and the constant
+two, so every addition needed has operands of real size
+$O(H_j^2)$. Absolute errors tending to zero on all
+those operands and sums would suffice by integrality.
+The estimates above give small relative errors and
+allow growing absolute errors on products. They do
+not justify that rounding step. Nor do they put a
+bound on the finite support of any actual witness.

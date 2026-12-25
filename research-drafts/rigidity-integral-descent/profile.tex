@@ -1,0 +1,75 @@
+\input{cap}
+
+\subsection{A test covering all ramification profiles except two types}
+
+In fact the argument gives a restriction in every degree, including
+when \emph{all} the indices are greater than one. Write $C_i$
+for the smooth complete curves normalizing the components above
+$D$. The following exceptions are necessary conditions for
+escaping the method. We do not assert the existence of a cover
+with dense lifts for either type.
+
+\begin{theorem}\label{profiles}
+Keep $X,D,W$ as at the start of Section~\ref{sheets}.
+Under V the conclusion of Theorem~\ref{infinity} holds
+unless one of the following alternatives applies.
+\begin{enumerate}
+\item There is just one component, of index $n$. Either
+$n>1$, $e_1<3n$ and $C_1\to D$ is \'etale, or $3\mid n$ and $C_1$
+has a geometric degree-two map to a curve of genus zero or one.
+\item There are just two geometric components, exchanged by
+a real quadratic field. Both $C_i\to D$ are \'etale and
+\[
+          n_1=n_2\equiv0\pmod3,\qquad e_1=e_2 .
+\]
+In particular $6\mid N$.
+\end{enumerate}
+Thus three geometric components suffice without any
+ramification test. With two, every degree not divisible by
+six is covered.
+\end{theorem}
+\begin{proof}
+If no multiple of $L$ moves, the double-cover argument
+of Lemma~\ref{moving} forces irregularity zero independently
+of the indices. The residue sequence then gives a single
+elliptic component dominating $D$, of index greater than one
+by the same flatness argument. Apply Lemma~\ref{cap}.
+
+If a multiple moves, use the resolved pencil in the preceding
+proof. Bigness gives the desired conclusion immediately, and
+a base of genus at least two is again handled by V. In the
+remaining rational ruling, a single horizontal component gives
+a double section and $3\mid 2n$, by applying the degree
+hypothesis to the image cycle of the general fiber. In the
+two-component case both are sections geometrically. The
+sections are isomorphic to the base over
+$\overline{\Q}$, and the base has genus one because it maps
+onto $D$. Thus the two maps are \'etale. In this moving case
+if the two sections are individually fixed by
+Galois, the height comparison of Section~\ref{sheets} bounds
+the lifts. Exchange requires equal indices and equal degrees,
+and the fiber degree $n_1+n_2$ is divisible by three.
+If complex conjugation exchanges the sections, their real
+proximities at a rational point are equal up to a bounded
+error. Their minimum is $O(1+h_B)$ by the same vertical
+intersection bound. Since the total finite proximity to the
+boundary is bounded, the same comparison with $f^*D$ again
+bounds $h_Y$ using V. This leaves only a real quadratic
+splitting field.
+
+Outside the two alternatives we may search for a moving
+system alone. Its existence was proved above.
+All profile tests are effective: compute the components on a
+resolution, test genus and use Riemann--Hurwitz. The
+degree-two quotient test for genus at least two amounts to
+checking the finite automorphism group for involutions with
+quotient genus at most one, by the tricanonical embedding.
+In genus one the geometric degree-two map always exists.
+\end{proof}
+
+For example a polynomial root choice having at least three
+distinct geometric places over the boundary valuation is
+covered even if none of their ramification indices is one.
+Here one counts the places of an irreducible function field
+extension, not the number of roots after passing to an
+algebraic closure of the completed field.

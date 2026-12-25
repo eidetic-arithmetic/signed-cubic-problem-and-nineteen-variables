@@ -1,0 +1,168 @@
+\section{Why a cover cannot follow a general plane section}
+\label{rigidfamily}
+
+For the next stopping test the two linear readings can
+be chosen as part of the algorithm. This freedom is
+important. A fixed divisor may split on a cover. We
+show that in a family of covers which could defeat
+the logarithmic height argument, the affine branch locus
+cannot vary with the reading. This part uses no V.
+
+Work with either ordinary smooth cubic $X$, with the
+smooth plane cubic or the transverse line and conic
+as reduced boundary $D$. Write $U=X\setminus D$. All
+assertions in this section are geometric in characteristic
+zero. On a smooth projective surface $Y$ mapping
+generically finitely and dominantly to $X$ by $\pi$,
+resolve the reduced inverse boundary $G$ to normal
+crossings. Put
+\[
+                  R=\operatorname{div}(\pi^*\omega)+G
+                       \sim K_Y+G,
+\]
+where $\omega$ is the residue form with divisor $-D$.
+A divisor moves if some positive multiple has two
+independent sections.
+
+\begin{lemma}\label{branchone}
+If $R$ does not move, every branch curve of the
+function field extension meeting $U$ has rational
+normalization with just one point over $D$.
+\end{lemma}
+\begin{proof}
+We give the details for the line and conic, to extend
+the nonmoving part of Section~\ref{branchtest}. The
+argument also recalls which parts of the smooth
+boundary proof are needed. The boundary $G$ is connected
+by Stein factorization and ampleness. Pullback gives a
+logarithmic form having a pole along every component
+dominating a component of $D$, so $R$ is effective.
+The proof of Lemma~\ref{moving} up to the index test
+gives rationality of $Y$ and $p_a(G)=1$. Indeed the
+pole excludes sections of every positive multiple of
+$K_Y$ by rigidity. In the irregular ruled case the
+ruling has a horizontal boundary component by ampleness.
+The residue sequence then gives $p_a(G)=1+q(Y)$.
+Pulling back by a connected \'etale double cover of
+the ruling base keeps the boundary connected and
+gives two independent log forms by the same sequence.
+The square of the anti-invariant one contradicts
+rigidity downstairs. For the rational case the residue
+sequence gives the stated genus. None of this uses
+irreducibility of $D$.
+
+Let $C$ be the union of components carrying a pole.
+For smooth $D$ it is the single elliptic component
+as in Lemma~\ref{cap}. For the line and conic the
+residue on a component dominating either branch is
+a nonzero constant times the pullback of a logarithmic
+differential on the projective line with two poles.
+It has at least two distinct poles. A component over a
+smooth point cannot carry a pole. On one over a crossing
+with orders $a,b$ of local equations $s,t$, the residue
+is proportional to $d\log(t^a/s^b)$ on the component.
+If nonzero this too has at least two poles. Every
+residue pole occurs at a crossing with another pole
+component, by local normal crossings coordinates.
+Thus the graph on $C$ has minimum valency at least
+two. Since $p_a(G)=1$, all components are rational,
+$C$ is a single cycle and all remaining components
+form attached trees. Parallel edges count separately.
+
+In both cases write $T=G-C$. Then
+$R_0=R-T\sim K_Y+C$ is effective, has no common
+components with $C$, and misses $C$ by adjunction
+on each component. We recall the contraction argument,
+allowing the cycle. All contractions are supported on
+$R$. On each successive surface any effective divisor
+supported on the image of $R$ is rigid by pulling back.
+If $R_0\ne0$ some component $E$ has $R_0\cdot E<0$.
+Otherwise $R_0$ is nef of square zero by rigidity,
+and orthogonal to every component $J$ of $T$, since
+otherwise $aR_0+J$ has positive square for large $a$.
+It would be orthogonal to the big positive-square
+pushforward of $\pi^*D$, supported on $C+T$,
+contradicting Hodge index. Now $E^2<0$ and
+$K\cdot E<0$, so $E$ is a smooth rational $(-1)$-curve.
+Contract it and repeat, pushing all divisors forward.
+
+Once $K+C\sim0$, any remaining component $J$ of $T$
+meeting $C$ has negative square. Otherwise
+Riemann--Roch with $-K=C$ makes $J$ move. Adjunction
+then makes $J$ a smooth rational $(-1)$-curve meeting
+$C$ transversally once at a smooth point. Contract it,
+preserving the anticanonical condition. Connectedness
+of the image of $G$ allows continuation until $T$ is
+gone. All of $R$ has been contracted, with $C$ still
+smooth or a normal crossings cycle.
+
+A ramified divisor $E$ over an affine branch curve
+belongs to $R$ and is outside $G$. It is exceptional
+over the last surface and meets $G$ by ampleness.
+Over its contraction point the reverse blowups have
+a tree of exceptional curves. This point lies on the
+final $C$ and is smooth on $C$ since no contraction
+above touched a crossing of $C$. The strict branch
+of $C$ attached to the tree still gives a tree.
+The support of $G$ in it is connected to this branch
+by connectedness of $G$. Thus $E$ meets $G$ just
+once. The assertion follows by mapping $E$ onto the
+normalization of the branch curve.
+\end{proof}
+
+\begin{theorem}\label{rigidbertini}
+Let $k$ be an algebraically closed extension of
+$\overline{\Q}$ of finite transcendence degree.
+Take the preceding cover over $k$ with $X,D$ defined
+over $\Q$. If $R$ does not move then the extension of
+$k(X)$ is obtained from a cover over $\overline{\Q}$
+by extension of constants. Consequently for an affine
+linear function $f$ whose four coefficients in $k$
+are algebraically independent over $\overline{\Q}$,
+there is exactly one prime above its affine zero
+divisor, of multiplicity one. This is true even when
+the initial equations of the cover use those very
+coefficients.
+\end{theorem}
+
+\begin{proof}
+Every geometric affine branch curve is defined over
+$\overline{\Q}$. Otherwise by Lemma~\ref{branchone}
+spread out a polynomial parametrization of its affine
+part over an integral parameter space. The union is
+dense, since an irreducible curve contained in a fixed
+proper closed subset of the surface would be constant.
+Restricting to a smooth parameter curve on which the
+images vary would give a dominant generically finite
+map from its product with $\A^1$ to $U$. For instance
+cut the parameter space transversally to a nonzero
+variation of the image at a general point in the
+Hilbert scheme of closures. Pull back $\omega$ and
+compactify the line to $\PP^1$. Over the generic
+parameter this two-form has at most a simple pole at
+infinity by logarithmic pullback and no other pole.
+Dividing by the parameter differential would give a
+nonzero section of $K_{\PP^1}(\infty)$, impossible.
+
+Take out the constant branch curves and $D$. On this
+fixed smooth open the normalization in the extension
+is finite \'etale by purity. Invariance of the geometric
+\'etale fundamental group under algebraically closed
+extension in characteristic zero descends the cover
+to $\overline{\Q}$. Normalize over $X$ again. Bertini
+irreducibility on this fixed normal surface applies to
+the pullback hyperplane system, which is base point
+free with two-dimensional image. The geometric generic
+section is integral, and reduced also by generic
+smoothness away from the singular set. The independent
+coefficients select exactly this geometric generic
+case. Passing to the affine open proves the claim.
+\end{proof}
+
+For use in an effective argument one need not find
+the constant model. On a resolution over the generic
+parameter field one can test the last assertion about
+a specified divisor directly by decomposition and
+orders, or search for moving sections. The theorem
+guarantees a successful alternative. A simultaneous
+test on any given finite list works in the same way.

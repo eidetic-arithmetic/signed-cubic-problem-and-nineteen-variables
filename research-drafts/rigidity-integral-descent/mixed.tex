@@ -1,0 +1,250 @@
+\section{Quantitative independence across the two cubics}
+\label{mixedgap}
+
+For the two \emph{different} benchmarks the residual surfaces
+in Section~\ref{spacing} can be eliminated. In fact one
+can give the second point to an adversary who then chooses
+a polynomial test for the first. The coefficients can read
+all three entries of the second point.
+
+\begin{theorem}\label{mixedpower}
+Assume V. Fix an integer $d\ge1$, rational $K\ge1$ and
+rational $\epsilon>0$. One can compute $\delta>0$ and $C$
+as follows. Let $P\in U_3$, $Q\in U_4$ be isolated integral
+points with
+\[
+          H=H(P)>C,\qquad H^{1/K}\le H(Q)\le H^K .
+\]
+Choose any integral polynomials $a_0,\ldots,a_d$ in three
+variables of degrees at most $d$ and coefficients of
+absolute value at most $H^\delta$. Write $x=x(P)$ and
+$g(T)=\sum_{i=0}^d a_i(Q)T^i$. If $g\ne0$, then
+\begin{equation}\label{taylorbound}
+           |g(x)|\ \ge\ H^{-\epsilon}
+                       \max_{0\le i\le d} H^i |a_i(Q)|.
+\end{equation}
+For every nonzero $a_i(Q)$ we also have
+\begin{equation}\label{mixedgcd}
+                     \gcd(x,a_i(Q))\le H^\epsilon .
+\end{equation}
+\end{theorem}
+
+For example this forbids polynomial cancellation even
+between $x(P)^2$ and a quadratic expression in the
+coordinates of $Q$ chosen after seeing both points.
+Already the linear case gives
+$|x(P)-L_k(Q)|\ge H^{1-\epsilon}$ for $L_k=kx-M$
+and any fixed integer $k$, and likewise for the original
+second level. In the latter case one can drop the size
+restriction on $Q$ entirely by increasing the cutoff.
+Indeed $|x(P)|\gg H^{1-\epsilon/2}$ after reducing
+$\epsilon$ to less than one, by Theorem~\ref{private},
+and $H(Q)\asymp |x(Q)|$ for large $Q$ by definiteness.
+In particular the exponent one in this comparison is
+the full scale of the levels.
+
+\subsection{No common logarithmic volume}
+
+We use the ordinary cubics and their reduced boundaries.
+On any smooth projective surface dominating both cubics
+generically finitely in characteristic zero, the two
+pulled back log volume forms are linearly independent,
+even geometrically. To see this, take a prime over the
+generic point of the smooth elliptic boundary of $X_3$.
+The residue of the first form on its normalization is
+regular and nonzero, by the ramification formula.
+
+For the second projection, a component dominating the
+line or conic has residue pulled back, up to a nonzero
+multiple, from a rational curve with two simple poles.
+Such poles survive finite pullback. A component mapping
+to a smooth boundary point or into the affine part
+has zero residue. At a crossing take local parameters
+$r,s$ cutting out the branches. The form is a unit times
+$d\log r\wedge d\log s$. If their orders upstairs are
+$a,b>0$, the residue is a constant times
+\[
+                 d\log\big((s^a/r^b)|_{\rm prime}\big).
+\]
+This vanishes or has genuine poles on the complete curve.
+No case gives the first residue. This argument requires
+no relation between the levels.
+
+\subsection{Uniformity in the chosen coefficients}
+
+We give details of the total space argument, following
+the moving parameter method of
+\cite[Sections 13.2--13.3]{criticalnew}.
+Put $h=\log H$ and $u=1+\log\max(1,\text{absolute values
+of all input coefficients})$. We will permit estimates
+with errors $O_\tau(u)$ for any fixed small tolerance
+$\tau$. Any alternative $h\ll u$ is eliminated by choosing
+$\delta$ small and $C$ large at the end.
+
+Induct on closed loci in the space of the two points
+and the coefficient tuple. On each irreducible locus
+take a smooth projective model $Z$ with maps $p,q$ to
+the two cubics and $b$ to a smooth projective model
+of the parameter image, taking the Stein base so the
+generic fiber is geometrically integral. Work on a dense
+isomorphism open, treating all complements and proper
+exceptions by the same induction. The base height for
+a fixed ample class is $O(u)$ there by generic finiteness
+and height comparison. Use a big class from the product
+of the two cubics and parameter space, of height
+$O_K(h+u)$, and $G$ the reduced inverse boundary from
+both surfaces, with normal crossings. Thus for $A=K_Z+G$
+we have by V
+\begin{equation}\label{movingupper}
+                     h_A\le \tau h+O_\tau(u).
+\end{equation}
+The finite boundary count is bounded by integrality.
+As usual resolve further before this application as
+needed. A divisor supported over a proper base subset
+costs $O(u)$ off that subset by domination by pullback.
+A section on the generic fiber can therefore be used
+after clearing poles by a fixed base twist.
+
+Recall why a projection with generic image of dimension
+at most one gives $h\ll u$. Pass to the image paired
+with the base, retaining the point of that projection.
+A generically finite map to the base suffices by the
+height bound. In relative dimension one take a smooth
+model and mark the inverse boundary of that point.
+If the generic log degree is positive, a sufficiently
+large multiple of the log canonical class minus the
+point polarization has a section on the generic curve.
+Clear vertical poles and apply V on this image model,
+with big height from base and point. The point height
+is at most a fixed multiple of an arbitrarily small
+fraction of itself plus $O(u)$. If the degree is
+nonpositive we have a rational curve with one or two
+marks. The one-mark and real nonsplit cases give mobility
+at a rational lift. For split or imaginary marks the
+monic and Laurent argument of Section~\ref{isolated}
+bounds the height by $O(u)$. It works over a base of
+any dimension: label the marks by a cover of degree
+at most two, specialize the finitely many coefficients
+on its good open and use their $O(u)$ heights there.
+These arguments apply also with an enlarged base of
+height $u'$ in place of $u$. Exceptional loci on an
+image are pulled back to proper total loci.
+The two-sided size assumption now gives the claim.
+
+Thus both projections of the generic fiber dominate.
+If its dimension is two, the two log volumes provide
+a pencil by the residue argument above. More explicitly
+wedge each with the pullback of the same rational top
+form on the base and clear its poles by a base twist.
+These sections of twisted $A$ have a quotient nonconstant
+on the generic surface. Its height is at most
+$\tau h+O_\tau(u)$ by \eqref{movingupper}. Adjoin
+the quotient to the base. The preceding curve bound
+gives $h\ll 1+h_{\rm quotient}+u$, with a coefficient
+independent of $\tau$. This suffices for small $\tau$.
+
+\subsection{Derivatives and simple primes on the total space}
+
+Only relative dimensions four and three remain. Let
+$\beta$ be a rational volume form on the parameter base
+with poles cleared by an ample twist, and put
+$\Omega=q^*\omega_4\wedge b^*\beta$. In relative dimension
+three the map $\alpha\mapsto p^*\alpha\wedge\Omega$
+on log cotangents defines the section of
+Section~\ref{spacing}, now with a fixed base twist.
+It is generically nonzero by the same kernel argument
+on the generic fiber. Resolve its direction. With $R$
+its effective divisor after factoring out the line, we get
+\[
+ h_A\ge-\tau h-O_\tau(u),\quad
+ h_R\le 2\tau h+O_\tau(u),\quad
+ \log\|v\|_\infty\le (1+\tau)h+O_\tau(u)
+\]
+by \eqref{dirheight}, Theorem~\ref{tanstop} and
+\eqref{movingupper}. Hence, for any prescribed $\rho>0$,
+taking $\tau$ and then $u/h$ sufficiently small,
+\[
+          |v_x|\ge H^{1-\rho},\qquad
+                      \gcd(x,v_x)\le H^\rho
+\]
+by Theorem~\ref{allvelocities}. In relative dimension
+four use the full determinant from $p,q,b$, with the
+same base twist. Its effective zero divisor $R$ has
+$h_R\le\tau h+O_\tau(u)$ and $h_A\ge-O(u)$. At the
+real place its inverse matrix has norm
+$O(\exp(h_R))$ in fixed metrics, using the base volume
+section in the determinant as in Section~\ref{spacing}.
+Indeed its bounded norm only decreases the determinant
+up to a constant.
+
+For each nonzero derivative polynomial $g^{(j)}$, including
+$j=0$, put $f_j=g^{(j)}(x)$. Stratify by actual degree
+first. None of these values can vanish identically on
+a remaining locus of large points. Otherwise choose the
+largest such $j$. The next value is generically nonzero,
+and differentiating in the first vertical direction
+gives $f_{j+1}v_x=0$ in relative dimension three,
+or forces $dx=0$ on the first factor in dimension four.
+This is impossible on the indicated open. Treat individual
+zeros by induction.
+
+Resolve the divisors of these functions and of $x$
+and the nonzero $a_i(Q)$ along with $G$. Let $F$ be
+the reduced union of their zeros and poles outside
+$G$, taking closures. By V for $G+F$, as in
+\eqref{pairreal},
+\[
+ \lambda_{F,\infty}\le 2\tau h+O_\tau(u).
+\]
+Moreover the sum of $\log p$ over good primes meeting
+two distinct geometric components of $F$ is at most
+$2\tau h+O_\tau(u)$. Indeed the finite height with
+multiplicity pays at least twice at each such prime
+whereas the truncated count pays once. We use strict
+normal crossings and spread out after a fixed splitting
+extension if needed, with normalized local weights.
+
+Evaluate $d\log f_j$ as in Section~\ref{spacing}.
+All the derivatives of coefficients disappear on wedging
+with $\Omega$ or on evaluating at the inverse image of
+$(v,0,0)$ in the full product, where in dimension four
+$v$ is a shortest primitive tangent at $P$. Thus the same
+real estimates, with $1/f$ replaced by $f_{j+1}/f_j$,
+give
+\[
+       |f_{j+1}/f_j|\ll_\tau
+               H^{-1+\rho+5\tau}\exp(O_\tau(u)).
+\]
+Taylor expansion at $x$ expresses $a_i(Q)$ as a sum of
+$f_j(-x)^{j-i}/(i!(j-i)!)$ for $j\ge i$. Since $|x|\le H$,
+this proves \eqref{taylorbound} by taking $d(\rho+5\tau)$
+less than $\epsilon/2$ and absorbing the remaining costs.
+
+For \eqref{mixedgcd}, discard primes with nonsimple
+order in $x$ at total multiplicative cost $O(H^\rho)$
+by Theorem~\ref{private}. Discard also the collisions
+just estimated and primes over fixed vertical bad loci
+on the parameter base at logarithmic cost $O(u)$ for
+the latter. At a remaining common prime the single
+component through the reduction on which $x$ vanishes
+also annihilates $a_i(Q)$. The latter function is
+generically nonzero on the product of the base with
+the second surface. Hence this component maps into a
+proper subset of that product. On its tangent space
+$\Omega$ restricts to zero by dimension. In local
+coordinates with component equation $t$, this says
+$dt\wedge\Omega$ vanishes modulo $t$. Since $x$ is
+a multiple of $t$, so does $dx\wedge\Omega$.
+These identities spread out at every good prime.
+In relative dimension three this costs either reduction
+into $R$ or a prime dividing $v_x$. In dimension four
+it costs reduction into $R$ since the first level is
+smooth at zero in good reduction. Thus the logarithmic
+gcd is at most $(2\rho+4\tau)h+O_\tau(u)$.
+This proves the second assertion.
+
+All choices just made are finite at each stage. Use
+the smallest allowed $\delta$ and the largest cutoff
+in the finite induction, with a further decrease of
+$\delta$ to absorb all coefficients of $u$. This proves
+Theorem~\ref{mixedpower}.

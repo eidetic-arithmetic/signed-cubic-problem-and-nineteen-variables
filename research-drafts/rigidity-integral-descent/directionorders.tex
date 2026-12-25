@@ -1,0 +1,115 @@
+\section{Prime factors of every short tangent vector}\label{tanprimes}
+
+Here is an arithmetic consequence of Theorem~\ref{escapeany}.
+The parallel argument of \cite[Chapter 15]{criticalnew}
+allows moving equations of small height and gives the
+coordinate prime estimate. We need private primes excluding
+also the point readings, and give the detailed argument.
+All heights of points are as in Section~\ref{tanselect}.
+Write $v=(v_x,v_y,v_z)$, using primitive vectors.
+
+\begin{theorem}\label{allvelocities}
+Assume V. Given $\epsilon>0$ rational and finitely many
+pairwise nonproportional nonzero integral linear forms
+$A_i$ in three variables, one can compute $\delta>0$
+and $C$ as follows. For every isolated $P$ of \eqref{three}
+with $H>C$ and every primitive integral tangent $v$ with
+$\|v\|_\infty\le H^{1+\delta}$, each $A_i(v)$ has
+a product of simple prime factors exceeding $H^{1-\epsilon}$,
+even after removing all primes dividing any other $A_j(v)$
+or any of a fixed list of nonzero polynomial readings of
+$P$ supplied as additional input. In particular
+\[
+       |v_x|>H^{1-\epsilon},\qquad
+       \gcd(x,v_x)< H^\epsilon
+\]
+with suitable constants. One may replace the last gcd
+by $\gcd(|R(P)|,v_x)$ for any fixed nonzero polynomial
+reading $R$.
+\end{theorem}
+
+\begin{proof}
+The linear function on affine tangent vectors gives a
+section of $\xi+p^*D$ by the construction of
+\eqref{dirheight}. On the affine part its zero set has
+one simple horizontal prime component and no vertical
+divisor. Indeed the affine gradient map to the direction
+plane has finite fibers. It extends to $X$ by the three
+homogenized affine partials of degree two, with no common
+zero by smoothness on the affine part and at infinity.
+Its pullback of a line is ample, proving finiteness and
+surjectivity. Thus the linear functional can vanish on
+a whole tangent plane only over finitely many points,
+and distinct projective functionals give distinct
+horizontal components. There is no component over $D$:
+the limiting log tangent plane in three-space is the
+kernel of the leading gradient, which varies on $D$.
+Consequently the divisor $T_i$ of this section is prime
+and has height $h_\xi+\log H+O(1)$.
+
+We give the counting detail because on this threefold
+the log canonical class is $-2\xi$ and has no presumed
+positivity. Let $\Gamma=p^{-1}D$ and include the closures
+of all affine prime divisors of the other readings in
+the list with the $T_i$. Resolve the union on $Y$, leaving
+the normal crossings open untouched. One can first
+principalize the singular and pairwise collision loci
+of the listed primes. Write $\pi$ for the modification
+and $\Gamma_0$ for the reduced inverse of $\Gamma$.
+Then
+\[
+ K_{\widetilde Y}+\Gamma_0
+                   \sim -2\pi^*\xi+R,\qquad R\ge0 .
+\]
+Every exceptional divisor has positive coefficient in
+$R$. Indeed the original boundary is smooth, and the
+only divisorial log canonical place is that boundary
+itself. Directly, the first exceptional over a smooth
+center of codimension at least two costs its codimension
+minus one, also for a center in the boundary with
+reduced inverse boundary. Later zero discrepancies at
+intersections of boundary components are supplemented
+by pullbacks of earlier positive coefficients.
+
+Take any small rational $\theta>0$. Outside proper closed
+subsets, at the integral points with
+$|h_\xi|\le\theta\log H+O(1)$, V applied first with
+$\Gamma_0$ gives $h_R\le O(\theta)\log H+O_\theta(1)$.
+Use tolerance proportional to $\theta$ with the big
+pullback of the ample class of Section~\ref{tanselect}.
+The implied linear coefficient here and below is
+computable independently of $\theta$. The truncated
+count is bounded because the original point is integral.
+Apply V again with the strict transforms of the listed
+divisors added. Exactly as in Theorem~\ref{private},
+the total simple private contact mass for each divisor
+is at least its height minus $O(\theta)\log H+O_\theta(1)$.
+In detail, the sum of the original heights bounds above
+the finite intersection mass with multiplicities outside
+a fixed bad set, up to a constant. The second inequality
+counts at least that sum minus the indicated errors,
+since the exceptional corrections are bounded by a fixed
+multiple of $R$. An order of at least two costs at least
+half of its mass in the subtraction. Reductions into
+the singular or collision centers cost at most the
+same type of error by the first bound. At all other
+good primes a primitive tangent vector evaluates the
+section in an integral frame, so the contact order is
+exactly the order of $A_i(v)$.
+
+Now choose $\theta$ small enough. The lower bound on
+$h_\xi$ follows from Section~\ref{tanselect}, and the
+upper bound from the length hypothesis after decreasing
+$\delta$. By Theorem~\ref{escapeany} all the finitely
+many discarded subsets of $Y$ can be avoided at once
+by decreasing $\delta$ again and increasing the cutoff.
+This yields the asserted prime products. For the gcd
+use a smaller tolerance and $|v_x|\le H^{1+\delta}$.
+\end{proof}
+
+In particular one may use $v_x,v_y,v_z,v_y+v_z$ at once.
+This applies even to the shortest direction chosen after
+all coordinates and their prime factorizations are known.
+It will be useful that an anomalously small first derivative
+and a large overlap with the primes of the original first
+coordinate are both excluded.

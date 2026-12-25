@@ -1,0 +1,163 @@
+\section{What changes over a fixed number field?}\label{thin}
+
+To test an argument using simultaneous adelic comparison one
+must distinguish rational integrality from integrality in an
+extension. We give explicit fields in which even finitely
+many arbitrary covers cannot capture all integral points.
+This section does not require a height conjecture.
+
+Write $K_3=\Q(\theta,\sqrt5)$ with $6\theta^3+\theta^2+1=0$
+and $K_4=\Q(\sqrt2,i)$. The degrees are six and four.
+On each $U_j$ use $K=K_j$ and the following integral seed,
+respectively:
+\[
+                 (1,2,-1+\sqrt5),\qquad (1,0,i).
+\]
+Use the ordinary smooth projective cubics $X$ of
+Section~\ref{sec:poles}, not the quartic model.
+Write $H$ for the plane class, and $B$ for the elliptic
+boundary on $X_3$ or the boundary conic $Q_0$ on the ordinary
+second cubic. In the latter case the remaining boundary
+is the line $L$ of that section.
+
+\begin{theorem}\label{nonthin}
+Fix any nonzero integral ideal of $\OO_K$. The integral
+points congruent to the seed modulo that ideal are not thin
+over $K$. More precisely, remove any proper closed subset
+and the images of $K$-points of any finite list of finite
+covers of degree greater than one with integral normal
+source over $K$. There remain Zariski densely many points.
+One may take infinitely many of them along a single smooth
+plane conic with two distinct points at infinity on the
+smooth part of the boundary, avoiding any prescribed finite
+set on $X_{\overline K}$. Here avoidance of the finite set
+is required of the entire conic.
+\end{theorem}
+
+\subsection{The conics and their integral orbits}
+
+On a smooth cubic a line $J$ gives a morphism to $\PP^1$
+whose fibers are the residual conics of the planes through
+$J$. The system has no base points since at a point of
+$J$ only the tangent plane has its residual conic through
+that point. Its fiber class is $H-J$. Each of our lines
+meets the other chosen lines, so any two different pencils
+have fiber intersection $3-1-1+1=2$.
+
+On the product surface take the three lines in the plane
+$x=\theta w$ given by the three linear factors on the left
+of \eqref{three}. They concur at a smooth point and there
+is no curve vertical for all three pencils. Indeed a common
+vertical curve would have to be a line meeting all three,
+different from them. Such a line is in their plane if it
+meets two at distinct points, and also if it goes through
+the common point, by tangency there. The plane has no
+fourth line. A whole conic cannot be common to distinct
+pencils by its class. On the other surface use the two
+lines $x=0,\ y=\pm\sqrt2 w$. They meet on $L$ and the
+same plane argument gives just $L$ as a possible common
+vertical curve. In particular there is no common
+\emph{affine} vertical curve. Here $(H-J)\cdot L=0$, so
+general fibers miss $L$. In both situations the two
+infinite marks are distinct on general fibers, since the
+map from $B$ has degree two and is separable.
+
+The first seed is on a good fiber for $y=t(x-\theta)$.
+In $s=x-\theta$ the residual equation is
+\[
+ (2z+y)^2=(t^2+24/t)s^2+4(1+18\theta)s/t
+                       +4(18\theta^2+2\theta)/t.
+\]
+At $t=2/(1-\theta)$ the leading coefficient and discriminant
+are nonzero. After multiplication by $(1-\theta)^2$ the
+former reduces to $38\theta^2-36\theta+18$ modulo the
+cubic. Nonvanishing of the latter also follows immediately
+at the real root: $18\theta^2+2\theta>0$ and
+$(1+18\theta)^2-24(18\theta^2+2\theta)=1-12\theta-108\theta^2<0$
+for $-1<\theta<-1/2$.
+For the second seed take $y=\sqrt2+t x$ with $t=-\sqrt2$.
+The residual conic is $z^2+5x^2-14x+10=0$.
+
+On any good fiber with an integral point, the complement of
+the two marks is a one-dimensional torus with that point as
+origin. Over the quadratic splitting algebra it has coordinate
+$u$ with involution $u\mapsto u^{-1}$. The affine coordinates
+are Laurent polynomials in $u$ there. Norm-one units contain
+an element of infinite order. In the split case use positive
+unit rank of $K$. For a field extension the rank difference
+by Dirichlet is the number of complex places of $K$ plus
+the number of real places splitting, which is positive.
+By taking a power we may keep every coordinate integral and
+in any prescribed congruence class of the original point.
+Indeed impose $u\equiv1$ modulo the ideal times a common
+denominator. All powers still work. This gives infinitely
+many points on the fiber. Moving along a second pencil
+through these points gives Zariski density, since its
+parameter varies and only finitely many fibers are bad.
+
+\subsection{Avoiding every cover in a finite list}
+
+Geometrically the affine surfaces have no connected nontrivial
+finite \'{e}tale cover. On the product surface use the meridian
+argument of Section~\ref{sec:poles}. On \eqref{four} project
+to $x$ away from the five singular values. This is a locally
+trivial complex bundle with fiber $\C^\times$ by the diagonal
+conic equation. A fiber generator dies on filling a fiber
+over $x^3=2$. Indeed locally rescaling the two variables by
+square roots gives $uv=x^3-2$, and the circle with equal
+moduli shrinks to the node. The base meridians can each be
+lifted by a local section at a smooth point of the corresponding
+reduced fiber, hence also die. The bundle sequence gives
+simple connectivity since removing the bad fibers surjects
+on fundamental groups of the full open surface.
+
+Replace each cover by a nontrivial intermediate one with
+primitive monodromy over $K$, by a maximal proper subgroup
+containing the sheet stabilizer. Avoiding this larger image
+suffices. A nontrivial constant extension precludes $K$-points
+on a dense normal open, and discarded loci can be removed.
+Hence assume geometrically integral sources. Each cover has
+an affine branch curve by purity and the preceding paragraph.
+
+For a chosen pencil a cover with some horizontal affine
+branch curve is geometrically connected on the general fiber.
+Indeed the relative algebraic closure of the base field
+$K(t)$ in the covering field, if larger than $K(t)$, gives
+a nontrivial intermediate extension after composition with
+$K(X)$ by geometric integrality of the general conic.
+Primitivity makes it the entire covering field. This would
+be a base change, with only vertical branching. Otherwise
+the geometric generic fiber is integral, and the same holds
+on an open of the base. On these fibers the normalized
+cover is ramified at an affine point by transversality
+away from finitely many values. By Riemann--Hurwitz its
+log canonical degree with all preimages of the two marks
+removed is strictly positive. Siegel's theorem gives just
+finitely many integral lifts on each such fiber. Rational
+lifts of integral points are integral outside fixed primes
+for this purpose by finiteness, using integral generators.
+
+For a cover with only vertical branches, on any good fiber
+away from their levels the restriction is finite \'{e}tale on
+the affine torus. If there is no lift at its origin, there
+is still no lift at any $m$th power for $m$ a multiple of
+the factorial of its degree. Indeed pulling back by $[m]$
+trivializes the geometric cover since the geometric fundamental
+group is procyclic. The resulting cover is constant over
+$K$, with fiber at the origin the original fiber there.
+This includes disconnected restrictions.
+
+Start with the dense set constructed above. Visit each pencil
+once. On a dense set of fibers through current points,
+keep the power orbit just constructed to preserve every
+previous avoidance with vertical branching. Delete finitely
+many points to avoid \emph{all} covers with horizontal
+branching for this pencil and the prescribed proper closed
+subset. The resulting set is again dense. Every cover was
+horizontal at some step, since no affine curve is vertical
+for all pencils. On the last step remove also the finitely
+many fibers meeting the specified finite set. This proves
+Theorem~\ref{nonthin}. A rational map of the same degree
+from a geometrically integral source is treated by finite
+normalization on a dense open and removal of the remaining
+proper images, as in the definition of a thin set.

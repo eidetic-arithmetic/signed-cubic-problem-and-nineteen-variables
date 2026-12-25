@@ -1,0 +1,247 @@
+\section{One reading at a time over the same rational prime}\label{joint}
+
+Chapter 2 of \cite{sixnew} recovers field degree on arbitrary
+tall vectors by using many shifted linear readings. We ask a
+different question. On the very sequence realizing simultaneous
+adelic comparison, how much disagreement can be forced on the
+\emph{original} prime supports? We use both the product polynomial
+$P(x)$ and the conic resultant $R(L)$ as examples. No shift
+of either is needed.
+
+For an integral value $a\ne0$ in $K=K_j$, $n=[K:\Q]$, define
+\[
+ A(a)=\sum_p\log p\,\mathbb E_v\nu_v(a),\qquad
+ D(a)=\tfrac12\sum_p\log p\,\mathbb E_{v,w}
+                         |\nu_v(a)-\nu_w(a)|.
+\]
+Here $v,w$ are independent above $p$ with weights
+$[K_v:\Q_p]/n$, and $\nu_v(p)=1$. For embeddings $\sigma,\tau$
+in a common normal closure $F$, write
+$G_{\sigma,\tau}(a,b)$ for the logarithm of the absolute
+norm of the ideal $(\sigma a,\tau b)$ in $F$, divided by
+$[F:\Q]$. This is unchanged by enlarging $F$.
+
+\begin{theorem}\label{jointlimit}
+For each benchmark and every fixed seed congruence of
+Theorem~\ref{nonthin}, there is a sequence of integral points
+$Q$ over the \emph{same} $K_j$, eventually outside every
+thin set over $K_j$, with $h=h(Q)\to\infty$. For every pair
+of nonzero integral polynomial readings $f,g$ on the
+surface, simultaneously, writing $a=f(Q), b=g(Q)$,
+\[
+ G_{\sigma,\tau}(a,b)=o(h)\quad(\sigma\ne\tau),\qquad
+ A(a)=d(f)h+o(h),\qquad D(a)=(1-1/n)d(f)h+o(h).
+\]
+Here the polynomials have rational integer coefficients,
+and $d(f)$ is the pole order at $B$. Except for $o(h)$ of
+the mass of $A(a)$, each rational prime occurs at just one
+place of $K$ of local degree one. Under SAC we may realize
+Theorem~\ref{affinesac} on this sequence. With its additional
+V hypothesis we may also realize Corollary~\ref{simplesac}.
+\end{theorem}
+
+\subsection{Separating all conjugates of a single unit}
+
+Use the final conic of Section~\ref{thin}. Write $E$ for its
+quadratic splitting algebra over $K$. We seek a norm-one unit
+$u$ such that the two images for \emph{any} two different
+embeddings of $K$, extended arbitrarily to the splitting
+field, are multiplicatively independent. In the split case
+use either coordinate. It suffices to exclude equality up to
+torsion and inversion, since the two absolute heights are
+equal and positive. Taking positive powers preserves the
+condition.
+
+For $K_3$ this works on every good conic. Two distinct
+embeddings of $K_3$ can be moved by a single Galois element
+to distinct archimedean places with at least one complex.
+If the images of $\theta$ differ, move one to the real root.
+If they coincide, move it to a nonreal root and use the
+opposite signs of $\sqrt5$. For a field $E$ the norm-one
+unit logarithms span the space with one free coordinate for
+each complex place and each split real place of $K_3$, by
+Dirichlet's theorem. At a nonsplit real place the coordinate
+is zero. Thus equality or opposite equality of the two
+logarithms is a proper linear condition. For a split algebra
+the space of logarithms of $K_3$ has just the one weighted
+sum constraint on four places, so the same conclusion holds.
+A full lattice avoids any finite union of proper hyperplanes
+in the sense that it has a point outside the union.
+
+For $K_4$ put $a_0=\sqrt2$ and let $\gamma$ be complex
+conjugation. For the last pencil $y=a_0+s x$ put
+$\Delta(s)=1-3s^2$. We require
+\begin{equation}\label{nonsym}
+          \Delta(s)/\gamma\Delta(s)\notin K_4^{\times2},
+          \qquad \Delta(s)\ne0 .
+\end{equation}
+Then $E=K_4(\sqrt{\Delta(s)})$ and $\gamma E$ are distinct
+quadratic fields over $K_4$. Embeddings differing on $a_0$
+are separated by the two free logarithms as before.
+For a pair differing only on $i$, a dependence would put
+a nonzero power of the unit in the intersection of the two
+fields, hence in the base, impossible by norm one and
+infinite order.
+
+\subsection{Obtaining the nonsquare in every prescribed congruence}
+
+We give the construction since the first seed has
+$\Delta=-5$ and fails \eqref{nonsym}. On its conic put
+$A_0=5x-7$. Then $A_0^2+5z^2=-1$. Multiply $A_0+i\sqrt5 z$
+at the seed by
+\[
+                 w=(2+\sqrt5)^{2m}(3+\sqrt{10})^{2l},
+                         \qquad m,l\in\Z .
+\]
+The other factor is multiplied by $w^{-1}$. Restrict both
+exponents to multiples of a common positive integer to
+retain integrality and the given congruence, clearing the
+fixed denominators as before. At the displayed positive
+embedding
+\[
+            2A_0=(-2-\sqrt5)w+(-2+\sqrt5)w^{-1}.
+\]
+Here $x$ belongs to $\Q(\sqrt2)$, and $z$ to $i\Q(\sqrt2)$.
+The two positive bases have irrational log ratio since
+they lie in distinct real quadratic fields and no nonzero
+power of either is rational. Thus we can make $x$ arbitrarily
+close to $2$ while the modulus of its other real conjugate
+goes to infinity. Indeed the displayed expression ranges
+over the real line, and changing the sign of $\sqrt2$
+reverses the second logarithm, leaving the first unchanged.
+
+Pass to the pencil $y=-a_0+t x$ through such a point.
+Since $t=a_0(2/x-1)$, $\Delta(t)$ has opposite signs at
+the two real places of $\Q(\sqrt2)$. We can avoid any
+finite list of bad $t$. Now $E_t=K_4(\sqrt{\Delta(t)})$
+is a field. On this intermediate conic we can already
+choose a unit with pairwise independent images. Choose
+both free logarithms nonzero and different up to sign.
+For the pair over one real place of $\Q(\sqrt2)$, let
+$\rho$ fix $\sqrt{\Delta(t)}$ and negate $i$. At the
+positive place $\rho$ acts by complex conjugation, and
+at the negative place it acts by conjugation followed
+by the quadratic involution over $K_4$. Thus
+$\rho u=\zeta u^{\pm1}$ for torsion $\zeta$ would demand
+the plus sign at one place and the minus sign at the
+other. This excludes both possibilities, including for
+the alternative extension of conjugation.
+
+On the intermediate conic the first pencil parameter
+is $s=t-2a_0/x$. In a split torus coordinate $w$ write
+$F_0(w)=\Delta(s(w))$. It has a simple zero in the
+torus for general $t$. Indeed the two target values of
+$x$ are $2a_0/(t\mp1/\sqrt3)$, finite and nonzero.
+On each corresponding first-pencil conic the residual
+equation for $z^2$ is a nonzero polynomial in $x$
+(its constant term is $2a_0s-6$). Thus for general $t$
+we have $z\ne0$ there and $x$ is unramified. These
+are only finitely many additional exclusions on $t$.
+
+Over a number field splitting all data consider the
+double cover of the two-dimensional torus given by
+\[
+                 Y^2=F_0(w_1)/F_0^\gamma(w_2).
+\]
+Use a fixed extension of $\gamma$ and take the finite
+normalization. A vertical divisor of odd order remains
+of odd order after every power map, since power maps
+are \'{e}tale on the torus. Hence every such pullback
+is geometrically irreducible. The cyclic group generated
+by $(u,\gamma u)$ is Zariski dense by independence,
+also after the power restriction for integrality.
+By torus Hilbert irreducibility \cite{torushilbert}
+a coset of a finite-index subgroup has irreducible
+fibers. Choose a point of that coset off the zeros,
+poles and remaining bad loci. This gives \eqref{nonsym}
+even over the chosen splitting field. Equivalently the
+finite-cover description in \cite{semi}, under its
+stronger hypotheses, forbids an infinite progression
+of lifts since this would give a section after a power
+map and translation.
+
+A nonsquare in $K_4$ is a nonsquare at some odd finite
+place away from any fixed finite exceptional set, by
+Chebotarev. Fix sufficiently close congruences at that
+place and its conjugate at the newly obtained point,
+where $x\ne0$. This preserves \eqref{nonsym}. Starting
+from there, the two-pencil density and cover avoidance
+argument of Section~\ref{thin} applies unchanged with
+these extra congruences, ending with the first pencil.
+Its starting conic can be taken good by the same open
+conditions. This proves the required choice on the
+last orbit in both fields.
+
+\subsection{The common-prime estimate}
+\begin{proof}[Proof of Theorem~\ref{jointlimit}]
+Use the finite lists and conic choices in the proof of
+Theorem~\ref{affinesac}, including the divisors of the
+readings. On each final conic the coordinate $w$ is
+one at the initial point. For each $\sigma\ne\tau$ the
+two readings become nonzero Laurent polynomials evaluated
+at $(\sigma u)^m$ and $(\tau u)^m$, respectively.
+Enlarge the field and the finite bad set to split these
+polynomials and make every nonzero coefficient and root
+a unit off that set. For any two nonzero roots $\alpha,\beta$
+the common logarithmic order off the set of
+\[
+           (\sigma u)^m/\alpha-1,\qquad
+           (\tau u)^m/\beta-1
+\]
+is $o(m)$ by the $S$-unit gcd theorem \cite{unitgcd}.
+Indeed for each positive tolerance the exceptions lie
+in finitely many proper translated subtori and points.
+Each character equation on the translated power orbit
+holds at most once by independence. Summing over root
+pairs with multiplicities bounds the gcd of the readings
+off the bad set, by subadditivity of the minimum in each
+argument. At bad primes impose returns close to the
+initial point simultaneously at all conjugate places,
+so orders are bounded. On this fixed conic $h$ grows
+linearly with $m$ by the height of the power and the
+degree-two embedding. All estimates are used only after
+the conic is fixed.
+
+For $A$ use the same boundary avoidance and archimedean
+returns as in Section~\ref{comparison}. At growing places
+$f$ has precisely its generic pole order at the limiting
+mark, and elsewhere its logarithmic absolute value stays
+bounded. The product formula gives $A=d(f)h+O(1)$ on
+this subsequence. Averaging over ordered pairs of
+embeddings at the same prime of the normal closure gives
+\[
+         D(a)= A(a)-\frac{1}{n^2}
+                    \sum_{\sigma,\tau} G_{\sigma,\tau}(a,a).
+\]
+The $n$ diagonal terms are each $A(a)$. For the support
+statement, at a prime with two different positive orders
+one can discard the smaller order at a cost bounded by
+the off-diagonal minima. More precisely retain a largest
+embedding order and charge all the others to pairs with
+that embedding. If its place has local degree greater
+than one it occurs at least twice, so discard it too,
+at most doubling this cost. Thus after deleting $o(h)$
+of order mass only singleton degree-one contacts remain.
+
+Exhaust the lists of polynomials and thin sets, letting
+the normalized errors tend to zero at each step. The
+same choices allow the compactness passage under SAC
+and the open conditions under V from
+Section~\ref{comparison}. No uniform rate in the
+varying conic is needed.
+\end{proof}
+
+In particular $d(P(x))=d(R(L))=3$ on their respective
+surfaces. In the latter case use $M=(y^2-2)/x$ and
+observe that $18-y^2/x^2$ is generically nonzero on
+the boundary conic. Thus $D/h$ tends to $5/2$ and
+$9/4$, respectively. The surviving primes on $U_4$
+split completely in $K_4$, hence are $1\bmod8$ away
+from two. On $U_3$ they split in $\Q(\sqrt5)$ and
+the cubic defining $\theta$ has a root modulo the
+prime away from fixed bad primes. For a rational
+integer point $D$ vanishes identically. This is a
+sharp separation on the very readings used in
+Sections~\ref{realrows} and~\ref{colorsec}. It supplies
+no inequality forcing a rational point to have small
+height.

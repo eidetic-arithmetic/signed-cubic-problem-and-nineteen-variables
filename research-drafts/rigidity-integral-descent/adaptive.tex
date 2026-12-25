@@ -1,0 +1,270 @@
+\section{Allowing the ratio to depend on the witness}\label{adaptive}
+
+We now return to ordinary integer points. In the recent
+companion calculation \cite{cost}, Theorem 22 treats a
+fixed list of ratios outside computable curves. Here both
+the coefficients and the point can be unknown, and we
+include the curves. We use the same cost, motivated by
+the prime-order analysis in \cite{cost} of the December
+progression paper \cite{prog}. The proof of the next
+theorem requires only V. In particular it does not infer
+a bound for moving tensors from a limit for fixed tensors.
+
+For $t=a/b$ in lowest terms with $b>0$, $t\ne0,1,-1$, set
+\[
+ Q(t)=\max(|a|,b),\qquad
+ C(t)=\left(\prod_{p\parallel a(a-b)(a+b)}p\right)^3
+                    \prod_{p\mid b}p^{(6-v_p(b))_+}.
+\]
+For $t=F(P)/G(P)$ use integral polynomials in the three
+affine coordinates, degree at most $m$ and coefficients of
+absolute value at most $B\ge1$. Require $G(P)\ne0$.
+
+\begin{theorem}\label{adaptivecost}
+Assume V. For each $m\ge1$ one can compute rationals
+$\delta>0$, $c\ge1$ such that on both benchmarks, for
+\emph{all} the above choices,
+\[
+                        Q(t)^{2+\delta}\le (2B)^c C(t).
+\]
+There is no exceptional set in this inequality.
+\end{theorem}
+
+The exponent gain above two is important. The direct
+effective $abc$ comparison of \cite[Section 2.19]{cost}
+approaches two from below. Here we use the arithmetic of
+the source of the ratio, including its boundary.
+
+\begin{corollary}\label{adaptivealgorithm}
+Under V compute $\delta,c$ as above. Given rational $K\ge1$
+one can decide existence of an integral point admitting
+\emph{some} pair $F,G$ of degree at most $m$, defining
+a nonconstant ratio on the surface, with
+\[
+         B\le K Q(t)^{\delta/(4c)},\qquad
+         C(t)\le K Q(t)^{2+\delta/2}.
+\]
+One can give a witness if successful. Strict comparisons
+are also allowed.
+\end{corollary}
+\begin{proof}
+Then $Q^{\delta/4}\le (2K)^cK$. Enumerate ratios and
+coefficients within the bounds, testing the exact inequalities.
+For each nonconstant map the fiber $bF-aG=0$ is at most a
+curve on the surface. Impose the open condition $G\ne0$
+in the integral curve procedure of Section~\ref{sec:poles}
+and its sequel. Constant maps are excluded from this decision
+because their fibers could be the entire original surface.
+\end{proof}
+
+\subsection{A local lower bound with no simple-contact assumption}
+
+For a nonzero integer $n$ write $R(n)=\log\operatorname{rad}|n|$.
+The following estimates are used also after discarding
+any fixed finite set of primes in every sum. At a prime
+of order $l>0$ in $a(a-b)(a+b)$ the contribution to
+$\log C$ in units of $\log p$ is at least $6-3l$.
+At a prime of order $l>0$ in $b$ it is at least $6-l$.
+In particular the truncated count for all four targets
+has coefficient six, charged only once per prime. The
+subtraction is three times the full finite-target count
+and once the full pole count. This remains true at two
+even when two targets coincide in reduction.
+
+\subsection{Reducing varying data to generic fibers}
+
+Let $S$ be an irreducible closed locus of pairs $(P,u)$
+where $u$ represents the coefficients of $F,G$ in one
+projective space. Use its projective closure in the
+ordinary cubic times this space. Put $T$ equal to its
+parameter image. We prove on a dense open of $S$ that
+\begin{equation}\label{targetadapt}
+             \log C(t)\ge (2+\delta)h(t)-O(1+h(u))
+\end{equation}
+with effective constants, whenever the input point is
+integral and the ratio is eligible. Apply the procedure
+recursively to each proper exception, taking the minimum
+of the gains. Arithmetic points on components not geometrically
+integral lie in the intersections of the conjugates, which
+are handled separately. Empty or ineligible opens are skipped.
+Since $h(u)\le\log B$, this proves the asserted form by
+Noetherian induction.
+
+We give some details of this use of relative divisor classes.
+Work on smooth projective resolutions with morphisms to the
+ordinary cubic $X$, the parameter space and the reading line.
+Write $h_X$ for the hyperplane height of $P$. All comparison
+errors denoted below by $O_u$ are bounded by $O(1+h(u))$.
+A divisor effective on the generic fiber up to rational
+linear equivalence has height bounded below by $-O_u$
+away from a proper closed subset. Indeed spread the effective
+representative and the rational equivalence, clearing
+multiples. The remaining vertical divisors are dominated in
+absolute coefficient by pullbacks of hypersurfaces containing
+their proper base images, with multiplicities increased if
+necessary. Effective heights are bounded below off their
+supports. This proves the assertion and gives two-sided
+comparisons for generic equivalences. All data can be found
+by algebraic operations or enumeration of sections and
+rational equivalences with the indicated degrees. The big
+height for V can be the pullback of the product polarization
+$h_X+h(u)$. Thus every tolerance loss can be written
+$\epsilon h_X+O_u$. Constants in $O_u$ may depend on the
+chosen tolerance.
+
+If $t$ is constant on each geometric generic fiber then
+$h(t)=O_u$ by the equation of algebraic dependence over
+the parameter field, after removing degenerate specializations.
+This includes relative dimension zero. For a geometrically
+disconnected normalized generic fiber one can first pass
+to the Stein base. Its height is $O_u$ on an open by generic
+finiteness. The remaining relative dimensions are one and
+two. Write $\Gamma$ for the reduced full inverse image of
+the boundary of $X$. On a resolution its total finite
+proximity is bounded by integrality downstairs. Use normal
+crossings throughout.
+
+\subsection{The relative curve calculation}
+
+Suppose the smooth generic curve has genus $g$, hyperplane
+degree $s>0$ and $r\ge1$ geometric marks over infinity.
+The positivity of $r$ follows from affineness. Let $d>0$
+be the degree of the ratio. Among the inverse images of
+$0,1,-1,\infty$ on this curve, let $E$ consist of the
+distinct points outside the marks. Take closures, resolve,
+and use the reduced union with $\Gamma$. Write $U_f,U_p$
+for the full divisors outside the marks over the three
+finite targets and over infinity respectively. Use
+\[
+                   W=6\#E-3\deg U_f-\deg U_p .
+\]
+All degrees and counts are geometric. At a preimage of
+multiplicity $l$ the weight is $6-3l$ or $6-l$, even if
+negative. Over all four fibers before removing the marks
+the sum is $14d-6\sum(l-1)$. Each deleted mark costs
+at most five. Hence Riemann--Hurwitz gives
+\begin{equation}\label{curvepricefull}
+               W\ge 14d-6(2d+2g-2)-5r .
+\end{equation}
+
+Use V with the indicated reduced union. At good finite
+places a hit outside $\Gamma$ on $E$ forces reduction to
+one of the targets. Thus the truncated count of our four
+targets is at least
+$h_{K+\Gamma+E}-\epsilon h_X-O_u$.
+The full finite counts subtracted above are at most
+$h_{U_f}+O_u$ and $h_{U_p}+O_u$. Indeed the omitted
+components over the boundary cost bounded total finite
+proximity and vertical components cost $O_u$ by the
+hypersurface comparison. At fixed bad primes one may
+discard the entire local lower bound. These arguments use
+the morphism to the reading line and its full target
+divisors, so cancellation of the presenting polynomials
+at the point causes no problem.
+
+Consequently $\log C(t)-2h(t)$ is bounded below by the
+height of
+\[
+          6(K+\Gamma+E)-3U_f-U_p-2t^*\OO(1)
+\]
+minus $6\epsilon h_X+O_u$. Its generic degree is at least
+\[
+                   6(2g-2+r)+W-2d\ \ge\ r .
+\]
+Here $K$ is the canonical divisor on the smooth total space,
+restricting to the canonical class of the generic fiber.
+Subtracting $r/(2s)$ times the hyperplane leaves positive
+degree, hence some multiple is effective on the generic
+curve. Take $\epsilon$ sufficiently small. This gives
+a positive multiple of $h_X$ to spare. Since
+$h(t)\le m h_X+O_u$ by evaluation, \eqref{targetadapt}
+follows. In particular this calculation includes a polynomial
+curve with just one mark, where omitting the canonical term
+would give an incorrect estimate.
+
+
+\subsection{The relative surface calculation}
+
+Here $S=X\times T$ since the cubic is geometrically integral.
+On the generic surface before resolving the ratio, cancel
+common divisors in its pencil. Let $D_i$ be its four
+effective fiber divisors, all of the same class $D_*$.
+Let $E$ be their reduced union off the boundary and define
+$U_f,U_p$ there as above. Write $\alpha$ for the coefficient
+of $H$ in the rational class, using the basis in
+Section~\ref{sec:poles}. These same classes suffice over
+$\Q(T)$: the cubic is geometrically rational, its geometric
+Picard group is generated by the lines, and the action on
+them is unchanged by this regular extension. In relative
+dimension two the parameter image is geometrically integral,
+so there is no extension of constants. In the product
+case $\alpha(D)=(H\cdot D)/3$, and in the other case
+$\alpha(D)=((H+L)\cdot D)/4$. Put $e=\alpha(D_*)>0$,
+positive by a general fiber. We claim
+\begin{equation}\label{surfacepricefull}
+           6\alpha(E)-3\alpha(U_f)-\alpha(U_p)\ge 2e+1 .
+\end{equation}
+Indeed restrict to a general geometric conic as in
+Section~\ref{thin}. Its intersection with every rational
+class in this calculation is twice $\alpha$. The conic
+avoids the finite base locus and singular and intersection
+points of distinct components, and meets all nonvertical
+components transversely by generic smoothness. Vertical
+components for the conic pencil have intersection zero.
+The map on the conic has degree $2e$, and at most two
+marks are removed. Apply the numerical calculation
+\eqref{curvepricefull} with $g=0$, $r=2$ and divide by
+two. This is the conic argument of \cite[Section 2.20]{cost}
+with signed weights.
+
+We justify using these classes despite indeterminacies.
+On a smooth model of the base take the product, then resolve
+the divisors and the map by smooth blowups with centers
+having normal crossings with the successive boundary.
+Let $\pi$ be the product projection from the resolution.
+The discrepancy divisor
+\[
+ R_0=K+\Gamma-\pi^*K_{\rm base}
+\]
+has an effective representative by pulling back the
+logarithmic volume form of $X$ and wedging with a base
+top form. Every exceptional divisor is bounded by a
+multiple of $R_0+\pi^*L$, omitting $L$ on the product
+benchmark. Indeed a center of codimension $c$ inside
+$s'$ boundary components contributes $c-s'$ for $s'>0$
+and $c-1$ otherwise before inherited coefficients. In the
+zero case the center lies in an earlier exceptional divisor
+or over an original crossing, which lies on $L$. This is
+the discrepancy calculation of Theorem~\ref{private} with
+parameters. Use V first with $\Gamma$ only. Its finite count
+is bounded, so $h_{R_0}\le\epsilon h_X+O_u$ on an open.
+Since $h_L=O(1)$ at the rational integral points under
+consideration, all exceptional heights can be made
+$\le\epsilon' h_X+O_u$ for any fixed $\epsilon'>0$ by
+decreasing the first tolerance.
+
+Use V next with $\Gamma$ and the strict transforms of $E$.
+Every strict transform contributes its original height up
+to arbitrarily small multiples of $h_X$ and $O_u$, by the
+preceding calculation. All full finite counts for the
+subtractions are bounded above by the corresponding
+$U_f,U_p$ heights with the same errors. Indeed the difference
+of full target divisors and the indicated strict transforms
+is supported on boundary, exceptional and vertical divisors,
+with fixed multiplicities. These estimates again count
+only good primes. By relative equivalence the height of
+each original divisor is $\alpha h_X+O_u$, and
+$h(t)\le e h_X+O_u$ by pulling back a pencil member and
+removing its effective base divisor. Therefore by
+\eqref{surfacepricefull}, with total tolerance below $1/2$,
+\[
+                 \log C(t)\ge 2h(t)+h_X/2-O_u .
+\]
+This proves \eqref{targetadapt} and completes the induction.
+
+Thus choosing the ratio after seeing the point is allowed
+even from an infinite family of bounded degree. The
+coefficient bound is measured against the \emph{output}
+height, so the argument also handles a ratio much smaller
+than the coordinates. It gives no mechanism forcing a
+low-cost choice to exist.

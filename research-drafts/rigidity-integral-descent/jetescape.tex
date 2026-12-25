@@ -1,0 +1,359 @@
+\section{Every fixed Taylor order at a single isolated point}
+\label{jetescape}
+
+Take the product cubic, with sign convention as in
+Section~\ref{frames}. There is an unavoidable scalar
+record in higher-order tests. If a two-parameter Taylor
+polynomial preserves the cubic to order $m$, pull back
+$\omega$ and keep its coefficient through order $m-1$.
+One can change this record by reparametrization. We
+fix it to one.
+
+Write
+\[
+     b=P+\sum_{1\le i+j\le m}b_{ij}s^i t^j,\qquad
+     F(b)=0\bmod(s,t)^{m+1},\qquad
+     b^*\omega=ds\wedge dt\bmod(s,t)^m .
+\]
+Call these the normalized jets of order $m$. Over the
+affine surface they form an explicit variety $\mathcal J_m$.
+For instance the volume condition says that the cross
+product of the two derivative columns equals the gradient
+evaluated at $b$ through degree $m-1$, since the gradient
+has no common zero there.
+
+\begin{theorem}\label{jetfreedom}
+Assume V. Given integers $m,d\ge1$, compute $C,k\ge1$.
+Take any rational normalized jet with isolated integral
+center, integral linear terms and common positive
+denominator $a$ for the remaining terms. Put
+\[
+     M=\max(H,\max_{i,j}\|b_{ij}\|_\infty).
+\]
+For every polynomial of degree at most $d$ in the center
+and all jet entries with integer coefficients bounded
+by $B\ge2$ which vanishes at this jet but is not an
+identity on $\mathcal J_m$ one has
+\[
+                           H\le C(a B M/H)^k .
+\]
+For each fixed $m$ and rational $\eta>0$, at every
+sufficiently tall isolated point there exist normalized
+jets with $a$ bounded in terms of $m$ alone and
+$M\le H^{1+\eta}$.
+\end{theorem}
+
+Thus the theorem rules out additional equations even
+when the coefficients can be selected in response to
+the center and the jet. Conversely, a finite selection
+argument forcing an additional identity of this kind
+at a first isolated witness would now suffice if its
+costs fit the displayed bound. We have no such forcing
+argument.
+
+\subsection{A geometric obstruction at order two}
+
+On the log tangent bundle a logarithmic connection is
+a connection with values in log one-forms. We require
+preservation of the log volume. Its coefficients in log
+coordinates are Christoffel symbols in the commuting
+local basis of log vector fields. On pulling the affine
+bundle of such symbols back to a surface $f:W\to X$,
+an assignment of symbols at $f(w)$ depends on $w$.
+Off the log Jacobian divisor $R$ it defines a connection
+on the log tangent of $W$ by pullback and the differential
+of $f$, with pulled back volume.
+
+\begin{lemma}\label{connectionmoves}
+Let $W,G,R$ be as in Lemma~\ref{directionmoves}, without
+a specified tangent line. Suppose there is a rational
+assignment as above, with polar divisor $T$ measured
+in regular local affine frames of the bundle of symbols.
+Then some positive multiple of $R+T$ moves.
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise. Repeat the contractions in
+Lemma~\ref{endomoves}. Off the contracted loci the log
+differential identifies the bundles, and a connection
+extends over omitted smooth points if it has no divisorial
+poles there, by extension of its local coefficients.
+On the resulting weak del Pezzo surface $S$ we therefore
+have a volume-preserving logarithmic connection along the
+smooth elliptic anticanonical curve $C$ away from the
+$(-2)$-curves disjoint from it. In fact the pulled back
+volume has divisor $-C$ after contraction by the same
+log Jacobian argument. Contract the $(-2)$-curves and
+write $S^o$ for the smooth locus of the resulting
+projective surface $\bar S$. Its complement is finite
+and $C$ is ample on $\bar S$.
+
+We first show
+\begin{equation}\label{simplelog}
+      H^0(S^o,\operatorname{End}_0 T_{S^o}(-\log C))=0 ,
+\end{equation}
+where the subscript denotes trace zero. The determinant
+of an endomorphism is constant by normality and
+properness. The case of nonzero determinant was excluded
+by the restriction argument on $C$ in
+Lemma~\ref{endomoves}. A nonzero nilpotent endomorphism
+has saturated kernel a line on $S^o$. Extend the line
+by saturation to a line subsheaf
+$L\subset T_S(-\log C)$, using the generic kernel.
+The nilpotent map gives a nonzero section of $L^2$ on
+$S^o$ since the determinant of the log tangent is trivial
+and the construction off finitely many points extends.
+We have $L\cdot C\le0$ by the extension of trivial
+lines on $C$ and saturation at its generic point.
+The zero divisor of the section on $S^o$ must therefore
+be empty, since every curve there meets $C$ positively
+on completion and $C$ misses the singularities.
+Thus $L^2$ is trivial on $S^o$. Trivializing $L$ by
+an \'{e}tale cover of degree at most two yields a
+nonzero untwisted log one-form there by contraction with
+the volume. The torsion-cover argument in
+Lemma~\ref{weaktangent} gives a contradiction. This
+proves \eqref{simplelog}, also for holomorphic sections:
+near the isolated quotient singularities lift to punctured
+smooth balls and apply Hartogs, then use projective GAGA
+for the reflexive extension.
+
+The curvature is trace free since the volume is parallel.
+Dividing it by the log volume gives a section in
+\eqref{simplelog}. Thus the connection is flat.
+Its residue on $C$ has trace zero and constant
+determinant, hence is nilpotent by the same nonsplitting
+argument. We record why the monodromy gives a forbidden
+endomorphism even on this open surface.
+
+Put $V_0=S^o\setminus C$. A punctured tubular neighborhood
+of $C$ surjects on every finite quotient of $\pi_1(V_0)$.
+Indeed take the corresponding connected finite \'{e}tale
+cover and normalize $\bar S$ in its field. The inverse
+image of $C$ is connected by ampleness. The inverse
+image of a small tube is connected as well: each
+component maps onto the tube by openness and closedness
+of the finite map, so meets the connected inverse curve.
+Removing that curve leaves the inverse tube connected
+by normality. This proves the assertion by monodromy.
+The meridian is central in the tube group, with quotient
+$\pi_1(C)$ abelian.
+
+The linear monodromy image is residually finite. Indeed
+it is finitely generated and a nonidentity entry difference
+can be kept nonzero by reduction to a finite residue
+field of the finitely generated coefficient ring with
+that difference inverted. Consequently the meridian
+image is central in the entire image, by testing finite
+quotients. It is unipotent since the residue is nilpotent.
+For example shrink the normal circle in a local frame:
+the holonomy tends to the exponential of $-2\pi i$
+times the residue while its characteristic polynomial
+is unchanged. If nonidentity, subtracting the identity
+gives a nonzero trace-free commuting matrix. If identity,
+every finite image is abelian by the tube calculation,
+hence so is the full image. Again there is a nonzero
+trace-free commuting matrix, taking the trace-free part
+of a nonscalar element or any such matrix for a scalar
+image.
+
+The matrix gives a parallel endomorphism on $V_0$.
+It extends across $C$. Indeed transverse parallel
+transport and its inverse have at most polynomial growth
+in the inverse distance by the simple pole and the
+linear differential equation. A single-valued parallel
+endomorphism is therefore meromorphic there. A negative
+leading order would be a nonzero integer eigenvalue up
+to sign of the residue commutator, which is nilpotent.
+This proves extension, contradicting \eqref{simplelog}.
+The complex argument applies to the geometric generic
+surfaces by embedding a field of definition into $\C$.
+\end{proof}
+
+\subsection{The group of parameter changes}
+
+Write $G_m$ for the group of invertible changes of the
+two parameters through order $m$ fixing the origin,
+with Jacobian determinant one through degree $m-1$.
+Its linear quotient is $\mathrm{SL}_2$. The Lie algebra
+consists of divergence-free vector fields with no constant
+term, truncated in degrees above $m$. Its homogeneous
+piece of vector-field degree $i$ is the irreducible
+$\mathrm{SL}_2$-module of binary forms of degree $i+1$,
+via the Hamiltonian field. These assertions follow by
+integrating the closed contraction with $ds\wedge dt$.
+The group is connected: successive higher kernels are
+vector groups, with lifts given by the truncated flows
+of the homogeneous fields, correcting one order at a time.
+
+Suppose a Lie subalgebra projects onto the linear part.
+If it also projects onto the full order-two Lie algebra,
+it is the whole Lie algebra. Indeed in the degree
+filtration its associated graded contains the linear
+and quadratic vector fields. Bracketing degree two with
+degree $i\ge2$ generates degree $i+1$ up to truncation.
+The Poisson bracket on the Hamiltonians is nonzero,
+as seen on $s^3,t^{i+1}$, and the output module is
+irreducible. Otherwise its order-two image is a complement
+to the space of quadratic fields, by irreducibility of
+the latter. This complement fixes a point in the affine
+space of volume-preserving torsion-free connection
+symbols at the origin of the parameter plane. Indeed
+the order-two group acts on this space by coordinate
+change, its translations being precisely the quadratic
+fields via their second derivatives. The complement
+is a copy of $\mathfrak{sl}_2$. The affine action
+has a fixed point by complete reducibility applied to
+the linear representation in homogeneous coordinates
+with invariant last coordinate. The fixed point can
+be chosen by linear equations over the parameter field.
+
+\subsection{Height and differentiation on the jet bundle}
+
+The affine jets extend over $X$ as a $G_m$-torsor
+using log coordinates. To make this explicit near
+$D$, take \'{e}tale coordinates $w,r$ with $D=(w=0)$
+and $\omega=A(w,r)d\log w\wedge dr$. Use parameter
+increments $a_1,a_2$ with zero constant terms,
+\[
+         w'=w\exp(a_1),\qquad r'=r+a_2,\qquad
+         A(w',r')\det\frac{\partial(a_1,a_2)}{\partial(s,t)}
+                         =1\bmod(s,t)^m .
+\]
+The first two expressions are used through degree $m$,
+with $a_1$ retained even over $w=0$. Coordinate changes
+are regular: replacing $w$ by a unit times $w$ adds
+to $a_1$ the truncated logarithm of a unit ratio with
+constant term one. Away from $D$ take ordinary coordinate
+increments. These charts admit local normalized origins
+for the torsor by integrating the volume density in
+one variable and reverting the series. The difference
+of two normalized jets is a unique parameter change
+in $G_m$.
+
+Use a projective completion with coordinates one and
+all monomials of weight at most $m$ in the increments'
+coefficients, weight $i$ for order $i$. Changes of
+charts preserve this filtration by Taylor substitution,
+so this embeds into a projective bundle. Take the
+closure and call the divisor of the first coordinate
+$I$. The open where it is nonzero is the original
+torsor since the local affine equations are closed
+and the monomials include each coefficient. At a jet
+of the theorem,
+\begin{equation}\label{jetprice}
+                   h_I\ll_m 1+\log(a M/H)=:t_0 .
+\end{equation}
+Here and below effective constants may also depend on
+the fixed models. At a good finite place choose affine
+coordinates given by two entries of the triple with
+the omitted partial derivative a unit. All coefficients
+of the increments are bounded by $|a|_p^{-1}$ there.
+The bad primes cost bounded extra factors by compactness
+on the integral affine locus. At the real place choose
+a maximal homogeneous numerator as denominator for the
+projective chart. Taking the relative change of $w$
+and the change in the other ratio uses affine increments
+divided by that numerator, hence of size $O(M/H)$.
+Inversions and logarithms through fixed order cost
+only a fixed power of this bound. Use a finite cover
+by such charts with units bounded away from zero.
+This proves \eqref{jetprice}.
+
+\begin{proof}[Proof of Theorem~\ref{jetfreedom}]
+The case $m=1$ is Theorem~\ref{framebound}.
+Perform exactly the total-locus induction of
+Section~\ref{frames}, now with $G_m$ in place of
+$\mathrm{SL}_2$. We detail the changes.
+With $u=1+\log B$ we seek $h=\log H\ll u+t_0$,
+so we may assume $t_0\le 2h$. The vertical tangent
+space in the Lie algebra again has Pl\"ucker height
+at most
+\[
+                     \tau h+O(t_0)+O_\tau(u).
+\]
+Indeed use the left invariant differential of $G_m$
+in the local torsor charts. Changes of local origins
+add only differentials from $X$, killed by the wedge
+with $\omega$. Before compactification the coefficients
+in local increments for the vertical differential are
+regular, since composition and inverse in $G_m$ are
+regular. More explicitly the local coordinate of the
+group element is polynomial in the increments by
+substitution into the fixed inverse origin. Its inverse
+uses a determinant-one linear inverse. Thus a fixed
+multiple of $I$ clears all poles after compactification
+and resolution, and \eqref{jetprice} replaces the
+frame price in \eqref{gausscost}. The only boundary
+count used in V is again for the reduced inverse of $D$.
+
+Add these subspaces to the parameters until the vertical
+dimension stops dropping, at most $\dim G_m$ times,
+with the same backwards choice of tolerances. As before,
+we have a proper Lie subalgebra fixed over the enlarged
+base. If its linear projection is proper, the image
+in the frame bundle over that base is proper by the
+generic rank theorem in characteristic zero. Eliminate
+to a nonidentity polynomial in the frame with coefficient
+height $O(1+h_{\rm base})$ as in Section~\ref{frames}.
+Theorem~\ref{framebound} gives the required bound.
+
+Otherwise the order-two projection fixes a connection
+symbol by the Lie algebra calculation. Transport that
+symbol by the jet. This is a rational assignment constant
+along the geometric components over each generic point
+and parameter, since its vertical differential vanishes.
+Concretely for the zero symbol the new coefficients are
+minus the second derivative of the increments applied
+to the two inverse linear arguments. For a different
+symbol add its ordinary tensor transform. These are
+the connection transformation laws also in log charts,
+by the chain rule for the displayed increments.
+The first-order volume condition gives a parallel
+volume at the level of symbols, by differentiating the
+Jacobian identity. The chosen input symbol has logarithmic
+height $O(1+h_{\rm base})$ by linear algebra. Hence
+in the affine bundle of symbols, completed projectively
+by adding the constant coordinate, the infinity height
+of the transported symbol is
+$O(t_0+1+h_{\rm base})$, by the same local bounds as
+\eqref{jetprice}. The inverse linear map in a log chart
+uses a unit determinant up to the fixed volume factor.
+
+The image with that symbol and the point is generically
+finite over $X$ on the generic parameter fiber. Resolve
+it and the symbol map. Its polar divisor has the last
+height bound. Apply Lemma~\ref{connectionmoves} in place
+of Lemma~\ref{endomoves} and finish by the identical
+pencil and curve argument. The effective work again
+requires only searching for two independent sections,
+not computing the monodromy of a connection.
+This proves the inequality.
+
+For existence take Section~\ref{charts} with an arbitrarily
+small positive loss in the exponent per order. Orient
+the initial reduced basis positively and divide the
+second parameter by $g$ to make the volume at zero one.
+At fixed order this costs a bounded denominator. The
+pullback density $\rho(s,t)$ through order $m-1$ now
+has constant term one, bounded denominator and archimedean
+size $O_\gamma(H^\gamma)$ for any prescribed $\gamma>0$
+after taking the initial loss sufficiently small.
+Indeed on the real chart this follows from the local
+increment calculation and the volume formula, and at
+good finite primes from the unit partial derivative.
+At the finitely many other primes use the bounded
+gradient gcd and the same affine formula to fixed order.
+Make the parameter change
+\[
+                 (s,t)\longmapsto
+                    \left(s,\int_0^t\rho(s,z)\,dz\right)
+\]
+and precompose the original jet with its inverse,
+truncating to order $m$. The linear terms do not change.
+All denominators stay bounded in terms of $m$ and
+the fixed cubic, since only bounded-degree integration,
+composition and inversion with identity linear part are
+needed. Taking $\gamma$ and the initial loss sufficiently
+small proves the size assertion.
+\end{proof}

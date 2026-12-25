@@ -1,0 +1,138 @@
+\subsection{Combining affine branch curves with the data at infinity}
+\label{branchtest}
+Let $J$ run over the distinct geometric branch curves meeting
+$U$, taking closures in $X$. Write $d_J=D\cdot J$ and let
+$s_J$ count points of the normalization over $D$, including
+separate branches at a common point. These data give a
+second test even if every affine branch divisor has an
+unramified sheet.
+
+\begin{theorem}\label{bothcuts}
+Under V the conclusion of Theorem~\ref{infinity} holds unless
+all the $J$ are geometrically rational and a surviving alternative
+of Theorem~\ref{profiles} passes the following additional tests.
+\begin{enumerate}
+\item For the single \'etale component of degree $e$ and index
+$n$ in the nonmoving case,
+\[
+               s_J=1,\qquad d_J\le n,\qquad
+                    \sum_J d_J\le 9n-3e.
+\]
+\item For either moving alternative with common index $n$,
+\[
+                    1\le s_J\le2,\qquad d_J\le 2n .
+\]
+If $s_J=2$ and $d_J>n$, both places must map to branch
+values on $D$ of the normalized boundary maps $C_i\to D$.
+In particular this cannot happen with two conjugate sections.
+\end{enumerate}
+\end{theorem}
+Thus a single positive genus branch curve or one with three
+places at infinity suffices in \emph{every} degree. Here it is
+the genus on the target, computable without choosing a ruling,
+that matters.
+
+\begin{proof}
+Choose over each $J$ one ramified divisor $E$ on the resolution
+dominating it. It is a component of $R=\operatorname{div}(f^*\omega)+G$
+outside $G$. Write $H=f^*D$, so $H\cdot E\ge d_J$.
+
+In the nonmoving case use the contraction of Lemma~\ref{cap}.
+Every such $E$ is contracted, since the final effective
+representative of $K_{Y_0}+C_0$ is zero. In the reverse sequence
+of blowups, $E$ lies over a point of $C_0$ because $H$ is
+supported over $C_0$ and meets $E$. The full exceptional tree
+over this point, with the strict elliptic curve attached,
+has no cycles. The support of $H$ is connected and contains
+the elliptic curve. Hence $E$ meets this support exactly once.
+The morphism from the smooth rational $E$ onto the normalization
+of $J$ proves the assertion on genus and places.
+
+In the total transform basis write
+\[
+           H=n\pi^*C_0-\sum_i b_i E_i^*,\qquad
+                b_i=H\cdot E_i^*\ge0.
+\]
+For the first blowup at any point of $C_0$ one has $b_i\le n$
+since the coefficient of its strict exceptional curve in $H$
+is $n-b_i$. The total transform of this exceptional curve
+contains every exceptional divisor above the point with
+multiplicity at least one. Nefness therefore bounds the sum of
+the corresponding $d_J$ by $b_i$. Finally intersect with the
+strict elliptic curve to obtain
+\[
+       3e=nC_0^2-\sum_{i\ \mathrm{centered\ on\ the\ strict\
+                         elliptic\ curve}} b_i.
+\]
+This proves both degree bounds.
+
+In the moving case use the rational ruling of
+Theorem~\ref{profiles}. Since $R$ is effective of degree zero
+on a general fiber, $E$ lies in a fiber. Geometrically every
+fiber is a tree of smooth rational curves, with normal crossings
+on its reduced support. Indeed one obtains it by point blowups
+of a ruled surface, contracting vertical exceptional curves
+first to reach a relatively minimal ruling. We have
+$H\cdot p^*(b)=2n$ for every geometric base point $b$.
+Thus $d_J\le2n$ and if $d_J>n$ the multiplicity of $E$ in
+its fiber is one.
+
+Resolve also the union of the horizontal boundary and the
+finitely many relevant reduced fibers to normal crossings.
+This leaves the strict $E$ and its multiplicity unchanged.
+Every connected cluster of vertical boundary components in
+this fiber meets a horizontal mark by connectedness of $G$.
+Such a cluster meets $E$ at most once by the tree property.
+Direct hits of a horizontal component on $E$ also consume
+marks. There are at most two marks counted with multiplicity.
+Thus $E$ meets $G$ in at most two points, proving the claim
+for $J$ by normalization and surjectivity.
+
+Suppose $s_J=2$ and $d_J>n$. There must be two distinct
+horizontal marks, both simple over the base. The two points
+of $E$ in $G$ lead to different marks, either directly
+or through vertical boundary clusters. The images on $D$
+agree along each such connection since a rational boundary
+curve maps constantly to $D$. We check ramification at both
+marks by transporting residues along the fiber.
+
+Work locally over a complex base disc with parameter $z$
+centered at $b$. Split the two marks as sections. On the
+generic rational fiber choose a coordinate $u$ with zero and
+pole at these sections. Since there are no other horizontal
+zeros or poles of the form, we have
+\[
+                  f^*\omega=a(z)\,dz\wedge du/u .
+\]
+Indeed the ratio is constant on the generic projective fiber.
+The residues on the sections are $\pm a(z)\,dz$, up to a
+common sign. They are also $n$ times the pullbacks of the
+nowhere vanishing residue on $D$.
+
+The component $E$ lies on the path between the sections in
+the fiber tree with the two sections attached. As $E$ has
+multiplicity one, multiplying $u$ by an integral power of $z$
+sets its order there to zero without changing the form.
+Its restriction to $E$ is nonconstant. To see this, delete
+$E$ from the tree. For a neighboring component $V$ on the
+side of the zero section, intersect $\operatorname{div}(u)$
+with the sum of components on that side weighted by their
+fiber multiplicities. The horizontal contribution is one.
+The vertical contribution is $-\operatorname{ord}_V(u)$
+since the omitted component $E$ has multiplicity one and
+each vertical divisor is orthogonal to the whole fiber.
+Thus the order at the attaching point on $E$ is one.
+If the section hits $E$ directly this is immediate.
+The pole side gives order minus one.
+
+Consequently $dz\wedge du/u$ has order zero along $E$,
+by the nonzero differential of the restriction in characteristic
+zero. As $E$ ramifies, $a(z)$ vanishes at $b$. Both horizontal
+residues vanish there, proving the branch value test.
+
+All tests in the statement involve normalization, intersection,
+and ramification on specified curves. If they exclude the
+nonmoving case, the search for a moving system terminates.
+If they also exclude the remaining moving alternatives the
+height and curve procedures of Section~\ref{sheets} apply.
+\end{proof}

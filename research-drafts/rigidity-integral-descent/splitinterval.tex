@@ -1,0 +1,227 @@
+\section{Fitting many real targets with disjoint split primes}
+\label{splitinterval}
+
+The next question concerns recognition of a first point
+by its prime supports. We need to synchronize prime
+products with real sizes, even after fixing all earlier
+local information. We give the analytic argument separately.
+It uses no V. In particular the exponent in the interval
+length can be arbitrarily small independently of the
+degree of a fixed splitting field.
+
+\begin{theorem}\label{splitsmooth}
+Fix a finite Galois extension $K/\Q$, a finite set of
+forbidden primes and positive real numbers $\epsilon,\theta$.
+Take finitely many positive targets $Y_i(u)$ for
+$B\le u\le 2B$, with fixed $k_i>0$, satisfying
+\[
+     Y_i(u)\asymp B^{k_i},\qquad
+       \left|\frac{d}{du}\log Y_i(u)\right|\asymp B^{-1}.
+\]
+Use continuously differentiable functions with fixed
+comparison constants. Outside a set of $u$ of length
+$o(B)$ there are pairwise coprime squarefree integers
+$N_i$ with
+\[
+        |N_i-Y_i(u)|\le B^\epsilon .
+\]
+Every prime factor can be required to split completely
+in $K$, to avoid the forbidden set and to be at most
+$B^\theta$. These assertions allow repeated targets.
+\end{theorem}
+
+\subsection{Oscillation of ideal norms}
+
+Write $n=[K:\Q]$, and let $a(v)$ count the integral
+ideals of norm $v$. For a fixed smooth function $W$
+supported in a compact subinterval of $(0,\infty)$,
+put
+\[
+   S(X,t)=X^{-1}\sum_v a(v) W(v/X)(v/X)^{it}.
+\]
+We use two elementary estimates, with a constant $c_K>0$:
+\begin{align}
+ S(X,t)&=c_K\int W(y)y^{it}\,dy+
+              O((1+|t|)X^{-1/n}),\label{normlow}\\
+ S(X,t)&\ll X^{-\delta}\quad
+            (X^\sigma\le |t|\le X^A).\label{normhigh}
+\end{align}
+In the second estimate $\delta>0$ may depend on
+$K,W$ and any fixed $0<\sigma<A$.
+
+Here are details. In each ideal class multiply by a
+fixed integral ideal of inverse class. The resulting
+principal generators run over the nonzero elements of
+that fixed ideal up to units, and the requested norm is
+the absolute field norm divided by the norm of the
+fixed ideal. On the logarithms of the archimedean
+absolute values project away the common scaling line
+onto the norm-one hyperplane. Take a smooth compactly
+supported partition weight whose translates by the
+log unit lattice sum to one, and divide also by the
+number of torsion units. Such a weight is obtained by
+normalizing a bump positive on a compact fundamental
+region. In a lattice basis and on scaling by $M=X^{1/n}$
+the sums now have smooth compact weights independent
+of $X$, away from the norm zero set. Riemann summation
+gives \eqref{normlow} by the first derivative bound.
+The integral has the indicated density by homogeneity
+of degree $n$ in $n$ variables and scale invariance
+of the partition. The same construction with a majorant
+on dyadic intervals gives $\sum_{v\le X}a(v)\ll X$.
+
+For \eqref{normhigh} sum first in one lattice direction.
+In scaled variables the phase apart from $t$ is the
+logarithm of the absolute value of a degree $n$ polynomial
+in that direction with nonzero leading coefficient,
+since the direction is a nonzero field element.
+At each point of the support, some derivative of order
+$k>nA+2$ is nonzero. Otherwise the logarithm would
+be polynomial on an interval, impossible by its rational
+first derivative. Use finitely many small boxes and a
+smooth partition, with an order $k$ fixed in each box
+and that derivative bounded above and away from zero.
+In the original lattice coordinate the absolute derivative
+is comparable to $\lambda=|t|M^{-k}$. The classical
+van der Corput $k$-th derivative test and partial
+summation give a power saving on intervals of scale $M$.
+Explicitly the unweighted bound divided by $M$ is
+\[
+       \ll_k \lambda^{1/(2^k-2)}
+                  +M^{-2/2^k}+(M^k\lambda)^{-2/2^k},
+\]
+with dependence also on the fixed derivative comparisons.
+This upper bound times $M$ works for shorter intervals
+by monotonicity of the three terms after multiplication
+by interval length. Here $\lambda\ll M^{-2}$ and
+$M^k\lambda\ge M^{n\sigma}$. Sum trivially in the
+other directions to obtain \eqref{normhigh}.
+
+\subsection{Removing nonsplit and repeated primes}
+
+For a fixed large $L$, including all forbidden and
+ramified primes below it, restrict $a(v)$ to squarefree
+$v$ with primes $>L$, writing the result as $a_L(v)$.
+A prime appearing now splits completely, by Galois
+normality and residue degree one. We have
+$a_L=a*b_L$ by Dirichlet convolution, where
+\[
+                  \sum_{d\ge1}|b_L(d)|d^{-3/4}<\infty .
+\]
+Indeed at $p>L$ the quotient of Euler factors is the
+polynomial $(1+a(p)z)\prod_{\mathfrak p\mid p}
+(1-z^{f_{\mathfrak p}})$ with vanishing linear term,
+where $f_{\mathfrak p}$ is the residue degree. The other
+finitely many factors are polynomials as well. Put
+$c_L=c_K\sum b_L(d)/d$. All local factors at $1/p$ are
+positive, and
+\[
+                      c_L\gg_K (\log L)^{-n}
+\]
+by the convergent product of the unrestricted quotient
+factors and Mertens' product theorem.
+
+Use $a_L$ in place of $a$ and divide the weights by
+$c_L\int W$, where $W\ge0$ and is not identically zero.
+Denote the resulting positive discrete measure on
+$\log(v/X)$ by $\mu_X$, including the factor $1/X$.
+Its Fourier transform in the convention $e^{itx}$
+satisfies for some $\delta_0,\sigma_0>0$
+\begin{align*}
+ \widehat\mu_X(t)&=\widehat\nu(t)+O_L(X^{-\delta_0})
+                                      &&(|t|\le X^{\sigma_0}),\\
+ \widehat\mu_X(t)&\ll_{L,A} X^{-\delta_A}
+                              &&(X^{\sigma_0}\le |t|\le X^A),
+\end{align*}
+where $\nu$ is the pushforward of $W(y)dy/\int W$ by
+the logarithm. Indeed truncate the convolution at
+$d\le X^{1/2}$ with tail $O_L(X^{-1/8})$ by the
+summatory bound. Use \eqref{normlow} or \eqref{normhigh}
+at $X/d$. One may take $\sigma_0=1/(8n)$ and
+$\delta_0=1/(8n)$, and use upper exponent $2A$ in
+\eqref{normhigh}. All limiting statements first take
+$X$ large for the fixed $L$.
+
+\subsection{Filling almost all short intervals}
+
+Choose $0<\gamma<1$ and integer $r$ with $r\gamma>3$.
+Let $w=X^{-r(1-\gamma)}$, and $\psi_w$ be a smooth
+nonnegative bump of mass one supported on $[-w,w]$,
+obtained by dilation. For $b=r,r-1$ we have
+\begin{equation}\label{shortl2}
+           \mu_X^{*b}*\psi_w\longrightarrow\nu^{*b}
+                          \quad\text{in }L^2(\mathbb R),
+\end{equation}
+identifying the last measure with its smooth density.
+On the low frequency interval this follows by the
+first estimate above, rapid decay of $\widehat\nu$
+and Plancherel. Up to $X^{r-2}$ use the second
+estimate on one copy and the mean square bound
+\[
+       \int_{|t|\le X^{r-2}}
+                  |\widehat\mu_X(t)|^{2(b-1)}\,dt
+                       \ll_{L,\xi} X^\xi
+\]
+for every $\xi>0$. Indeed the coefficients of the
+$(b-1)$-fold product before Fourier transformation
+are $O_{L,\xi}(X^{-(b-1)+\xi})$ by the fixed divisor
+bound on the number of factorizations and
+$a(v)\le d_n(v)$, the $n$-fold divisor function.
+The ordinary Dirichlet polynomial mean value bound
+gives the estimate after decreasing $\xi$, since
+$X^{r-2}\le X^{b-1}$. Equivalently integrate each
+pair of terms and sum the harmonic series in the
+difference of their indices. The remaining frequencies
+cost $o(1)$ by rapid decay of $\widehat\psi_w$ since
+$wX^{r-2}$ grows by a positive power. This proves
+\eqref{shortl2}.
+
+\begin{proof}[Proof of Theorem~\ref{splitsmooth}]
+Take $X_i=B^{k_i/r}$, choose $\gamma$ with
+$k_i\gamma<\epsilon$ for all $i$, and $r$ large
+enough also that $k_i/r<\theta$. Use $X=X_i$ in
+each group of $r$ factors. Choose $W$ positive on
+a sufficiently large compact interval so the limiting
+density $\nu^{*r}$ is bounded below by a positive
+constant on all ranges of
+$z_i(u)=\log(Y_i(u)/B^{k_i})$. Evaluate the smoothed
+densities at these $z_i(u)$. Under normalized measure
+$du/B$ each $z_i$ has bounded density by assumption.
+By \eqref{shortl2}, except on a set of relative measure
+$o(1)$ every group has total weight bounded below
+independently of $L$. Each contributing product is
+within $O(B^{k_i\gamma})$ of its target.
+
+We must ensure that the chosen factors do not share
+a prime, even across different targets. For one factor
+at scale $X$, the mass with $p\mid v$ is at most
+$C/(c_L p)$, uniformly for $p>L$: use squarefreeness,
+$a(p)\le n$ and the summatory bound on $a(v/p)$.
+For two factors in the same group the integrated
+weight of a collision at $p$ is $O(1/(c_L p)^2)$
+by the bounded density of $z_i$, since the other
+factors have bounded total mass. For a specified
+factor in each of two different groups use the
+$L^2$ bound of \eqref{shortl2} for the other $r-1$
+factors after smoothing. Convolution by the restricted
+factor gives $L^2$ norm at most $O(1/(c_L p))$ by
+the triangle inequality. Pull back by the two $z_i$
+and use Cauchy--Schwarz. No independence of the real
+targets is used.
+
+More explicitly, normalize the product weights separately
+in each group at a given good $u$ and draw independently
+between groups. The preceding estimates, divided by
+the fixed lower bounds for the relevant groups, bound
+the integrated expected number of collisions by
+\[
+                      O\big((\log L)^{2n}/L\big).
+\]
+The constants here are independent of $L$ for $B$
+sufficiently large depending on $L$, by the common
+limit in \eqref{shortl2}. If no disjoint choice exists
+the expected number is at least one. Take the limsup
+of the exceptional proportion and then let $L$ tend
+to infinity. Every factor is $O(X_i)$ and hence has
+all its primes below $B^\theta$. This proves the theorem.
+\end{proof}

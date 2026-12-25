@@ -1,0 +1,182 @@
+\tools{Count a prime once even at collisions on a cubic surface}
+\label{sec:resolvedradical}
+
+For the two surfaces of \cite[Table~1]{grechuk26},
+the size of a factor and its distinct
+prime divisors are related by a different
+use of the OpenAI input. In this section
+we assume \textbf{V}, the effective
+truncated Vojta inequality of
+\cite{vojheadline}, Theorem A. In the
+rational case used here it supplies, for
+a smooth projective variety $Y$, a
+reduced normal crossings divisor $\Gamma$,
+a big line bundle $A$ and rational
+$\eta>0$, an effective proper closed
+exception and constant for
+\begin{equation}\label{eq:resolvedV}
+                h_{K_Y+\Gamma}(P)
+             \le N^{(1)}_S(\Gamma,P)+\eta h_A(P)+C .
+\end{equation}
+Outside the fixed set of places $S$ the
+count on the right adds $\log p$ once
+if reduction meets the divisor. We
+specify the pair and height presentations
+below. The field discriminant term is
+zero over $\Q$.
+
+Let $X\subset\PP^3$ be a smooth cubic
+surface over $\Q$, and let $D$ be its
+reduced section at infinity, assumed
+a normal crossings divisor cut with
+multiplicity one. Put $H$ for the
+hyperplane class. Thus $K_X+D\sim0$.
+For $P$ integral in the standard affine
+chart put $h(P)=\log\max(1,\|P\|_\infty)$.
+
+\begin{theorem}[Radical of the support]\label{thm:resolvedradical}
+Let $T$ be a reduced effective divisor
+defined over $\Q$, with no component in
+$D$, avoiding the crossings of $D$.
+Tangencies at smooth points of $D$ and
+singularities or collisions on $T$ are
+allowed. Suppose integral polynomials
+$f_j$ cut out its affine support by the
+vanishing of their product $f$. For
+any rational $\eps>0$, under V one can
+compute a proper closed subset $Z$ and
+a constant $C$ such that every integral
+point outside $Z$ has
+\begin{equation}\label{eq:resolvedradical}
+          h_T(P)\le\log\operatorname{rad}|f(P)|
+                              +\eps h(P)+C .
+\end{equation}
+Here the radical is the product of
+distinct positive prime divisors, with
+$\operatorname{rad}1=1$. Heights can be
+taken in any supplied effective
+line-bundle presentation. One may use
+a finite number of different lists
+simultaneously.
+\end{theorem}
+
+\begin{proof}
+Resolve the reduced union $D+T$ by point
+blowups $\pi:Y\to X$ with centers only
+where needed, avoiding the original
+crossings of $D$. One may blow up
+conjugate points together over $\Q$.
+Use the two boundaries
+\[
+             \Gamma_0=(\pi^*D)_{\rm red},
+  \qquad     \Gamma=(\pi^*(D+T))_{\rm red}.
+\]
+Both have normal crossings. Write $E_i$
+for the final geometric exceptional curves.
+The key fact is
+\begin{equation}\label{eq:resdiscrepancy}
+              K_Y+\Gamma_0\sim\sum_i a_i E_i ,
+                                      \qquad a_i\ge1 .
+\end{equation}
+A first blowup off $D$ adds an exceptional
+coefficient one, as does a blowup at a
+smooth point of $D$ with reduced inverse
+image in the boundary. At subsequent
+blowups the new coefficient includes all
+old coefficients through the center, plus
+one off the boundary or at a smooth point
+of it, plus zero at a crossing of two
+boundary branches. In this last case
+at least one branch is exceptional since
+the old crossings of $D$ were avoided.
+This proves the induction. We group
+geometric curves in conjugate sums when
+taking rational heights.
+
+Lift points away from the finitely many
+centers. Enlarge $S$ effectively so that
+the equations, maps and containments
+spread out, and use the integral projective
+representative with last coordinate one.
+No reduction outside $S$ meets $\Gamma_0$,
+by projection. Apply \eqref{eq:resolvedV}
+with $\Gamma_0$ and the big bundle
+$\pi^*H$. Taking exceptional heights with
+effective lower bounds off the divisors,
+we get
+\begin{equation}\label{eq:rescost}
+             \sum_i a_i h_{E_i}(\widetilde P)
+                        \le\eta h(P)+O(1).
+\end{equation}
+For the second boundary
+\[
+           \Gamma-\Gamma_0=\pi^*T-\sum_i b_i E_i
+\]
+with computable nonnegative coefficients.
+Indeed the strict transforms have
+multiplicity one, and any extra exceptional
+component included on the left lies over
+$T$. Even if there were intersections
+between several of its branches, the
+truncated count for $\Gamma$ at an
+integral point is at most
+$\log\operatorname{rad}|f(P)|$ by
+projection, with each prime counted once.
+Use \eqref{eq:resolvedV} for this second
+pair and absorb the subtracted exceptional
+heights by \eqref{eq:rescost}, taking
+$\eta=\eps/(1+\max_i b_i)$ with empty
+maximum zero. This proves the assertion.
+Project the two exceptional sets to $X$
+and include the centers and $D\cup T$.
+The surface is irreducible, so finitely
+many such unions remain proper.
+
+\subsection{Effectivity of the height operations}
+
+Embedded resolution here is the point
+resolution of a reduced curve on a smooth
+surface. At each stage compute the locus
+where the strict and exceptional curves
+fail the desired smoothness or crossings
+test, using the blowup charts. The usual
+termination of embedded plane curve resolution
+applies in the local parameters. The
+divisors and identities used above can
+be computed in the same charts. For each
+exceptional sum $E$ take a high very ample
+twist $L$ such that $L-E$ is globally
+generated. Compute sections until the
+generation test succeeds. Use generators
+of $L$ including the products of those
+of $L-E$ with the defining section of
+$E$. The height difference is nonnegative
+off $E$ by comparing this sublist to the
+full list. Tensor products of lists give
+exact sums of heights. For two generating
+lists of the same bundle, their height
+difference is effectively bounded by
+expressing sufficiently high powers of
+each section in the ideal of the other
+list on the projective model, or by the
+local trivializations and projective
+Nullstellensatz. Clear the resulting
+finite denominator list and bound the
+archimedean coefficients directly.
+These provide the difference presentations
+needed in \eqref{eq:resolvedV}. Outside
+a computable finite set the support
+containments used for the counts hold
+by clearing radical ideal identities.
+No uniform bound on the output of V
+is needed.
+\end{proof}
+
+\flag{Why the first application matters.}
+Resolving only the enlarged boundary can
+subtract large exceptional heights. This
+would weaken the radical estimate exactly
+where several readings share a prime.
+The first application bounds the cost
+of resolving them all, independently
+of the number of repeated contacts.

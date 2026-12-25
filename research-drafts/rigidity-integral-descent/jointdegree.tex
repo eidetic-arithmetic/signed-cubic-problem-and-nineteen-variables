@@ -1,0 +1,270 @@
+\section{The exact joint degree of the reverse chain}
+\label{jointdegree}
+
+Can we put the search parameter inside the cubic
+optimization in the
+\href{https://github.com/Jason1649/Math/blob/079486d63/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/Ramanujan-challenges/breakthrough-secant-real-s2/useful-tools-on-cubic/six-inventions/40-contact.md}{Chapter 40 transfer}?
+We give an obstruction even to local integer optimality
+with unique output. We also attain the next degree while
+retaining the signed comparison. Joint degree counts the
+external parameter as a variable throughout.
+
+Use $n$ chain entries, $u_0=t$, $u_{n+1}=0$, and
+\[
+ e_i=u_{i-1}+u_{i+1}-u_i^2-8u_i,\qquad
+ g_t=\sum_{i=1}^n(2u_i^3+24u_i^2+u_i/(n+1)-6u_{i-1}u_i).
+\]
+For fixed $x\in\Z^n$ run backwards from $u_n=L$ by
+$u_{i-1}=u_i^2+8u_i-u_{i+1}+x_i$. Write $w=(t,u)$.
+Thus $w_j$ is monic in $L$ of degree $2^{n-j}$.
+Output any nonempty subtuple $y=x_I$.
+
+\begin{theorem}\label{jointno}
+Let $P(w,y)$ be any real polynomial of total degree at
+most three. Suppose for every fixed $x$ and arbitrarily
+large positive integers $L$ on its reverse chain the
+indicated $(u,y)$ is no worse than its two unit neighbors
+in each coordinate with $t$ fixed. Then $P$ is independent
+of $y$. In particular even a nonconvex objective with all
+these neighbors feasible cannot have the required unique
+optimizer.
+\end{theorem}
+
+\begin{proof}
+For any decision coordinate $z$, the two tests give
+\[
+        |P_z+P_{zzz}/6|\le P_{zz}/2 .
+\]
+On the chain reduce every square $w_i^2$, $i\ge1$, in a
+first derivative using the recurrence. The terms $w_0^2$,
+$w_jw_k$ for $j<k$, and $w_j$ have pairwise distinct
+positive degrees in $L$ by binary expansion. The
+coefficients of the products are constants. Those
+of single $w_j$ are affine functions of $y$ only,
+since the substitutions add constant multiples of $x_i$
+to the part independent of $w$.
+
+First take $z=y_l$. The second derivative is affine.
+If it contains any scale $w_j$, choose the largest
+degree such scale. The coefficient of $w_j$ in the
+reduced $P_z$ then has nonzero slope in $y_l$. All terms
+of higher degree must vanish by the inequality, for
+every fixed $x$. Dividing by $w_j$ and passing to the
+limit now bounds that affine coefficient uniformly over
+all integer $y$, impossible. Thus $P_{y_l y_l}$ contains
+no scale. All positive degree coefficients of the
+reduced $P_{y_l}$ therefore vanish. In particular there
+are no terms $w_j y_l y_k$ in $P$.
+
+To rule out the square terms lost in reduction, take
+$z=u_i$. No term $w_j u_i^2$ with $j<i$ can occur.
+Otherwise take the largest degree such $w_j$. In
+$P_{u_i}$ the product $w_j u_i$ has strictly higher
+degree than every term of $P_{u_i u_i}$ and has no
+possible cancellation in the reduced list. Thus
+$P_{u_i u_i}=O_x(u_i)$ with limiting ratio a constant
+independent of $x$. The inequality after division by
+$u_i$ again bounds the affine coefficient of $u_i$
+in the reduced $P_{u_i}$ uniformly in $y$. This rules
+out every $u_i^2 y_l$.
+
+Return to $P_{y_l}$. There are now no squares to reduce,
+so the vanishing already proved removes every dependence
+on $w$. The remaining inequality holds for every integer
+$y$. Along integer rays its quadratic left derivative
+part must vanish against an affine bound. The remaining
+affine derivative is bounded by a constant, hence is
+constant, and the inequality then forces zero.
+\end{proof}
+
+\begin{corollary}\label{jointpieces}
+The unique optimizer is impossible even on a fixed
+Presburger domain in $(t,u,y)$ with an objective given
+by finitely many joint cubics on a Presburger partition.
+It suffices to require optimality for every fixed $x$
+at all sufficiently large $L$ on its chain. Extra variables
+specified by fixed Presburger functions of $(t,u,y)$
+are allowed.
+\end{corollary}
+
+\begin{proof}
+Eliminate quantifiers and take a common positive modulus
+$M$ for all congruences. Presburger functions are piecewise
+rational affine on a finite Presburger partition, so
+substitute these first. Use $L=0\bmod M$ and choose
+a full dimensional grid of $x$ in one residue class.
+Require each affine sign test involving only $y$ with
+nonzero linear part to have fixed sign throughout the
+grid even after one move $\pm M$ in $y$. Choose an
+integral direction in $x$ avoiding the finitely many
+kernels of the lifted linear parts and take a sufficiently
+distant integral point on that ray. Take $n$ independent
+integral directions in a small open cone about the ray,
+scale by $M$, and add all nonnegative integral combinations
+to that point.
+
+For fixed $x$ there, every affine test involving $w$
+eventually has the sign of its largest scale coefficient,
+unchanged by the same moves in any decision variable.
+Congruences are fixed since the recursion is integral.
+Thus one common polynomial applies on all these chains
+and their neighbors, which are feasible. Repeat the
+proof with $M^2 P_{zzz}/6$ and $M P_{zz}/2$ in the
+difference inequality. A polynomial bounded on this
+translated grid is constant, by substitution of its
+independent directions and univariate restriction.
+The projection to $y$ has full rank, so the same
+coefficient eliminations apply. In the last step the
+quadratic part vanishes on all rays of the grid by
+the affine bound, hence identically. The common
+polynomial is independent of $y$, giving a tie at the
+neighbor with the same $t,u$ and different output.
+\end{proof}
+
+\subsection{A matching quartic with the signed comparison}
+
+Use one extra leading chain entry, $n=d+1$, and read
+$E=(e_2,\ldots,e_n)$. Let $F$ be any signed integral
+polynomial in $d$ variables of degree at most three.
+Write $s=u_1+1$. Use just the linear constraints
+\[
+        0\le u_1\le t,\qquad 0\le u_i\le u_1\ (i>1),
+                \qquad |y_j|\le 10s .
+\]
+For effective positive integers $M,K$ depending on $F,n$,
+put
+\[
+        P=Kt g_t(u)+Ms\big(\|y\|^2-2y\cdot E(u)\big).
+\]
+
+\begin{theorem}\label{jointyes}
+At each integer $t\ge1$ the two joint quartics $P,P+F(y)$
+have the same unique integer optimizer $(a,E(a))$, where
+$a$ minimizes $g_t$ on the integer box $[0,t]^n$. Their
+minimum values agree for some $t$ if and only if $F$
+has an integer zero. Every signed tuple occurs infinitely
+often. On these same domains joint degree four is minimal
+for realizing the indicated optimizer with these variables.
+\end{theorem}
+
+\begin{proof}
+We use the elementary estimates of Chapter 40,
+Sections 40.2--40.4. Write $h=u-a$, $\Delta=g_t(u)-g_t(a)$.
+The minimum is unique, $a$ is nonincreasing,
+$a_i\le t^{1/2^i}$ and $|e_i(a)|\le a_i+5$.
+For $h\ne0$,
+\[
+ \Delta\ge 1/(n+1),\qquad
+ \sum_i(|h_i|^3+h_i^2)\le 9n(n+1)\Delta .
+\]
+Every reverse chain at fixed $x$ gives this optimizer
+for $L\ge4\max(1,\|x\|_\infty)$. In particular the required
+output is feasible, and all unit neighbors are feasible
+eventually on every such chain. This gives minimality by
+Theorem~\ref{jointno}.
+
+Set $X=E(a)$, $z=y-X$, $R=E(u)-X$, $s_0=a_1+1$.
+All implicit constants below are effective by the
+displayed bounds. We have $\|X\|^2\ll_n\sqrt t$.
+First take $u_1\le 4\sqrt t$. Then
+\[
+                      \|R\|^2\ll_n\sqrt t\,\Delta .
+\]
+Indeed for $i\ge2$ the difference is
+$h_{i-1}+h_{i+1}-(2a_i+8)h_i-h_i^2$, with
+$a_i\le t^{1/4}$ and $h_i^4\le4\sqrt t\,|h_i|^3$.
+This is why the first defect is omitted.
+
+The change of the expression multiplied by $M$ is
+\[
+       s\|z\|^2-2s(z+X)\cdot R-h_1\|X\|^2 .
+\]
+For $h\ne0$, using $s\le5\sqrt t$ and the gap bound,
+this is at least $s\|z\|^2/2-O_n(t\Delta)$ by
+$2|z\cdot R|\le\|z\|^2/2+2\|R\|^2$ and
+$2|X\cdot R|\le\|X\|^2+\|R\|^2$. For $h=0$ it equals
+$s\|z\|^2$. Moreover
+\[
+ |F(y)-F(X)|\ll_{F,n}
+        s\|z\|^2+t\Delta .
+\]
+To see this expand at $X$. The linear term costs
+$O_{F,n}(\sqrt t\,\|z\|)$, the others cost
+$O_{F,n}((s+\|X\|)\|z\|^2)$. When $s\ge\sqrt t/50$
+use integrality of $z$. Otherwise $a_1\ge\sqrt t-20$
+implies $|h_1|\gg\sqrt t$ (here $\sqrt t>50$), so
+$t\Delta$ absorbs even $O_{F,n}(t^{3/2})$.
+Choose $M$ first to dominate the $s\|z\|^2$ cost and
+then $K$ to dominate the $t\Delta$ costs.
+
+Finally for $u_1>4\sqrt t$ one has $|h_1|\ge3u_1/4$
+and hence $t\Delta\gg_n t u_1^3$. All terms other
+than $Kt g_t$ at both tuples cost $O_{M,F,n}(u_1^4)$
+in absolute value, since $E$ omits $e_1$. Increase
+$K$ using $u_1\le t$. This proves strict optimality in
+all cases. For coverage prescribe $x_1=0$ and the desired
+remaining entries and apply the reverse chain.
+\end{proof}
+
+The result concerns the specified coordinates and direct
+unit moves. Freely optimized auxiliary variables and different
+encodings remain outside the lower bound. The quartic still uses a comparison of
+two minima at the same parameter. It supplies no
+upper bound on the first equality.
+
+\subsection{The positive density parameter}
+
+The first stages of
+\href{https://github.com/Jason1649/Math/blob/f468a3ee3/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/Ramanujan-challenges/breakthrough-secant-real-s2/useful-tools-on-cubic/six-inventions/42-density.md}{Chapter 42}
+raise a different question because the second coordinate
+is of the same order as the first. Put
+\[
+     a=\lfloor\sqrt N\rfloor,\quad r=N-a^2+1,\qquad
+     s=\lfloor(2a+1)/r\rfloor .
+\]
+For a fixed $s$ the subsequent prescribed coordinates
+in a computation depending only on $s$ are fixed too.
+
+\begin{corollary}
+No objective jointly cubic in the parameter and decision
+variables on a fixed Presburger domain uniquely selects
+these three entries for every large $N$, even with a finite
+Presburger partition into cubic costs and additional
+prescribed entries depending only on $s$.
+\end{corollary}
+
+\begin{proof}
+Restrict to $r/a$ in an open interval strictly inside
+$(1,2)$, so $s=1$. Freeze all subsequent entries.
+Take $a,r$ multiples of a common modulus $M$ as above,
+and substitute $N=a^2+r-1$. Every affine test involving
+$N$ has stable sign by the leading square. Shrink the
+interval to avoid the finitely many slopes where the
+linear part of any remaining nonconstant test vanishes.
+Thus all fixed moves in $(M\Z)^2$ with $N$ unchanged
+stay feasible on the same piece for sufficiently large
+$a$, with the threshold allowed to depend on the move.
+
+Write the resulting cubic before substitution as
+$P(N,a,r)$. Each decision derivative is $O(a^2)$ by
+the two coordinate moves. The coefficient of $N^2$ in
+each derivative vanishes by order four. At order three
+the coefficients of $Na,Nr$ vanish by varying the limiting
+ratio $r/a$ in the interval. Thus the Hessian in the
+decision variables is $O(a)$, so both derivatives are
+$O(a)$ as well. At order two the homogeneous quadratic
+in $a,r$ in each derivative must therefore be a multiple
+of $a^2$, cancelling the $N$ term. Equality of mixed
+partials forces that multiple in $P_r$ to vanish, since
+$P_a$ has no $ar$ term. Consequently $P_r$ is affine
+in $a,r$ alone. Its derivative in $r$ is constant, so
+the coordinate moves bound $P_r$ by a constant. Varying
+the ratio again leaves $P_r$ constant, hence zero by
+optimality in both directions. This gives a tie.
+\end{proof}
+
+In particular amplification to positive density does
+not by itself permit promotion of the parameter to a
+variable of the same cubic cost. The argument uses the
+specific prescribed optimizer, and gives no restriction
+on algorithms that estimate the density directly.

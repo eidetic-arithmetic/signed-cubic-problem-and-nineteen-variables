@@ -1,0 +1,199 @@
+\section{A uniform radical bound after a moving rational shift}\label{movrad}
+
+The two exclusions in Section~\ref{pure} remove the last
+polynomial exception in the following estimate. Write
+$A=|x|\ge2$ on either benchmark and use $r$ of
+Section~\ref{windows}, the product of the distinct primes
+in the numerator or denominator in lowest terms. Use the
+absolute multiplicative height $H$ and $h=\log H$.
+
+\begin{theorem}\label{movingbound}
+Under V there is a computable $C\ge1$ such that for every
+integral triple on either benchmark and every rational $c\ne x$,
+\[
+                    A\le \big(2H(c)\, r(x-c)\big)^C .
+\]
+In particular the estimate has no exceptional curves,
+no prescribed prime set and no restriction on the denominator
+of the shift. Equivalently for all nonzero integers $v$ and
+integers $u$ with $vx\ne u$,
+\[
+             A\le\big(2\max(|u|,|v|)^2
+                      \operatorname{rad}(|vx-u|)\big)^C .
+\]
+\end{theorem}
+The displayed integer estimate follows from the rational one
+by $r(x-u/v)\le |v|\operatorname{rad}(|vx-u|)$.
+Conversely it gives the rational estimate after increasing
+$C$, using coprime $u,v$. The results on small radicals of
+divisors of $x$ and on repeated blocks in \cite{shifts} led
+us to ask for a single estimate with shifts and without
+the polynomial alternative.
+
+\subsection{Paying for the shift only once in the forms}
+We give the dimension argument. As in Section~\ref{windows},
+let $B$ be a smooth projective base, $D$ its reduced normal
+crossings boundary, and $P$ a rational point with the same
+finite-place integrality bounds. The reading $x$ is regular
+off $D$ and $h_B(P)\ll 1+\log A$ for a fixed ample height.
+Take a nonzero top form $\omega$ logarithmic along $D$,
+possibly twisted by an effective divisor $N$ on $B$, so
+$\operatorname{div}\omega+D+N\ge0$.
+Only $N=0$ and the case of $dn$ with $N=\infty$ on the
+parameter line will be needed.
+
+On the product with $\PP^1_c$ resolve the maps, including
+$\lambda=x-c$ to $\PP^1$. Take $G$ to be the reduced inverse
+boundary over $D$, $c=\infty$, and $\lambda=0,\infty$,
+resolved to normal crossings. The two forms
+\[
+     \sigma=\omega\wedge d\log\lambda,\qquad
+     \lambda\sigma=-\omega\wedge dc
+\]
+are sections of $K+G+N+[\infty_c]$, where both twists
+are full pullbacks. Indeed $dc$ costs one extra copy of
+infinity beyond its logarithmic pole. These checks hold
+after any further blowups by pulling back logarithmic
+differentials. The sections have ratio $\lambda$.
+V applied with the big pullback of a product polarization
+gives, off a computable proper closed subset,
+\begin{equation}\label{movinequality}
+ h(\lambda)\le h_N(P)+2h(c)+\log r(\lambda)
+       +\epsilon(h_B(P)+h(c))+O_\epsilon(1).
+\end{equation}
+For the pencil height subtract its effective base divisor.
+In the truncated count, outside fixed bad primes integrality
+avoids $D$, denominator primes of $c$ cost at most $h(c)$,
+and zeros and poles of $\lambda$ cost at most $\log r(\lambda)$.
+These assertions follow by spreading out the morphisms and
+the supports of the divisors and using properness.
+
+Since $\log A\le h(\lambda)+h(c)+\log 2$, this gives the
+desired bound away from the exceptional locus whenever
+$h_N(P)\le(1-\gamma)\log A+O(1)$ with fixed $\gamma>0$,
+by choosing $\epsilon$ sufficiently small.
+
+\subsection{When the shift is algebraic over the base}
+For $N=0$ consider any irreducible component of the exception
+dominating $B$. It is generically finite over $B$ by dimension.
+Resolve this component, retaining the maps to $B,\PP^1_c$
+and $\PP^1_\lambda$. Discard $\lambda=0$ or $\infty$.
+Write $G_0$ for the reduced boundary over $D$ and $E$ for
+the reduced union of zeros and poles of $\lambda$ outside
+$G_0$, resolving to normal crossings. The pullback of
+$\omega$ gives an effective representative of $K+G_0$
+by generic finiteness. Thus V gives off a smaller closed set
+\[
+            h_E\le \log r(\lambda)
+                    +\epsilon(h_B(P)+h(c))+O_\epsilon(1).
+\]
+The sum of the full zero and pole divisors of $\lambda$
+is at most $m(E+G_0)$ coefficientwise for a computable $m$.
+At finite places the total proximity to $G_0$ is bounded.
+For a rational value the finite places alone bound the height
+by summing absolute logarithms. Hence
+\[
+                       h(\lambda)\le m h_E+O(1).
+\]
+Here the real local height of the effective $E$ is bounded
+below. Choose $\epsilon$ after computing $m$ and absorb as
+above. Every further exceptional set projects nondominantly
+to $B$. As usual conjugate components not defined over
+$\Q$ contribute rational points only in their intersections.
+This argument permits arbitrary ramification and does not
+assume a rational formula for the shift.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{movingbound}]
+Use the ordinary smooth cubic models with $N=0$. The two
+product and cover estimates reduce the problem to finitely
+many points and curves on the surfaces. The required height
+comparison follows from $H(P)\ll A^3$ on \eqref{three} and
+$H(P)\ll A$ on \eqref{four}. On normalized curves mark the
+places over infinity and use the ample pullback height.
+The finite-place bounds persist as in Section~\ref{windows}.
+With nonnegative log canonical degree take a nonzero
+logarithmic differential and apply both estimates again.
+All constant readings and bounded boxes cost only constants.
+
+On each remaining polynomial progression $x=P_1(n)$,
+$n\in\Z$, write $d=\deg P_1$. We have $d>1$ by
+Lemma~\ref{degreefloor}. The free shift argument applies with
+$h_N=h(n)=(\log A)/d+O(1)$. On an exceptional curve with both
+$n$ and $c$ nonconstant, $h(n)\ll1+h(c)$ by comparing their
+positive-degree pullbacks on the projective normalization.
+On a curve with $c=c_0$ fixed and rational the polynomial
+$P_1-c_0$ has at least two distinct geometric roots by
+Theorems~\ref{nopure} and \ref{nopurefour}. Mark these roots
+and infinity on $\PP^1_n$. V for this boundary of size at
+least three bounds $h(n)$ by $O(1+\log r(P_1(n)-c_0))$.
+The remaining cases have bounded $n$. The comparisons and
+exceptions used in this finite descent are all effective under
+V. Taking a common enlarged constant proves the claim.
+\end{proof}
+
+\subsection{Consequences for finite selection}
+
+\begin{corollary}\label{boundedrad}
+Under V one can compute a positive rational $\delta$ such that
+for any $K\ge1$ supplied as an integer, every integral triple
+with some $c\ne x$ and
+\[
+                      H(c)\,r(x-c)\le K A^\delta
+\]
+satisfies $A\le (2K)^{2C}$. The complete list, including the
+shifts, is computable. This covers a shift by a small integer
+followed by an arbitrary signed power of sufficiently high
+exponent, with no bound on the base or exponent.
+\end{corollary}
+\begin{proof}
+Use $\delta=1/(2C)$ after rounding $C$ up to an integer.
+Enumerate the bounded levels and the bounded-height rationals.
+In the power example $x=c\pm m^k$ with $|c|\le K A^{\delta/2}$
+and $k\ge 4/\delta$ gives $r(x-c)\le |m|\le
+((1+K)A)^{1/k}$. Enlarge the supplied factor accordingly.
+\end{proof}
+
+\begin{corollary}\label{digitsep}
+Under V one can compute a positive rational $\tau$ and an
+integer $L_0$ working in every integer base $p\ge2$.
+If the $L$ digits of $A$ contain two equal or digitwise
+complementary strings of length $g$ at different positions,
+then for $L>L_0$ we have
+\[
+                              g\le(1-\tau)L .
+\]
+There is no exclusion of polynomial progressions. For any
+fixed base the integral triples with $g>(1-\tau)L$ form an
+effectively enumerable finite set.
+\end{corollary}
+\begin{proof}
+Use the cancellation of \cite[Section 2.13]{shifts}.
+For positions $i$ and $i+d$ counted from the right, let
+$M=i+d+g$ and $v=p^d-1$ for equality or $v=p^d+1$ for
+complements. Subtracting or adding the two truncated
+expansions gives
+\[
+                v x=k p^M+u,\qquad |u|\le p^{M-g}.
+\]
+For complements the two blocks add to $p^M-p^{i+d}$ and
+the two lower remainders sum to less than $2p^{i+d}$.
+Equality in the remainder bound is possible when both lower
+remainders vanish for complements. For identical blocks the
+bound is strict. The multiple is nonzero in either case since
+$v A\ge p^{L-1}\ge p^{i+d}$ with strict first inequality
+for complements. We have $|k|\le 3p^{L-g}$,
+$|v|\le2p^{L-g}$, and $|u|\le p^{L-g}$.
+The integer form of the theorem gives
+\[
+      (L-1)\log p\le\log A
+        \le C\big((3(L-g)+1)\log p+\log 24\big).
+\]
+For example $\tau=1/(6C)$ and $L_0=16C+4$ suffice.
+The level searches finish the proof.
+\end{proof}
+
+Thus even a block that overlaps almost all of its copy must
+leave a positive fraction of the string uncovered by the
+first occurrence. This is an upper bound on repetition at
+large points. The selection problem in Section~\ref{extrema}
+would require a lower bound for some witness whenever one exists.

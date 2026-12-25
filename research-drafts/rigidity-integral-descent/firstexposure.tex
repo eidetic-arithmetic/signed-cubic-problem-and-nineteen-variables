@@ -1,0 +1,335 @@
+\section{A search that need not assume isolation}
+\label{firstexposure}
+
+Here we combine the moving divisor estimates with the
+two-mark argument. Write
+\[
+  L_n=\operatorname{lcm}(1,\ldots,n),\qquad
+  W_n^*(P)=\max_f [\,|f(P)|\,]_n ,
+\]
+using all affine linear forms with integral coefficients
+of absolute value at most $n^6$ and $f(P)\ne0$.
+The box of forms is independent of the surface, the
+point and the exponent. We include the constant one.
+There is no prescribed real path or local profile.
+All results in this section assume V.
+
+\begin{theorem}\label{anymodulus}
+On either benchmark, given rational $0<\epsilon<1/2$,
+compute $K,H_0$ and finitely many rational polynomial
+curves with explicit integral samples. At every integral
+point $P$ with $H>H_0$ off those images, for every
+integer $A>H^\epsilon$ there is an integral affine
+linear form of coefficient size at most $K(1+\log H)^5$
+such that
+\[
+ |f(P)|\ge H^{1-\epsilon},\qquad
+ \{q\in\Z_{>0}: q\mid f(P),\ q\equiv1\bmod A\}=\{1\}.
+\]
+In particular the conclusion holds at a least-height
+point above the effective threshold, without a
+hypothesis about its mobility. Moreover we may choose
+the form outside any prescribed collection of at most
+100 proper linear subspaces of the four coefficient
+coordinates, with the same constants.
+\end{theorem}
+
+\begin{proof}
+For each degree $e$ reserve the exponent $\beta_e$
+of Theorem~\ref{curvecomplete} with this $\epsilon$.
+We explain the exceptional sets in some detail as
+the degree is not known in advance.
+
+Repeat the finite inductions in
+Sections~\ref{divisorescape}--\ref{early} with the
+following replacement for the curve argument. Whenever
+that argument is used, either keep its height bound
+or retain a finite list of additional possibilities:
+\begin{enumerate}
+\item a point coming from a rational parameter on
+a one-mark polynomial normalization of bounded degree,
+\item a rational parameter on a birational two-mark
+parametrization of fixed degree $e$, with real quadratic
+marks and coefficient size at most $H^{\beta_e}$.
+\end{enumerate}
+All other bounds, including the small powers allowed
+on the input coefficients, can be decreased as needed.
+
+Here is a verification of the replacement. Pass to
+the image retaining just the point and the current
+parameters. A relative dimension zero costs $O(u)$
+in logarithmic height. In relative dimension one
+normalize the generic image, with its inverse boundary,
+and spread out good smooth models and the birational
+maps over an open of the Stein base. Keep the inverse
+on a dense open, restarting induction for its complement.
+Positive log degree gives $h\ll u$ by V as in
+Section~\ref{mixedgap}. In the other cases we have
+genus zero and one or two marks, since the curve maps
+nontrivially to an affine variety off the marks.
+At a rational lift the specialized normalization has a
+rational point. In the two-mark case, split and imaginary
+marks give $h\ll u$ by the Laurent argument of
+Section~\ref{mixedgap}. This comparison permits the
+fields of the marks to vary. One can use a split
+coordinate and its inverse over the marking field,
+with divisors the two differences of marks. The finite
+proximities are $O(u)$ by integrality. At a nonsplit
+imaginary place the conjugate coordinates have product
+of height $O(u)$, and in the split case the rational
+coordinate has height $O(u)$ by the product formula.
+
+In the real quadratic case use the anticanonical conic
+of the normalization. Its coefficients have logarithmic
+height $O(u)$ as evaluations of a fixed finite set of
+rational functions on the good base. By the small
+zero theorem for a rational isotropic ternary quadratic
+form (Cassels), a rational point on this conic can
+be chosen of logarithmic height $O(u)$. This point
+need not be the parameter of the given witness.
+Projection gives a parametrization of the conic.
+Composition with the fixed normalization map gives
+four forms of degree $e$ and logarithmic coefficient
+height $O(u)$, with constants depending on this
+locus. In detail, write the latter map on the conic
+by homogeneous coordinates of equal degree, substitute
+the quadratic parametrization and cancel their binary
+gcd. At fixed degrees the necessary linear systems
+and subresultants have heights bounded by fixed
+multiples of $u$. Clearing a common denominator gives
+the asserted integral presentation. If its size exceeds
+$H^{\beta_e}$ we have $h\ll u/\beta_e$ already.
+Otherwise retain possibility (2). A one-mark
+normalization gives (1) directly.
+
+These alternatives are compatible with every enlargement
+of the parameter base in the earlier proofs. In particular
+$e$ is fixed on a generic curve image before any requested
+tolerance for the preceding height estimate is chosen.
+Use the bound with its factor $1/\beta_e$ when choosing
+that tolerance backwards. New exceptions start a fresh
+induction in smaller dimension. Likewise the application
+of Theorem~\ref{independentdivisors} in the proof of
+Theorem~\ref{twoshifts} carries its additional list along.
+Only finitely many degrees occur. This is a finite
+operation with the degree-indexed rule $e\mapsto\beta_e$,
+without assuming uniform estimates for an unbounded
+family of curves.
+
+Select 301 fixed integral pairs, each in the resulting
+nonempty open of Theorem~\ref{twoshifts}, with every
+four of the 602 coefficient vectors linearly independent.
+This is a nonempty open condition on the tuple. At
+least one pair avoids all 100 subspaces, since their
+union contains at most 300 of the vectors. Off the two
+possibilities, the height and gcd conclusions hold.
+If each reading had a positive divisor $q_i>1$
+congruent to one modulo $A$, their differences from
+one would have gcd at least $A$, impossible. For
+possibility (2) apply Theorem~\ref{curvecomplete},
+increasing the threshold to ensure $H/2\ge H^{1-\epsilon}$.
+To include the avoidance condition in (2), use the
+following details of the proof of Theorem~\ref{curvecomplete}.
+Enlarge each forbidden subspace to a hyperplane.
+Choose the three linear coefficients in the given
+residue class to avoid all constraints independent
+of the constant coefficient. This takes a bounded
+grid of translates by $J$. The grid can be centered
+sufficiently far along the signed largest-coordinate
+direction, still within $O(J)$, to ensure that the
+value has magnitude at least $2H$ before adding
+the constant. The grid bound for finitely many proper
+planes gives a choice. The other hyperplanes then
+exclude at most 100 constant values. Choose the
+initial pair of constants a distance $J$ apart and
+the later pair a distance $Jp$ apart, translating
+by at most 201 multiples of their respective steps
+to avoid those values. The congruences used in the
+proof are unchanged and the same order of coefficient
+bound works.
+
+For possibility (1) list all one-mark images through
+the maximum required degree by Section~\ref{allcounts}.
+Keep only the images with a rational parameter giving
+an integral sample, storing one such sample per image.
+We can increase the threshold beyond all their heights.
+The conclusion about a least point follows immediately.
+\end{proof}
+
+\begin{theorem}\label{firstschedule}
+Given $C\ge1$ rational and $n_0\ge1$, use the test
+\begin{equation}\label{bigcost}
+                 W_n^*(P)\le C L_n^{D(n)}
+                                  \qquad(n\ge n_0).
+\end{equation}
+On either benchmark the following hold.
+\begin{enumerate}
+\item For any supplied fixed rational exponent $D(n)=D\ge1$,
+compute a box containing a least-height integral point
+provided even one integral point satisfies the test.
+The point in the premise can be mobile and need not
+itself minimize height.
+\item One can compute a nondecreasing sequence of
+positive integers $D(n)\to\infty$, independent of
+$C,n_0$ and the point, such that every least-height
+integral point passing the test has effectively bounded
+height. For this sequence, as well as for each fixed
+exponent above, it is decidable whether any least-height
+point passes. This includes empty surfaces, where
+the answer to the latter question is negative.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First fix a positive integer $j$ and apply
+Theorem~\ref{anymodulus} at $\epsilon=1/(10j^2)$.
+Let $n$ be the first index with $L_n>H^{1/(10j^2)}$.
+We have $n\asymp_j\log H$ effectively, by the
+elementary exponential bounds on $L_n$, and
+$L_n\le nH^{1/(10j^2)}$. Thus the box of size $n^6$
+contains the form given by the theorem for large $H$.
+Every omitted prime power would be one modulo $L_n$.
+Hence, off the computed polynomial curves, for
+$H$ beyond a computable $B_j$,
+\[
+                  W_n^*(P)\ge H^{1-1/(10j^2)}
+                              >H^{1-1/(2j)} L_n^j .        \tag{**}
+\]
+All constants are effective under V. This already
+suffices for a supplied fixed power by rounding up
+to at least one and increasing $B_j$ until $n\ge n_0$
+and $H^{1/2}>C$. In the remaining polynomial case
+there is an integral sample in the bounded box
+by the choice of threshold.
+
+For a least-height point (**) holds without curve
+exceptions once $H\ge B_j$, with the thresholds enlarged
+as in Theorem~\ref{anymodulus}. We can now let the power
+increase.
+
+Choose increasing integers $T_j\ge B_j$ such that
+the selected index at $T_j$ is at least $j$. For
+$T_j\le H<T_{j+1}$ use exponent $j$. Let $r_j$ be
+the selected index for exponent $j$ at $T_{j+1}$,
+and put
+\[
+                     D(n)=\min\{j:r_j\ge n\}.
+\]
+This is computable, nondecreasing and unbounded,
+as $r_j\ge j$. For the selected
+$n$ at height $H$ in the indicated interval we have
+$n\ge j$ and $D(n)\le j$. Thus if $H\ge T_{n_0}$
+and $H>C^2$, (**) contradicts \eqref{bigcost} for a
+least point. The maximum of these two bounds suffices.
+
+Given a box guaranteed to contain a least point on
+success, first enumerate its solutions. An empty box
+excludes success. Otherwise all points of least height
+are now known. Test them directly. Indeed
+$W_n^*(P)\le 4 n^6 H$ and $L_n\ge2^n/(n+1)$ force
+the tail automatically from a computable index.
+\end{proof}
+
+In the second assertion the least-height condition
+is important. A polynomial curve first listed at an
+arbitrarily late stage gives a point below the current
+stage threshold, with no bound supplied by the earlier
+stages. The argument for an arbitrary successful point
+uses a single fixed exponent.
+
+\paragraph{What choice is left.}
+The test in (2) has a computable right hand side growing
+faster than every fixed exponential in $n$. A least
+point, if one exists, always passes for some finite $C$.
+The unresolved issue is to select such a $C$ effectively
+without knowing a point or deciding emptiness. Even
+when $n_0=1$, minimizing this integer $C$ over least
+points with value $+\infty$ on the empty set gives a
+quantity whose comparison with every supplied integer
+is decidable under V. These comparisons alone do not
+distinguish infinity from an arbitrarily large finite
+answer.
+
+\subsection{Reconstructing a least point from unsigned outputs}
+
+The quantitative gap between the tests and an unrestricted
+algorithm can be stated without comparing the product to
+an external budget. At index $n$ give the decoder the table
+of $[\,|f(P)|\,]_n$ for the same coefficient box, with
+a zero symbol for $f(P)=0$. Supplying a table is a
+hypothesis. Its entries can contain large primes.
+
+\begin{theorem}\label{unsigned}
+Under V there is a computable nondecreasing unbounded
+sequence $b(n)$ of nonnegative integers such that, for
+all sufficiently large $n$, a single decoder recovers
+every least-height integral point of either benchmark
+of height at most $\exp(n b(n))$ from this table.
+It knows neither the height nor any signs. It uses
+seven entries for inversion after selection by magnitude
+and linear independence. The computation takes polynomial
+time in the table bit length. Equivalently the required
+index is effectively $o(\log H)$ as the height grows,
+where the assertion at large height is conditional on
+the point being of least height.
+\end{theorem}
+
+\begin{proof}
+Order the entries by decreasing value, treating the zero
+symbol as zero. Greedily take seven coefficient vectors
+keeping every subset of at most four linearly independent.
+At any step with at most six chosen, fewer than 100
+proper subspaces are forbidden, the spans of subsets
+of at most three. Once obtained, solve for
+$Z=(1,x,y,z)$ from the seven absolute linear values.
+There is at most one answer. For two answers at least
+four rows annihilate their difference or at least four
+annihilate their sum. The former forces equality,
+the latter contradicts the first coordinate. Enumerate
+the signs of the first four values, solve the linear
+systems and verify all seven, integrality and the cubic.
+A missing selection or inconsistent data can return
+failure.
+
+Fix any positive integer $j$. For $H\le\exp(jn)$,
+$L_n>H^{1/(4j)}$ for all large $n$, by the binomial
+bound. If $L_n>4n^6H$, all nonzero entries are full,
+since any omitted power is at least $1+L_n$. There
+are enough nonvanishing rows to complete the greedy
+procedure by the grid bound, adding the single zero
+hyperplane to the excluded spans.
+
+Otherwise $H$ tends effectively to infinity with $n$
+and $n=O(\log H)$ by the same binomial bound. Use
+Theorem~\ref{anymodulus} with $A=L_n$ and
+$\epsilon=1/(8j)$. Its coefficient bound fits into
+$n^6$ since $\log H\le jn$. At each step a permissible
+full value is at least $H^{1-1/(8j)}$. On the other
+hand any nonzero incomplete value is at most
+\[
+                  4n^6 H/L_n < H^{1-1/(8j)}
+\]
+for large $n$. Hence every selected row is full.
+All comparisons are effective at fixed $j$. Take
+strictly increasing computable thresholds $N_j\ge j$
+for these conclusions. At $n$ use the largest $j$
+with $N_j\le n$, or zero before the first threshold,
+as $b(n)$. The decoder itself is independent of $j$
+and V. For every fixed $j$, all $n\ge N_j$ with
+$n\ge (\log H)/j$ work, giving the last assertion.
+\end{proof}
+
+For the sequence $D(n)$ of Theorem~\ref{firstschedule}
+one also obtains the size comparison
+\[
+       H^{1-o(1)}
+          \le \max_{n\ge n_0}\frac{W_n^*(P)}{L_n^{D(n)}}
+          \ll H
+\]
+at points of least height, with effective lower estimates for
+every fixed power loss. The lower bound is (**) in
+the phase of $H$ and the upper bound follows by the
+binomial estimate. The large entries used in recovery
+therefore retain nearly the full logarithmic size of
+the unknown point. The theorem does not produce those
+entries from the equation.

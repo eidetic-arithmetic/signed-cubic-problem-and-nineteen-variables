@@ -1,0 +1,227 @@
+\section{Short directions escape every algebraic constraint}
+\label{strictdirection}
+
+On the product cubic there is a converse to the lower
+bound of Section~\ref{tanselect} with a different quantifier.
+Let $X$ be the ordinary projective cubic of \eqref{three},
+$D$ its smooth plane section and $E=T_X(-\log D)$.
+Put $Y=\PP_X(E)$ in the lines convention and keep
+$\xi=\mathcal O_Y(1)$, dual to the tautological line.
+Thus a point of $Y$ above the affine part records an
+ordinary tangent direction.
+
+\begin{theorem}\label{escapeany}
+Assume V. Given any proper closed subset $Z\subset Y$
+over $\Q$, one can compute $\delta>0$ and $C$ such that
+at every isolated integral point $P$ of $U_3$ of height
+$H>C$ one has
+\[
+  0\ne v\in\Lambda_P,\quad \|v\|_\infty\le H^{1+\delta}
+                    \quad\Longrightarrow\quad
+                         (P,[v])\notin Z .
+\]
+The same constants work for all vectors in this range.
+For every prescribed positive power loss the range
+contains two independent vectors at all sufficiently
+tall isolated points.
+\end{theorem}
+
+For instance, one can impose a fixed polynomial equation
+in the point and direction, homogeneous in the direction
+and nonzero on the full tangent bundle. This theorem
+removes every exceptional direction for that equation
+at the indicated scale. The last assertion follows from
+\eqref{covol}, reduction of a binary lattice and
+Section~\ref{tanselect}. We use the same notion of isolation
+as in Section~\ref{isolated}. All statements concerning
+large isolated points are conditional implications and
+do not assert that such points exist.
+
+\subsection{Why a direction on a finite cover must vary}
+
+We first give the geometric argument. A divisor moves
+here if some positive integral multiple has two independent
+sections.
+
+\begin{lemma}\label{weaktangent}
+Let $S$ be a smooth rational projective surface over $\C$
+with a smooth irreducible elliptic anticanonical curve $C$
+of positive self-intersection. If a line bundle $B$ is
+pseudoeffective and
+\[
+          H^0(S,\Omega^1_S(\log C)\otimes B)\ne0 ,
+\]
+then $B$ moves.
+\end{lemma}
+\begin{proof}
+The curve $C$ is nef and big. Take the Zariski decomposition
+of $B$ with rational coefficients. If its nef part $P_0$
+is numerically nonzero then $P_0\cdot C>0$ by Hodge index.
+Riemann--Roch on divisible multiples gives unboundedly
+many sections, since $K_S-mP_0$ has negative intersection
+with $C$. Adding the negative part proves the claim.
+
+Otherwise $B$ is rationally linearly equivalent to an
+effective rational divisor with negative definite support,
+possibly empty, since $S$ is rational. Successively
+contract any $(-1)$-curve in this support. Every such
+contraction preserves smoothness and the anticanonical
+condition on the elliptic curve by adjunction. The
+remaining support stays negative definite by the Schur
+complement. Push the bundle class forward at each step.
+The section of twisted logarithmic differentials descends
+off the image point and extends there by local freeness.
+The last surface is again smooth with $C$ nef and big.
+Every remaining curve in the support is a $(-2)$-curve
+disjoint from $C$, by adjunction and nefness.
+
+We must allow fractional coefficients in the negative
+part. Contract all curves orthogonal to $C$ by the
+anticanonical model of this weak del Pezzo surface.
+Recall that the base point free theorem applies to $C$
+since $C-K=2C$ is nef and big. The contraction with
+connected fibers is birational and crepant, with only
+rational double points. Indeed the contracted curves
+are smooth rational $(-2)$-curves by adjunction, and
+the discrepancy coefficients vanish by their negative
+definite intersection matrix, or equivalently by the
+ADE description.
+
+On the smooth locus of the model the pushed down line
+bundle is torsion. Trivialize it by a finite \'{e}tale
+cyclic cover there, taking one connected component,
+and normalize the model in its function field. The
+finite map is unramified in codimension one and the
+new singularities are again at worst rational double
+points. Locally a punctured ADE point is the quotient
+of a punctured smooth two-dimensional ball by a finite
+subgroup of $\mathrm{SL}_2$, and a connected finite cover
+there corresponds to a subgroup. The untwisted differential
+extends to the minimal resolution with logarithmic
+poles only on the inverse image $C'$ of $C$. For example
+one may use extension of reflexive differentials at
+canonical singularities \cite[Theorem 1.4]{extendforms}
+away from $C'$. Near $C'$ the finite map is \'{e}tale.
+
+On that smooth resolution $C'$ is smooth and anticanonical
+by the canonical divisor formula and crepancy. It is
+nef and big, hence connected by vanishing applied to
+$\mathcal O(-C')$, and irregularity is zero by vanishing
+applied to $K+C'$. Consequently there is no nonzero
+logarithmic one-form. Indeed in the residue sequence
+the constant $1$ on $C'$ maps to the nonzero class
+$c_1(C')$, and there are no regular one-forms.
+This contradicts the nonzero pullback, proving the lemma.
+\end{proof}
+
+\begin{lemma}\label{directionmoves}
+Let $f:W\to X$ be a generically finite dominant morphism
+from a smooth projective surface with reduced inverse
+boundary $G$ of simple normal crossings. Suppose it is
+equipped with a lift to $Y$, giving a line
+$L\subset f^*E$. Let $R$ be the effective zero divisor
+of the logarithmic Jacobian, so $R\sim K_W+G$.
+Then either $R$ moves or $L^\vee+bR$ moves for some
+positive integer $b$, in additive notation.
+\end{lemma}
+\begin{proof}
+Work geometrically. If $R$ does not move, use the
+nonmoving argument in Lemmas~\ref{moving} and~\ref{cap}.
+For clarity, the irregularity argument of Lemma~\ref{moving}
+before the index test uses only connectedness of the
+inverse boundary, including after the \'{e}tale double
+cover there. Thus $W$ is rational and $G$ has one elliptic
+component $C$ dominating $D$ and a tree of remaining
+components $T$. The argument applies also in degree one.
+The contractions $\pi:W\to S$ of Lemma~\ref{cap} are all
+in the support of $R$. They leave a smooth elliptic
+anticanonical curve $C_0$ of positive square, since
+$\pi_* f^*D$ is big and supported on $C_0$. Moreover
+$\pi_*R=0$: all of $T$ is contracted and the original
+effective divisor $R-T$ pushes forward to an effective
+representative of $K_S+C_0\sim0$.
+
+By the adjugate and quotient argument of
+Section~\ref{tanselect}, $L^\vee+R$ is pseudoeffective.
+So is its pushforward $B=\pi_*L^\vee$ on $S$.
+Over the complement of the finitely many contraction
+images the logarithmic differential is an isomorphism.
+There the tautological inclusion gives a nonzero section
+of
+\[
+                T_S(-\log C_0)\otimes B
+                 \simeq \Omega_S^1(\log C_0)\otimes B
+\]
+by contraction with the log volume form. It extends
+across the omitted points. Lemma~\ref{weaktangent}
+makes $B$ move. The difference of $\pi^*B$ and $L^\vee$
+is supported on exceptional curves, each with positive
+coefficient in $R$. Adding a large enough multiple of
+$R$ to $L^\vee$ therefore suffices.
+\end{proof}
+
+\subsection{Making the power effective}
+
+\begin{proof}[Proof of Theorem~\ref{escapeany}]
+Images in proper closed subsets of $X$ cost a computable
+bound on isolated points by Section~\ref{isolated}. Thus
+we need only geometrically integral surface components
+of $Z$ dominating $X$. Resolve one to $W$ as in
+Lemma~\ref{directionmoves}. Discard all smaller images,
+including images of loci where a rational point might
+not lift to this resolution. Search simultaneously for
+two independent sections of a multiple of $R$ or of
+$L^\vee+bR$ with integral $b>0$. This is an effective
+search over $\Q$ by base change for global sections.
+The geometric proof guarantees termination without
+needing to compute the contraction or its torsion cover.
+
+Write $h=\log H$. At a rational lift of $(P,[v])$ in
+the stated range, V on $W$ with big class $f^*D$ gives
+$h_R\le\eta h+O_\eta(1)$ for any prescribed positive
+rational $\eta$, off a computable proper subset. The
+boundary count is bounded by integrality of $P$.
+By \eqref{dirheight} the other summand satisfies
+$h_{L^\vee}\le\delta h+O(1)$. The moving sections give
+a nonconstant rational map to the line of height
+\[
+               h_{\rm pencil}\le m(\delta+b\eta)h
+                                      +O_\eta(1)
+\]
+for fixed computable $m,b$, using $b=1$ in the first case.
+
+Here are the details that force a positive cost for
+this pencil. Resolve it and pass to its Stein base $B'$
+with height pulled back from the line. On the resulting
+smooth projective surface keep $G'$ the reduced inverse
+boundary from $X$. If the smooth general connected fiber
+has positive log degree with respect to $G'$, there is
+a bound
+\[
+          h\le c\, h_{K+G'}+ c'\,h_{\rm pencil}+O(1)
+\]
+off a proper closed set. Indeed on the generic fiber a
+sufficient multiple of $K+G'$ minus $f^*D$ has a section
+by Riemann--Roch. Clear vertical poles by adding a
+sufficient multiple of the base height class. One can
+find the resulting section by search. Apply V again
+with big height $h$ and small tolerance.
+
+Otherwise the general fiber is rational with one or two
+marks, since it maps nontrivially into $X$ and meets the
+boundary. Outside finitely many special fibers a rational
+lift gives a rational parameter on the fiber. One mark
+or two real quadratic conjugate marks give mobility.
+For the split and imaginary cases the monic equations
+and Laurent expressions in Section~\ref{isolated} give
+$h\ll 1+h_{\rm pencil}$ with effective constants.
+Here the three original affine coordinates suffice in
+that argument since the map on each complete good fiber
+is nonconstant and finite onto its image, with all
+inverse marks deleted. Thus in both degree cases we
+have $h\le c''(1+h_{\rm pencil})$ on the remaining
+isolated lifts. Choose $\delta,\eta$ after computing
+these coefficients so $c''m(\delta+b\eta)<1/2$.
+Every discarded proper locus projects into a proper
+subset of $X$. This proves the effective bound.
+\end{proof}

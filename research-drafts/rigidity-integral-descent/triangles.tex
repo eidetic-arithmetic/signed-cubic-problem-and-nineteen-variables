@@ -1,0 +1,442 @@
+\section{Detecting isolated points by descent on a larger lattice}\label{triangles}
+
+Here is a setting where the zero test can be made without
+V or a supplied digit fraction. We give the arithmetic details
+because even the complete family of finite congruence counts
+can miss a change from one point to none, as shown below.
+We use classical Vieta descent as for Markoff equations, and
+the idea of returning to the prescribed lattice after a word
+of exchanges in \cite[Section 6 of the companion six tools]{moves}.
+The extra requirement for a negative answer is completeness of
+the seed search.
+
+Consider
+\begin{equation}\label{triangleeq}
+ f(x)=a_1x_1^2+a_2x_2^2+a_3x_3^2+d x_1x_2x_3+
+                     \sum_i l_i x_i+c=0
+\end{equation}
+over $\Q$, with $da_1a_2a_3\ne0$. Allow arbitrary signs,
+singular affine fibers and any prescribed full rank affine
+lattice $\Lambda=o+B\Z^3$ in $\Q^3$ with $B$ invertible.
+This form is reached when the highest part is a product
+of three independent rational linear forms and the three
+pure square coefficients in those coordinates are nonzero.
+After a linear change, a translation eliminates the three
+mixed quadratic terms independently. Track the lattice through
+both changes. The three involutions are
+\[
+    I_i:\quad x_i\longmapsto -x_i+k_i x_jx_k+b_i,
+    \qquad k_i=-d/a_i,\quad b_i=-l_i/a_i ,
+    \qquad\{i,j,k\}=\{1,2,3\}.
+\]
+
+\begin{theorem}\label{largerlattice}
+It is decidable whether there exists a rectangular rational
+affine lattice $\mathcal L$ containing $\Lambda$ and preserved
+by all three $I_i$. If one exists there is an unconditional
+algorithm which either lists all points of \eqref{triangleeq}
+in $\Lambda$, possibly none, or produces a point and proves
+that the points in $\Lambda$ are Zariski dense in the surface.
+In particular there is no infinite intermediate case.
+A finite union of prescribed full rank lattice cosets can be
+handled one coset at a time when each passes the test.
+\end{theorem}
+
+\subsection{An exact test for the larger lattice}
+We may write $\mathcal L=o+\prod_i h_i\Z$ with $h_i>0$ rational,
+since $o$ belongs to it. The complete conditions are integrality
+of the following numbers for all indicated indices:
+\[
+ \frac{B_{ij}}{h_i},\quad
+ \frac{k_i o_j o_k+b_i-2o_i}{h_i},\quad
+ \frac{k_i h_j o_k}{h_i},\quad
+ \frac{k_i o_j h_k}{h_i},\quad
+ \frac{k_i h_jh_k}{h_i}.
+\]
+The first test uses every column of $B$. For the others
+substitute $x_i=o_i+h_i z_i$ in the involution. Apart from
+$-z_i$ the resulting coordinate is multiaffine in two variables.
+Its coefficients are integer exactly when its values on the
+four Boolean corners are integers, by finite differences.
+Inclusion is equality by involutivity. Ignoring zeros, at each
+prime these conditions are linear inequalities with integer
+unknowns $v_p(h_i)$. Only primes of the nonzero fixed constants
+are needed, since setting all three valuations to zero works
+elsewhere. Integer linear feasibility and multiplication of
+prime powers finish the test. In the $z$ coordinates the
+three involutions are integer polynomials.
+
+\subsection{Completeness of descent}
+Put $U_i=\sqrt{|a_i|}|x_i|$ and write $U\le V_1\le W$ for
+their ordered values. Set $\kappa=|d|/\sqrt{|a_1a_2a_3|}$.
+In signed rescaled coordinates the two roots for the largest
+coordinate have sum of absolute value at least
+$\kappa U V_1-C$ and product of absolute value at most
+$U^2+V_1^2+C(U+V_1+1)$, for an effective $C$.
+These estimates concern the absolute values of the sum and
+product, respectively. Choose a computable $K>1$ so that
+when $V_1\ge U>K$ the product is bounded by $3V_1^2$ and
+the absolute sum exceeds $6V_1$. If $W\le2V_1$ the other
+root has absolute value at most $3V_1$, a contradiction.
+Thus $W>2V_1$ and the exchange strictly reduces the maximum.
+The process terminates by discreteness of the larger lattice
+in bounded boxes. Every orbit there meets one of finitely
+many sections $U_i\le K$ with the corresponding coordinate
+fixed.
+
+In the $z$ coordinates choose $M>0$ with $M\Z^3$ contained
+in the difference lattice of $\Lambda$. Compute the saturation
+of its permitted residues in $(\Z/M)^3$ under the three
+permutations. A point of the larger lattice reaches the
+prescribed lattice exactly when its residue belongs to this
+finite saturation. Store return words. On each fixed section
+and each saturated residue the remaining equation is a binary
+quadratic in two integers. Its solutions admit an effective
+test of finiteness, listing when finite, with a witness when
+infinite. For example after the congruence substitution complete
+the square, reducing a nondegenerate part with a translated
+center to a binary norm equation with fixed congruences.
+Positive definite forms give a box and split forms give
+factorization or lines. In the real quadratic field case
+enumerate representatives by balancing the two absolute
+embeddings with a fundamental unit, then test its powers by
+periodicity modulo the fixed denominator and congruence
+modulus. A zero norm is tested directly. For rank one take
+a primitive linear coordinate in the square direction. The
+other coordinate is then linear with constant coefficient,
+leaving congruences or a univariate equation. Linear and
+constant cases are immediate. An infinite section gives
+unbounded points in the saturation, and the return words can
+be used without changing the equation.
+
+\subsection{A finite stopping rule for the orbit search}
+Enlarge $K$ if necessary. Whenever $V_1>K$, flipping the
+smallest coordinate produces a new magnitude at least
+$\kappa V_1W-C-U>2W$. The two other magnitudes were both
+above $K$, so repeating this rule gives a strictly growing
+path. If $V_1\le K$, the two smaller coordinates are bounded
+and the remaining quadratic gives an effective bound for $W$.
+Consequently a breadth first search from finitely many
+saturated section points terminates by either reaching
+$V_1>K$ or exhausting a fixed finite box. In the latter
+case retain exactly the original permitted residues. In the
+former, or for an infinite saturated section, we can reach
+a growing point and a prescribed residue in the same orbit.
+
+For density, the growing path after its first step has all
+magnitudes above $K$ and its minimum tends to infinity
+(each three successive replacements discard all old entries).
+Fix the first coordinate at any point far along that path.
+Alternately flipping the smaller of the other two coordinates
+gives infinitely many points on that one conic, since the new
+magnitude exceeds twice the larger of the two by the same
+estimate with the fixed coordinate above $K$. The conic is
+geometrically integral except for finitely many fixed values.
+Indeed the determinant of its symmetric projective matrix
+has leading term $-d^2 a_1 x_1^4/4$. Thus the orbit closure
+contains infinitely many distinct integral conics. The surface
+is geometrically integral by the generic conic and absence
+of vertical components ($a_2$ is constant and nonzero).
+The orbit is dense. Finally the kernel of the permutation
+action modulo $M$ has finite index, so its orbit through a
+returned point is still dense by irreducibility and the finite
+union of translates. This orbit stays in $\Lambda$.
+This completes the proof of Theorem~\ref{largerlattice}.
+
+The test can fail. For example for $a_i=2$, $d=1$ and the
+standard lattice, the prime two forces $v_2(h_i)\le0$ and
+$v_2(h_j)+v_2(h_k)-v_2(h_i)\ge1$ for every $i$,
+which sum to a contradiction. This gives no conclusion on
+solubility. Neither benchmark has a leading cubic consisting
+of three independent rational linear factors.
+
+\section{How much evidence can miss a single point?}\label{paired}
+
+The witness-series discussion of \cite{series} distinguishes
+the support of a sequence from a supplied finite representation.
+Here even a delayed step can be embedded in an arithmetic
+comparison in which the full congruence counts agree.
+Everything in this section is unconditional.
+
+\begin{theorem}\label{twomodels}
+Prescribe a positive integer $M$ and a point $P\in\Z^3$.
+There are two explicit primitive integral cubics $F_+,F_-$
+in three variables satisfying the following assertions.
+\begin{enumerate}
+\item They have the same cubic part, are coefficientwise equal
+modulo $M$, and define isomorphic smooth projective cubic
+surfaces with their boundary triangles over $\Q$.
+Their integral zero sets are respectively $\{P\}$ and
+$\varnothing$.
+\item At every finite prime there is a bijective analytic
+change of variables on $\Z_p^3$ carrying one polynomial to
+the other. The changes and their inverses respect all
+congruences and are the identity modulo $M$ locally.
+In particular the complete tables of value counts modulo
+every integer agree, with compatible bijections. One can
+keep all input residue labels modulo $M$.
+\item Both integral adelic sets pass the full Brauer--Manin
+test and finite \'etale descent with Brauer--Manin.
+The negative model has such an adelic point reducing to $P$
+modulo $M$.
+\end{enumerate}
+Both instances are decidable by Theorem~\ref{largerlattice}.
+\end{theorem}
+
+\subsection{The two integral models}
+Write $(X,Y,Z)=(x,y,z)-P$, $M=17^r m$ with $17\nmid m$,
+$j=r+2$, $Q=17^j$, $h=17^{j-1}m$, and
+\[
+                 f(u,v,w)=u^2+v^2+w^2-4uvw-1 .
+\]
+Use the two polynomials
+\[
+ F_+=Q^{-1}f(1+QX,QY,QZ),\qquad
+ F_-=Q^{-1}f(1+QX,h+QY,QZ).
+\]
+In centered variables $F_+$ has coefficient $2$ at $X$ and
+$Q$ at $Y^2$, and this holds also for $F_-$. Hence both
+are primitive by integral translation. Their difference
+\[
+                  2hY+h^2/Q-4h(1+QX)Z
+\]
+is integral and divisible by $M$. The common rational model
+is the one in Theorem~\ref{singleton}. Of its six integral
+points, the residue of $u$ leaves only $(1,0,0)$.
+This is in the positive input lattice and misses the negative
+one since $Q\nmid h$. The common larger lattice is the standard
+lattice in $u,v,w$.
+
+Outside 17 take the translation $Y\mapsto Y-h/Q$ from the
+positive inputs to the negative ones. At 17 both maps
+\[
+            (X,Y,Z)\longmapsto (F_\pm,Y,Z)
+\]
+are analytic automorphisms of the integral ball. Indeed the
+first coordinate has the form $2X$ plus 17 times an integral
+polynomial, so for given image coordinates inversion is a
+strict contraction iteration for $X$. The inverses preserve
+congruences at every precision, also directly by lifting one
+digit at a time. Compose the positive map with the inverse
+negative map. It fixes residues modulo $17^r$ because the two
+polynomials agree to that precision. Chinese remaindering
+gives compatible value-preserving permutations at every modulus,
+including for pairs of a value and an input residue after
+passing to the common multiple of that modulus and $M$.
+Real solubility is immediate by translation.
+
+\subsection{Checking the full Brauer condition at one prime}
+Write $U:f=0$ and let $B$ be its smooth projective closure.
+We give the details so no tabulation of Markoff Brauer groups
+is needed. We use the standard purity residue sequence, the
+Hochschild--Serre sequence and the Brauer group of a split
+one-dimensional torus (see \cite{brbook}).
+
+Over $\overline{\Q}$ each of the three boundary lines is met
+simply by an affine line missing the other two. For example
+take $u=1$, where the equation becomes $v^2+w^2-4vw=0$.
+Either factor gives the desired line meeting the component
+$u=0$ at infinity away from the vertices. Permute coordinates.
+Intersection with these projective lines splits off the
+boundary classes in $\operatorname{Pic}\overline B$.
+Thus the only geometric units on $U$ are constants and
+$\operatorname{Pic}\overline U$ is free of rank $7-3=4$.
+Also $U(\C)$ is simply connected. As in Section~\ref{sec:poles},
+meridians normally generate, now one for each smooth boundary
+component away from crossings. The three punctured lines
+just exhibited kill all three meridians.
+
+Modulo constant classes the algebraic Brauer group injects into
+$H^1(\Q,\operatorname{Pic}\overline U)$. This group is killed
+by the order of the finite Galois image in
+$\operatorname{GL}_4(\Z)$, by inflation-restriction (continuous
+homomorphisms from the kernel to a free lattice vanish) and
+transfer. The order is prime to 17. For instance reduction
+modulo three is injective on finite subgroups by the torsion-free
+principal congruence subgroup lemma, and
+$|\operatorname{GL}_4(\mathbb F_3)|=80\cdot78\cdot72\cdot54$.
+
+For the geometric Brauer group take the three boundary
+residues. These detect classes because the smooth projective
+rational surface has zero geometric Brauer group. On each
+line the residue is unramified away from the two vertices by
+the codimension-two residue relation, since the original class
+extends across the affine surface. It thus belongs to
+\[
+    H^1_{\mathrm{\acute et}}(\overline{\mathbb G}_m,\Q/\Z)
+                          \simeq\Q/\Z(-1).
+\]
+The lines and both vertices on each are rational, so Galois
+invariants here are killed by two. It follows that
+$\operatorname{Br}U/\operatorname{Br}\Q$ is killed by an
+integer prime to 17, for instance
+$N=2\cdot80\cdot78\cdot72\cdot54$.
+
+At every place except 17 use $(1,0,0)$ on $U$. At 17 use
+\[
+                 (\sqrt{1-h^2},h,0),
+\]
+choosing the square root congruent to one. Its first coordinate
+is one modulo $17^{2j-2}$ by the difference of squares.
+Thus this gives an integral adelic point in negative coordinates
+with the asserted residue at $M$, since $2j-2-j=r$. Over
+$\Q_{17}$ the curve $w=0$ in $U$ is the split torus with
+coordinate $u+i v$ for $i^2=-1$. The two points on it have
+coordinates one and a member of $1+17\Z_{17}$, respectively.
+The latter is an $N$th power by Hensel's lemma. On a split
+torus the quotient of the Brauer group by constants is
+$H^1(\Q_{17},\Q/\Z)$ via the character cup the torus coordinate.
+Thus every restricted class has identical evaluations at these
+two points, by the exponent bound. Global reciprocity at the
+rational point now proves the full assertion. Geometric simple
+connectivity makes every finite \'etale torsor come from
+the ground field, so a twist has a section. Pullback along
+this section gives the claimed descent assertion as well.
+This proves Theorem~\ref{twomodels}.
+
+\subsection{An exact cost of recognizing the delayed observation}
+For the largest absolute coordinate in base two let
+$E_k$ be the truth value of $S\ge1/k$ for $k=1,2,\ldots$.
+This uses the rational comparison, with no rounding convention
+on a single point. Prescribe any observation depth, any bounded
+search, and any modulus $M$. In Theorem~\ref{twomodels} set
+all three coordinates of $P$ equal to the same alternating
+$L$-bit integer, starting with one. Take $L$ sufficiently
+large. The initial observations are all zero for both cubics,
+both bounded searches are empty and even the compatible
+congruence counts of the theorem agree. For $F_-$ the sequence
+stays zero. For $F_+$ it is exactly
+\[
+           E_k=\mathbf 1_{k\ge L},\qquad
+           \sum_{k\ge1} E_k z^{k-1}=z^{L-1}/(1-z).
+\]
+The same arbitrarily long initial agreement holds for the
+actual slack tests of Theorem~\ref{gapdecision} at fractions
+$1/k$ by taking $L$ larger.
+
+In particular over any field a realization
+$E_k=\ell A^{k-1}v$ for the positive example requires dimension
+exactly $L$. The $L$ by $L$ matrix $(E_{i+j+1})_{0\le i,j<L}$
+is triangular with unit diagonal after reversing the columns,
+and factors through the state space. A shift stopping at the
+last of $L$ states attains the bound. With $M$ fixed, $L$
+grows linearly with the coefficient bit length (the translated
+constant term has a nonzero cubic leading term in the common
+coordinate). In particular even a common reduced denominator
+$1-z$ of the series supplies no upper bound on delay by itself.
+
+The observation restriction matters. The bijections preserve
+the finite counts and fixed labels just specified. They may
+change individual coordinate labels at other moduli. The full coefficients are
+also available to an equation solver. The larger lattice extracts
+an integral distinction that these observations lose. This
+comparison does not imply undecidability.
+
+
+\section{Can a change of variables bring the benchmarks into this class?}
+\label{bridge}
+\begin{theorem}\label{noforward}
+Let $U$ be the complement of one geometrically irreducible
+divisor $D$ on a normal geometrically integral projective
+variety in characteristic zero. For every regular map from
+$U$ to \eqref{triangleeq}, a finite word of the target
+exchanges makes one of the three coordinate functions
+constant. In particular no such map is dominant. This includes
+both benchmarks, even after extending scalars.
+\end{theorem}
+\begin{proof}
+Work over the algebraic closure. On $\mathcal O(U)$ every
+nonconstant function has strictly positive pole order along $D$,
+since a function regular at every prime of the normal projective
+model extends and is constant. Unless done, order the three pole
+orders as $0<r\le s\le t$. The largest order in the identity
+must occur at least twice. The only possibilities are
+$2t$ and $r+s+t$. Indeed the mixed cubic exceeds $2s$,
+and if $2t$ is larger still it occurs only once. Hence $t=r+s$.
+The product of the last coordinate with its exchanged root
+is the constant term of the corresponding quadratic divided
+by its leading coefficient and has pole order at most $2s$.
+A zero product already finishes the argument. Otherwise the
+exchanged coordinate has order at most $s-r<t$. The maximum
+strictly decreases since $s<t$. Induction gives the asserted
+word. A constant coordinate cuts at most a curve, and the
+exchanges are automorphisms. Use the models $X_3,X_4$ in
+Section~1 for the two applications, including the irreducible
+nodal boundary on $X_4$.
+\end{proof}
+
+This also gives an effective test under V for a proposed
+\emph{rational} dominant formula from either benchmark to a
+triangle model, with integral outputs. After clearing any fixed
+coordinate change one may require the outputs to belong to a
+specified full rank lattice coset. At least one function has an
+affine pole by Theorem~\ref{noforward} and normality, so
+Theorem~\ref{poles} confines successful integral inputs to
+computable curves and points. On an open where the formulas
+are given by fractions, impose the cleared equations for
+the lattice parameters and keep the nonvanishing denominators.
+The graph has dimension at most one on those exceptional
+sets. The integral curve algorithm of
+Theorem~\ref{decrease} applies, using a finite open cover
+if required. In particular a finite menu of such dominant
+rational formulas capturing even one witness whenever there
+is one would give a conditional decision. The argument does
+not provide that menu.
+
+\begin{theorem}\label{noreverse}
+Conversely, over $\mathbb R$ no smooth affine surface
+\eqref{triangleeq} with the indicated nonzero coefficients
+admits a dominant regular map to either benchmark.
+\end{theorem}
+\begin{proof}
+Its ordinary closure is smooth at infinity, by the mixed
+cubic on the open edges and the pure squares at the vertices.
+The triangle is a reduced normal crossings anticanonical
+divisor. A putative dominant map pulls back the benchmark log
+volume form to a nonzero constant multiple of the triangle
+log volume form. Indeed it is regular in the affine part,
+has at most simple poles at the boundary by properness at
+generic divisors and the local log expression, and the
+log canonical bundle of the source is trivial. Use here
+the ordinary cubic models of Section~\ref{sec:poles}.
+On every edge the residue is a nonzero differential with
+simple poles at its two real vertices, by the local expression
+at each crossing.
+
+The rational map to the complete target is defined at the
+generic point of this edge. If the edge maps to a point,
+that point is real, hence off the crossings of the target
+boundary, which are absent or nonreal. Its residue is zero:
+in local coordinates at a smooth boundary point the form
+is a unit times $d\log u\wedge dv$, and $v$ restricts to a
+constant. The same vanishing holds for image in the affine
+part. Thus the edge must dominate a boundary component.
+The map of complete normalizations extends everywhere and
+is real. The residue is a positive integer multiple of the
+pullback of the target residue, by taking the order of a
+boundary parameter. Target residues have no real poles,
+and a real morphism sends real points to real points.
+This contradicts the two real poles on the edge.
+\end{proof}
+
+\begin{corollary}\label{constantpaired}
+Every regular map over $\Q$ from either benchmark to either
+model of Theorem~\ref{twomodels} is constant.
+\end{corollary}
+\begin{proof}
+Pass to $U:f=0$ of Section~\ref{paired}. The exchange word
+of Theorem~\ref{noforward} is rational, so after a permutation
+$u=c\in\Q$. We have
+\[
+                    v^2-4cvw+w^2=1-c^2.
+\]
+If $c^2\ne1$, the two linear factors of the left side over
+$\overline{\Q}$ pull back to units. Every geometric unit on
+the source is constant by the same pole argument applied to
+it and its inverse. If $4c^2\ne1$ the two factors are
+independent, so the map is constant. For $4c^2=1$ a square of
+a rational linear combination would be $3/4$, impossible
+since $\Q$ is algebraically closed in the source function
+field. Finally if $c^2=1$ the two factors are conjugate and
+distinct, so both vanish by descent. Undo the exchanges.
+\end{proof}

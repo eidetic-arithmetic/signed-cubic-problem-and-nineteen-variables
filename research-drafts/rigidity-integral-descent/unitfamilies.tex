@@ -1,0 +1,431 @@
+\section{What multiplicative families can reach}\label{unitfamilies}
+
+The two geometric exceptions in Section~\ref{sheets} involve
+arbitrary inputs. We now allow \emph{all} ramification profiles
+while prescribing how two coordinates are observed. We use
+the finite-cover theorem of \cite{semi}, including its stronger
+arithmetic input, effective truncated Vojta for points of bounded
+degree over number fields. Write $\mathrm{V}_{\rm bd}$ for this
+hypothesis. The geometric step is unconditional.
+
+\begin{lemma}\label{torusimage}
+Every morphism from a connected semiabelian variety over a
+field of characteristic zero to the complement $U$ of a
+smooth plane section $D$ of a smooth cubic surface $X$
+has image of dimension at most one. Each nonconstant image
+has rational normalization geometrically, with at most two
+geometric places over $D$.
+\end{lemma}
+\begin{proof}
+Work over an algebraic closure. First take a split torus.
+If the differential has rank two somewhere, fixing all but
+two coordinates through that point gives a dominant morphism
+from $\mathbb G_m^2$. Pull back a rational two-form on $X$
+of divisor $-D$ to $\PP^1\times\PP^1$. It is nonzero by
+separability and regular on the torus. At the generic point
+of a boundary line the map to $X$ is defined by properness.
+If the image lies in $D$ it is a point since the line is
+rational and $D$ has genus one. The pulled-back form has at
+most a logarithmic pole there with zero residue. Indeed in
+local coordinates on $X$ the form is a unit times
+$(da/a)\wedge db$, with $a=0$ defining $D$, and $b$ is
+constant on the boundary line. Hence the form is regular
+along every divisor, impossible on $\PP^1\times\PP^1$.
+
+For a semiabelian extension of an abelian variety $A$ by
+a torus, every regular function is a sum of characters
+times constants. To recall the argument, split the function
+into finitely many torus weight components by the algebraic
+action on regular functions. A nonzero weight component
+is a section of the associated line bundle on $A$, which
+is algebraically trivial by the extension classification
+$\operatorname{Ext}^1(A,\mathbb G_m)=\Pic^0(A)$.
+A nonzero section of such a bundle has no zeros by intersection
+with an ample class. Normalize its value at the identity to one.
+The ratio of its value on a product to the product of its
+values descends to a regular unit on $A\times A$, hence is
+one. Thus the affine coordinate functions factor through a
+torus, namely the image of the finite list of characters,
+and the equations still hold there by surjectivity.
+
+In the nonconstant case fix all but one torus coordinate so
+that the resulting map is nonconstant. It extends from
+$\mathbb G_m$ to a surjective map from $\PP^1$ to the
+normalization of the image closure. Only zero and infinity
+can map above $D$, proving the remaining assertions.
+\end{proof}
+
+\begin{theorem}\label{unitlift}
+Assume $\mathrm{V}_{\rm bd}$ as in \cite{semi}. On
+\eqref{three} supply any finite cover $W\to X_3$ over $\Q$.
+For $m\in\mathbb N^r$ prescribe $y(m),z(m)$ as finite sums
+of terms
+\[
+                a\prod_{j=1}^r \lambda_j^{m_j}
+\]
+over a given number field, with $\lambda_j$ nonzero algebraic
+integers. Assume rational values, allowing arbitrary fixed
+denominators in the coefficients. One can compute the complete
+set of indices admitting an \emph{integral} triple with a
+rational lift to $W$ as a Presburger set. All corresponding
+triples lie on a computable finite union of points and curves
+as in Lemma~\ref{torusimage}. The rational lifts themselves
+have finite descriptions on the index families. For unit
+bases one may take indices in $\Z^r$. The cover may be the
+identity.
+\end{theorem}
+\begin{proof}
+Each pair of sequences comes from regular functions on one
+rational torus evaluated on an explicitly generated group.
+For example use the product over terms of restrictions of
+scalars of $\mathbb G_m$ from the coefficient field. Send
+the $j$th generator to the list of $\lambda_j$ for all terms.
+Apply the normalized trace to the two sums. This agrees on
+the prescribed indices and defines a rational model also
+on negative indices.
+
+The projection of $U_3$ to $(y,z)$ is finite since
+$6x^3+x^2+1-yz(y+z)=0$ has constant nonzero leading
+coefficient. Pull back the composite of this projection
+with $W|_{U_3}\to U_3$ to the torus. It is finite, so the
+main theorem of \cite{semi} computes all rational points
+above the generated group as finitely many families
+\[
+        m=m_0+eLk,\qquad
+        w=\sigma(\gamma(Lk)),\qquad k\in\Z^d.
+\]
+Here $L$ lists a basis of an index lattice, $\gamma$ is the
+group homomorphism above, and $\sigma$ is a morphism on a
+connected subtorus containing $\gamma(L\Z^d)$, with values
+in the pullback. Composition with $U_3$ and
+Lemma~\ref{torusimage} give the asserted curves by elimination.
+In particular this step keeps the \emph{same} branch in
+both observed coordinates and the cover.
+
+We detail the integrality step. First clear a common denominator
+of the coefficients of $y,z$. The powers of an algebraic
+integer modulo this denominator are eventually periodic in
+the finite ring, with an effective initial segment and period.
+Thus integrality of the two rational sums is a Presburger
+condition on nonnegative indices. For units the powers are
+periodic on all signed indices.
+
+For these integral $y,z$ the rational number $6x$ is integral
+by the rational root theorem. It remains to test $6x=0$
+modulo six. On each family $x$ is a regular function on the
+subtorus and hence a Laurent polynomial over a splitting
+field. Its value is therefore a simple exponential sum in $k$.
+For unit bases one can test divisibility directly after clearing
+coefficients as above. For general bases negative powers in
+the presentation could introduce varying denominators.
+Instead observe that $6x$, as a function on this subtorus,
+is integral over the algebra generated over $\Q$ by the
+original two coordinate sums. Indeed it satisfies
+\[
+             (6x)^3+(6x)^2+36(1-yz(y+z))=0 .
+\]
+On writing $m=m_0+eLk$ in the original sums, for each finite
+place above two or three and each recession direction
+$v$ of the polyhedron $m_0+eLk\ge0$, every individual
+exponential term in the original sums has nonnegative
+valuation slope in that direction.
+
+More explicitly, decompose the integer points of that
+polyhedron as finitely many translates of finitely generated
+monoids by the rational polyhedral decomposition of lattice
+points. In one such presentation write
+$k=k_*+\sum_i n_i v_i$, $n_i\ge0$, with integral recession
+directions $v_i$. After substitution collect equal exponential
+characters of $n$ in $6x$ and in the equation. The subgroup
+of tuples of bases generated by the finitely many characters
+can have torsion. Split $n$ into residue classes modulo its
+torsion exponent, obtaining a torsion-free character group
+on each class, and collect again. Identities for all nonnegative
+indices are identities in the group algebra by independence
+of distinct characters (successive Vandermonde matrices).
+
+For a fixed index coordinate and finite place, give each
+character the weight equal to the valuation of its base in
+that coordinate. The least weight in a nonzero sum is additive
+on products, since the group algebra of a finitely generated
+torsion-free abelian group is a domain and the least layers
+multiply. Every term of $y,z$ has nonnegative weight. A
+negative least weight for $6x$ would therefore make its cube
+the unique term of lowest weight in the displayed equation.
+This is impossible. Doing this for each coordinate and place
+shows that all surviving bases of $6x$ are integral at the
+places above six. Torsion exponents can be taken to be the
+number of roots of unity in the common field.
+
+Clear the finitely many coefficient denominators there and
+test divisibility by six using finite rings at these places.
+The exponents are nonnegative again, so this is Presburger.
+Project back by the displayed affine maps and take the union.
+The retained family formulas give the actual rational lifts.
+\end{proof}
+
+The same proof applies to any finite projection of $U$ to
+an affine plane with a constant-leading-coefficient equation
+for a third coordinate, using its fixed denominator in place
+of six. For example the test handles any fixed collection
+of Pell recurrences in the two observed coordinates with
+arbitrary shared indices, followed by a finite algebraic
+choice. It does not supply generators for varying Pell fields.
+The lemma also shows why finitely many such families could
+never describe a Zariski dense set of lifts, even with
+arbitrarily many generator slots in each family.
+
+\begin{corollary}
+If on every finite-index coset of the exponent lattice the
+two prescribed coordinates have Zariski dense image in the
+plane, the successful indices are contained in a computable
+finite union of affine lattices of rank less than $r$.
+For $r=1$ only finitely many indices work and all can be listed.
+\end{corollary}
+\begin{proof}
+A full-rank family before the integrality test would put
+an entire finite-index coset into the plane projection of
+one of the curves or points. The same applies if the
+density assumption is imposed just on the nonnegative
+part of each such coset.
+\end{proof}
+For example for $y=2^m,z=3^m$ every progression is dense
+in the plane by independence of the distinct powers
+$(2^i3^j)^d$ for step $d>0$. This conclusion needs no
+analysis of the ramification of an additional finite cover.
+
+\subsection{The nodal surface and the one remaining unit orbit}
+
+The node changes the argument. We can still restrict any
+dense image to a single orbit of algebraic units. In particular
+no finite collection of Pell fields suffices, even with arbitrary
+shared exponents and algebraic choices of lifts.
+
+\begin{theorem}\label{oneorbit}
+The index and lift conclusions of Theorem~\ref{unitlift}
+hold also for \eqref{four} under the same hypothesis. Its
+integral triples are covered effectively by finitely many
+points, rational curves with at most two places at infinity,
+and families of the following kind:
+\[
+                 \phi(g^j),\qquad j\in\Z ,
+\]
+where $g$ generates a Zariski dense subgroup of a two-dimensional
+rationally defined torus $B$, every character of $g$ is an
+algebraic unit, and $\phi:B\to U_4$ is a dominant regular
+map over $\Q$. The orbit is an upper cover of that part of the
+answer, with exact indices still given by the Presburger test.
+The splitting group of $B$ is dihedral of order $6,8$ or $12$,
+with determinant character cutting out $\Q(\sqrt{-3})$.
+Its splitting field lies in the normal closure of the field
+of the input bases. Thus for bases in an abelian extension,
+including arbitrary finite lists of Pell recurrences, only
+the points and curves occur.
+\end{theorem}
+
+\begin{proof}
+Projection to $y,z$ is now monic in $x$, so the index
+calculation is simpler: every rational $x$ above integral
+$y,z$ is integral. Apply the finite-cover theorem as before,
+using the field of the bases for the input torus. If coefficients
+belong to a larger field one can first trace them down,
+dividing by the extension degree, since the prescribed values
+are rational. For each resulting family, decompose its
+successful indices in the parameter $k$ as a finite union
+of translates of finitely generated additive monoids by
+semilinearity. Absorb the translate into the morphism.
+The closure of the corresponding multiplicative monoid is
+an algebraic subgroup: the nonnegative powers of each
+generator have the same closure as all powers by character
+independence. Split the exponents modulo the order of the
+component group and translate again. We now have a morphism
+from a connected torus $A$ over $\Q$ to $U_4$, with integral
+outputs on a dense monoid of rational points. The monoid
+generators are products of the original generators with
+integer exponents. All these tori split over the indicated
+normal closure. Components and relations can be computed
+by multiplicative relations of algebraic numbers, using ideal
+factorization and the unit group.
+
+In image dimension at most one the last step of
+Lemma~\ref{torusimage} applies unchanged. Otherwise pull back
+a rational two-form $\omega$ of divisor $-L-Q_0$ on the
+ordinary smooth cubic compactification of \eqref{four} in
+Section~\ref{sec:poles}. Over a splitting field the resulting
+form on $A$ is a constant alternating form in logarithmic
+coordinates. Indeed it has at most logarithmic poles on
+$(\PP^1)^{\dim A}$, by the calculation at generic boundary
+points in Lemma~\ref{degree}, and the logarithmic cotangent
+bundle is trivial. The form has rank two. Its kernel in
+invariant tangent coordinates is the common kernel of the
+characters occurring in the three affine output polynomials:
+a vector lies in the kernel precisely when its invariant
+derivative kills all three functions, by generic dominance,
+and one compares Laurent coefficients. Thus these characters
+span a rational plane in the character lattice tensored with
+$\Q$. Their saturated span defines a two-dimensional quotient
+$B$ over $\Q$, and the map factors through $\phi:B\to U_4$.
+The pulled-back form on $B$ is a nonzero constant multiple
+of the wedge of its two logarithmic coordinates.
+
+\paragraph{Why the characters must be units.}
+At a finite place of the splitting field, valuation of the
+characters on a projected monoid generator gives an integral
+linear functional on the lattice. Every character occurring
+in an output has nonnegative weight for this functional.
+Indeed substitute independent nonnegative powers of all
+monoid generators. Distinct characters give distinct tuples
+of values by density. Choose a starting tuple of exponents where the sum of the
+terms of smallest weight is nonzero, by character independence
+on the entire monoid. Increase only the chosen exponent.
+Along multiples of a common period modulo a sufficiently
+high power of the local maximal ideal, the least-weight sum
+after removing the common uniformizer power retains its
+initial valuation. All its varying bases after this removal
+are units. A negative least weight would contradict integrality
+as all larger weights become negligible.
+
+If the functional were nonzero, divide it by its content
+and use it as the first coordinate valuation in a torus
+chart. All three affine functions would extend across the
+first coordinate zero, giving a morphism to $U_4$ there.
+The logarithmic wedge has a pole there whereas $\omega$ is
+regular on $U_4$. This proves the unit assertion at every
+finite place.
+
+\paragraph{The determinant character.}
+Write $\phi^*\omega=c\,d\log s\wedge d\log t$ in a character
+basis. The residues of $\omega$ along the rational line $L$
+have simple poles at the two conjugate crossings with $Q_0$.
+Their residues there are opposite nonzero numbers
+$\pm\alpha$, with $\alpha\in\sqrt{-3}\,\Q^\times$ by the
+residue theorem and conjugation. On $Q_0$ the signs reverse.
+We claim $c$ is a nonzero integer multiple of $\alpha$.
+Read the residue at $s=0$, which is $c\,dt/t$. If the divisor
+maps dominantly to a boundary component, this equals its
+positive normal multiplicity times the pullback of that
+component's residue. Take the residue again at $t=0$.
+A smooth closed image point cannot give a nonzero first
+residue. At a crossing write the two local parameters as
+$s^a u,s^b v$, with $u,v$ units at the generic point of
+$s=0$. The first residue is
+$\pm\alpha(a\,d\log\bar v-b\,d\log\bar u)$, giving the
+same claim. An affine generic image is impossible by the
+pole. Since $\omega$ is rational, Galois acts on $c$ by
+the determinant of its action on the character lattice.
+This proves the claimed quadratic character.
+
+\paragraph{Counting independent generators.}
+In particular complex conjugation is a reflection.
+For a rational torus point with unit characters, their
+logarithmic absolute values at one embedding lie on the
+fixed real line of this reflection in the dual representation.
+The log image is discrete with finite kernel. Indeed a bounded
+set of these vectors bounds the absolute values at every
+embedding by the finite Galois action and rationality of
+the point. Only finitely many algebraic integers in a fixed
+number field satisfy these bounds. Thus the projected group
+has rank at most one. It has rank one by density. Take a
+generator modulo torsion and absorb the finitely many torsion
+translates into $\phi$. This can be done with the unit
+lattice of the splitting field.
+
+Finally a rational invariant character line would give a
+character on which the Galois group acts by a sign. If that
+sign is trivial its value on $g$ is a rational unit, hence
+torsion. If the sign is nontrivial, the complementary line
+exists by averaging. At least one of the two signs is
+negative on complex conjugation. A character on that line
+has absolute value one at every embedding on $g$, hence
+is torsion by the same finiteness argument applied to powers.
+Either outcome contradicts density. The finite group is
+therefore irreducible. Averaging a metric puts it in the
+orthogonal group of a plane. Its rotations are cyclic and
+their integral traces allow orders only $1,2,3,4,6$.
+Orders one and two leave reflection axes invariant, giving
+exactly the remaining list.
+\end{proof}
+
+\subsection{A finite reading on a boundary component eliminates the orbit}
+
+We now eliminate the last case in Theorem~\ref{oneorbit}.
+The point is to retain the line in the ordinary cubic model.
+After contracting the line, the same valuation is no longer
+visible as a component of the displayed boundary.
+
+\begin{lemma}\label{toricpole}
+Let $X$ be a smooth projective surface in characteristic zero
+with a reduced normal crossings divisor $D$ and a two-form
+$\omega$ of divisor $-D$. Suppose a two-dimensional torus $B$
+admits a dominant morphism to $X\setminus D$. Work over an
+algebraic closure. For each component $J$ of $D$ there is a
+nonzero integral functional $v_J$ on the character lattice such
+that every nonzero regular function $a$ on $X\setminus D$
+satisfies
+\[
+    \min_{m\in\operatorname{supp}(a|_B)} v_J(m)
+                          =e_J\operatorname{ord}_J(a)
+\]
+for a fixed positive integer $e_J$. Here the support uses
+the distinct characters of the pulled-back Laurent polynomial.
+\end{lemma}
+\begin{proof}
+Compactify the split torus by $(\PP^1)^2$. The pulled-back
+form is a nonzero constant times $d\log s\wedge d\log t$
+by the logarithmic calculation above. Resolve the map by
+point blowups over the boundary. The resulting proper map
+is surjective, so some divisor above $J$ dominates $J$.
+It is a simple pole of the form: at the generic point the
+residue is the ramification index times the pullback of the
+nonzero residue on $J$. Thus the valuation on target
+functions is $e_J\operatorname{ord}_J$.
+
+Every such pole is a monomial valuation. Indeed at a blowup
+the new order is one plus the orders of the components through
+the center, counting a missing component as zero. The total
+boundary remains normal crossings. A new pole can therefore
+arise only at the intersection of two poles. Starting from
+the four coordinate sides, these corner blowups have monomial
+charts with unimodular exponent matrices. Other blowups do
+not alter the remaining pole intersections. In a monomial
+chart at a generic pole the terms of minimum order have
+distinct powers of the other coordinate, so cannot cancel
+identically. This gives the asserted functional.
+\end{proof}
+
+\begin{theorem}\label{noorbit}
+Every two-dimensional torus over $\Q$ mapping dominantly
+over $\Q$ to $U_4$ has a nontrivial rational character.
+Consequently under the hypotheses of Theorem~\ref{oneorbit}
+the points and curves alone suffice, with no restriction on
+the splitting field. Corollary~8.3 applies on both surfaces.
+The assertion about torus morphisms is unconditional.
+\end{theorem}
+\begin{proof}
+In the ordinary cubic model take $J=L$. The affine coordinate
+$x$ has order zero there: on the generic line at infinity
+its residue is $y^2/(3y^2+z^2)$, using homogeneous $y,z$.
+This follows by dividing the original equation in homogeneous
+coordinates by $w$ and solving for $x/w$ at $L$.
+Lemma~\ref{toricpole} therefore puts the support of $x|_B$
+in a closed half-plane through zero.
+
+Suppose the character lattice has no nonzero invariant.
+Each Galois orbit of exponents in this support sums to zero.
+Hence the whole support lies in the kernel line of $v_L$.
+By dominance it contains a nonzero exponent, and the
+primitive generator of the line is acted on by a nontrivial
+sign. In split coordinates $x|_B=A(s)$ is a Laurent polynomial
+with both positive and negative exponents. Thus $sA'(s)$
+has a root in the multiplicative group, by its two distinct
+extreme terms. The differential of $x|_B$ vanishes along
+a whole torus fiber. But the map to $U_4$ is everywhere
+\'etale by the nonvanishing two-form. The critical locus
+of $x$ on $U_4$ is finite: the equations
+$(3x-1)y=xz=0$ on the surface give only $y=z=0$, $x^3=2$.
+An \'etale map has zero-dimensional fibers, a contradiction.
+Finally an invariant nonzero character takes values $\pm1$
+on a rational point whose character values are algebraic
+units. Its powers cannot be dense. This excludes every
+orbit in Theorem~\ref{oneorbit}.
+\end{proof}

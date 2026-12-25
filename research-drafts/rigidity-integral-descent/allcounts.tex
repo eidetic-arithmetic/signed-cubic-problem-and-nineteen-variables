@@ -1,0 +1,284 @@
+\section{Counting all integral points on both cubics}\label{allcounts}
+
+Write $N_U(B)$ for the number of integral points of
+height at most $B$ on either benchmark, counting ordered
+triples with their signs. In particular there is no
+restriction on mobility. A new ingredient is the
+small-area theorem of \cite[Theorem 16.1]{anglenew}.
+Here we combine it with the dimension drop of
+Section~\ref{spacing}, using ratios of coordinates in
+place of levels. It is important to count the exceptions
+in the small-area theorem as well. The parallel
+argument of \cite[Corollary 17.2]{neighborsnew} gives
+the same first reduction to small certificates and a
+stronger result about individual neighborhoods.
+
+\begin{theorem}\label{asymptotic}
+Assume V. There are nonnegative real algebraic numbers
+$c_e(U)$, computable individually even without V, such that
+for each rational $\epsilon>0$ one has effectively
+\[
+              N_U(B)=\sum_{1\le e<1/\epsilon}
+                    c_e(U) B^{1/e}+O_\epsilon(B^\epsilon),
+                    \qquad B\ge2 .
+\]
+The coefficient $c_e$ is positive exactly when there is
+a rational polynomial curve of image degree $e$ with
+an integral point coming from a rational parameter on
+its affine normalization. Off the finitely many such
+curves in the sum the entire count is $O_\epsilon(B^\epsilon)$.
+In particular
+\[
+               N_{U_3}(B)\ll B^{1/6},\qquad
+               N_{U_4}(B)\ll B^{1/4}.
+\]
+On \emph{both} surfaces the isolated count is effectively
+$O_\epsilon(B^\epsilon)$ for every $\epsilon>0$.
+\end{theorem}
+
+The expansion does not assert that any coefficient is
+positive. It distinguishes the only possible sources
+of positive powers of growth. The degree is measured
+in the ordinary projective cubic, with its plane class.
+
+\subsection{A count away from small parametrizations}
+
+Fix $0<\epsilon<1$ and put $\kappa=\epsilon/8$.
+Work in a shell $B\le H\le 2B$, $B>2$. A certificate
+of degree $e$ and size $M$ has four integral binary
+forms of degree $e$, coefficients of absolute value at
+most $M$, with no common projective zero. They give a
+nonconstant map to the cubic through the specified
+point at a rational parameter. The last form has its
+zeros at just one rational point or a conjugate pair
+over a real quadratic field. We will choose positive
+rational $\beta_e$ below. Remove the points with such
+a certificate for
+\[
+                    e\le D_*,\qquad M\le H^{\beta_e},
+\]
+using \cite[Theorem 16.1]{anglenew} with area saving
+$\kappa/2$. At all remaining points above a computable
+cutoff, for some fixed $\delta>0$,
+\begin{equation}\label{areaoutside}
+ \|P\times v\|_\infty> H^{2-\kappa/2}\quad
+ \text{for every primitive integral tangent }
+                 \|v\|_\infty\le H^{1+\delta}.
+\end{equation}
+We can also discard any finite list of fixed proper
+closed subsets, at the cost of a bounded box and more
+certificates. Indeed use the curve procedure of
+Section~\ref{isolated}. On each mobile normalization
+parametrize over $\Q$ using a rational point on the
+genus zero curve if there is one. This gives a fixed
+certificate for all rational lifts. Increase $D_*$
+and the cutoff for those fixed coefficients.
+In this argument all exceptional curves are obtained
+from a fixed finite induction independently of $D_*$.
+In particular the minimum estimate
+$\lambda\gg_\tau H^{1-\tau}$ holds for the remaining
+points by Section~\ref{tanselect}.
+
+Partition these points into three charts according to
+a coordinate $P_i$ of maximum absolute value. Use the
+two ratios $r_j(P)=P_j/P_i$ for $j\ne i$. In each
+chart partition $[-1,1]^2$ into $O(B^{2\kappa})$ boxes
+of side at most $B^{-\kappa}$. We claim that each
+box contains at most a computable constant number of
+remaining points.
+
+Take pairs in the box. Repeat the dimension induction
+of Section~\ref{spacing} on this product of two copies
+of $U$. The ordinary boundary in the conic case has
+normal crossings geometrically. One can blow up its
+crossings with reduced inverse boundary, a log crepant
+operation. Heights and norms in \eqref{dirheight} are
+uniform since integral points at real infinity stay
+away from the crossings. Resolve the zeros and poles
+of both differences
+\[
+                  f_j=r_j(P)-r_j(Q)
+\]
+together with the boundary. Use only those differences
+not identically zero on the current variety. Away from
+their zero and pole sets, the same estimates
+\eqref{pairupper}--\eqref{pairreal} apply in dimensions
+four and three. In \eqref{pairreal} include interior
+poles as well as zeros in $F$. In particular the norm
+of each $d\log f_j$ in log cotangents is $O_\tau(B^{2\tau})$.
+
+In dimension three use the primitive vertical tangent
+$v$ of \eqref{pairdirection}. In dimension four use a
+shortest tangent at $P$ paired with zero at $Q$.
+The wedge and inverse determinant estimates respectively
+give
+\[
+          |dr_j(P)(v)|\ll_\tau |f_j|B^{5\tau}
+                                 \le B^{-\kappa+5\tau}
+                                     \cdot O_\tau(1).
+\]
+Indeed in dimension three the norm of $v$ in log
+tangents costs $O_\tau(B^\tau)$ and the inverse norm
+of the section costs $O_\tau(B^{2\tau})$. In dimension
+four the inverse determinant costs $O_\tau(B^\tau)$.
+For identically vanishing differences the derivative
+in the same vertical direction is zero. Thus
+\[
+  |P_i v_j-P_j v_i|\ll_\tau B^{2-\kappa+5\tau}
+                                                       \quad(j\ne i).
+\]
+The last minor has the same bound by eliminating $v_i$
+and using $|P_j/P_i|\le1$. Choose $\tau$ smaller than
+both $\kappa/20$ and $\delta/2$. This contradicts
+\eqref{areaoutside} for large $B$.
+
+The residual surfaces again have bounded fibers outside
+fixed curves. Fixing one point in each box proves the
+claim. Thus only $O_\epsilon(B^{\epsilon/4})$ points
+in a shell remain. This already proves the isolated
+assertion since every certificate gives mobility.
+
+\subsection{Counting the real quadratic certificates}
+
+We specify $\beta_e$ before using the area theorem, to
+avoid any dependence on its output degree. For fixed
+degree $e$ and size $M\ge2$, a certificate with two
+marks gives at most
+\begin{equation}\label{quadraticcount}
+                O_e(M^{b_e}(1+\log B))
+\end{equation}
+integral points of height at most $2B$, with computable
+$b_e$. Here is a uniform calculation.
+
+Write the primitive parameter as $(s,t)$, of norm $T$.
+Homogeneous B\'ezout identities expressing powers of
+both variables in the ideal of the four forms, after
+clearing denominators, give
+\[
+  1\le |W(s,t)|\ll_e M^{O_e(1)},\qquad
+                       T^e\ll_e B M^{O_e(1)}
+\]
+for the last form $W$. Indeed its value divides the
+other three at an integral output. Evaluate the
+identities also on a normalized real pair for the
+second inequality. The constants in the identities
+are bounded by minors of fixed size: the degree
+$2e-1$ multiples span all forms in that degree since
+two general combinations of the four have no common
+root. Thus all exponents can be obtained by linear
+algebra.
+
+Write $W$ as a constant times a power of a primitive
+indefinite irreducible integral form
+$as^2+bst+ct^2$. Its coefficients are $M^{O_e(1)}$
+up to degree constants by polynomial factor bounds.
+The quadratic value $n$ is a nonzero integer of the
+same size bound. For each such $n$ put $\Delta=b^2-4ac$.
+The algebraic integer
+\[
+                  2as+bt+t\sqrt{\Delta}
+\]
+in the real quadratic field has norm $4an$, and
+determines the pair. Its principal ideal divides
+$(4an)$. There are polynomially many candidate ideals
+in $M$, since even all sublattices of index $|4an|$
+in a rank two lattice number at most $|4an|^2$.
+For one ideal generators differ by units. Both absolute
+values are at most $O_e(M^{O_e(1)}T)$ and at least
+the reciprocal of this bound. Absolute values of units
+greater than one are uniformly separated from one
+by the quadratic trace bound, so only
+$O_e(1+\log M+\log B)$ generators occur per ideal.
+This proves \eqref{quadraticcount}, absorbing $\log M$
+by increasing the exponent.
+
+There are $O_e(M^{4(e+1)})$ tuples of forms. Use, for
+example,
+\[
+               \beta_e=\frac{\epsilon}
+                       {8(1+b_e+4(e+1))}.
+\]
+Summing \eqref{quadraticcount} with $M=\max(2,(2B)^{\beta_e})$
+over the resulting fixed degree range costs
+$O_\epsilon(B^{\epsilon/4})$ per shell. Dyadic summation
+is harmless.
+
+\subsection{All coefficients by a finite calculation}
+
+There are only finitely many geometric images of
+polynomial parametrizations of any bounded degree.
+Indeed the triples of polynomials satisfying the
+equation with degrees bounded by a fixed integer
+form an explicit algebraic parameter space. A varying
+family of distinct images would give a dominant map
+from the product of a smooth parameter curve and
+$\A^1$ to the surface, by slicing the parameter space
+in characteristic zero. At a generic parameter the
+pullback of the log volume, divided by a differential
+on the parameter curve, is a nonzero differential on
+the parameter line of the polynomials. It has no finite
+poles and at most a simple pole at infinity. For the
+last assertion the map to the proper target extends
+at the generic point of the infinity divisor, and
+the volume pulls back logarithmically there, also at
+a crossing. Such a differential on $\PP^1$ is zero,
+a contradiction.
+
+For effectivity take the closures of the evaluation
+images on the irreducible geometric components of the
+nonconstant parameter locus. They are curves by the
+argument just given. Retain the distinct images defined
+over $\Q$ with the desired image degree. Their smooth
+normalizations have genus zero and a single rational
+point at infinity, by surjectivity from the complete
+parameter line. Hence each has a polynomial normalization
+over $\Q$, computable by taking an affine coordinate
+with a simple pole at the mark. Conversely these
+images account for every one-mark certificate in the
+given degree range, since the image degree is at most
+the map degree.
+
+Write the normalization as $(p_1(t),p_2(t),p_3(t))$
+of maximum degree $e$, and let $A_0>0$ be the maximum
+absolute leading coefficient in degree $e$. The rational
+parameters giving integral triples form a computable
+finite disjoint union of arithmetic progressions.
+Indeed a leading coefficient after clearing denominators
+bounds the denominator of $t$ by the rational root
+test applied to an integral output. Put all parameters
+on a common denominator and test the resulting integer
+numerator modulo a common polynomial denominator.
+If the sum of reciprocal positive step sizes is $w$,
+this image contributes
+\[
+                  2w A_0^{-1/e} B^{1/e}+O(1).
+\]
+The endpoints on either tail are
+$\pm(B/A_0)^{1/e}+O(1)$ by the leading terms.
+Singularities and intersections of distinct curves
+cost boundedly many points. This gives the asserted
+algorithm for $c_e$ by addition, without V.
+
+Take the finite degree range large enough also to
+include every $e<1/\epsilon$. All higher degrees in
+this fixed range cost $O_\epsilon(B^\epsilon)$ by the
+same calculation. This completes the expansion. Constant
+$x$ cannot occur on a nonconstant polynomial image
+with integral samples: on $U_4$ use definiteness and
+the impossibility of $x=0$, and on $U_3$ use the
+nonzero constant product. Lemma~\ref{degreefloor}
+gives $e\ge4$ on $U_4$, and its proof gives
+$e=3v\ge6$ on $U_3$. Taking $\epsilon<1/6$ proves
+the final bounds of Theorem~\ref{asymptotic}.
+
+\begin{corollary}
+Under V the height zeta function
+$\sum_{P\in U(\Z)} H(P)^{-s}$ has a meromorphic
+continuation to $\Re s>0$. Its only poles there are
+simple, at the $1/e$ with $c_e>0$, with residues $c_e/e$.
+\end{corollary}
+\begin{proof}
+Use $s\int_1^\infty N_U(t)t^{-s-1}\,dt$ and subtract
+the finite expansion for any $\epsilon<\Re s$.
+The remaining integral is holomorphic on that half-plane.
+\end{proof}

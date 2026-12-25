@@ -1,0 +1,860 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathbb A}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Res}{Res}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Rigidity of integral descent on two cubic surfaces}
+\author{Research notes by OpenAI Codex for Jason Gray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify dominant regular self-maps over the rationals on two
+open ternary tests for the cubic case of Hilbert's tenth problem.
+All of them fix the first coordinate. We also bound secant
+descents of bounded length. Under effective truncated Vojta,
+affine poles and several classes of finite covers admit effective
+exclusions outside curves. Its bounded-degree version gives
+selection for prescribed simple exponential readings.
+On the product cubic, monodromy and a count of regular
+two-forms give a lift decision under rational-point Vojta
+in every degree when all affine branch curves have constant
+first coordinate.
+
+For the original coordinate on either surface, effective
+rational-point Vojta suffices for growing intervals around
+numbers with small radical and for a sufficiently long block of
+equal binary digits at an arbitrary position. Both the supremum
+and the limiting upper fraction of such runs are rational, and
+we decide their weak comparisons with any positive rational.
+The exact block tests above one half include both endpoint
+conventions. Unconditionally, no polynomial solution on either
+surface has first coordinate a translated power of a linear
+polynomial in any positive degree. This removes all polynomial
+exceptions from an effective radical estimate under Vojta,
+uniform in a moving rational shift. Under the same assumption
+we decide large divisor tests at every positive exponent,
+including strict inequalities at the limiting exponent.
+
+Over two explicit number fields the integral points are
+not thin, even with fixed congruences at a seed. We transfer
+simultaneous adelic comparison to divisorial valuations
+and realize the affine comparison along sequences avoiding
+thin sets. Over the integers we bound a prime-order cost
+for moving ratios of bounded degree under effective Vojta.
+Elliptic duplication reaches the critical cost at every
+level if the degree may grow. Under V we compute a stopping index
+if some witness makes a monic quadratic with two freely
+chosen small coefficients, nonzero discriminant and nonzero
+value, have sufficiently small product of primes occurring
+exactly once. For integer levels without a cubic constraint the
+optimal universal cost exponent is unconditionally one half.
+For fixed readings and scaling-stable rules rejecting an
+affine divisor order, V gives a zero test for the limiting
+lower exponent of the product of rejected primes.
+On each surface V also gives a computable uniform bound
+on the number of integral witnesses per level, by taking
+two copies over the same line. On the conic model the
+real component excludes a locally soluble level despite
+consistency of the finite resultant rows. On the product
+cubic, cubic characters constrain the allocation of primes
+and lattice reduction recovers short cube corrections.
+Over the two fixed fields we attain maximal disagreement
+between conjugate valuations on each unshifted reading.
+Under V, isolated witnesses satisfying any fixed polynomial
+relation between levels lie in one symmetry orbit once
+both levels exceed an effective cutoff in magnitude.
+For a single witness V decides every fixed power saving
+in the length of a shortest integral tangent vector.
+We construct integral local parametrizations to every
+order and bound their product of convergence radii over
+all places by one, the latter for any smooth affine
+variety with a log volume form nonvanishing at the center.
+Under V on the product cubic every sufficiently short
+tangent at a tall isolated point escapes any prescribed
+proper algebraic locus. We bound the number of isolated
+points up to height $B$ by $O_\epsilon(B^\epsilon)$.
+Across the two surfaces we exclude power savings from
+cancellation in polynomials in one level whose coefficients
+read the other point, even with moving input coefficients.
+Combining the pair argument with the small-area criterion
+of Chapter 16 of the companion work gives a counting
+expansion for all integral points on both surfaces under V.
+Every positive power term comes from polynomial curves,
+with coefficients computable without V. Excluding the first
+possible degrees gives $O(B^{1/9})$ on the product cubic
+and $O(B^{1/8})$ on the conic cubic.
+For counts of distinct levels satisfying any given
+computable test of both witness multiplicities that rejects
+two zero counts, V gives an expansion and a decision for
+every positive growth threshold.
+At a single isolated product point we extend algebraic
+escape from individual directions to the two full vectors
+of a reduced integral tangent basis, allowing polynomial
+tests with moving coefficients. The result extends to all
+fixed Taylor orders after normalizing the log volume,
+using an obstruction to logarithmic connections on the
+contracted surface. Unconditionally, on both surfaces
+we compute the first order forcing a denominator at
+each good prime and the optimal simultaneous weighted
+denominator cost. We construct local data with
+simultaneous reciprocity on the entire function field and
+relative real errors $H^{-1+o(1)}$ for every fixed
+multiplicative reading, whose integer products fail the
+equation at every chosen cutoff. These profiles can be
+made computable. For three coordinate readings we prove
+an unconditional stopping rule when the product of factors
+visible through conductor $n$ is at most a supplied constant
+times $\operatorname{lcm}(1,\ldots,n-1)^{3/2}$. A larger
+fixed power permits infinite support. For arbitrary polynomial
+systems, truncating positive quadratic readings gives descent
+under a separate budget even slightly above exponent two.
+The latter restricted problem is NP-complete already for
+one absolutely irreducible cubic with smooth affine zero set.
+Finally, under V we show that two general linear readings
+at an isolated point cannot both have large divisors
+congruent to one at the same large modulus. We treat
+real quadratic families by choosing plane sections that
+stay irreducible on every connected power cover.
+This gives a computable, faster than exponential conductor
+budget for testing least points and recovers a least
+point from unsigned products at sublogarithmic conductor.
+The budget coefficient and the product data are not
+provided by the equation. Assuming the Dedekind zeta Riemann
+hypothesis, short intervals of shifted readings recover arbitrary
+integers up to any fixed power below four of the common modulus,
+giving a dimension-independent bound for a supplied budget.
+Unconditionally we extract an integral solution from
+a finite interval of compatible modular products with
+a size restriction even when no underlying integer
+tuple is assumed. A construction on both benchmarks
+shows why controlling only changes can fail.
+For a sequence of nonparallel affine readings one computable
+collection of local points can even give consistent affine
+values at every late conductor. A resultant forces the
+changes of the reconstructed triples to exceed every fixed
+power in height. In arbitrary dimension we recover a point
+from one change with a bound on just one multiplier per
+coordinate, with no initial height bound. A second list uses
+only differences of multipliers and positive answers to
+prime divisibility tests. Neither unrestricted
+benchmark is decided here.
+
+We prove undecidability of equality at some consecutive
+pair of integer slice minima of one joint cubic. The dimension
+and polyhedron are fixed, the slices are bounded, and only
+an affine term varies with the input. On the designated pairs
+the sets of optimizers coincide and the difference is a bit.
+We use freely optimized integer coordinates and Schmidt's
+subspace theorem. For a single signed cubic the construction
+gives a reduction to a restricted comparison whose decidability
+remains open.
+
+For a separate class of cubics with triangular boundary we give
+an unconditional algorithm using descent on a larger lattice.
+It lists the entire integral set or proves Zariski density and
+gives a point. In this class we construct pairs with identical
+congruence counts at every modulus that both pass integral
+Brauer--Manin and finite étale descent. One member has a single
+prescribed integral point and the other has none. A pole-order descent and a residue calculation exclude dominant regular maps between the two classes in either direction over the reals.
+\end{abstract}
+
+\section{The two tests}
+Write $U_4,U_3$ for the affine surfaces
+\begin{align}
+  (3x-1)y^2+xz^2&=x^3-2,\label{four}\\
+  yz(y+z)&=6x^3+x^2+1.\label{three}
+\end{align}
+The subscripts indicate the degrees of the compactifications used
+below. These are the two tests of \cite[Table 1]{grechuk}.
+A proposed route in \cite[appendix, missing tool Q7]{tools} is to
+reduce $|x|$ outside finitely many searchable levels. The coordinate
+exchanges there fail. We address arbitrary simultaneous maps,
+including polynomial formulas using both determinants on \eqref{four}.
+
+\begin{theorem}\label{rigid}
+Every dominant regular self-map over $\Q$ of either surface is an
+automorphism. On $U_4$ the possibilities are the independent sign
+changes of $y,z$. On $U_3$ they are permutations of the three
+entries $y,z,-y-z$. They all fix $x$.
+\end{theorem}
+
+This theorem has no arithmetic conjecture as input. It applies also
+to a rational formula whose apparent poles on the smooth affine
+surface are removable. Sections~\ref{sec:poles}--\ref{sec:consequence}
+address actual poles and algebraic choices using an explicitly stated
+height hypothesis.
+
+\subsection{Models}
+Use the ordinary projective closure $X_3$ of \eqref{three}, and
+in the other case use $X_4\subset\PP^4$ with coordinates $[x:y:z:M:w]$
+and equations
+\[
+ xM=y^2-2w^2,\qquad 3y^2+z^2-x^2=Mw .
+\]
+On the affine chart $M=3y^2+z^2-x^2$ is integral at every integral
+point. These models are smooth by the Jacobian criterion. Their
+hyperplane sections $D_i$ at $w=0$ are irreducible anticanonical
+curves. The plane cubic $D_3$ is smooth. On $D_4$ the chart $x=1$
+is $3y^2+z^2=1,\ M=y^2$. The missing point
+$[0:0:0:1:0]$ is an ordinary node. Indeed in the chart $M=1$
+the lowest part of $w$ in $y,z$ is $3y^2+z^2$.
+With $\rho=\sqrt{-3}$ the parameter
+\[
+                          t=(z+\rho y)/x
+\]
+identifies the smooth part of $D_4$ over $\C$ with $\C^\times$,
+the two missing points being $0,\infty$.
+
+\section{A degree bound from periods}
+We give the argument so that it also tests a proposed map on
+another compactification. Work over $\C$ for topology. Let $X$
+be a smooth projective rational surface with an integral ample
+anticanonical divisor $D$, smooth or with one ordinary node.
+Set $U=X\setminus D$ and fix a rational two-form $\omega$ with
+divisor $-D$. Its residue $\eta$ is a nowhere vanishing differential
+on a smooth $D$, or a nonzero multiple of $dt/t$ on a nodal
+normalization with the two branches removed. These facts follow
+by adjunction, or locally from the logarithmic form at a crossing.
+
+\begin{lemma}\label{period}
+Suppose two smooth curves on $X$ each meet $D$ transversally just
+once, away from the node, at $P_1,P_2$. Suppose $P_1-P_2$ is
+non-torsion in $\Pic^0 D$. Let $f:U\to U$ be dominant and
+regular with $f^*\omega=c\omega$ for a nonzero rational number
+$c$. Then
+\[
+                              c^2\le\deg f .
+\]
+\end{lemma}
+\begin{proof}
+Let $\Lambda$ be the rational span of the integrals of $\eta$
+on loops in the smooth part $D^o$. Work in rational singular
+homology. The image of $H_2(U)$ in $H_2(X)$ is
+$V=[D]^\perp$, and its kernel is generated by tubes over those
+loops. Indeed remove the node from $X$ first, which induces an
+isomorphism on $H_2$ by excision in real dimension four. Apply
+the exact sequence of the pair with $U$ and the Thom isomorphism
+for the resulting smooth closed divisor. The map to $H_0(D^o)$
+is intersection with $D$.
+
+Consequently
+\[
+    I:V\longrightarrow \C/\Lambda,\qquad
+    [\gamma]\longmapsto\frac{1}{2\pi i}\int_\gamma\omega
+                           \pmod{\Lambda}
+\]
+is a well-defined $\Q$-linear map, taking a representative cycle
+in $U$. The tube formula follows by integrating around a shrinking
+normal circle. On the difference of the two curve classes this
+gives, up to sign, $\int_{P_1}^{P_2}\eta$ modulo $\Lambda$.
+To see this, delete small discs at the intersections and join
+their boundary circles by the normal circle bundle along the path.
+The form restricts to zero on the two complex curves. The endpoint
+circles can be taken on those curves by using transverse coordinates
+adapted to them. The integral over the joining tube tends to the
+claimed value. For a smooth genus-one curve the Abel integral is
+zero modulo rational periods precisely for a torsion difference.
+In the nodal case the criterion is that $t(P_1)/t(P_2)$ be a root
+of unity, by the logarithm. Thus $I$ is nonzero.
+
+Resolve the extension of $f$ with $\pi:Y\to X$ an isomorphism on
+$U$, and $g:Y\to X$ a morphism. Identify homology with cohomology
+by Poincar\'e duality. On $V$ the action on compact cycles is
+$T=g_*\pi^*$, since a representative in $U$ misses every blowup
+center. It preserves $V$, and $IT=cI$. In particular $c$ is an
+eigenvalue of $T$. For instance compose $I$ with a rational linear
+functional nonzero on its image.
+
+Use the norm from the negative intersection pairing on $V$.
+It is positive definite by the Hodge index theorem and rationality
+of $X$. Both $\pi^*\alpha$ and $g^*\beta$ for $\alpha,\beta\in V$
+are orthogonal to $g^*D$. For the former this follows from
+$T\alpha\in V$. Since $(g^*D)^2=(\deg f)D^2>0$, Cauchy--Schwarz
+on the negative definite complement gives
+\[
+ |T\alpha\cdot\beta|
+    =|\pi^*\alpha\cdot g^*\beta|
+    \le\sqrt{\deg f}\,\|\alpha\|\,\|\beta\|.
+\]
+This proves the bound. In particular the proof does not assume
+that the affine morphism is proper.
+\end{proof}
+
+\begin{lemma}\label{degree}
+For either model a dominant regular self-map defined over $\Q$
+acts by a rational scalar $c\ne0$ on $\omega$ chosen over $\Q$.
+Write $m$ for the largest pole order on $D$ of its affine coordinates,
+including $M$ on $U_4$. Then
+\[
+                       m\le |c|,\qquad \deg f\le m^2 .
+\]
+Equality in the degree bound forces a projective morphism
+with pullback hyperplane class $mD$.
+\end{lemma}
+\begin{proof}
+A rational map to a proper target is defined at the generic point
+of $D$. On $U$ the pullback has no pole, and at $D$ at most a
+simple pole, since a logarithmic differential pulls back to a
+logarithmic differential at a divisorial valuation. Locally at
+a node one uses a wedge of two logarithmic differentials, with
+the double pole cancelling. Thus the quotient by $\omega$ is
+regular on $X$ and constant, nonzero by generic separability.
+This forces a pole along $D$. The image of its generic point
+cannot be a smooth closed point of $D$, since the residue of
+the pullback there would vanish.
+
+Nor can the generic image be the node of $D_4$. In target
+coordinates $M=1$, write $\nu$ for order along the source $D_4$,
+and $k=\min(\nu(y),\nu(z))>0$ for the pullback orders. The
+residue field $\Q(D_4)$ is formally real. From $x=y^2-2w^2$
+and $w=3y^2+z^2-x^2$ one first gets $\nu(w)\ge 2k$
+(if smaller, every term on the right has larger order).
+Then $\nu(x)\ge2k$ and $\nu(w)=2k$ since the two squares in
+$3y^2+z^2$ cannot cancel. The affine function $x/w$ would
+pull back without a pole anywhere, contradicting dominance.
+
+It follows that $D$ maps dominantly to $D$. The order of the
+boundary parameter is $m$ since some target homogeneous coordinate
+is a unit there. The residue formula is
+$c\eta=m f_D^*\eta$ on normalizations. For an elliptic boundary
+the scalar on the differential has absolute value
+$\sqrt{\deg f_D}$ by integration of $i\eta\wedge\bar\eta$.
+In the nodal case the logarithmic derivative identity gives
+$t\mapsto a t^j$ with $j$ a nonzero integer, and $c=mj$.
+This proves the first inequality.
+
+The coordinates and one give sections of $mD$ without a fixed
+component. Resolve the base points, including infinitely near
+ones, with multiplicities $b_i$. Intersection with two general
+target hyperplanes gives
+\[
+             (\deg f)D^2=m^2D^2-\sum_i b_i^2 .
+\]
+This proves the remaining assertions.
+\end{proof}
+
+\section{Two certificates and the automorphism groups}
+Smooth del Pezzo surfaces of degrees three and four are rational
+over $\C$, by the classical blowup description. We now supply
+the pairs required by Lemma~\ref{period}.
+
+\subsection{The nodal section}
+Choose $v=\sqrt 2$ and a complex root $u$ of
+\[
+                         u^4+12vu^3-8vu+24=0
+\]
+with $|u|>1$, which exists by the product of the roots. Choose
+$p^2=1-3u^2$ and put $q=(u^2-6uv)/(2p)$. The equation of $u$
+gives $q^2=2uv-6$. The two lines
+\[
+                  y=ux+v,\quad z=\pm(px+q),\quad M=u^2x+2uv
+\]
+lie on $X_4$. Their two parameters on $D_4$ are $t=p+\rho u$
+and $-1/t$. Their ratio cannot be torsion since $|t|=1$ would
+give $|2\rho u|=|t-t^{-1}|\le2$.
+
+\subsection{The smooth section}
+Let $a,b,c$ be the three roots of $6T^3+T^2+1$, put
+$r=(c-a)/(b-c)$ and choose $s^3=6/(r(1+r))$. A line on $X_3$
+is
+\[
+                  y=s(x-aw),\qquad z=sr(x-bw).
+\]
+Its mark on $D_3$ is $P=[1:s:sr]$. Compare with the line
+$y=0,\ x=aw$, whose mark $O=[0:0:1]$ is a flex.
+For the field generated by the roots and all three choices
+of scale, the following
+table provides places of residue degree one. We list one ordering.
+\[
+\begin{array}{c|ccc|c|c|c}
+ p&a&b&c&r& s\text{ values}&\#D_3(\mathbb F_p)\\ \hline
+ 31&6&7&23&28&1,5,25&39\\
+ 211&26&83&137&80&59,170,193&183
+\end{array}
+\]
+Indeed all roots are simple and lift by Hensel. Permuting the
+three factors $y,z,-y-z$ gives the other matchings over the
+same local field. The point counts use the three points at $x=0$
+and direct enumeration at $x=1$. At these good primes injectivity
+of prime-to-residue-characteristic torsion under reduction gives
+order dividing three for any torsion difference, including the
+primary parts at 31 and 211 by using the other prime. But the
+Hessian determinant of the boundary cubic is
+$144x(y^2+yz+z^2)$, nonzero at the indicated mark modulo 31.
+One can also check this for every ordering since permutations
+preserve the flex set. Thus $P$ is not a flex, whereas $3P\sim3O$
+would make it one. This proves non-torsion.
+
+\subsection{Finishing the classification}
+The two lemmas give
+\[
+                 m^2\le c^2\le\deg f\le m^2 .
+\]
+The morphism on $X$ is finite by ampleness of its pullback
+hyperplane class. Its restriction to $U$ is finite since the
+inverse image of the boundary is precisely the boundary.
+It is \'etale there by the two-form identity. The Euler
+characteristics of $U_3,U_4$ are respectively $9-0=9$ and
+$8-1=7$ by the blowup description. Multiplicativity for finite
+covers forces degree one. Thus $m=1$. The hyperplane embeddings
+are complete linear systems, so the maps are projective linear
+and affine on the given charts.
+
+On $D_3$ the only rational flexes are the three points at $x=0$,
+by the Hessian. After a permutation the induced linear map
+fixes all three. Hence $x'=a x$ on the plane at infinity, and
+the two other coordinates are a common multiple of $y,z$
+plus multiples of $x$. The coefficient of $x$ times a quadratic
+in $y,z$ forces those added multiples to vanish by independence
+of the two derivatives of $yz(y+z)$. Comparing cubic terms
+makes all three scalars equal. On the affine chart the quadratic
+terms in $y,z$ likewise kill translations in $y,z$. Comparing
+$6(ax+b)^3+(ax+b)^2+1$ with $a^3(6x^3+x^2+1)$ gives
+$b=0,a=1$ (the linear coefficient gives $b=0$ or $-1/9$,
+and the latter fails the remaining comparisons).
+
+On $D_4$ the transformation is $t\mapsto a t^{\pm1}$.
+The multiplier is in $\Q(\rho)$ and $a^4=1$ since it preserves
+the degree-four hyperplane class. Indeed two linearly equivalent
+divisors away from the node have equal products of parameters,
+by evaluating their quotient at zero and infinity. Apply this
+to the section $M=0$ with parameters $1,-1$ each twice.
+Thus $a=\pm1$. After sign changes the action on $D_4$ is the
+identity, hence scalar on its projective span. The affine map
+is a common dilation by $b\ne0$ followed by translations
+$(e_x,e_y,e_z,e_M)$. In the first quadric the linear terms give
+$e_x=e_y=e_M=0$ by independence of $1,x,y,z,M$. The second
+then forces $e_z=0$ and $b^2=b$. This proves Theorem~\ref{rigid}.
+
+\section{Affine poles and ramified lifts}\label{sec:poles}
+
+For this section assume \textbf{V}, precisely the effective rational
+case used in \cite[\S514]{tools}. For a smooth projective variety
+$Y$, reduced normal crossings divisor $\Gamma$, big line bundle
+$B$, and rational $\epsilon>0$, we assume an effective proper
+closed exception and effective constant for
+\[
+  h_{K_Y+\Gamma}(Q)\le N^{(1)}_S(\Gamma,Q)+\epsilon h_B(Q)+O(1).
+\]
+The count sums $\log p$ once for each prime outside a fixed
+finite set where the reduction meets the boundary. We require
+the statement on resolutions, with no uniformity in their degree.
+All heights below are logarithmic. No part of this input was
+used in Theorem~\ref{rigid}.
+
+\begin{theorem}\label{poles}
+Let $U=U_3$ or $U_4$. Under V the following two sets of integral
+points of $U$ are contained in effectively computable proper closed
+subsets of $U$.
+\begin{enumerate}
+\item Points where a fixed rational function with a pole along
+an affine divisor is defined and has integral value. A fixed
+finite set of denominator primes may be allowed.
+\item Points having a rational lift to a specified finite dominant
+cover of $U$ with geometrically integral normal source, if there
+is an affine prime divisor $T$ over which \emph{every} prime
+divisor above $T$ has ramification index greater than one.
+In particular this holds for every nontrivial such cover with
+Galois function field extension.
+\end{enumerate}
+The same conclusion holds for a cover initially given on a dense
+open, by using the finite normalization and adding the omitted
+closed locus.
+\end{theorem}
+
+\subsection{A positive height for every affine divisor}
+Use the ordinary projective cubic $X$ in both cases in this
+section. On \eqref{four} the boundary is now the line
+$L=\{x=w=0\}$ and conic $Q_0=\{w=3y^2+z^2-x^2=0\}$.
+Their two crossings are nonreal and transverse. The cubic is
+smooth there and elsewhere, as seen from the partial derivatives.
+On \eqref{three} the boundary is smooth. Write $D$ for the
+reduced boundary, $H$ for the hyperplane class and $h=h_H$.
+In both cases $K_X+D\sim0$.
+
+For a nonzero rational effective divisor $T$ without a boundary
+component, there is an effective $\alpha>0$ with
+\begin{equation}\label{ht}
+                      h_T(P)=\alpha h(P)+O(1)
+\end{equation}
+on integral points outside $T$. On \eqref{three} the rational
+divisor classes are multiples of $H$ by \cite[\S525]{tools},
+so $\alpha=(H\cdot T)/3$. On \eqref{four} they lie in the
+rational span of $H,L$ by the conic bundle calculation of
+\cite[\S\S529--532]{tools}. For clarity, the fibers of
+$[x:w]$ after removing the fixed line have class $H-L$.
+The singular fibers occur at $0,1/3$ and the roots of $x^3=2$.
+Each pair of lines is nonsplit over the corresponding residue
+field, using $2,-53$ and the nonsquare norm $-53/2$ of
+$1/x-3$ at the cubic roots. A divisor of degree zero on
+the generic conic is principal. Subtracting a multiple of
+the bisection $L$ after doubling therefore leaves a vertical
+class, a rational multiple of $H-L$.
+Now $(H+L)\cdot L=0$ and
+$\alpha=((H+L)\cdot T)/4>0$. The height of $L$ is bounded
+at these integral points. At finite places $w=1$ avoids $L$,
+and at the real place an unbounded sequence approaching $L$
+would have bounded integer $x$ or $|x|\to\infty$ along a
+subsequence. The first case gives only finitely many points
+by definiteness for $x\ne0$ and $y^2=2$ for $x=0$.
+In the second, dividing by $x$ gives
+$(3-1/x)y^2+z^2=x^2-2/x$, bounding both coordinates by
+$2|x|$ for $|x|\ge2$. This proves \eqref{ht}.
+
+\subsection{The ramification calculation}
+We give one proof for the two parts. In the first take a smooth
+resolution $\pi:Y\to X$ on which the rational function extends
+to a morphism $g:Y\to\PP^1$. Use the reduced union $\Gamma$
+of the inverse images of $D$ and of $g^{-1}(\infty)$.
+In the second resolve the finite normalization over $X$ to get
+a generically finite morphism $\pi:Y\to X$, and use only the
+reduced inverse image of $D$ for $\Gamma$. Take further blowups
+so $\Gamma$ has normal crossings. In either case the images of
+the excluded proper closed loci are contained in computable
+proper closed subsets of $X$, since $\dim Y=\dim X=2$.
+In the first part take $T$ to be a rational prime component
+of the affine pole divisor, with its closure. In the second
+take the indicated branch divisor with its closure.
+
+For a form $\omega$ with divisor $-D$, the divisor
+\[
+                   R=\operatorname{div}(\pi^*\omega)+\Gamma
+                         \sim K_Y+\Gamma
+\]
+is effective. This follows from the same local logarithmic
+calculation as in Lemma~\ref{degree}. Every divisor dominating
+$T$ occurs in $R$ with positive coefficient. In the first case
+it is a pole of $g$ and in the second the Jacobian vanishes
+along it by ramification. For a divisor mapped to a point of
+the affine chart the Jacobian also vanishes. For a divisor
+mapped to a smooth point of $D$ the logarithmic residue vanishes,
+giving coefficient at least one in $R$. Only centers over the
+two crossings in the first surface may be missed. They are
+covered by $\pi^*L$. Thus for a computable integer $b>0$
+\begin{equation}\label{div}
+                      \pi^*T\le b(R+\pi^*L),
+\end{equation}
+omitting $L$ throughout on \eqref{three}. In particular there
+is no assumption of transverse intersection between $T$ and
+the boundary.
+
+Away from the excluded loci take a rational lift $\widetilde P$.
+Outside an effectively enlarged finite set its reduction avoids
+$\Gamma$, by projection to $P$ and, in the first case, by
+integrality of $g(\widetilde P)$. This uses properness to extend
+the point locally and spreading out of the finitely many
+containments. Apply V with $B=\pi^*H$, which is big. By
+\eqref{div}, lower bounds for effective divisor heights away
+from their supports, and \eqref{ht}, we obtain
+\[
+       \alpha h(P)\le b\,h_R(\widetilde P)+O(1)
+                         \le b\epsilon h(P)+O(1).
+\]
+Take $\epsilon<\alpha/(2b)$. The remaining bounded box gives
+only finitely many points. The divisor inequalities and height
+comparisons can all be made effective. Compute components,
+multiplicities and intersections on resolutions, clear multiples
+of the linear equivalences by solving for rational functions,
+and use the generating-section height presentations in
+\cite[\S514]{tools}. For the class computations it also suffices
+to enumerate principal relations given the proved rational span.
+A geometrically principal rational divisor is principal over
+$\Q$ by descent, or by solving the rational linear system for a
+section of the degree-zero class.
+
+\subsection{Why Galois covers qualify}
+Both $U_i(\C)$ are simply connected. Indeed $X_i(\C)$ is
+simply connected by rationality. The kernel after removing the
+integral boundary is normally generated by a meridian of its
+connected smooth locus. This follows by moving a bounding disc
+off the singular point and making it transverse to the smooth
+locus. A line meeting that locus transversally just once kills
+the meridian since the punctured line is an affine line.
+Such lines were given above. Purity of the branch locus and
+the comparison for finite \'etale covers now force a nontrivial
+geometrically connected finite cover to ramify over an affine
+divisor. For a Galois extension all primes above that divisor
+have the same index. This finishes Theorem~\ref{poles}.
+
+\input{specialized}
+
+\section{What a descent must do}\label{sec:consequence}
+
+\begin{corollary}\label{list}
+Assume V. Fix either surface and a finite list of proposed
+self-maps given by rational expressions, allowing finitely many
+successive choices of \emph{rational} square roots and arbitrary
+restrictions on when a formula is used. One can compute a
+proper closed subset $Z$ of the source and a finite list of
+proper closed subsets of the target with the following property.
+At every integral input outside $Z$, each defined formula giving
+an integral output on the surface either preserves $x$ or lands
+in the listed target subsets.
+\end{corollary}
+\begin{proof}
+Work one branch at a time on dense opens, enlarging $Z$ for
+denominators, exceptional specializations and discarded lower
+dimensional loci. A generically zero radicand contributes zero.
+For a square in the rational function field split the signs.
+At the first nonsquare, rational specialization to a square
+gives a rational lift to the quadratic cover, outside the omitted
+locus. Theorem~\ref{poles} applies. If the cover is geometrically
+disconnected, its constant field is a proper extension of $\Q$
+and there is no rational point on its normalization.
+The tests are effective by factoring over function fields.
+
+It remains to consider rational formulas. If the target equation
+is not an identity, include its numerator locus in $Z$. If any
+output coordinate has an affine pole use Theorem~\ref{poles}.
+With no such poles normality extends all coordinates over the
+affine surface. A dominant map fixes $x$ by Theorem~\ref{rigid}.
+Otherwise include the closure of its image in the target list.
+\end{proof}
+
+Under V alone by \cite[\S516]{tools}, one can decide whether \emph{any} of these
+source or target subsets has an integral point on the surface.
+A point there already answers existence, irrespective of whether
+a proposed formula applies there. If none exists, no move in the
+list can strictly decrease $|x|$ at any integral point. In
+particular, given also a proof of descent away from a prescribed
+finite collection of decidable levels, one can decide existence
+by testing those levels and the computed subsets. This statement
+supplies no such proof of descent.
+
+There is an unconditional consequence for a list of polynomial
+formulas known to be dominant self-maps. Changing residue classes
+or choosing among arbitrarily many such formulas cannot decrease
+$|x|$ even once. For the conditional statement the finiteness
+of the list matters. An unbounded choice of a divisor, an auxiliary
+integer chosen by a search, or a rational lift to a nongalois
+cover with an unramified sheet over each branch divisor is
+outside this argument. In particular these results give no basis
+for ruling out descent by refactoring the three factors in
+\eqref{three} with new arithmetic data at each point.
+
+\input{decidable}
+
+\input{chains}
+
+\input{sheets}
+\input{unitfamilies}
+\input{selection}
+\input{windows}
+\input{digitgaps}
+\input{extrema}
+\input{triangles}
+\input{pure}
+\input{movingradical}
+\input{movingdivisor}
+\input{vertical}
+\input{allvertical}
+\input{thin}
+\input{comparison}
+\input{adaptive}
+\input{doubling}
+\input{quadratics}
+\input{orders}
+\input{resultant}
+\input{multiplicity}
+\input{colors}
+\input{joint}
+\input{isolated}
+\input{tangent}
+\input{localcharts}
+\input{projected}
+\input{escape}
+\input{directionorders}
+\input{spacing}
+\input{mixed}
+\input{allcounts}
+\input{lowpowers}
+
+\paragraph{Further exclusions.} \href{https://github.com/Jason1649/Math/blob/main/research/tensor-galois/diophantine/Tangent-Tensors.pdf}{\emph{What a short tangent forces}}, Section 9, excludes polynomial images with nonconstant $x$ and a rational parameter giving an integral sample through degrees fifteen and sixteen on the product and conic cubics respectively. Combined with the preceding expansion under V, this gives exponents $1/18$ and $1/20$. Section 8 there studies a distinct four-reading budget for a first witness.
+\input{occupied}
+\input{frames}
+\input{jetescape}
+\input{cartier}
+\input{splitinterval}
+\input{syncsupport}
+\input{effectiveprofile}
+\input{visible}
+\input{quadraticcost}
+\input{rigidfamily}
+\input{divisorescape}
+\input{early}
+\input{twomark}
+\input{firstexposure}
+\input{shortshifts}
+\input{threecuts}
+\input{sharedclock}
+\input{multiplier}
+\input{frame}
+\input{jointdegree}
+\input{freeoptimizer}
+
+\paragraph{Exact checks.}
+Run \texttt{python3 check\_frame.py} for the spread bound,
+the three equal multipliers and the support implication
+of Section~\ref{frame}.
+Run \texttt{python3 check\_multiplier.py} for the factorial
+divisibility and change decoder of Section~\ref{multiplier},
+and \texttt{python3 check\_sharedclock.py} for the two
+finite transitions of Section~\ref{sharedclock}.
+Run \texttt{python3 check\_threecuts.py} for
+Section~\ref{threecuts}, including the two false tables
+with common local lifts.
+Run \texttt{python3 check\_shortshifts.py} for the
+decoder in Section~\ref{shortshifts}, Taylor divisibility
+and rational inequalities at exponent $3.99$. These finite
+checks do not test the analytic hypothesis.
+Run \texttt{python3 check\_twomark.py} for the
+congruence construction on a rational space quartic
+and the fresh-prime calculation in Section~\ref{twomark}.
+Run \texttt{python3 check\_unsigned.py} for seven-row
+inversion in Section~\ref{firstexposure} on short tables
+at translated levels. The code tests the elementary
+decoder, without an implementation of V.
+Run \texttt{python3 check\_quadraticcost.py} for the
+truncations, large pairs and cubic reduction
+in Section~\ref{quadraticcost}.
+Run \texttt{python3 check\_visible.py} for the exposure
+and small box comparisons in Section~\ref{visibility},
+and \texttt{python3 visible.py 3 1000000} or
+\texttt{python3 visible.py 4 1000000} for the two searches.
+Run \texttt{python3 check\_cartier.py} for the rational Jacobian
+changes and the central coefficients in Section~\ref{cartier}
+on translated constant levels. Run \texttt{python3 check\_sextic.py}
+with SymPy and python-flint for Section~\ref{lowpowers}.
+
+Run \texttt{python3 check\_signs.py} for the shift identities and local tables in Section~\ref{realrows}.
+
+Run \texttt{python3 check\_quadratics.py} for the collision,
+the universal construction and a comparison between two
+enumerations for Section~\ref{freequadratic}.
+Run \texttt{python3 check\_orders.py} for local weights and
+shared zeros in Section~\ref{ordertest}.
+
+Run \texttt{python3 check\_comparison.py} for the two conics,
+matrix identities, order weights and duplication checks
+of Sections~\ref{thin}--\ref{doubling}.
+Run \texttt{python3 check\_vertical.py} for boundary counts,
+cyclic weights and sample invariant dimensions
+in Sections~\ref{vertical}--\ref{allvertical}.
+Run \texttt{python3 check\_pure.py} with SymPy for sample
+finite-field reductions, local identities, digit endpoints
+and both divisor constructions in Sections~\ref{pure}--\ref{movdiv}.
+Run \texttt{python3 check\_triangles.py} for degree and exchange
+identities, residue orbits, critical lengths, local comparisons
+and delayed steps in Sections~\ref{extrema}--\ref{paired}.
+Run \texttt{python3 check\_digitgaps.py} for the two-place digit
+criterion and the local lifting example of Section~\ref{digitgaps}.
+Run \texttt{python3 check\_windows.py} for sample weight projections,
+centered polynomial identities and critical rounding examples from
+Section~\ref{windows}.
+Run \texttt{python3 check\_selection.py} for the boundary intersections, critical point ideals and digit identities of Section~\ref{selection}.
+Run \texttt{python3 check\_signs.py},
+\texttt{python3 check\_colors.py} and
+\texttt{python3 check\_pairs.py} for the resultant,
+product and pair calculations in
+Sections~\ref{realrows}--\ref{isolated}.
+Run \texttt{python3 check\_descent.py} with SymPy for the Jacobian
+criteria, the line polynomial on $X_4$, the Hessian and the
+two reductions on $X_3$. These checks cover only the algebraic
+identities and finite calculations.
+
+\begin{thebibliography}{99}
+\bibitem{grechuk} B.~Grechuk, \emph{Cubic Diophantine equations: integer solutions beyond direct search},
+\href{https://arxiv.org/abs/2612.06358v1}{arXiv:2612.06358v1},
+Table 1.
+\bibitem{tools} \emph{Useful tools on cubic}, research manuscript,
+revision \texttt{15d1a64a}. See the companion guide,
+\texttt{MAJOR-RESULTS.md}, and the sources \texttt{curveprice.tex},
+\texttt{resolvedradical.tex}, \texttt{threeflexes.tex},
+\texttt{conicboundary.tex}, \texttt{fourcuts.tex} and
+\texttt{orbitrates.tex}.
+\bibitem{secants} \emph{Which descents can reach a finite search?},
+\texttt{six-tools/02-secants.md} in \cite{tools}, revision
+\texttt{1769a13e}.
+\bibitem{semi} \emph{All rational branches above a finitely generated group}, 14 December 2026, \texttt{research/exponential-orbits/semiabelian-fibers.tex}, Section 1.
+\bibitem{furst} H.~Furstenberg, \emph{Disjointness in ergodic theory, minimal sets, and a problem in Diophantine approximation}, Math. Systems Theory \textbf{1} (1967), 1--49.
+\bibitem{moves} \emph{Two divisor exchanges that return to the original lattice}, \texttt{six-tools/06-expressiveness.md}
+in \cite{tools}, Section 6, revision \texttt{9dff9a8f}.
+\bibitem{brbook} J.-L.~Colliot-Thélène and A.~N.~Skorobogatov,
+\emph{The Brauer--Grothendieck Group}, Springer, 2021.
+\bibitem{series} \emph{Witness fibers, multiplicity, and assembly presentations},
+\texttt{witness\_series.tex}, \emph{Eidetics, Gathering and Distinction},
+repository revision \texttt{9dff9a8f}.
+\bibitem{shifts} \emph{Which descents can reach a finite search?},
+\texttt{six-tools/02-secants.md} in \cite{tools}, Sections
+2.11--2.13, revision \texttt{ff2289a1}.
+\bibitem{triple} \emph{All three-sheeted covers of the product
+benchmark}, \texttt{six-tools/triple-covers.md} in \cite{tools},
+revision \texttt{32908cd0}.
+\bibitem{linearcover} \emph{Every degree over one reading, on
+both benchmarks}, \texttt{six-tools/triple-covers.md} in
+\cite{tools}, revision \texttt{3657af39}.
+\bibitem{SAC} OpenAI, \emph{Simultaneous adelic comparison
+and arithmetic tensor geometry}, December 14, 2026, Theorem 1.3
+and the first-order loss corollary,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex\#L215}{source}.
+\bibitem{cost} \emph{How much can a change of ratio save?},
+\texttt{six-tools/ratio-cost.md} and
+\texttt{six-tools/prime-gaps.md} in \cite{tools},
+revision \texttt{358ec9b7}.
+\bibitem{prog} OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh
+conjecture and gaps in powerful progressions}, December 14, 2026,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex}{source}.
+\bibitem{movingpell} \emph{Stop a moving Pell search without
+assuming a least point is caught}, \texttt{six-tools/moving-pell.md}
+in \cite{tools}, Sections 2.26--2.30, revision \texttt{b734527b}.
+\bibitem{necessary} \emph{What every adequate method must recover},
+\texttt{research/necessary-methods/README.md},
+revision \texttt{5e585c3f}.
+\bibitem{sixnew} \emph{Six new tools for cubic problems},
+\texttt{six-inventions} in \cite{tools}, 15 December 2026,
+revision \texttt{a0bc26a7}.
+\bibitem{torushilbert} U. Zannier, \emph{Hilbert irreducibility above algebraic groups}, Duke Math. J. 153 (2010), 397--425, Theorem 1.
+\bibitem{unitgcd} P. Corvaja and U. Zannier, \emph{A lower bound for the height of a rational function at $S$-unit points}, Monatsh. Math. 147 (2006), 203--224.
+\bibitem{signpair} \emph{What survives every power test?}, \texttt{six-inventions/07-coupling.md} in \cite{tools}, revision \texttt{e67b5ca31}.
+\bibitem{tanopen} OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang}, December 11, 2026, revision \texttt{d8a83e95}, Short logarithmic tangent vectors, part (2).
+\bibitem{cpquot} F. Campana and M. P\u{a}un, \emph{Foliations with positive slopes and birational stability of orbifold cotangent bundles}, Publ. Math. IHES 129 (2019), 1--49.
+\bibitem{localsigns} \emph{The exact local images of the common squareclass}, \texttt{six-inventions/09-local.md} in \cite{tools}, revision \texttt{244c67889}.
+\bibitem{extendforms} D. Greb, S. Kebekus, S. Kovács and T. Peternell, \emph{Differential forms on log canonical spaces}, Publ. Math. IHES 114 (2011), 87--169.
+\bibitem{criticalnew} \emph{Six inventions}, Chapters 13 and 15,
+\texttt{six-inventions/} in \cite{tools},
+revision \texttt{14780483b}.
+\bibitem{anglenew} \emph{Recover a curve from one tangent},
+\texttt{six-inventions/16-angle.md} in \cite{tools},
+revision \texttt{15811f951}.
+\bibitem{neighborsnew} \emph{How many points can shadow one witness?},
+\texttt{six-inventions/17-neighbors.md} in \cite{tools},
+revision \texttt{582b72ed4}.
+\bibitem{reciprocitynew} \emph{Six inventions}, Chapters 19--21,
+\texttt{six-inventions/} in \cite{tools}, revision
+\texttt{afb80f222}.
+\bibitem{leastprime} J. Thorner and A. Zaman,
+\emph{An explicit bound for the least prime ideal in the
+Chebotarev density theorem}, Algebra \& Number Theory
+11 (2017), 1135--1197,
+\href{https://doi.org/10.2140/ant.2017.11.1135}{doi:10.2140/ant.2017.11.1135}.
+\bibitem{linearprimes} B. Green and T. Tao, \emph{Linear equations in
+primes}, Ann. of Math. 171 (2010), 1753--1850, with the
+higher-order inverse theorem of B. Green, T. Tao and T. Ziegler,
+\emph{An inverse theorem for the Gowers $U^{s+1}[N]$-norm},
+Ann. of Math. 176 (2012), 1231--1372, and B. Green and
+T. Tao, \emph{The M\"obius function is strongly orthogonal
+to nilsequences}, Ann. of Math. 175 (2012), 541--566.
+\end{thebibliography}
+\end{document}

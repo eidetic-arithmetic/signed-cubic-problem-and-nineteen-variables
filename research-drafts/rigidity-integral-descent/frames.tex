@@ -1,0 +1,285 @@
+\section{Testing both vectors of a basis at one point}
+\label{frames}
+
+An isolated point of the product cubic already supplies a
+pair of integral vectors. A test involving both columns at
+once can project dominantly onto each separate direction,
+even with the original point retained. We give an effective
+restriction on all such tests of bounded degree. We use
+the full vectors, including their scales.
+
+Write $F=yz(y+z)-6x^3-x^2-1$, $E=T_X(-\log D)$ on
+the ordinary projective cubic, and choose the sign of the
+log volume $\omega$ so that
+\[
+          v\times w=\omega(v,w)\nabla F
+\]
+on its affine part. Let $\mathcal B$ be the bundle of
+volume-one frames in $E$. On the affine chart its equations
+are $F(P)=0$ and $v\times w=\nabla F(P)$. In particular
+the two tangent equations follow from these identities.
+
+\begin{theorem}\label{framebound}
+Assume V. Given a positive integer $d$, compute $C,k\ge1$
+with the following property. At an isolated integral $P$
+take any integral $v,w$ with $v\times w=\nabla F(P)$.
+Write $M=\max(H,\|v\|_\infty,\|w\|_\infty)$, $H=H(P)$.
+Suppose there is an integral polynomial in the nine
+entries of $(P,v,w)$ of total degree at most $d$ and
+coefficient size at most $B\ge2$ which vanishes there
+but is not an identity on $\mathcal B$. Then
+\[
+                          H\le C(B M/H)^k .
+\]
+\end{theorem}
+
+Such frames always exist. For $g=\gcd(\nabla F(P))$,
+take an oriented reduced basis of $\Lambda_P$ and
+multiply its second column by $g$. This is a bounded
+factor by the affine Jacobian criterion. By
+Section~\ref{tanselect}, for each $\eta>0$ this frame
+has $M\ll_\eta H^{1+\eta}$ at isolated points under V.
+One can equivalently test the unscaled lattice basis
+by substituting $w/g$ in the polynomial and clearing
+denominators for the finitely many possible $g$, with
+the corresponding determinant normalization for identities.
+For instance the theorem applies to $v\cdot w=m$ with
+$m$ chosen after seeing the frame. This equation alone
+need not restrict either direction. The identity test
+is effective by substitution on one dense trivializing
+chart.
+
+\subsection{An endomorphism on a finite cover}
+
+Here is the geometric obstruction for pairs. In the
+notation of Lemma~\ref{directionmoves} forget the lift
+to the direction bundle. Give $W$ a rational endomorphism
+$J$ of $f^*E$ with trace zero and nonzero constant
+determinant. Let $T$ be its polar divisor, taking the
+maximum of the pole orders in a local bundle frame and
+zero. Work over algebraically closed constants of
+characteristic zero.
+
+\begin{lemma}\label{endomoves}
+Some positive multiple of $R+T$ moves.
+\end{lemma}
+\begin{proof}
+Otherwise $R$ does not move. Use the contraction to
+$(S,C_0)$ of Lemma~\ref{directionmoves}. Its exceptional
+curves are in $R$ and the log differential is invertible
+off their images and preimages. Thus $J$ induces a
+rational endomorphism of $T_S(-\log C_0)$ with poles
+supported on the image divisor of $T$. Every effective
+divisor on that support is rigid in all multiples,
+by pullback and domination by a multiple of $R+T$.
+
+The support is negative definite. Indeed take its
+reduced sum. The argument by Zariski decomposition and
+Riemann--Roch in Lemma~\ref{weaktangent} forces the nef
+part to vanish. Rationality then makes a multiple
+linearly equivalent to its negative part, and rigidity
+forces equality of the actual divisors. Contract the
+$(-1)$-curves of this support as in that lemma. At each
+step the two log tangent bundles agree off the exceptional
+curve and its image, so no new divisorial poles occur.
+The elliptic curve stays smooth anticanonical, with
+positive square, and all remaining polar curves are
+disjoint from it by adjunction. Regularity off a finite
+set extends for sections of a vector bundle on a smooth
+surface. Denote the last pair by $(S',C')$.
+
+On $C'$ the endomorphism has two distinct constant
+eigenvalues, hence splits the restricted log tangent
+bundle into lines. But this bundle is a nonsplit extension
+\[
+    0\longrightarrow\OO_{C'}\longrightarrow
+       T_{S'}(-\log C')|_{C'}\longrightarrow T_{C'}
+                       \simeq\OO_{C'}\longrightarrow0 .
+\]
+Indeed the dual residue sequence restricted in log
+coordinates has extension class, up to sign,
+$c_1(\OO_{C'}(C'))$: changing the local normal parameter
+by a unit changes its logarithmic differential by the
+logarithmic differential of that unit. The class is
+nonzero since $(C')^2>0$. Such an extension is
+indecomposable. A line subbundle has degree at most
+zero by projection to the quotient and then consideration
+of the kernel. A splitting would therefore have two
+degree-zero summands, one mapping isomorphically onto
+the quotient. This contradiction proves the lemma.
+\end{proof}
+
+\subsection{Measuring the vertical tangent space}
+
+We give the proof with moving coefficients. Put
+$h=\log H$, $u=1+\log B$, $t=\log(M/H)$.
+Let the coefficients be parameters, excluding the linear
+space of identities. Induct on irreducible total loci
+in the incidence of parameters and affine frames, starting
+with the vanishing equation. At every step we seek
+$h\ll u+t$ off a computable proper subset, then repeat
+on smaller loci. As in Section~\ref{mixedgap} take the
+smooth parameter base with Stein factorization and an
+isomorphism open on the smooth total model. The base
+height is $O(u)$. When the point image over the generic
+parameter has dimension at most one, the curve argument
+there gives $h\ll u$ using isolation. We can suppose
+$t\le h$.
+
+Otherwise the generic point image is the entire surface.
+Write $r$ for the relative dimension of the locus over
+the parameters and $P$ together. We have $0\le r\le2$
+because the frame fiber is $\mathrm{SL}_2$ and the
+relation is proper at the generic point. On a smooth
+open record the vertical tangent subspace
+\[
+         \mathfrak a\subset\mathfrak{sl}_2,\qquad
+                      \dot b\longmapsto b^{-1}\dot b
+\]
+for the frame $b=(v,w)$. This uses right multiplication
+$b\mapsto b g_0$ to identify the tangent space at $b$
+with the Lie algebra. We claim that for every small
+rational $\tau>0$, off a proper exception,
+\begin{equation}\label{gausscost}
+              h_{\rm Pl}(\mathfrak a)
+                  \le \tau h+O(t)+O_\tau(u).
+\end{equation}
+Here $h_{\rm Pl}$ is ordinary Grassmannian height in
+Pl\"ucker coordinates, zero in dimension zero.
+
+To see this, compactify $\mathcal B$ in the projective
+bundle with fiber coordinates $[z:v:w]$ by
+$\omega(v,w)=z^2$. Its divisor $I$ at $z=0$ has height
+\[
+                      h_I(b)\le t+O(1).
+\]
+Indeed the local height in the chart $z=1$ is the log
+maximum of one and the two bundle norms. At good finite
+places integrality suffices, at the finitely many bad
+ones compactness gives a bounded cost, and at infinity
+the log tangent norms are comparable to ordinary lengths
+divided by $H$ by \eqref{dirheight} and its local proof.
+
+On a smooth projective total model let $G$ be the reduced
+inverse boundary from $D$ alone and use pullback notation
+for $I$. The big height from the projective frame model
+and parameters is $O(h+t+u)$ since a multiple of the
+point polarization plus $I$ is ample on the frame model.
+The count for $G$ is bounded. V gives
+\[
+                   h_{K+G}\le \tau h+O_\tau(u)
+\]
+after rescaling the tolerance. Wedge the pullback of
+$\omega$, a top differential on the parameter base and
+each $r$-fold minor of the three components of $b^{-1}db$
+in a local volume frame of $E$. Changes of trivialization
+add base-surface differentials killed by $\omega$.
+These are global sections of $K+G$ after a fixed base
+twist and addition of a fixed multiple of $I$. In fact
+in a local trivialization the inverse frame is linear
+in its entries on the determinant-one locus, so clearing
+the poles of the displayed differentials at $z=0$
+suffices. Pullback to a resolution preserves log poles
+over $D$. The projective values of the sections give
+exactly the indicated minors of the vertical space,
+since the parameter and surface differentials have full
+joint rank on the open. The height bound by a linear
+system proves \eqref{gausscost}.
+
+Adjoin $\mathfrak a$ to the parameters. We use the same
+operation again on the new total locus if the relative
+dimension over parameters and point drops. At most two
+drops are possible. All geometric operations use the
+generic maps, independently of $\tau$. If the point
+image falls to dimension at most one the curve argument
+finishes as before. At each step the enlarged parameter
+height is bounded by an arbitrarily small multiple of
+$h$ plus $O_\tau(u+t)$. In composing these bounds,
+choose tolerances from the last step backwards, so
+the constants multiplying earlier base heights are known
+before the earlier tolerances are fixed. Proper exceptions
+at any step restart the original induction on smaller
+loci.
+
+\subsection{What survives when the dimension stops dropping}
+
+We now have a fixed subspace $\mathfrak a$ over the
+new generic parameters, equal to the vertical tangent
+on a dense open of each relevant fiber over $P$.
+It is a Lie subalgebra: the vector fields $b\mapsto bA$
+for $A\in\mathfrak a$ are tangent there and their brackets
+are the fields for the commutators. We construct data
+constant along each geometric component of that fiber.
+
+If $r=2$, its commutator line is generated by a nonzero
+nilpotent matrix $N$. Indeed the centralizer in
+$\mathfrak{sl}_2$ of a nonzero element is one-dimensional,
+and the commutator of two generators is orthogonal to
+both under trace pairing. It belongs to their span, so
+its square has trace zero. The kernel of $N$ is a line
+preserved by $\mathfrak a$ because the commutator line
+is an ideal. For $r=1$ with nilpotent generator take
+its kernel instead. In either case write $\ell$ for
+this rational line in the parameter plane.
+The map $b\mapsto b\ell$ has zero differential on the
+fiber and is therefore constant on each geometric
+component in characteristic zero.
+
+The incidence of $(P,[b\ell])$ over the enlarged
+parameters has generic dimension two. It thus supplies
+a polynomial direction equation as in
+\cite[Theorem 15.1]{criticalnew}. Explicitly, eliminate
+to the direction bundle over the parameter field, take
+a homogeneous equation outside the identity ideal, and
+clear denominators. On an open it stays a nonidentity
+and its specialized coefficients have logarithmic height
+bounded by a constant times one plus the new base height.
+The same bound holds for the height of $\ell$. Clearing
+its two coordinates to a primitive integer pair gives
+an integral tangent of length at most $2M$ times the
+multiplicative height of $\ell$. The cited theorem
+therefore gives $h\ll 1+t+h_{\rm base}$.
+
+For $r=1$ with semisimple generator $A$ normalize a
+nonzero entry to one. For $r=0$ just take
+$A=\operatorname{diag}(1,-1)$. Now
+\[
+                            J=b A b^{-1}
+\]
+has zero vertical differential since the commutator
+with every element of $\mathfrak a$ is zero. Thus the
+image of $(P,J)$ over the new parameters is generically
+finite over the point, with relative dimension two
+over the base. On a smooth model of that image resolve
+the map to the projective completion of the endomorphism
+bundle. Let $T$ be the pullback of its infinity divisor.
+On a generic surface this is the polar divisor in
+Lemma~\ref{endomoves}. At our rational input
+\[
+                     h_T\le 2t+O(1+h_{\rm base}).
+\]
+Indeed in volume frames the inverse matrix is linear
+again, and the height of $A$ is controlled by the base.
+The determinant of $J$ is a nonzero constant on the
+generic surface, even if the eigenlines are not individually
+rational.
+
+Apply V on this image model as in \eqref{movingupper},
+using the big height from point and base. The relative
+log Jacobian $R$ has height at most
+$\tau h+O_\tau(1+h_{\rm base})$ off a proper subset,
+since it represents $K+G$ on the generic surface.
+Lemma~\ref{endomoves} supplies a pencil in a multiple
+of $R+T$. Find it by searching the spaces of sections
+over the generic field, using base change. Clear vertical
+poles at the usual base cost. Adjoining the pencil value
+reduces the point image to dimension at most one over
+a base of height at most
+\[
+                    m(\tau h+2t)+O_\tau(1+h_{\rm base})
+\]
+for fixed $m$. The curve bound of Section~\ref{mixedgap}
+applies. Pull every proper exception on an image back
+to the original locus. With the tolerance order above
+we obtain $h\ll u+t$ in all cases. The finite induction
+and exponentiation prove Theorem~\ref{framebound}.

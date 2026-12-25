@@ -1,0 +1,139 @@
+\tools{The strict rates at rational and quadratic directions on both surfaces}
+\label{sec:orbitrates}
+
+Use the second benchmark in its given
+projective cubic. For the first put
+$M=3y^2+z^2-x^2$ and use the projective
+intersection with coordinates
+$[x:y:z:M:w]$:
+\begin{equation}\label{eq:orbitrates}
+             xM=y^2-2w^2,\qquad
+                   3y^2+z^2-x^2=Mw .
+\end{equation}
+The integral points are unchanged by
+adjoining $M$ and the maximum height
+is comparable to the original $H$.
+In the first case we take target
+directions on $Q$ with $x\ne0$, lifted
+by $M/x=(y/x)^2$. In the second case
+we can take any points of $D$.
+
+\begin{theorem}[No exceptional curves at the strict rates]\label{thm:orbitrates}
+For an orbit of one rational point or
+two real quadratic conjugates at
+infinity in the indicated region,
+let $q$ be its size, and $B\ge2$
+bound their exponential heights and
+$A_1\ge1$. Let $d=4$ for the first
+benchmark and $d=3$ for the second.
+For every fixed rational $\alpha>q/d$
+all integral points with
+\begin{equation}\label{eq:orbitratesineq}
+                         \Delta(P,R)\le A_1 H^{-\alpha}
+\end{equation}
+at one of these targets have
+$H\le B^{C_\alpha}$ with an effective
+exponent. This is unconditional.
+The distance in the first case can
+equivalently be measured in the original
+projective cubic, after changing the
+constant in the bound.
+\end{theorem}
+
+\begin{proof}
+The second surface satisfies the degree
+condition of Theorem~\ref{thm:orbitdefect}
+by Proposition~\ref{prop:threeflexes}.
+The first model is a smooth intersection
+of two quadrics. The affine chart is
+isomorphic to the smooth affine cubic.
+At $w=0,\ x\ne0$ one can solve for $M$
+and the boundary is the smooth conic
+in this chart. At $w=x=0$ there is just
+$[0:0:0:1:0]$, where the two gradients
+are independent in the $x,w$ positions.
+There is no surface component at
+infinity. Thus the degree is four,
+and adjunction gives the hyperplane
+class as the anticanonical class.
+Here $q\mid4$. In the chart $x=1$
+the extra coordinate is given by
+$(y/x)^2-2(w/x)^2$. The ratios $y/x,z/x$
+are bounded near the real boundary
+conic. This proves the distance and
+height comparisons, and shows that
+the two surface models agree locally
+at our targets.
+
+For either surface apply
+Theorem~\ref{thm:orbitdefect}. Its
+inequality $0\le2-qk+q^2/d$ gives
+$k\le2$ if $q=1$ and $k=1$ if $q=2$.
+Thus an unbounded real approximation
+region on one of the remaining
+rationally defined components requires
+one or two poles. If there are two,
+they are real quadratic conjugates.
+Indeed the unbounded sequence can be
+taken in the smooth real locus, and
+a limiting place on the complete
+normalization is real. The first
+benchmark has $x$ nonconstant since
+$x$ has a pole at each of these images.
+On its original cubic all places
+have the same orders as on
+\eqref{eq:orbitrates}, since the
+two affine charts agree and the
+maps are isomorphisms near these
+images.
+
+Now apply the appropriate column of
+\eqref{eq:contacttable}. With one
+image it gives $s/n\le1/d$, even
+for two poles, and with two images
+$s/n\le2/d$. Both contradict
+$s/n\ge\alpha>q/d$. Thus every real
+region surviving the single-orbit step
+is bounded, and the same fixed-format
+real elimination bounds $H$ by
+$B^{O_\alpha(1)}$. No genus-one
+height estimate or unit computation
+is required on this last set.
+\end{proof}
+
+\subsection{A usable version without coordinates for the targets}
+
+Suppose a rational linear form $L$
+cuts a boundary curve in a finite
+divisor, with coefficients bounded
+by $B$. At a real zero $R$ of
+multiplicity $e$, in local parameters
+on the surface we have
+$L^h=u^e V_1+w V_2$, $V_1$ a unit,
+again in a chart trivialization.
+Consequently, along real points with
+$|L|\le A_1 H^{1-\beta}$ and
+$0<\beta\le1$, the only possible
+limiting directions are zeros of
+the leading line, and locally
+\[
+                        \Delta(P,R)\ll H^{-\beta/e}.
+\]
+Here $L$ can have an affine constant
+term. Use the original conic chart
+for the first benchmark. The heights
+of the zeros are $B^{O(1)}$ by
+fixed-degree elimination. For the
+implicit constant one can either
+bound the local coefficients or use
+real elimination: on the specified
+region the minimum over all real
+zeros of $\Delta(P,R) H^{\beta/e_R}$
+is bounded by the local calculation
+and compactness away from infinity.
+The bound is $B^{O(1)}$ when
+$A_1\le B$. With no real zero the
+region itself is bounded. Thus we
+can use the theorem at a different
+rate for each orbit, without choosing
+a closest pole in advance.

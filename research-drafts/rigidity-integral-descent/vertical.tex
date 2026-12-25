@@ -1,0 +1,297 @@
+\section{Covers detected by the elliptic fibers in every degree}\label{vertical}
+
+We return to the product surface $U_3$ of \eqref{three},
+its ordinary projective cubic $X$ and smooth boundary $D$.
+In a new companion result \cite{triple}, the degree-three
+case of the lift problem is treated for arbitrary branching.
+We give two different tests with no bound on degree. In
+particular the second handles every unramified map of the normalized
+boundary curves when affine branching occurs only over
+levels of $x$. The arguments here do not require the
+degree-three proof.
+A separate argument in \cite[Section 2.16]{linearcover}
+handles base changes in any one linear reading on both surfaces.
+We retain the two-form proof for $x$ here to explain the
+passage to a connected fiber.
+
+\begin{theorem}\label{fibercriterion}
+Let $W\to X$ be as in Theorem~\ref{infinity}, of degree
+$N>1$. Under V the same conclusion holds in either case below.
+\begin{enumerate}
+\item The geometric generic fiber of $x$ on $W$ is disconnected
+after normalization.
+\item Each affine branch curve has constant $x$, and at least one
+normalized geometric component above $D$ maps \'etale to $D$.
+In particular this includes inertia a single $N$-cycle.
+\end{enumerate}
+In particular the integral points admitting a rational lift
+lie on a computable proper closed subset, and existence with
+a lift is decidable. In the first case there is no hypothesis
+on affine ramification. In the second the list of allowed
+levels can be arbitrary.
+\end{theorem}
+
+\subsection{An intermediate curve and a regular two-form}
+The relative algebraic closure of $\Q(x)$ in $\Q(W)$
+gives a smooth projective curve $B$ with map
+$\phi:B\to\PP^1$ of degree $t$. This construction descends
+over $\Q$ by Stein factorization after resolution. Its
+geometric degree counts the components in the first test,
+since the generic fiber of the connected part is geometrically
+integral in characteristic zero. Suppose $t>1$.
+The generic fiber on $X$ is geometrically integral, so the
+intermediate base change of $X$ has degree $t$ and is
+geometrically integral. At the generic point of $D$, $1/x$
+is a uniformizer, so the indices on this intermediate cover
+are those of $\phi$ above infinity. If any index is one,
+Theorem~\ref{infinity} on the intermediate cover suffices
+for the proper subset. Lift through the intermediate map on
+a dense open and include the discarded curves. Throughout,
+once the original points lie on curves and points, use
+the curve procedure of Section~\ref{sheets} on the
+\emph{original} finite cover to decide the lift.
+
+Otherwise we show over $\C$ that every smooth projective
+model of the intermediate surface has a nonzero regular
+two-form. In fact one ramified place above infinity suffices.
+Let $P=6x^3+x^2+1$ as before, and write on $B$
+\[
+ \operatorname{div} P(\phi)=3Z+V_0-3B_\infty,\qquad
+ B_\infty=\phi^*(\infty),\qquad
+ Z,V_0\ge0,\quad \operatorname{mult} V_0\le2 ,
+\]
+by division with remainder at the zeros. Then
+$\deg Z\le (2t+2g(B)-3)/2$. Indeed above each root of $P$
+a local index $e$ costs $e-1\ge 2\lfloor e/3\rfloor$
+in Riemann--Hurwitz, and at least one more unit is used
+at infinity. Hence
+$\deg(K_B+B_\infty-Z)\ge g(B)$ by integrality.
+Take a nonzero differential $\beta$ with
+$\operatorname{div}\beta+B_\infty-Z\ge0$ by Riemann--Roch.
+On the normalized curve $w^3=P(\phi)$ the differential
+$\beta/w$ is regular. At a zero of order $3a+r$ with
+$r=1,2$ its order is at least $3a+2-(3a+r)$, and
+at unramified places the assertion is immediate.
+
+Let $E$ be the smooth completion of $u v(u+v)=1$, with
+regular differential $\alpha=du/(u^2+2uv)$. Over the
+auxiliary curve put $(y,z)=w(u,v)$. The diagonal action
+$w\mapsto\zeta w$, $(u,v)\mapsto\zeta^{-1}(u,v)$,
+$\zeta^3=1$, fixes $\alpha\wedge\beta/w$ because
+$\alpha$ scales by $\zeta$. The quotient of the product
+is birational to the base change. The invariant form descends
+as a regular form on a smooth model. To see extension directly,
+resolve the rational map from the product to that model.
+A polar divisor downstairs would still give a pole above it,
+since along a divisor of index $e$ the order becomes
+$e\operatorname{ord}+e-1$. Properness gives a divisor
+dominating each such divisor. The argument also works on
+a component if the auxiliary curve splits.
+
+Pull the regular form to the resolution $Y$ of $W$. In
+the notation of Section~\ref{sheets}, $K_Y$ is effective
+and $L=K_Y+G$ is big since the reduced boundary supports
+the big divisor $f^*D$. In fact $G\ge f^*D/N'$ for a
+sufficiently large $N'$. Regular forms commute with field
+extension, so a section can be found over $\Q$. The big
+case of Section~\ref{sheets} finishes the first test.
+
+\subsection{A restriction on the abelian quotients of a fiber}
+
+Assume all affine branch curves are vertical for $x$.
+Remove their levels and the three roots of $P$ from the
+complex affine base line. Over the remaining base the
+surface is a locally trivial bundle with fiber $E^\circ$,
+the elliptic curve $E$ minus its three points at infinity.
+Indeed taking a cube root of $P(x)$ trivializes the family.
+The finite cover is unramified here by purity. Let $G_1$
+be the monodromy permutation group on the $N$ sheets and
+$H$ the image of the fundamental group of a fiber. It is
+normal in $G_1$ by the bundle sequence. In the remaining
+case $H$ is transitive by geometric connectedness. For a
+sheet $o$ let $H_o$ be its stabilizer, and set
+\[
+                   A=H/([H,H]H_o).
+\]
+The denominator is normal in $G_1$, since conjugate sheet
+stabilizers are conjugate already in $H$. The orbits of
+this denominator are blocks on which $A$ acts regularly
+as a translation group.
+
+\begin{lemma}\label{squarefiber}
+Suppose that every affine branch divisor has an unramified
+sheet. Then $A$ is isomorphic as an abelian group to
+$J\oplus J$ for some finite cyclic group $J$ of order
+prime to three. In particular a nontrivial cyclic $A$
+is impossible.
+\end{lemma}
+
+\begin{proof}
+The action by conjugation on $A$ of any positively oriented
+base meridian around a root of $P$ is the same automorphism
+$\tau$, of order dividing three. In fact $A$ is a quotient
+of $H_1(E^\circ,\Z)$, and bundle monodromy is scalar rotation
+by a cube root of unity on the two affine coordinates.
+The other finite base meridians act trivially. The choice
+of a lift of a loop does not matter for this action since
+$H$ acts trivially by conjugation on $A$.
+
+For each excluded finite level take a meridian in the
+surface at a smooth generic point of a component of that
+fiber. It projects to a base meridian since the fibers
+are reduced, also for the three lines over each root. Its
+permutation has a fixed sheet by hypothesis, including at
+components outside the branch. On the further quotient of
+blocks by $(\tau-1)A$ all these meridians act by translations
+and hence trivially, since they have fixed points. This
+quotient is $G_1$-invariant by the bundle sequence. The
+meridians normally generate the total fundamental group
+of the restricted surface because $U_3(\C)$ is simply
+connected, as in Section~\ref{sec:poles}. Indeed filling
+a loop by a disk and making the disk transverse to the
+deleted curves gives this normal generation. Transitivity
+therefore gives
+\[
+                   A=(\tau-1)A .
+\]
+In particular $\tau-1$ is invertible and
+$\tau^2+\tau+1=0$ on $A$. There is no three-primary part
+since $(\tau-1)^3=0$ modulo three.
+
+Complex conjugation on the real model acts on $A$ by an
+automorphism interchanging $\tau$ and $\tau^{-1}$ by
+conjugation. One may take a large real base value and a
+real point of its fiber as basepoint. Conjugation permutes
+sheets there and preserves $H$ and the denominator defining
+$A$. On the base it reverses the orientation of a meridian
+and permutes the roots of $P$. For each prime $\ell\ne3$
+and each $j\ge1$ consider the vector space
+$\ell^{j-1}A/\ell^j A$ over $\mathbb F_\ell$. Over the
+algebraic closure its two possible eigenvalues are the
+distinct primitive cube roots. Their multiplicities agree
+by conjugation. Thus each dimension is even. Taking
+successive differences proves the asserted pairing of the
+elementary divisors. Finally the three punctures of $E$
+are individually fixed by the scalar rotation. Their loops
+therefore map to zero in $A$, as $\tau-1$ is invertible.
+So $A$ is a quotient of $H_1(E,\Z)$ of rank two, forcing
+$J$ cyclic.
+\end{proof}
+
+\subsection{Why infinity acts trivially on the abelian blocks}
+\begin{lemma}\label{inertblocks}
+In the setting of Lemma~\ref{squarefiber}, geometric inertia
+at $D$ acts trivially on the set of $A$-blocks, meaning the
+$|A|$ blocks with regular translation action of $A$.
+If $A\ne0$ the lift decision follows under V.
+\end{lemma}
+\begin{proof}
+At infinity use $t=1/x$ and coordinates $(ty,tz)$ with
+product cubic equal to $6+t+t^3$. Dividing the two coordinates
+by the cube root of $1+(t+t^3)/6$ with constant term one
+identifies the punctured elliptic fiber over $\Q((t))$
+with $D^\circ=D\setminus\{x=0\}$. A circle at fixed generic
+fiber coordinate is a transverse meridian of $D$. By this
+product trivialization it commutes with $H$. On the blocks
+the centralizer of the regular abelian group is the translation
+group itself. The meridian therefore acts by a translation $a$.
+
+We detail the field of definition of this assertion. Use the
+finite permutation actions of the geometric and arithmetic
+\'etale fundamental groups, with the geometric ones identified
+by comparison with the topological actions above. The image
+$H$ of the geometric fiber group is preserved by arithmetic
+monodromy, by the exact sequence for the bundle (or after the
+cube-root trivialization). The denominator defining $A$ is
+therefore preserved as well. In particular the block cover
+descends to $\Q$. Over the local field just used, the action
+by conjugation on $A$ is a quotient of the action on the
+geometric abelianized fundamental group of the constant
+elliptic curve $D$, since the punctures are killed. Basepoint
+changes within the fiber do not affect this abelianization.
+Write $m=|J|$. The quotient factors through reduction modulo
+$m$ and is an isomorphism there by the order $m^2$. Thus,
+equivariantly, it is $D[m]$, using the multiplication-by-$m$
+cover with a rational flex as origin.
+
+In the product over the punctured formal disk geometric
+inertia commutes with the geometric fiber group, and the
+residue Galois group conjugates a generator of inertia to its
+cyclotomic power. Equivalently use the constant curve over
+$\Q((t))$, act on the coefficients of Puiseux series fixing
+compatible roots of $t$, and write the meridian as rotation
+of these roots. It follows that
+\[
+           \gamma a=\chi(\gamma)a,\qquad
+           \gamma\in\operatorname{Gal}(\overline{\Q}/\Q),
+\]
+where $\chi$ is the cyclotomic character. This statement
+concerns conjugation on translations, so a change of the
+chosen origin of the block set has no effect.
+
+If a prime $\ell$ divides the order of $a$, this gives a
+copy of $\mu_\ell$ in $D[\ell]$. At any good prime $p\ne\ell$
+Frobenius would have eigenvalues $p,1$ modulo $\ell$, by the
+Weil pairing. Thus $\ell$ divides $\#D(\mathbb F_p)$.
+The counts at five and seven are six and nine respectively
+by \cite[\texttt{threeflexes.tex}]{tools}. Either prime itself
+is excluded by the other count. The only remaining possibility
+three is excluded by Lemma~\ref{squarefiber}. So $a=0$.
+
+If $A\ne0$, the intermediate block cover is geometrically
+connected by transitivity, has degree $m^2>1$, and is
+unramified generically above $D$. Apply Theorem~\ref{infinity}
+and then the original curve procedure.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{fibercriterion}]
+Assume $H$ transitive by the first test, and an unramified
+sheet at every affine branch divisor by Theorem~\ref{poles}.
+Let $s$ be the inertia permutation at infinity. The transitive
+group $H$ commutes with $s$, so it is transitive on the
+cycles of $s$. These cycles form the sheets of the normalized
+boundary cover over $D^\circ$. Indeed in the punctured product
+neighborhood the group is generated by fiber loops and the
+commuting meridian. Filling the transverse disks identifies
+each meridian cycle with one point. The fiber loops give
+the action on these points. Thus there is just one component
+above $D$, say $C$, and its degree $e$ is the number of cycles.
+
+If $e=1$ then $H$ centralizes an $N$-cycle. It is cyclic and
+transitive, hence regular of order $N$. This makes $A=H$
+nontrivial cyclic, contradicting Lemma~\ref{squarefiber}.
+If $e>1$ and $C\to D$ is \'etale, the transitive action on
+these $e$ letters factors through the abelian fundamental
+group of the compact elliptic curve. The stabilizer $H_o$
+fixes one letter and therefore all of them in this abelian
+action. Hence $A$ surjects onto a group of order $e>1$.
+Lemma~\ref{inertblocks} completes the proof.
+\end{proof}
+
+All intermediate calculations can be effected by normalization,
+geometric factorization and finite permutation groups. For
+example the geometric splitting field of the original cover
+gives $G_1$ and its action. The subgroup $H$ is obtained by
+restricting to a geometric generic fiber, or equivalently by
+fixing the relative algebraic closure of the geometric base
+field $\overline{\Q}(x)$ in that splitting field.
+
+\begin{corollary}\label{verticalend}
+For vertical affine branching the only remaining profile
+in Theorem~\ref{profiles} has one boundary curve $C$ of
+genus at least two with a degree-two map to a curve of genus
+zero or one. Its index $n$ is divisible by three, its degree
+$e$ over $D$ is at least two, and the geometric fiber is
+connected with $A=0$. In particular all degrees prime to
+three and all prime degrees are covered under V.
+\end{corollary}
+\begin{proof}
+Apply the preceding arguments and Riemann--Hurwitz to
+Theorem~\ref{profiles}. In the remaining case $N=ne$
+is composite.
+\end{proof}
+
+Section~\ref{allvertical} removes the remaining profile
+for vertical branching. A decision with a supplied
+cover still does not produce a list of covers meeting every
+possible nonempty integral set.

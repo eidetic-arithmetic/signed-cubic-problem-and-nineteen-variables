@@ -1,0 +1,174 @@
+\tools{From the Claude-assisted integral-point bound to space curves}
+\label{sec:curveprice}
+
+For this section use the following named external input
+\textbf{E}. It is the rational, empty-prime-set specialization
+of \texttt{Arithmetic.IntegralPoints.AllDegrees.Siegel} in
+\texttt{EffectiveMordellSharp.lean} in \cite{alpoge}.
+The last theorem in the supplied file has a proof placeholder.
+We use the statement as a hypothesis. It is separate from
+the effective subspace input A.
+
+Let $G$ be an absolutely irreducible integral polynomial
+in two variables of degree at most $\delta$, with coefficients
+of absolute value at most $B\ge2$. Let $g$ be the genus of the
+smooth complete model and $r$ the number of geometric places
+where at least one of the two coordinates has a pole. When
+$2g+r>2$, E gives for every integral zero $(u,v)$
+\begin{equation}\label{eq:sharpE}
+       \log\max(1,|u|,|v|)
+                 \le \delta^{\,2^{420}}(\log B+1).
+\end{equation}
+The first coordinate must be transcendental on the curve,
+automatic here after a possible exchange. In the file the
+degree of the ground field is one, the discriminant is one,
+the term for primes is zero, and the absolute logarithmic
+height of an integer $a$ is $\log\max(1,|a|)$.
+The genus in the statement is the large-divisor formula
+of Riemann--Roch, and the place count is on the function
+field. Counting the distinct intersection points in a
+singular plane model could give a smaller number.
+
+\begin{theorem}[Complete processing of a bounded family of curves,
+under E]\label{thm:processcurves}
+Fix a bound for the number of coordinates, the degrees and
+the number of defining equations. Let an affine algebraic set
+over $\Q$ of dimension at most one be given in this format
+with integral coefficients bounded by $B\ge2$. Its integral
+points are an effective union of the following sets.
+\begin{enumerate}
+\item A finite set in the box of radius $B^{O(1)}$.
+\item Images of scalar progressions by vectors of rational
+polynomials on a single parameter, coming from rational
+curves with one geometric pole.
+\item Images of finitely many orbits of a real quadratic
+unit of norm one, coming from rational curves with two
+conjugate geometric poles.
+\end{enumerate}
+The last type contributes $O(B^{O(1)}\log(2X))$ points in
+a box of radius $X$. All powers of $B$ here are effective
+and depend only on the format. The number of progressions
+and of orbits needed is $B^{O(1)}$. No bound of this size
+on the entries of a fundamental unit is asserted.
+\end{theorem}
+
+\begin{proof}
+We recall the height convention for fixed formats. Geometric
+components, their projective closures and zero-dimensional
+intersections have bounded degree. Their equations can be
+taken over number fields of bounded degree and logarithmic
+coefficient height $O(1+\log B)$. One way to see the height
+statement is to perform the decompositions over the function
+fields of the coefficient strata, using finite algebraic
+extensions. Spread out all equations, factor identities,
+geometric integrality and dimension conditions to a nonempty
+open of each stratum. The claims on the fibers can be tested
+by elimination, or by the bounded-degree equations for
+components in projective Chow coordinates. Restrict to the
+complement and repeat in smaller dimension. Finite algebraic
+quantities in the resulting lists satisfy fixed-degree equations
+with coefficients rational in the parameters. The elementary
+root height bound gives the assertion. For rational components
+one can take canonical reduced Gröbner bases over $\Q$.
+We may therefore handle isolated points and singular points
+directly. A rational point on a nonrational geometric curve
+also lies on a different conjugate, so the same bounds apply.
+
+\subsection{Projection without losing a pole}
+On a rationally defined geometrically integral curve choose
+two integral linear forms on the affine coordinates giving
+a birational plane projection, at least one having a pole
+at each place at infinity of the normalization. In fact
+a generic first form has maximal pole order at every pole
+of the coordinate list. For the second, over the field of
+the first coordinate the functions generate a finite separable
+extension. A generic linear combination separates the finitely
+many embeddings. These conditions are open, with bounded
+degree of the failures by fixed-degree elimination. A grid
+of bounded size suffices. Alternatively construct the maps
+on coefficient strata as above and test the conditions
+there. The projective map has no base point on the curve
+if the first form avoids all its points at infinity.
+
+The projected equation has bounded degree and coefficients
+of size $B^{O(1)}$. The pole count is unchanged. If $2g+r>2$,
+apply \eqref{eq:sharpE}. On adjoining the two resulting
+linear equations to the original system the fiber is
+zero-dimensional since the first form is nonconstant.
+Elimination bounds the original coordinates by $B^{O(1)}$.
+No estimate for a birational inverse at an exceptional
+point of the projection is needed.
+
+\subsection{One or two poles}
+The remaining complete normalization has genus zero.
+Find a rational point on its conic model or prove none
+exists by the rational quadratic algorithm. A model of
+bounded height as above is obtained by the anticanonical
+linear series over the coefficient strata. When soluble,
+the small-zero theorem for ternary rational quadratic forms
+\cite{cassels} gives a parametrization with coefficients
+$B^{O(1)}$. Here and below one can obtain the morphism
+from the normalization to the given projective curve over
+those same strata, by normalization and the complete conic
+embedding. Substituting a degree-two parametrization and
+removing a common binary factor costs only fixed-degree
+height bounds. Thus use integral binary forms
+\[
+ [p:q]\longmapsto[D(p,q):A_1(p,q):\cdots:A_m(p,q)]
+\]
+of bounded common degree, no common projective zero, and
+coefficients bounded by $B^{O(1)}$. For a primitive source
+of an integral point
+\[
+                    0<|D(p,q)|\le B^{O(1)}
+\]
+by the two-chart Bézout calculation of \eqref{eq:den}.
+Conversely it suffices to test the actual divisions
+$D\mid A_i$ at any nonzero pair with $D\ne0$.
+
+With one pole, $D=cL^e$ for a primitive integral linear
+form. Complete $L$ to a unimodular pair of height $B^{O(1)}$.
+There are $B^{O(1)}$ possible nonzero values for the first
+coordinate. For each, keep the admissible classes of the
+second modulo $|D|$. This gives the stated polynomial
+parametrizations. With two rational poles both independent
+linear values are bounded, so the finite bound follows.
+With conjugate poles $D=cQ^e$ for a primitive nonsplit binary
+quadratic. List the nonzero values $Q=m_0$ allowed by
+the bound, and impose the remaining divisions by residue
+classes. In the definite case both variables are bounded
+by $B^{O(1)}$.
+
+In the indefinite case write $Q=ap^2+bpq+c' q^2$ with
+$a\ne0$, $\Delta=b^2-4ac'>0$ nonsquare. Then
+\[
+               (2ap+bq)^2-\Delta q^2=4am_0.
+\]
+Use the maximal order of the real quadratic field and a
+fixed full sublattice given by the displayed coordinate
+map. Both the lattice index and the needed congruence
+modulus are $B^{O(1)}$. There are at most $B^{O(1)}$
+integral ideals of the prescribed absolute norm, by
+factorization or Hermite form. For principal ideals test
+the sign of a generator's norm up to units. Elements of
+the given norm are a union of at most two progressions
+in the exponent of a fundamental norm-one unit, allowing
+an overall sign. Requiring that unit to act trivially
+modulo the scalar modulus times the index increases the
+number of orbits by at most $B^{O(1)}$. Test the divisions
+on each orbit. This gives the full list without imposing
+primitivity, which is unnecessary for sufficiency.
+
+For the count in height $X$ retain only primitive pairs.
+The projective map and the bound on common divisors give
+$\max(|p|,|q|)\le B^{O(1)}(1+X)^{O(1)}$, using the same
+homogeneous Bézout identities over the real numbers.
+Both embeddings of the norm element are thus bounded by
+this quantity and bounded below by its reciprocal up to
+a fixed factor. The positive norm-one generator has
+logarithm bounded below by an absolute positive constant,
+by its integral trace. Hence each original unit orbit
+contributes $O(1+\log B+\log(2X))$ exponents, regardless
+of the size of its smallest representative. This proves
+the count and the theorem.
+\end{proof}

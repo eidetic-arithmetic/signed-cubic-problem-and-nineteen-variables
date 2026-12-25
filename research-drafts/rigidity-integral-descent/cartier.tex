@@ -1,0 +1,213 @@
+\section{The exact denominator cost as the order grows}
+\label{cartier}
+
+Can one demand the normalization in Section~\ref{jetescape}
+to every order at once, at bounded arithmetic cost?
+We answer this question on \emph{both} benchmarks without
+V. The obstruction below is independent of the unknown
+integral center. It does not apply to the unnormalized
+integral parameters of Section~\ref{charts}.
+
+Take a prime $p\ge5$ and a point in $\Z_p^3$ on the
+surface with some affine partial derivative a unit.
+Take a normalized jet $b$ as in Section~\ref{jetescape}
+over $\Q_p$, with integral linear terms. Use the
+analogous residue volume on the conic cubic. Set
+\[
+  D_{p,m}(b)=
+     \max\left(1,\max_{2\le i+j\le m}
+              \|b_{ij}\|_p^{1/(i+j-1)}\right).
+\]
+Empty maxima inside this formula may be dropped.
+
+\begin{theorem}\label{jetprime}
+Put $q=p$ on $U_4$. On $U_3$ put $q=p$ for
+$p\equiv1\bmod3$ and $q=p^2$ for $p\equiv2\bmod3$.
+Then the minimum of $D_{p,m}$ is
+\[
+        \begin{cases}
+          1 & m<2q-1,\\
+          p^{1/(2q-2)} & m\ge2q-1 .
+        \end{cases}
+\]
+A single formal choice realizes the minima for all
+orders. At any integral center on either benchmark we
+can do this with one rational series simultaneously
+at all primes $p\ge5$ not dividing $g=\gcd(\nabla F(P))$.
+Consequently the smallest product over those primes
+has size, with uniform comparison constants,
+\[
+            \prod_{p\ge5,\ p\nmid g}D_{p,m}
+               \asymp
+              \begin{cases}
+                m^{1/4} & U_3,\\
+                m^{1/2} & U_4 .
+              \end{cases}
+\]
+In particular no volume-normalized full series at
+such an integral point can have its coefficients
+integral outside a fixed finite set of primes.
+\end{theorem}
+
+\subsection{The price of a primitive of a two-form}
+
+Take local integral coordinates $s,t$ centered at the
+point, given by two affine coordinates with the third
+partial a unit, and orient or scale one linear coordinate
+by a unit so that
+\[
+                   \omega=\rho(s,t)\,ds\wedge dt,
+                             \qquad \rho(0,0)=1 .
+\]
+The determinant condition makes the linear part of
+the parameter map invertible over $\Z_p$. Composition
+and reversion of maps fixing zero with invertible
+integral linear part preserve a common bound $D\ge1$
+on the above weighted norms. In a substitution producing
+degree $n$ from degree $k$ and degrees $n_1,\ldots,n_k$,
+the costs add as $(k-1)+\sum(n_i-1)=n-1$, and
+inversion follows by induction. The implicit third
+coordinate has integral coefficients. Hence for the
+minimum it suffices to find a change of parameters
+with Jacobian $\rho$ through degree $m-1$ and then
+invert it.
+
+In fact the exact minimum for this problem is
+\begin{equation}\label{primprice}
+ \max\left(1,\max_{1\le i+j<m}
+       \left|\frac{\rho_{ij}}{\gcd(i+1,j+1)}\right|_p^{1/(i+j)}\right).
+\end{equation}
+For necessity write the change as $(S,T)$.
+A primitive $S\,dT$ has coefficients in degree $n+1$
+of norm at most $D^n$, by the product calculation.
+Exterior differentiation to the term $s^it^j$ uses
+the two multipliers $i+1,j+1$. This proves the lower
+bound, and shows it works in any integral coordinates
+up to unit scaling.
+
+Conversely take a one-form $\alpha$ with
+$d\alpha=(\rho-1)ds\wedge dt$. Integrate each monomial
+using the cheaper multiplier, so the coefficients in
+degree $n+1$ have norm at most $D^n$ for the value
+in \eqref{primprice}. Over the rationals, use a
+B\'ezout combination of the two multipliers divided
+by their gcd, achieving this at every prime at once.
+Solve recursively for $U,V$ starting in degree two by
+\[
+                    U\,dt-V\,ds=\alpha-U\,dV .
+\]
+The nonlinear term uses only lower degrees at each
+step, with precisely the same weighted norm bound.
+Taking exterior derivatives gives
+$d(s+U)\wedge d(t+V)=\rho\,ds\wedge dt$.
+This construction is compatible through all truncations.
+
+\subsection{The first nonintegral primitive}
+
+Translate to the given point and permute affine
+coordinates. Write the resulting equation as $f(s,t,z)=0$
+with $f_z(0)=c$ a unit. Up to a unit constant the density
+is
+\[
+                    [z^{-1}]\frac1{f(s,t,z)}
+\]
+where we expand first in $s,t$ with coefficients Laurent
+series in $z$. Indeed factor $f$ as $z-Z(s,t)$ times
+a unit by the implicit function theorem. Expand
+$1/(z-Z)$ in negative powers of $z$ to get the inverse
+of the unit evaluated at $Z$, which is $1/f_z(s,t,Z)$.
+
+On Laurent expansions in these three variables write
+$\mathcal C_p$ for coefficient extraction at the triples
+of indices $(pi+p-1,pj+p-1,pk+p-1)$, returning the
+coefficient at $(i,j,k)$. This also works at $k=-1$.
+Modulo $p$ one has
+$\mathcal C_p(A B^p)=(\mathcal C_p A)B$ by Frobenius.
+In particular
+\[
+                \mathcal C_p(1/f)
+                    \equiv (\mathcal C_p f^{p-1})/f\pmod p .
+\]
+By the degree bound the numerator on the right is just
+the constant central coefficient
+\[
+                c_p=[s^{p-1}t^{p-1}z^{p-1}] f^{p-1} .
+\]
+It uses only the leading cubic and is independent of
+the translation and permutation. If $c_p$ is a unit,
+$\rho_{p-1,p-1}$ is a unit. If $p\mid c_p$, every
+$\rho_{i,j}$ with $p\mid\gcd(i+1,j+1)$ is divisible
+by $p$.
+
+For $n=p$ or $p^2$ let $c_n$ denote the corresponding
+central coefficient of $f^{n-1}$. Direct multinomial
+expansion gives
+\[
+ \begin{array}{ll}
+ U_4:& c_n=3^{(n-1)/2}\binom{n-1}{(n-1)/2},\\[2pt]
+ U_3:& c_n=(-6)^{(n-1)/3}
+              \dfrac{(n-1)!}{(((n-1)/3)!)^3}
+                  \quad (3\mid n-1),
+ \end{array}
+\]
+and $c_n=0$ in the remaining product case. Thus $c_p$
+is a unit in the cases $q=p$. When $q=p^2$, $c_p=0$
+and $v_p(c_{p^2})=1$ by the factorial formula.
+
+We need the exact order of the local coefficient in
+that last case, since a second application of reduction
+modulo $p$ would lose it. Write $A=1/f$ and use
+\[
+ A^{p^2}\equiv \big(A(s^p,t^p,z^p)\big)^p\bmod p^2,
+\]
+obtained by raising the first Frobenius congruence to
+the $p$-th power. Hence
+\[
+        \mathcal C_p(A)
+              \equiv (\mathcal C_p f^{p^2-1}) A^p\bmod p^2.
+\]
+Now $\mathcal C_p f^{p^2-1}$ is divisible by $p$,
+by factoring the original power as $f^{p-1}(f^{p-1})^p$.
+So in the last display replace $A^p$ by
+$A(s^p,t^p,z^p)$ modulo $p$. To obtain the coefficient
+at $(p-1,p-1,-1)$ only the term $c^{-1}z^{-p}$ of
+this substituted series can contribute. Indeed its
+first two indices must be zero, and $A(0,0,z)$ starts
+in degree $-1$. The result is $c^{-1}c_{p^2}$ modulo
+$p^2$. Thus $v_p(\rho_{p^2-1,p^2-1})=1$ as claimed.
+
+If $p^k$ is the exact $p$-part of $\gcd(i+1,j+1)$
+with $k\ge1$, then $i+j\ge2p^k-2$. In \eqref{primprice}
+the log to base $p$ is therefore at most $k/(2p^k-2)$
+in the ordinary case and $(k-1)/(2p^k-2)$ in the other
+case. Their maxima are at $k=1$ and $k=2$ respectively.
+The two central coefficients attain these bounds at
+the first possible orders. This proves the local formula.
+
+\subsection{One series at all good primes}
+
+Start with the integral series in Section~\ref{charts}
+and correct its second parameter by the signed factor
+$1/g$ so its initial volume is one. It is a change of
+integral local coordinates at every prime in the stated
+product by the invertible minor there. Thus the primitive
+minimum is unchanged in these coordinates. Use the
+rational B\'ezout construction and the inverse series
+above to attain it simultaneously. Finally
+\[
+        \sum_{\substack{p\le Y\\p\equiv1\bmod3}}
+                       \frac{\log p}{p-1}
+                   =\tfrac12\log Y+O(1)
+\]
+by the prime number theorem in progressions with fixed
+modulus, with coefficient one when all primes are used.
+The terms with $q=p^2$ are summable, and $g$ is bounded
+uniformly on the two smooth affine equations.
+This proves Theorem~\ref{jetprime}.
+
+The cost is incurred at every eligible center. In
+particular the requirement of bounded denominator
+support through infinite order would reject even genuine
+points. The finite-order obstruction of
+Section~\ref{jetescape} and the infinite-order denominator
+obstruction answer different questions.

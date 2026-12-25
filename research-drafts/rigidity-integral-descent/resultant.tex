@@ -1,0 +1,236 @@
+\section{What the resultant rows see on the original pencil}\label{realrows}
+
+Return to \eqref{four} and put $M=3y^2+z^2-x^2$,
+$L=18x-M$. The simultaneous equations and discriminants are
+\[
+\begin{array}{ll}
+ y^2=f(x)=18x^2-Lx+2,& A=(L-12)(L+12),\\
+ z^2=g(x)=-53x^2+3(L+6)x-L-6,& B=(L+6)(9L-158).
+\end{array}
+\]
+The negative resultant is $R(L)=L^3-108L-11668$.
+The synchronization argument in \cite[Chapter 1]{sixnew}
+uses primes at which the quadratics have one common
+simple root $r$ modulo $p$. We show that the original
+pencil imposes an extra relation on those rows. Then we
+combine the rows with the real component to obtain a
+different obstruction.
+
+Recall the construction. For a conic $Y^2=aX^2+bXW+cW^2$
+choose a primitive integral seed $S=(u,v,w)$ and take
+the squareclass of the polar pairing
+\[
+         2Yv-2aXu-b(Xw+Wu)-2cWw .
+\]
+At $P=\lambda S$ use the class of $\lambda(4ac-b^2)/4$.
+Multiply the two classes using the common scaling of $X,W$
+to obtain $d$. By \cite[Theorems 1.1--1.2]{sixnew} this
+has a signed squarefree representative supported on $2AB$.
+A compulsory row is a prime in that theorem at which
+the character of $d$ is prescribed. In particular this
+holds at simple good prime divisors of $R$. When the two
+seeds miss the node the prescription is
+\begin{equation}\label{rowsign}
+       (d/p)=\left((u_f-rw_f)(u_g-rw_g)/p\right)
+\end{equation}
+in Legendre symbol notation. The binary columns are the
+characters of $-1$ and of the primes dividing $2AB$.
+A negative sign is bit one.
+
+\begin{theorem}\label{threeinvisible}
+At every level of an integral point the compulsory matrix
+has at least three independent right-kernel vectors, the
+classes of $L-12,L+12,B$. In the formal list
+\[
+                 -1,\ 2,\ L-12,\ L+12,\ L+6,\ 9L-158
+\]
+these generate all universal character relations for
+simple good resultant primes subject to $L\equiv3\bmod8$.
+In fact any finite sequence of the remaining three bits
+can be imposed at distinct simple resultant primes of
+one progression of levels. This last statement only
+concerns coefficients. It makes no assertion about local
+solubility at other primes or the right sides.
+\end{theorem}
+\begin{proof}
+Since $(3x-1)f+xg=x^3-2$, at a common root we have
+$r^3=2$ and $L=18r+r^2$. Therefore
+\[
+       L\pm12=(3r^2\pm r)^2,\qquad
+       B=g'(r)^2 \pmod p .
+\]
+These are units at every prime under discussion. This
+splitting of $A$ into two individually invisible factors
+uses the original pencil. In fact for $L=2a^2x-M$ the
+same identity is $L\pm4a=(ar^2\pm r)^2$.
+
+By the variable divisor calculation \cite[Section 508]{tools}
+$x\equiv34\bmod48$ and $M\equiv1\bmod8$. Hence
+$L\equiv3\bmod8$ and $|x|\ge14$. Since
+\[
+ |M/x|\le (y^2+2)/x^2
+      \le (1+2/|x|^3)/(3-1/|x|)+2/x^2<1,
+\]
+we have $|L|>17|x|$. Now $A$ lies strictly between
+$(|L|-1)^2$ and $L^2$. Both shifts are $7\bmod8$, while
+$B$ is $5\bmod8$. Thus neither shift is a square, their
+product is nonsquare and $B$ is outside their span.
+
+For sharpness let $t^3=2$, $K=\Q(t)$,
+$b=t^2+18t+6$. Its norm is $106^2$, yet it is nonsquare
+in $K$: at the degree-one prime $t=8$ above 17 its
+residue is the nonsquare 10. If its class came from a
+rational number, taking norms in odd degree would make that
+number a square. In particular $\sqrt b\notin K(\mu_8)$.
+Indeed $K$ is disjoint from $\Q(\mu_8)$ and all three
+quadratic subextensions over $K$ come from rational
+squareclasses.
+
+Thus in $K(\mu_8,\sqrt b)/K$ prescribe the action on
+$\mu_8$ and the sign of $\sqrt b$ independently. By
+Chebotarev there are infinitely many degree-one primes
+of $K$ with this action, as primes of larger residue
+degree have density zero when ordered by norm. Their
+rational primes $p$ give arbitrary joint bits for
+$-1,2,L+6$ upon taking $L\equiv18t+t^2\bmod p$.
+Discard the finitely many bad primes, including the
+discriminant of $R$ and its resultant with $AB$.
+Avoid the unique lift modulo $p^2$ making $p^2\mid R(L)$.
+Combine by the Chinese remainder theorem with the other
+selected primes and the condition at two. A simple
+resultant prime cannot give two common roots, since then
+the Sylvester matrix would have nullity at least two
+modulo $p$. This proves the assertion.
+\end{proof}
+
+\subsection{A signed product across rational primes}
+
+There is also a relation in the other direction. Suppose
+$L\equiv3\bmod8$ and $\gcd(R,AB)=1$. For every odd prime
+$q\mid AB$ we have $(-R/q)=1$: the four values of
+$-R$ at the zeros of the four factors are respectively
+$106^2,110^2,106^2,(2438/27)^2$, by direct substitution.
+Here $3$ cannot divide the last factor. Thus a signed
+odd squarefree $d_0$ supported on $AB$ satisfies
+\[
+                (d_0/|R|)=
+           \begin{cases}
+              \operatorname{sgn} d_0 & R>0,\\
+              1 & R<0 .
+           \end{cases}
+\]
+Indeed $R\equiv3\bmod8$ and quadratic reciprocity
+gives $(q/|R|)=1$ in both cases. For $d=2^j d_0$ multiply
+by $(-1)^j$. This is a product of characters at all
+odd-order factors of $R$, including small primes if present.
+One must supply those local factors before applying this
+product test to a subset of the rows.
+
+\subsection{A real obstruction invisible in the finite matrix}
+
+\begin{theorem}\label{level5515}
+At $L=5515$ the two conics have a simultaneous real
+affine point and simultaneous affine integral points over
+every $\Z_p$. The compulsory rows of \cite[Corollary 1.3]{sixnew}
+are consistent. Nevertheless one such row together with
+the real sign of the common class excludes every projective
+rational point.
+\end{theorem}
+\begin{proof}
+Use seeds
+\[
+ S_f=(1127,-8877,-9),\qquad
+ S_g=(147455,1082843,954).
+\]
+The factorizations are
+\[
+ A=5503\cdot5527,\quad B=5521\cdot49477,\quad
+ R=3\cdot184967\cdot302287.
+\]
+At the two large resultant primes the common roots are
+$170824,269844$ respectively. In column order
+$-1,2,5503,5521,5527,49477$ both rows are
+$(1,0,0,0,0,0)$ and \eqref{rowsign} has bit one in
+both cases. Thus the finite system allows $d=-1$ and
+requires $d<0$.
+
+On the other hand every real point has $W\ne0$ by the
+negative leading coefficient of $g$. Set $W=1$.
+From $g\ge0$ we have $x>1/3$, and $f(1/3)<0$
+forces $36x-L>0$. For the first conic the form
+$Y^2-f(X,W)$ is
+\[
+                Y^2+(A/72)W^2-(36X-LW)^2/72.
+\]
+For the second the corresponding form is
+\[
+                Z^2+(106X-3(L+6)W)^2/212-(B/212)W^2.
+\]
+In each case the point and seed are on the same half
+of the null cone, using $36u_f-Lw_f>0$ and $w_g>0$.
+Their polar pairing is strictly negative for distinct
+projective points by Cauchy--Schwarz, and the proportional
+convention is negative as well. Thus $d>0$.
+
+For local verification take $x=310$ over the reals and
+$x=18$ at two, giving $f\equiv4\bmod32$, $g\equiv1\bmod8$
+at two. At three start at $x=1$ and lift the simple root
+of $g$ with $f$ a square unit. The following $x$ give
+two square units at the remaining listed primes:
+\[
+\begin{array}{c|rrrrrrrrrrr}
+p&5&7&11&43&53&5503&5521&5527&49477&184967&302287\\
+x&3&0&5&1&4&1&1&4&1&3&5
+\end{array}
+\]
+Every other prime has smooth genus-one reduction. For
+$p\ge 13$ the Hasse lower bound exceeds four, and at
+most four points are at infinity. A smooth affine point
+lifts.
+\end{proof}
+
+\begin{corollary}
+Replacing $g(x)$ by $g(x+h)$ gives infinitely many
+geometric isomorphism classes of everywhere locally soluble
+curves excluded by the real sign and the row at 184967.
+\end{corollary}
+\begin{proof}
+Take negative $h$ divisible by $32$, by three, by all
+primes in the table, by $589793$ and by $184967^2$.
+Translate the second seed abscissa by $-hw_g$.
+The same row persists with simple order and unchanged sign.
+The real test still applies, using $310-h$ for existence.
+The local table persists, adding $x=0$ at $589793$.
+Outside these primes the two quadratics cannot share
+both roots, since equality of monic discriminants would
+require divisibility of $53^2A-18^2B$, supported at
+$11,43,589793$. At a single common root use the smooth
+point construction of \cite[Theorem 1.2]{sixnew}; at
+all other primes use good reduction as above. Smoothness
+over $\Q$ follows from the simple resultant prime.
+The quotient by simultaneous negation has equation
+$w^2=f(x)g(x+h)$ and varying cross ratio, hence varying
+$j$. Each geometric genus-one source has only three
+connected degree-two unramified quotients up to isomorphism,
+giving the claim as in \cite[Theorem 1.5]{sixnew}.
+Only $h=0$ is the original level. No consistency claim
+is made about additional rows of translated curves.
+\end{proof}
+
+\subsection{Size of the compulsory set}
+
+Under V, for any rational $\epsilon>0$, the product of
+good primes occurring simply in $R(L)$ is at least
+$|L|^{1-\epsilon}$ at all sufficiently large integral
+levels with effective cutoff. Indeed on the projective
+line the three roots of $R$ and infinity give log canonical
+degree two. Exclude $2,3,5,11,23,53$, covering the
+discriminant of $R$, the leading coefficients and
+$\operatorname{Res}(R,AB)$. Integrality avoids infinity
+at finite places. V gives a truncated count at least
+$(2-\eta)\log|L|-O_\eta(1)$ with only finitely many
+exceptions. Twice this count minus $\log|R(L)|$ is a
+lower bound for the log of the stated product. Take
+$\eta<\epsilon/2$. This is a bound on the product alone.
+Theorem~\ref{threeinvisible} explains why increasing its
+size need not increase the available rank.

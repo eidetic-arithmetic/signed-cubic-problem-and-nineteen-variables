@@ -1,0 +1,379 @@
+\section{Selection in growing intervals with varying primes}\label{windows}
+
+We return to the original coordinate $x$ in \emph{both} tests.
+We use only V of Section~\ref{sec:poles}, on rational points.
+There is no given finite set of primes. For $t=u/v\ne0$ in lowest
+terms with $v>0$, put
+\[
+     r(t)=\prod_{p\mid uv}p,\qquad A=|x| .
+\]
+Here and below an effective threshold under V means an algorithm
+given the effective inequality, including its exceptional sets.
+
+\begin{theorem}\label{windowdecision}
+Give a rational $\delta>0$. Under V one can compute a rational
+$\eta_0>0$ with the following property. For any rational
+$0<\eta\le\eta_0$ and any positive integer $C$, impose
+\begin{equation}\label{window}
+ A\ge2,\qquad |x-t|\le C A^{1-\delta},\qquad
+                  v\,r(t)\le C A^\eta .
+\end{equation}
+One can decide existence and infinitude of integral triples
+admitting such a center, list all triples and centers in the
+finite case, and give a witness in the positive case. In the
+infinite case one can give an infinite family. In particular
+one can select finitely many original $x$-levels preserving
+existence in this class.
+
+The same conclusions hold with $v=1$ required, for every
+$\delta>0$. They also hold for the exact test $t=x$.
+
+For example, with $\delta=2/5$ one may take integer centers
+with a product of distinct prime divisors at most $C A^\eta$,
+and an error up to $C A^{3/5}$. Even around powers of two
+alone, these intervals contain exponentially many integers
+as a function of bit length.
+\end{theorem}
+
+We first prove the part controlling the surface. It works for
+any number of summands. In the proof, $H$ denotes the ordinary
+multiplicative projective height in the selected embedding,
+$h=\log H$. We write $h_T=\sum h(t_i)$ for the usual sum of
+logarithmic heights on a split torus.
+
+\subsection{Which torus directions can carry large valuations?}
+
+Let $B$ be a smooth projective variety over $\Q$ with reduced
+simple normal crossings divisor $D$ and a nonzero logarithmic
+top form $\omega$ over $\Q$. We use points $P$ avoiding $D$
+at all finite places outside a fixed finite set, with
+\emph{bounded local proximity also at the omitted finite places}.
+This holds on the ordinary cubic models with $w=1$.
+Let $Z\subset (B\setminus D)\times T$ be geometrically integral,
+dominant over $B$, with $T=\mathbb G_m^k$.
+Use a smooth projective resolution $Y$ extending the projections
+$f$ to $B$ and $t_i$ to $\PP^1$, and let $G$ be the reduced
+inverse image of $D$ and the toric boundary, resolved to normal
+crossings. Work on a dense open with inverse to the resolution.
+With $l=\dim Z-\dim B$, use all nonzero forms
+\[
+             \sigma=f^*\omega\wedge
+                d\log\chi_1\wedge\cdots\wedge d\log\chi_l
+\]
+for characters of $T$. At least one exists by separability.
+Each $R_\sigma=\operatorname{div}(\sigma)+G$ is effective.
+Indeed the indicated log forms pull back logarithmically.
+For any finite list of these forms and every rational $\epsilon>0$,
+V gives, outside a computable proper closed locus,
+\begin{equation}\label{torusR}
+ h_{R_\sigma}\le\sum_i\log r(t_i)+
+                 \epsilon(h(P)+h_T)+O_\epsilon(1).
+\end{equation}
+The constant can depend on the fixed local bounds.
+Use the big pullback of the product polarization and properness
+outside fixed bad primes. The same exceptional set suffices for
+all the forms since the heights differ by bounded amounts.
+
+\begin{lemma}\label{verticalweight}
+Let $L$ be the connected stabilizer of $Z$ for translations
+in $T$. For every character $\chi$ trivial on $L$, outside a
+computable proper closed set,
+\[
+ h(\chi(t))\le c\sum_i\log r(t_i)+
+       \epsilon(h(P)+h_T)+O_\epsilon(1)
+\]
+for any rational $\epsilon>0$. The effective $c$ is independent
+of $\epsilon$.
+\end{lemma}
+\begin{proof}
+For a prime divisor $E$ in $G$ not over $D$ write
+$b=(\operatorname{ord}_E t_i)_i$. If $b$ does not generate
+a one-parameter subgroup preserving $Z$, some nonzero $\sigma$
+formed entirely with characters orthogonal to $b$ exists.
+In fact, the relative tangent space in logarithmic coordinates
+at the generic point is an $l$-plane. If the indicated characters
+do not have rank $l$ there, the plane contains $b$. The associated
+Euler derivation then preserves the defining ideal over $\Q(B)$.
+Repeated differentiation and Vandermonde inversion put each
+weight part of every equation in the ideal, giving invariance,
+also on taking closure. This proves the assertion, including
+$l=0$ with the empty wedge. For the chosen form all factors
+are regular at the generic point of $E$, so $E\le R_\sigma$.
+
+Consequently the absolute divisor of $\chi(t)$ (zeros plus poles)
+is bounded coefficientwise by a fixed multiple of
+$f^*D+\sum R_\sigma$ using finitely many choices. At finite
+places sum the absolute logarithms of $\chi(t)$, using local
+heights for that absolute divisor. The $D$ contribution is bounded
+by hypothesis. The effective divisors $R_\sigma$ cost at most
+their global heights plus a constant by lower bounds at infinity.
+For a nonzero \emph{rational} value the finite-place sum bounds
+its height by the product formula. Now use \eqref{torusR} with
+a suitably smaller parameter. All choices are effective, for
+example by splitting the equations into weights or computing
+the stabilizer by elimination.
+\end{proof}
+
+\begin{lemma}\label{invariantorder}
+Suppose $E\subset G$ has coefficient zero in $R_\sigma$ for
+one nonzero form above. For any cocharacter $b$ of $L$ the Euler
+derivation $\partial_b$ on $Z$ satisfies
+\[
+        \operatorname{ord}_E(\partial_b F)\ge
+                   \operatorname{ord}_E F\qquad(F\in\Q(Z)^*),
+\]
+where zero has infinite order. In particular every weight part
+of a finite weight sum has order at least that of the sum.
+\end{lemma}
+\begin{proof}
+Contraction $\iota_b\sigma$ is logarithmic, being a constant
+linear combination of the wedges with one character omitted,
+as $b$ is vertical. Thus
+\[
+       (\partial_b F/F)\sigma=d\log F\wedge\iota_b\sigma
+\]
+has at most a simple pole at $E$. Since $\sigma$ has a simple
+pole there this gives the inequality. Choose $b$ separating
+the finitely many distinct weights and apply the interpolation
+polynomials in $\partial_b$.
+\end{proof}
+
+\begin{theorem}\label{windowcover}
+In the setup for $B,D,\omega$, fix a rational function $a$,
+a positive integer $k$ and positive rationals $\lambda,M,\delta$.
+Under V one can compute $\theta>0$ such that the following
+points $P$ lie in a computable proper closed subset of $B$:
+\[
+\begin{gathered}
+ A=|a(P)|\ge 2,\qquad \log A\ge \lambda h(P)-O(1),
+ \qquad h_T(t)\le M\log A+O(1),\\
+ \left|a(P)-\sum_{i=1}^k t_i\right|\le C A^{1-\delta},
+ \qquad \sum_i\log r(t_i)\le\theta\log A+O(1).
+\end{gathered}
+\]
+Here $\dim B>0$, all the additive bounds and $C$ are supplied,
+and $\theta$ can be chosen independently of them. For this last
+uniformity use the same fixed model, finite set and local bounds.
+\end{theorem}
+\begin{proof}
+Drop terms of absolute value below $A^{1/2}$, replacing $\delta$
+by $\min(\delta,1/2)$ and increasing $C$ by $k$. Consider all
+remaining sublists. An empty list bounds $A$. For each other
+list start with the full product and induct on closed subvarieties
+$Z$. Nondominant components contribute proper image closures.
+Conjugate components not defined over $\Q$ contribute rational
+points only in their intersections. Take all needed dense opens,
+putting their complements into the induction.
+
+If one retained $t_i$ is trivial as a character on $L$,
+Lemma~\ref{verticalweight} bounds $\frac12\log A$ by
+$c\theta\log A+\epsilon(h(P)+h_T)+O_\epsilon(1)$.
+Choose $\epsilon$ and then $\theta$ small enough to bound $A$
+off the proper exception. Otherwise in
+\[
+                         F=1-\sum t_i/a
+\]
+the weight-zero part is precisely one. Thus $F$ is nonzero as
+a function, and by Lemma~\ref{invariantorder} every component of
+$G$ with positive order on $F$ occurs in $R_\sigma$.
+
+For clarity about proximity to intersections, resolve the maps
+$F$ and $1/a$ to $\PP^1$ and principalize the pullback of the
+ideal of $(0,0)$ on their product \emph{before} applying the two
+lemmas. Write $J$ for the effective divisor of that ideal.
+Its support is in $G$ provided the poles of $a$ are in $D$.
+For a general rational $a$, use instead the following observation.
+At an $E$ in $J$ outside $G$, all $t_i$ are units and $1/a$
+vanishes, forcing $F$ to have residue one. Hence such an $E$
+cannot occur in either case. Thus $J\le c'R_\sigma$ for an
+effective constant independent of $\epsilon$. At the real place
+the proximity to $J$ is at least
+$\min(1,\delta)\log A-O(1)$, by the formula for the distance
+to $(0,0)$. Off the supports this is bounded above by
+$c'h_{R_\sigma}+O(1)$. Equation~\eqref{torusR} again bounds
+$A$ for small enough $\epsilon,\theta$.
+
+In each step the omitted loci have smaller dimension and do not
+depend on $\theta$ or on the additive constants. In particular
+one uses V on the fixed model before imposing numerical cutoffs.
+Take the minimum of the finitely many positive thresholds and
+enumerate the bounded height boxes. This also accounts for exact
+zeros on proper loci.
+\end{proof}
+
+\subsection{Reduction to polynomial sequences}
+Take $a=x$ on the two surfaces. On \eqref{four} we have
+$H(P)\ll A$ for $A\ge2$ as above. On \eqref{three},
+$H(P)\ll A^3$ since each nonzero factor divides $6x^3+x^2+1$.
+Every fixed $x$ gives an effective finite list, by definiteness
+or factorization respectively (at $x=0$ on \eqref{four} one
+would have $y^2=2$). For \eqref{window} with $\eta\le1$,
+$h(t)\le2\log A+O_C(1)$. Theorem~\ref{windowcover} therefore
+reduces to finitely many curves and points. To keep the curves
+independent of $C$, retain all bounded height boxes as separate
+finite lists throughout.
+
+On each curve separate singular points and pass to the complete
+normalization with the places over infinity marked. At a finite
+prime the pullback of the hyperplane at infinity has bounded
+proximity because the image is integral. Each mark is therefore
+avoided with the required local bounds, by effectivity of the
+pullback and local lower bounds. If the log canonical degree
+$2g-2+q$ is nonnegative there is a rational nonzero log form
+by Riemann--Roch ($q\ge1$). Apply Theorem~\ref{windowcover}
+again using the ample pullback height. This includes conjugate
+real quadratic ends, even when the integral points on the curve
+admit Pell parametrizations. Thus only genus zero with one mark
+remains. The mark is rational, giving a polynomial parametrization.
+As in Section~\ref{selection}, a fixed multiple of the affine
+parameter is integral on the integral locus by finite
+normalization. Clearing denominators and testing residue classes
+gives finitely many polynomial triples in $n\in\Z$, up to finite
+tests. Write $x=p(n)$ on one of them, with $p$ nonconstant.
+
+This reduction also holds for the sums in
+Theorem~\ref{windowcover}. It is important that only the
+\emph{one-center} decision below is needed for
+Theorem~\ref{windowdecision}.
+
+\subsection{Paying for one missing pole}
+\begin{proof}[Completion of the proof of Theorem~\ref{windowdecision}]
+Let $d=\deg p$, write $p(n)=a_dn^d+\cdots$, and use
+$\log A=d h(n)+O(1)$ at large integral $n$.
+
+First suppose $\delta<1/d$ and the interval is allowed.
+Choose $n=m b^j$ with $b\ge2$ fixed and $m>0$ a multiple of
+the denominator of $a_d$. Then $t=a_d n^d$ is integral with
+bounded radical and the error is $O(|n|^{d-1})$.
+For $\delta=1/d$ even a large leading coefficient causes no
+loss of precision with integer centers. In degree one write
+$p(n)=a_1n+a_0$ with integer coefficients. Take a nonzero
+$t_0$ in this progression and $t=t_0 b^j$ with $b>1$ congruent
+to one modulo $|a_1|$. This even gives equality. In higher
+degree write
+\[
+      p(n)=a_d(n+c)^d+O(n^{d-2}),\qquad c=a_{d-1}/(d a_d).
+\]
+Choose a prime $q$ away from the numerator and denominator
+of $a_d$ and set $\alpha=(q/|a_d|)^{1/d}$. This is irrational
+by the valuation at $q$. Take
+\[
+  M=2^i3^j,\qquad t=\operatorname{sgn}(a_d)qM^d,
+       \qquad |n+c-\alpha M|<\rho .
+\]
+For every fixed $\rho>0$ the last inequality holds for
+arbitrarily large $M$ and suitable integers $n$ by Furstenberg's
+theorem on the orbit of an irrational point of the circle under
+multiplication by two and three \cite{furst}
+(or its closed invariant set formulation). Indeed the orbit
+closure is infinite and invariant in the forward sense, so
+is the whole circle, and the same holds after multiplying the
+starting point by any power of six. By the difference of
+$d$th powers the ratio $|p(n)-t|/|p(n)|^{1-1/d}$ is at most
+$d|a_d|^{1/d}\rho+O(1/n)$ for $0<\rho\le1$.
+Choose $\rho$ to make the first term less than $C/2$.
+The center has radical at most $6q$. Enumerating the pairs
+and testing the inequalities exactly thus gives a terminating
+witness search and an infinite family. No quantitative
+equidistribution assertion is used.
+
+For $\delta>1/d$ we show that all pairs $(n,t)$ lie in
+effectively many curves and a finite box. For the exact test
+start directly with the curve $t=p(n)$. Otherwise use a
+resolution of $\PP^1_n\times\PP^1_t$ with $G$ over
+$n=\infty$ and $t=0,\infty$. Put $N$ equal to the full
+pullback of $n=\infty$ and
+\[
+ R=\operatorname{div}(dn\wedge d\log t)+G+N .
+\]
+This is effective, since locally at infinity $dn$ is $n$
+times a logarithmic differential. Put $F=1-t/p(n)$, choose
+an integer $b>\delta$, and on this same resolution principalize
+the inverse image ideal of $(0,0)$ for the morphism
+$(F,n^{-b})$. Denote its divisor by $J$. This time the precise
+inequality is $J\le R$. Indeed at its components $n$ has a
+pole and $F$ a zero, and
+\[
+             dn\wedge d\log t=dn\wedge d\log(1-F).
+\]
+In logarithmic differentials the second factor is divisible
+by $F$ at such a component. This proves the inequality with
+coefficient one. Consequently V gives off proper exceptions
+\[
+ \delta\log A-O_C(1)\le h_J\le h_R+O(1)
+ \le h(n)+\log r(t)+\epsilon(h(n)+h(t))+O_\epsilon(1).
+\]
+The first inequality again uses the real place. The prime count
+uses integrality of $n$. Since $\delta>1/d$, choose $\epsilon$
+and $\eta_0$ sufficiently small. The resulting height bound
+leaves only the exceptional curves and points.
+
+On the normalization of a remaining curve with $n$ nonconstant,
+mark the poles of $n$ and all zeros and poles of $t$. A constant
+$t$ bounds $A$ immediately. Otherwise the prime count for the
+marks is at most $\log r(t)+O(1)$. If $2g-2+q>0$, V with the
+ample pullback of $\mathcal O(1)$ by $n$ bounds $h(n)$ after
+a further effective decrease of $\eta_0$. Indeed a positive
+rational multiple of that pullback can be subtracted from
+the log canonical class leaving positive degree, hence a
+height bounded below. This can be made effective by taking
+a multiple of degree at least $2g+1$ and computing sections.
+A constant $n$ gives only a bounded test by \eqref{window}.
+
+It remains to treat a rational curve with two marks, necessarily
+the unique zero and pole of $t$, individually rational.
+If $n$ has poles at both marks, a coordinate with those zero
+and pole places and its inverse are integral over $\Q[n]$ by
+finiteness over the affine line. Both have bounded denominators,
+giving finitely many values. If the only pole of $n$ is over
+$t=0$, the inequality cannot hold for large $|n|$, since then
+$t$ tends to zero. Otherwise in a coordinate $s$ with pole
+there and zero at the other mark,
+\[
+                  n=q_0(s)\in\Q[s],\qquad t=c_0s^e,\qquad e>0 .
+\]
+The denominator of $s$ is bounded by integrality of $n$ and
+the polynomial equation. Scale to an integer parameter $u$,
+so that $n=q_1(u)$ and $t=c_1u^e$. Determine integrality of
+$n$ and, when required, of $t$ by fixed congruences. On each
+tail the interval condition, or exact equality, is eventually
+constant in truth value by real polynomial sign tests after
+clearing positive powers. If a tail passes with an allowed
+residue, choose a nonzero $u_0$ in it and take
+$u=u_0 b^j$ with $b>1$ congruent to one modulo the modulus.
+Again the denominator and radical are bounded. This gives
+infinitely many triples. Otherwise only an effective bounded
+test remains.
+
+All finite tests can enumerate $t$ since both its denominator
+and absolute value are bounded there. All thresholds are chosen
+on finitely many models independent of $C,\eta$, using the
+displayed height slopes. The positive families have bounded
+denominator and radical, so work for every positive $\eta$.
+This proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{windowdichotomy}
+Under V, for fixed $\delta$ as in Theorem~\ref{windowdecision}
+there is a computable $B_0$ such that every integral triple
+with $A>B_0$ passing \eqref{window} lies on one of finitely
+many computable polynomial parametrizations. In particular
+if there is no nonconstant polynomial triple over $\Q$ through
+an integral point, then for large $A$ \emph{every} integer
+within $C A^{1-\delta}$ of $x$ has radical greater than
+$C A^\eta$. The conclusion for integer neighbors here holds
+also at reciprocal exponents.
+\end{corollary}
+\begin{proof}
+Apply the reduction to curves and keep the polynomial families
+passing the residue tests.
+\end{proof}
+
+The supplied threshold on prime support is essential to this
+argument. For instance with $C\ge b$ a base-$b$ expansion of
+$A$ beginning with a prefix of value $\le A^\eta$ followed by
+enough zeros that the entire remaining suffix has place value
+$\le A^{1-\delta}$ gives a qualifying center by deleting the
+suffix (and restoring the sign). The suffix is arbitrary.
+No argument here forces even one witness to have such a prefix
+or any center in \eqref{window}.

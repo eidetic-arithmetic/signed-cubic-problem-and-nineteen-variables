@@ -1,0 +1,357 @@
+\section{A long block anywhere in the original coordinate}\label{digitgaps}
+
+In this section there is \emph{no} restriction on the radical
+or on the complexity of the prefix. Write $A=|x|\ge 2$, let
+$p$ be a prime, let $L$ be the length of the ordinary base-$p$
+expansion of $A$ without leading zeros, and let $R_p(A)$ be the
+longest run of zeros or of digits $p-1$, taking zero when
+neither occurs. The binary case allows either bit.
+
+\begin{theorem}\label{gapdecision}
+Assume V. On each of \eqref{four} and \eqref{three} give $p$
+and a computable integer threshold $g(L)$ between $1$ and $L$.
+Suppose $g(L)/L\to\alpha$ effectively for a specified
+$0<\alpha\le1$. Either of the following inputs suffices.
+\begin{enumerate}
+\item $\alpha$ is rational and $\alpha L-g(L)\to+\infty$
+effectively. For example take
+\[
+      g(L)=\max(1,\lceil\alpha L\rceil-\lceil\log_p L\rceil).
+\]
+\item $\alpha$ is algebraic irrational, for instance with
+$g(L)=\lceil\alpha L\rceil$.
+\end{enumerate}
+One can decide existence and infinitude with $R_p(A)\ge g(L)$,
+enumerate all triples in the finite case and construct an infinite
+sequence in the infinite case. Hence one can select finitely many
+levels preserving existence for this test. No digits outside the
+single block are prescribed.
+\end{theorem}
+
+For example with $\alpha=1/10$ the first test in base two allows
+a string with essentially nine tenths of the bits completely free,
+split in any way before and after the block. The small allowance
+at rational slopes is for equality in an approximation problem
+on a polynomial curve.
+
+\subsection{The two places}
+For $1\le g\le L$ the run condition is equivalent to
+\begin{equation}\label{gaptest}
+\begin{gathered}
+   g\le m\le L,\qquad 0\ne t\in\Z,\qquad p^m\mid t,\qquad
+   \operatorname{sgn}(t)=\operatorname{sgn}(x),\\
+                    -p^{m-g}\le A-|t|<p^{m-g}.
+\end{gathered}
+\end{equation}
+Indeed divide $A$ by $p^m$. A remainder below $p^{m-g}$
+gives the zero block, and a remainder at least $p^m-p^{m-g}$
+gives the maximal block. The multiple zero is excluded because padding is forbidden. In the
+estimates only the weak absolute inequality is needed, and in
+all infinite constructions we obtain the strict one.
+
+\begin{lemma}\label{fixedprime}
+In the setting of Theorem~\ref{windowcover}, with
+$h(P)\ll1+\log A$, $A=|a(P)|$ for an integral reading, all
+points passing \eqref{gaptest} lie in a computable proper
+closed subset. Only an eventual effective lower bound
+$g(L)\ge\beta L$, $\beta>0$, is needed here.
+\end{lemma}
+\begin{proof}
+At large $L$, $|t|\asymp A$ and $h(t)=\log A+O(1)$ by
+integrality. Use the full product with one multiplicative
+coordinate. As in Section~\ref{windows} principalize the ideal
+for $(1-t/a,1/a)$ at $(0,0)$ and denote the divisor by $J$.
+With $G$ over $D$ and $t=0,\infty$, we have the sharper
+\[
+              J\le R=\operatorname{div}(\omega\wedge d\log t)+G .
+\]
+Indeed $\omega\wedge d\log t=\omega\wedge d\log(t/a)$.
+At components of $J$ the last log differential is divisible
+by $1-t/a$ in logarithmic differentials. At the real place
+the proximity to $J$ is at least
+$\log A-(m-g)\log p-O(1)$. Include $p$ in the omitted primes
+of V. The primes counted from $t$ cost at most
+$\log|t|-m\log p$, simply by division by $p^m$. Hence
+\[
+ \log A-(m-g)\log p
+ \le h_R+O(1)
+ \le \log A-m\log p+\epsilon(h(P)+h(t))+O_\epsilon(1).
+\]
+This bounds $L$ off a proper closed subset. Include $t=a$
+among the exceptions.
+
+An exceptional component dominant over $B$ is generically
+finite over it. Take a projective resolution mapping to $B$
+and to the $t$-line. This time let $G_0$ be over $D$ alone,
+and add to it the reduced union $E$ of the zero divisors
+of $t$ outside $G_0$, resolving the union. The pullback
+of $\omega$ gives an effective $K+G_0$ representative.
+At a lift $Q$ outside the usual proper exceptions, V gives
+\[
+ h_E(Q)\le N^{(1)}_S(E,Q)+\epsilon(h(P)+h(t))+O_\epsilon(1)
+ \le h_E(Q)-\lambda_{E,p}(Q)
+         +\epsilon(h(P)+h(t))+O_\epsilon(1).
+\]
+Here $\lambda_{E,p}$ is normalized with $\log p$. The last
+bound follows by local lower bounds and $p\in S$. At $p$ the
+proximity to $G_0$ is bounded by integrality downstairs.
+The zero divisor of $t$ is bounded coefficientwise by
+$c(E+G_0)$. Thus
+\[
+        m\log p\le c\lambda_{E,p}(Q)+O(1).
+\]
+Choose $\epsilon$ sufficiently small after computing $c$.
+This bounds $L$ again. All remaining proper exceptions have
+nondense projection by dimension. Conjugate components and
+bounded boxes are handled as in Theorem~\ref{windowcover}.
+\end{proof}
+
+\subsection{A computable comparison on the remaining curves}
+\begin{proof}[Proof of Theorem~\ref{gapdecision}]
+Apply Lemma~\ref{fixedprime} first on the surfaces and then
+on the normalized curves with nonnegative log canonical degree,
+as in Section~\ref{windows}. We are left with polynomial
+progressions $x=P(n)$, $n\in\Z$, of degrees $d\ge1$.
+If $\alpha\le1/d$, put $n=p^j$. Then
+$L=dj+O(1)$ and $P(n)-P(0)$ is divisible by $p^{j-c}$
+for a fixed integer $c\ge0$ clearing the $p$-part of the
+denominators. Take $t=P(n)-P(0)$ and $m=\min(j-c,L)$.
+The difference $m-g(L)$ tends effectively to infinity,
+including at equality by hypothesis. This gives the desired
+infinite list.
+
+Suppose $\alpha>1/d$. Repeat the full product argument of
+Lemma~\ref{fixedprime} with $dn$ in place of $\omega$.
+As in Section~\ref{windows}, adding the full pullback of
+$n=\infty$ makes the form logarithmic with this twist and
+the coefficient-one comparison with $J$ holds after the addition.
+Thus off proper exceptions
+\[
+          g(L)\log p\le h(n)+\epsilon(h(n)+h(t))+O_\epsilon(1).
+\]
+Since $h(n)=(L/d)\log p+O(1)$ this bounds $L$.
+On the remaining curves of pairs $(n,t)$ mark just the poles
+of $n$ and $t$. Constant coordinates are bounded cases.
+If the log canonical degree is nonnegative, choose a nonzero
+logarithmic differential and repeat the $E$ argument in
+Lemma~\ref{fixedprime}, with $E$ the reduced zeros of $t$
+outside the marks. The marked places have bounded finite
+proximity from integrality of both coordinates. This bounds
+$L$ on those curves as well.
+
+The one-pole rational cases give, by the same normalization
+and residue tests, finitely many integral progressions
+\[
+           n=N(s),\qquad t=T(s),\qquad x=X(s)=P(N(s)),
+                          \qquad s\in\Z
+\]
+with rational polynomial coefficients. Test finite omissions
+separately. A necessary condition on an unbounded tail is
+that $X,T$ have the same degree $D$ and leading coefficient,
+since $t/x\to1$. Set $e=\deg(X-T)$ for a nonzero difference,
+and $e=0$ for identical polynomials. In either case
+\eqref{gaptest} requires
+\[
+             m\ge g(L)+e\log_p|s|-O(1),\qquad
+             L=D\log_p|s|+O(1).
+\]
+
+Let $\mu$ be the largest multiplicity of a root of $T$ in
+$\Z_p$, or zero for no root. This is a finite computation by
+squarefree decomposition and local factorization. For every
+rational $\epsilon>0$, under V,
+\begin{equation}\label{simplepadic}
+         v_p(T(s))\le(\mu+\epsilon)\log_p|s|+O_\epsilon(1)
+\end{equation}
+for large integers $s$ with nonzero value. Here are details
+for the exponent one before multiplicity. Use the reduced
+zero divisor $E$ of $T$ on the affine line and mark also
+infinity. On $\PP^1$ the class $K+\infty$ has degree $-1$.
+V and $p\in S$ therefore give
+\[
+            \lambda_{E,p}(s)\le (1+\epsilon')h(s)+O_{\epsilon'}(1)
+\]
+by the same subtraction of $N^{(1)}_S(E,s)$ as before.
+Only roots in $\Z_p$ can contribute unbounded proximity on
+$\Z_p$, and their multiplicities are at most $\mu$. More
+explicitly, in a splitting field separate roots by disjoint
+small balls. A nonrational local root and a distinct conjugate
+have equal distances from every rational $s$, bounding that
+proximity by their separation. Roots of negative valuation
+contribute bounded terms. This proves \eqref{simplepadic}
+with effective constants, choosing $\epsilon'$ small enough.
+
+Consequently if $\mu-e<\alpha D$ the parameter is effectively
+bounded. If $\mu-e\ge\alpha D$ choose a root $\xi\in\Z_p$
+of multiplicity $\mu$. For each $j$ take
+\[
+                s=p^j+(\xi\bmod p^j)
+\]
+using the representative between $0$ and $p^j-1$.
+Then $\log_p s=j+O(1)$ and $v_p(T(s))\ge\mu j-O(1)$.
+With $m=\min(L,v_p(T(s)))$, the quantity
+$m-g(L)-ej$ tends effectively to infinity, since $\mu\le D$
+and equality of slopes is permitted only with the given
+unbounded allowance. Thus $|x-t|<p^{m-g(L)}$ and the signs
+agree for all sufficiently large $j$. This produces the
+infinite sequence and completes all tests.
+\end{proof}
+
+For a numerical example of the last comparison, take
+$T=(s^2-2)^4$, $X=T+s$ and $p=7$ in the one-variable test.
+The root $3$ modulo seven lifts to a simple root of $s^2-2$
+and hence a root of multiplicity four of $T$. Here $D=8$
+and $e=1$ give the slope $3/8$ on this pair of polynomials.
+This example tests the local calculation only.
+
+\begin{corollary}\label{gapreal}
+Under V one can compute, to arbitrary prescribed absolute
+accuracy, both
+\[
+  \sup_{P\text{ integral},\ A\ge2}\frac{R_p(A)}{L}
+       \quad\text{and}\quad
+  \limsup_{\substack{P\text{ integral}\\ A\to\infty}}
+                       \frac{R_p(A)}{L},
+\]
+with empty supremum and the finite-set limit assigned zero.
+The second number is positive exactly when a nonconstant
+rational polynomial triple on the surface passes through an
+integral point at a rational parameter.
+\end{corollary}
+\begin{proof}
+Use an arbitrarily fine finite mesh of algebraic irrational
+slopes in $(0,1)$ and the exact ceiling test for existence
+and infinitude. Endpoints zero and one bracket the mesh.
+For the last claim a positive limit gives a polynomial
+progression in the reduction. Conversely, shift the rational
+parameter to the indicated point and clear all nonconstant
+coefficient denominators by scaling the parameter. The
+construction $n=p^j$ then gives limit superior at least
+$1/d$. The coordinate $x$ cannot be constant by finiteness
+of each integral level.
+\end{proof}
+
+In base two the first number is positive exactly when there
+is a witness with $A\ge2$. Computing a real to arbitrary
+absolute accuracy does not decide its equality to zero.
+The unrestricted missing estimate can now be phrased as a
+computable positive lower bound on this supremum when it
+is positive. For example, a bound on the number of runs of
+a single witness would imply such a bound, by averaging.
+The converse need not hold for individual words.
+
+\subsection{Removing the special choice of cubic}
+\begin{theorem}\label{alllogsurfaces}
+Let $U\subset\A^n_\Q$ be a smooth geometrically integral
+affine surface with a smooth projective compactification $B$
+and reduced normal crossings boundary $D$. Suppose
+$H^0(B,m(K_B+D))\ne0$ for some $m>0$. Under V the conclusions
+of Theorem~\ref{gapdecision} and Corollary~\ref{gapreal} hold
+for the largest absolute coordinate
+$A=\max_i |x_i|$ of integral points of $U$.
+In particular they hold uniformly for affine cubic surfaces
+with smooth projective closure and a reduced plane section
+at infinity with at worst ordinary nodes.
+\end{theorem}
+\begin{proof}
+One can search for a nonzero rational section by computing
+spaces of sections in increasing degree. The proof of
+Lemma~\ref{fixedprime} works with this pluriform. On the
+product take its tensor product with $(d\log t)^{\otimes m}$
+under the canonical bundle product identification.
+Locally write the given section as a regular coefficient
+times the $m$th power of a log volume generator. The wedge
+calculation with the generator gives at least $mJ$ in the
+zero divisor as a log pluriform. Divide the height comparison
+by $m$. On the generically finite exceptions the pulled-back
+section makes $m(K+G_0)$ effective, exactly what is needed
+for the subtraction with $E$. Here $m$ denotes the pluriform
+degree, independently of the digit position.
+
+For integral points the local bounds on $D$ follow from
+spreading out the open immersion away from finitely many primes.
+At each remaining prime the integral locus is compact in the
+affine open. More explicitly one can dominate the projective
+closure in the given embedding by resolving the map from $B$,
+with centers over the boundary. The pullback of the hyperplane
+at infinity has support the full boundary, since $U$ is closed
+in affine space and the graph over $U$ is already closed there.
+This gives effective bounds by height comparison at all primes.
+The pullback is big and its height is $\log A+O(1)$ on the
+points being tested.
+
+Split by the coordinate attaining $A$. Use that coordinate as
+the reading in Lemma~\ref{fixedprime}, retaining the inequalities
+$|x_i|\le A$ throughout. All bounded tests are finite. On
+polynomial progressions the inequalities are univariate sign
+tests, so after a bounded interval one need only keep entire
+tails. Reversing the parameter if necessary gives a positive
+tail for the construction $n=p^j$. In the final polynomial
+pair test the sign tests again leave entire tails, and the
+local construction can likewise use a reversed parameter.
+Thus the same algorithms apply. The last equivalence of
+Corollary~\ref{gapreal} uses that some largest coordinate is
+eventually fixed on a polynomial tail and is nonconstant.
+Finally for a smooth cubic the reduced hyperplane section
+is anticanonical. Blowing up each node with reduced total
+boundary preserves $K+D$ by the multiplicity-two formula.
+\end{proof}
+
+\subsection{Why a universal fraction cannot finish the search}
+\begin{theorem}\label{singleton}
+There is a single smooth cubic with triangular boundary whose
+integral translates realize \emph{every} singleton in $\Z^3$
+as their full integral point set. In particular the positive
+binary supremum of Corollary~\ref{gapreal} for largest coordinate
+can be exactly $1/L$ for every $L\ge2$, even with fixed cubic
+part and fixed isomorphism class of the projective pair.
+\end{theorem}
+\begin{proof}
+First solve
+\[
+                     u^2+v^2+w^2-4uvw=1 .
+\]
+If the product is nonzero it must be positive. Take absolute
+values and order them $1\le u\le v\le w$. The polynomial of
+the last variable has value $u^2+v^2-1>0$ at zero and
+$u^2-1+(2-4u)v^2<0$ at $v$. Its other root $4uv-w$ is
+therefore an integer strictly between zero and $v$, contradicting
+minimality of the sum for a smallest such triple. The six signed
+coordinate vectors are all that remain. The affine critical
+points have left side zero or $1/4$, and at the vertices of
+the triangle at infinity the homogenizing derivative is nonzero.
+Thus the projective closure is smooth.
+
+For any prescribed $a,b,c\in\Z$ substitute
+\[
+            (u,v,w)=(1+3(x-a),\,3(y-b),\,3(z-c)).
+\]
+Only the first positive vector survives modulo three. This
+gives exactly $(a,b,c)$. All these substitutions extend to
+projective linear changes over $\Q$ preserving the plane at
+infinity and differ by integral translations in the inputs.
+Taking $a=b=c$ with alternating $L$ binary digits gives the
+assertion. No nonconstant polynomial curve through such a
+point at a rational parameter is possible, by clearing
+denominators as in Corollary~\ref{gapreal}.
+\end{proof}
+
+There is also a simultaneous obstruction to using any finite
+menu of fixed fractions and fixed windows solely on grounds
+of the projective geometry. For fixed $C$ and $0<\eta<\delta<1$,
+the positive integers $A\in[H,2H]$ passing \eqref{window}
+with \emph{integer} center number $O_\epsilon(H^{1-\delta+\eta+\epsilon})$.
+Indeed
+\[
+ \sum_{n\ge1}\frac{1}{n^\epsilon r(n)}
+       =\prod_p\left(1+\frac{1}{p(p^\epsilon-1)}\right)<\infty .
+\]
+Thus at most $O_\epsilon(H^{\eta+\epsilon})$ centers are
+available, each covering $O(H^{1-\delta})$ integers.
+At any fixed positive limiting binary fraction the run
+condition likewise has density zero by a union bound over
+positions and the two bits. Choose $a=b=c$ outside the finite
+union, which can be done by enumeration for the computable
+tests above. This refutes a uniform geometric guarantee.
+It does not refute a bound depending on the coefficients of
+the actual input, or decide either of the two fixed cubics.

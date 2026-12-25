@@ -1,0 +1,99 @@
+\section{A single iteration reaches the critical exponent}\label{doubling}
+
+Allowing unbounded degree changes the answer to the coverage
+question in \cite[Section 2.21]{cost}. In fact one can use
+one rational map with no factorization, no choice of primes,
+and no lift exception. Write
+\[
+              R(t)=\frac{(t^2+1)^2}{4t(t^2-1)} .
+\]
+This is the duplication map on the first coordinate of
+$Y^2=X^3-X$. We only use polynomial identities. For an
+integer $x$ with $A=|x|\ge2$ let $t_j=R^{\circ j}(A)=a_j/b_j$
+in lowest positive terms.
+
+\begin{theorem}\label{clock}
+Unconditionally $a_j>b_j>0$. For $j\ge3$,
+\[
+  \frac{C(t_{j+1})}{b_{j+1}^2}
+    \le \frac1{16}\frac{C(t_j)}{b_j^2},
+       \qquad
+  \frac{C(t_j)}{b_j^2}\le 2^{4-4j} A^9.
+\]
+Thus every such integer passes $C(t_j)< b_j^2\le Q(t_j)^2$
+by $j=2+\lceil(9/4)\log_2 A\rceil$. For every rational
+$\rho>0$ there is even a \emph{fixed} iterate, computable
+from $\rho$, such that $C(t_j)<Q(t_j)^{2+\rho}$ for every
+sufficiently large $A$ with effective cutoff.
+\end{theorem}
+\begin{proof}
+For coprime positive $a>b$, the raw numerator and denominator
+of the next value are
+\[
+          (a^2+b^2)^2,\qquad 4ab(a^2-b^2).
+\]
+Their difference and sum are the two squares
+$(a^2-2ab-b^2)^2$ and $(a^2+2ab-b^2)^2$. Neither vanishes
+by irrationality of $\sqrt2$. No odd prime cancels by
+coprimality. The gcd is four for two odd inputs and one
+otherwise. Thus the next numerator, sum and difference
+are squares even after reduction. The numerator is odd
+and the denominator has order at least three at two.
+At each later step no cancellation occurs and that order
+increases by exactly two.
+
+Consequently the three finite targets contribute nothing
+to $C$ from step one on. A prime already in the denominator
+retains its order if odd. Every new odd denominator prime
+after step one comes from a square, so enters to order at
+least two. In $C/b^2$ a denominator prime of order $l$
+contributes $p^{(6-l)_+-2l}$. This is at most one for
+$l\ge2$, and $p^3$ for $l=1$. The product of the odd simple
+denominator primes is bounded by $A(A^2-1)$ from step one.
+At two the order is at least $2j+1$, giving the displayed
+bound and the factor $1/16$ from $j=3$ on.
+
+Finally $Q(t_j)=a_j\ge(A^4/4)^{4^{j-1}}$ since after
+the first step the numerator grows by at least fourth
+power. For $A\ge4$ this is at least $A^{3\cdot4^{j-1}}$.
+Choose $j\ge3$ with $3\rho\,4^{j-1}>9$.
+\end{proof}
+
+\subsection{The stopping problem in one integer}
+
+\begin{corollary}\label{stopping}
+Assume V. For either benchmark let $\mathcal W_j$ be all
+integral points with $|x|\ge2$ passing
+\[
+                         C(t_j)\le b_j^2
+\]
+at the supplied step $j\ge3$. Then $\mathcal W_j$ is a
+computable finite list, $\mathcal W_j\subseteq\mathcal W_{j+1}$,
+and their union is the entire integral set with $|x|\ge2$.
+The exponent two is sharp for uniform finiteness by this
+ratio argument: replacing the bound by $Q(t_j)^{2+\rho}$
+at a suitable fixed step already includes every sufficiently
+large level, independently of any surface equation.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{adaptivecost} to the fixed rational map
+of degree $4^j$, using the two signs of $x$. The positive
+gain bounds $Q(t_j)$, hence $A$ by Theorem~\ref{clock}.
+Use the finite level procedures. For \eqref{three} enumerate
+divisors of $6x^3+x^2+1$, and for \eqref{four} use definiteness
+at every nonzero integral level. The nesting and coverage
+follow from Theorem~\ref{clock}. The levels $0,\pm1$ can be
+checked separately.
+\end{proof}
+
+In particular every bounded-degree list in this iteration
+is covered by a finite search, while the unrestricted
+iteration always captures an individual witness, including
+an isolated one. The two quantifiers cannot be interchanged.
+The explicit time in Theorem~\ref{clock} depends on the
+unknown witness. A computable step guaranteed to catch a
+first witness on positive instances would finish selection
+for these tests. On an empty instance every step still gives
+an empty list. We have no termination test for that case.
+This distinction also prevents inferring a decision for
+general signed cubics from the iteration.

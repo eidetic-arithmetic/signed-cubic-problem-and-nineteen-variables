@@ -1,0 +1,253 @@
+\section{All covers branched over finitely many levels}\label{allvertical}
+
+In fact the last case of Corollary~\ref{verticalend} can be
+eliminated. We use the centralizer of the fiber group first,
+and then count regular two-forms on a quotient of a product.
+
+\begin{theorem}\label{everyvertical}
+On $U_3$ let $W\to X$ be as in Theorem~\ref{infinity},
+of any degree $N>1$. Suppose each affine branch curve has
+constant $x$. Under V the integral points with a rational
+lift lie in a computable proper closed subset. One can decide
+existence with a lift and recover a successful pair.
+There is no condition on the ramification over the boundary,
+the Galois group or the levels of branching.
+\end{theorem}
+
+In particular the cover need not be pulled back from a
+curve over the $x$-line. We allow a connected cover on the
+geometric generic elliptic fiber itself. We make no assertion
+here about arbitrary horizontal branch curves.
+
+\subsection{A count for diagonal quotients}
+
+For a finite order operator $a$ on a complex vector space
+$V$ let $w(a,V)$ be the sum with multiplicities of the
+fractions $0\le t<1$ for its eigenvalues $\exp(2\pi i t)$.
+
+We give the curve calculation to specify the signs and the
+constants. Suppose $\pi:B'\to B$ is the quotient of a smooth
+connected projective curve by a faithful finite group $M$.
+Write $h=g(B)$. For each branch point $b$ choose inertia
+$a_b$ acting on a local parameter at a point above it by
+multiplication by $\exp(2\pi i/e_b)$ under pullback, where
+$e_b$ is the index. Use left representations on sections
+by inverse pullback. For any representation $V$ one has
+\begin{equation}\label{weightformula}
+ \dim(H^0(B',K_{B'})\otimes V^*)^M
+   =\dim V^M+(h-1)\dim V+
+              \sum_b w(a_b,V).
+\end{equation}
+Indeed $\mathcal E=(\pi_*\OO_{B'}\otimes V)^M$ has rank
+$\dim V$. In a local parameter $z$ linearizing inertia,
+an eigenvector of weight $j/e_b$ gives the invariant generator
+$z^j v$ over the downstairs local ring. The inclusion of
+$\pi^*\mathcal E$ into the trivial bundle with fiber $V$
+thus gives $\deg\mathcal E=-\sum_b w(a_b,V)$ by determinants.
+Global sections are the constant invariants. Apply
+Riemann--Roch and Serre duality, since taking invariants
+commutes with cohomology here by averaging.
+
+\begin{lemma}\label{weightlower}
+Let $a$ have order $m$ on a smooth connected projective
+curve $F$ of genus $g$, with quotient genus $h$. For
+$V=H^0(F,K_F)^*$ one has
+\[
+ w(a,V)\ \ge\ \frac{g-1}{3}
+       +\frac{(m-3)(h-1)}6
+       +\sum_b\frac{m(e_b-1)}{6e_b^2},
+\]
+where the sum uses branch points on the quotient of $F$
+by $\langle a\rangle$.
+\end{lemma}
+\begin{proof}
+Use \eqref{weightformula} for the cyclic action on $F$ and
+each character with value $\exp(2\pi i j/m)$ at $a$. The
+constant $h-1$ in every character multiplicity contributes
+$(m-1)(h-1)/2$ to the weight, and the extra trivial
+character costs zero. At an index $e$ the character
+contributions are fractions $(u j\bmod e)/e$ with $u$
+prime to $e$. Their weights in the dual are
+$(-j\bmod m)/m$. Write $-j\bmod m=le+i$, $0\le i<e$.
+In each group with $l$ fixed the fractions at $i=0$
+are zero and at $1\le i<e$ permute
+$1/e,\ldots,(e-1)/e$. By the rearrangement inequality
+pairing the increasing weights with decreasing nonzero
+fractions gives the lower bound
+\[
+ \sum_{l=0}^{m/e-1}\sum_{i=1}^{e-1}
+       \frac{le+i}{m}\frac{e-i}{e}
+   =\frac{(m-e)(e-1)}{4e}+\frac{e^2-1}{6e}
+   \ \ge\ \frac{m(e^2-1)}{6e^2}.
+\]
+The last difference is $(m-e)(e-1)(e-2)/(12e^2)$.
+Now subtract
+$(g-1)/3=m(h-1)/3+\sum_b m(e_b-1)/(6e_b)$
+by Riemann--Hurwitz to obtain the claim.
+\end{proof}
+
+\subsection{Reduction to a perfect group on the fiber}
+Use Section~\ref{vertical} and retain only the case of
+Corollary~\ref{verticalend}, with an unramified sheet at
+every affine divisor. In particular $H$ is transitive,
+$A=0$, and the inertia $s$ at $D$ has order $n\ge3$.
+Its cycles give a boundary curve $C$ of genus at least two.
+
+Let $Z$ be the centralizer of $H$ in the symmetric group
+of all sheets. It contains $s$ and is normalized by arithmetic
+monodromy since $H$ is. Its orbits give an intermediate
+cover defined over $\Q$. If there is more than one orbit,
+this intermediate cover has degree greater than one and
+trivial inertia at $D$. We are done by
+Theorem~\ref{infinity}, followed by the curve procedure.
+
+Otherwise $Z$ is transitive. Then $H$ is regular, since an
+element fixing one sheet fixes its entire $Z$-orbit.
+So $A=0$ says that $H$ is perfect, meaning it equals its
+commutator subgroup. It is nontrivial. The compactification
+$F$ of the connected covering of $E^\circ$ is therefore
+Galois over $E$ of degree $N$ with perfect deck group
+isomorphic to $H$. Write $k_1,k_2,k_3$ for its ramification
+indices over the three punctures and $k=\min k_j$. The
+inertia groups are cyclic, hence proper, and have index
+at least five. Indeed a proper subgroup of smaller index
+gives a nontrivial permutation quotient in a solvable
+symmetric group, impossible for a perfect group. Therefore
+\begin{equation}\label{perfectgrowth}
+       g-1=\frac N2\sum_{j=1}^3(1-1/k_j)
+                     \ \ge\ \frac{15}{2}(k-1),
+        \qquad g=g(F).
+\end{equation}
+There is no other ramification in this fiber cover.
+
+\subsection{Orders at the three finite roots}
+
+Over the open base, the compact fiber $F$ has finite
+monodromy by automorphisms lifting the scalar rotations of
+$E$. Indeed after the cube-root base change the punctured
+family downstairs is a product. A finite cover of a product
+restricting to a connected cover on the fiber becomes
+a product after a further finite base cover, since the
+base group acts by deck permutations commuting with the
+fiber group. This follows directly from the product
+fundamental group and the Riemann existence theorem.
+Equivalently, on simply connected base disks use the
+cube-root coordinates and identify the covers of the
+constant punctured curve. The transitions belong to the
+finite group of lifts of the three rotations. They extend
+to the compactifications. Taking the connected Galois
+cover of the open base killing this monodromy and completing,
+we get a smooth projective curve $B'$ with group $M$ and
+quotient $\PP^1$. Our surface is birational over $\C$ to
+the diagonal quotient of $F\times B'$ by $M$. These product
+identifications are algebraic by the equivalence for finite
+\'etale covers after trivialization.
+
+A small loop at infinity acts on $F$ by the deck
+permutation $s$ or its inverse, since the downstairs product
+already extends there. In particular its quotient is the
+compact curve $C$ from the cycle construction, with genus
+at least two.
+
+At each root $\theta$ of $P$ the local automorphism $a$
+of $F$ lifts a rotation of order three. It fixes at least
+one point over \emph{each} puncture. To verify this, take
+a general point on the corresponding line of the level
+$x=\theta$ and an unramified sheet there. On a small
+transverse disk parametrized by $x-\theta$ the lift is
+single-valued. In the trivialization
+$(u,v)=(y,z)/P(x)^{1/3}$ its projection in $E$ tends to
+the corresponding puncture. After a finite cyclic disk
+change trivializing the family the lift in $F$ has a
+unique limit, since $F\to E$ is finite and the map in
+$E$ extends. Equivalently take the transverse disk algebraic
+or use a local power parameter at the puncture. The disk
+rotation fixes the center, so the limit is fixed by $a$.
+Thus $a^3$ belongs to a stabilizer of order $k_j$ for
+each $j$. In particular its order divides $k$, and
+\[
+                         3\le\operatorname{ord}(a)\le3k.
+\]
+The choice of inverse generator does not affect these
+statements. Additional points of base ramification can only
+add nonnegative weights.
+
+\begin{proof}[Completion of Theorem~\ref{everyvertical}]
+Apply \eqref{weightformula} to $B'\to\PP^1$ with
+$V=H^0(F,K_F)^*$. The invariant space on the left consists
+of regular two-forms on the product invariant under $M$.
+They descend as regular forms on a resolution of the
+quotient by the pole argument of Section~\ref{vertical}.
+
+At each of the three roots, Lemma~\ref{weightlower} gives
+weight at least $(g-1)/3-(k-1)/2$ since the quotient
+genus is nonnegative. At infinity it gives at least
+$(g-1)/3$ by $n\ge3$ and $g(C)\ge2$. Thus the invariant
+dimension is at least
+\[
+          -g+\frac{4(g-1)}3-\frac{3(k-1)}2
+             =\frac{g-1}{3}-1-\frac{3(k-1)}2 .
+\]
+For $k\ge3$ this is at least $k-2>0$ by
+\eqref{perfectgrowth}. For $k=2$ the same bound is
+strictly positive since $g-1$ is an integer at least
+$15/2$. For $k=1$ all three orders are exactly three.
+Each of these automorphisms fixes at least three points,
+so each contributes an additional $3\cdot 2/18=1/3$
+in the last sum of Lemma~\ref{weightlower}. The resulting
+bound is $(g-1)/3>0$ since $F$ covers $C$.
+
+We have obtained a regular two-form. As in the first test
+of Theorem~\ref{fibercriterion}, the log canonical divisor
+is big and V finishes the proof. For effectivity it suffices
+to compute the intermediate block covers or search for the
+section in the big case. The analytic calculation proves
+existence of the section without requiring a numerical
+period or a choice of analytic trivialization in the algorithm.
+\end{proof}
+
+\subsection{Matching two varying number algebras}
+\begin{corollary}\label{matching}
+Assume V. Give two monic separable polynomials of the same
+degree over $\Q(t)$, say $f(t,T)$ and $g(t,T)$. Require
+the coefficients of $g$ regular and its discriminant a
+unit on $\PP^1\setminus\{0,1,\infty\}$. Consider the two
+finite algebras over $\Q$ defined by
+\[
+                        f(x,T),\qquad g(-y/z,T)
+\]
+at an integral point of \eqref{three}, restricting to levels
+where $f$ is defined with distinct roots. If the two generic
+algebras over $\Q(U_3)$ are not isomorphic, one can decide
+whether these specializations are ever isomorphic and
+recover a witness. Reducible specializations are permitted.
+\end{corollary}
+\begin{proof}
+Remove the indicated levels of $f$ and the three geometric
+levels $P(x)=0$. The latter have no rational points. On the
+remaining open the ratio avoids $0,1,\infty$. Both algebras
+are finite \'etale, and their isomorphisms form a finite
+\'etale scheme, as seen after splitting both into products
+when the choices are permutations. Factor this scheme over
+the function field. A component with a nontrivial constant
+extension has no rational points on this normal open. All
+remaining components are geometrically integral of degree
+greater than one by the generic test. Normalize $X$ in
+each. The affine branch curves have constant $x$, so apply
+Theorem~\ref{everyvertical} and keep the original open
+conditions on the resulting curves.
+\end{proof}
+
+For example take $f=T^{a+b}-x$ and
+$g=T^a(1-T)^b-c^a(1-c)^b t$ made monic, with $a,b>0$
+and $c=a/(a+b)$. The critical values of the normalized
+map in $g$ lie in $0,1,\infty$ by differentiation. The
+generic algebras differ since $f$ is ramified at $x=0$
+and $g$ is unramified there. The same reasoning allows an
+arbitrary finite \'etale condition on the joint pair of
+readings over the two punctured lines, provided the pullback
+has no generic rational section. A cover on the ratio alone
+already has index one at infinity because the ratio varies
+along $D$. Matching the two algebras allows ramification at
+infinity from $x$ as well. This test does not force any
+prescribed match to occur on a nonempty surface.

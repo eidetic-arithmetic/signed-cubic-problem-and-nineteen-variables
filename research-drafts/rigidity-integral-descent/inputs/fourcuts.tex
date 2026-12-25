@@ -1,0 +1,197 @@
+\tools{Every linear cut after adjoining the extra coordinate}
+\label{sec:fourcuts}
+
+On the first benchmark adjoin the
+integer $M=3y^2+z^2-x^2$. Although the
+point now has four coordinates, this
+extension is a bijection on integral
+points, with inverse projection.
+
+\begin{theorem}[All rational hyperplanes]\label{thm:fourcuts}
+For any integers $a,b,c,d,e$ with
+$(a,b,c,d)\ne0$, all integral points
+on \eqref{eq:grechukone} satisfying
+\begin{equation}\label{eq:fourcuts}
+                   a x+b y+c z+dM=e
+\end{equation}
+form a finite, effectively computable
+set, unconditionally. Write $B_0$ for
+the maximum of two and the absolute
+values of the five coefficients.
+Under E or V every such point satisfies
+\[
+                    \max(2,|x|,|y|,|z|,|M|)
+                                   \le B_0^{C_0}
+\]
+for an absolute effective $C_0$.
+In particular no point with a short
+linear relation among these five entries,
+including one, can escape this bound.
+\end{theorem}
+
+\begin{proof}
+Keep $A_0,L,Q$ as in
+Section~\ref{sec:conicboundary}. A plane
+cut with $d=0$ has degree three. A cut
+with $d\ne0$ homogenizes to
+\begin{equation}\label{eq:fourcutsquad}
+       w(a x+b y+c z-e w)+d(3y^2+z^2-x^2)=0 .
+\end{equation}
+Remove the conic $Q$ to obtain an
+effective divisor of class $A_0+L$.
+It misses $L$ because the residual
+divisor for $dM$ misses $L$ and the
+other summand, after division by $Q$,
+vanishes along $L$. It cuts $Q$ in a
+divisor of degree four. At the points
+where $x\ne0$, its restriction up to a
+nowhere-zero local factor is
+\begin{equation}\label{eq:fourcutsform}
+                 a+b u+c v+d u^2,\qquad
+                     u=y/x,\quad v=z/x .
+\end{equation}
+Indeed the homogeneous surface identity
+is $x(3y^2+z^2-x^2)=w(y^2-2w^2)$.
+The section is nonzero, since
+$1,u,v,u^2$ are linearly independent
+on the conic.
+
+Consider an irreducible geometric
+component defined over $\Q$. The
+constant-$x$ case was settled in
+Section~\ref{sec:conicboundary}. In genus
+zero the only remaining ways to have an
+unbounded integral family are one place
+at infinity or two real quadratic
+conjugate places. By
+Lemma~\ref{lem:conicboundary} and
+Theorem~\ref{thm:conicboundary} such a
+component has degree a positive multiple
+of four. Hence $d\ne0$ and it must be
+the entire residual divisor with
+multiplicity one.
+
+\subsection{The two possible squares}
+
+The four zeros on $Q$ must now be two
+equal pairs or a single quadruple.
+Substitute the parameter $t$ of
+Section~\ref{sec:conicboundary} in
+\eqref{eq:fourcutsform} and multiply
+by $t^2$. The result is a quartic with
+leading and constant coefficient both
+$-d/12$. Hence up to scale it is
+\[
+                          (t^2-h t+k)^2,\qquad k=\pm1 .
+\]
+This follows also for two places with
+one image, by repeating that image.
+For $k=1$ divide the inner factor by $t$
+to get $2v-h$. For $k=-1$ one gets
+$2\rho u-h$. Thus the original expression
+in \eqref{eq:fourcutsform} is proportional
+to one of
+\[
+                        (v-\lambda)^2,\qquad (u-\lambda)^2
+\]
+with $\lambda\in\Q$, by comparing linear
+and quadratic coefficients over $\Q$
+and using $v^2=1-3u^2$.
+These are exactly the restrictions of
+directions of $B$ and $A$, respectively,
+from Section~\ref{sec:bothmatrices},
+up to a nonzero rational scalar.
+Independence of the four functions
+in \eqref{eq:fourcutsform} shows that
+the affine expressions can differ only
+by a constant after scaling. Thus
+\eqref{eq:fourcuts} is itself a matrix
+level. By Theorem~\ref{thm:bothmatrices}
+it either has no rational point or
+has genus one. This excludes the
+remaining genus-zero risk.
+
+\subsection{Effective completion of the search}
+
+The components above have genus at
+most one. In degree at most three this
+follows already by plane projection.
+In degree four the whole residual
+divisor is the component, of arithmetic
+genus one by adjunction. Nonrational
+components and singularities reduce to
+finite sets by intersections. For genus
+one use a generic integral birational
+plane projection retaining a pole as
+in Section~\ref{sec:curveprice}, and
+Baker and Coates \cite{bakercoates}.
+Recover each finite fiber by elimination.
+Rational curves with at least three poles
+reduce to finitely many binary form
+equations with bounded nonzero denominator
+value. Three nonproportional linear factors
+over a splitting field already suffice:
+their values have fixed finite prime
+support and satisfy a linear dependence
+with all coefficients nonzero. The
+effective unit equation or the
+Thue--Mahler theorem gives the finite
+list of ratios, and hence the primitive
+parameters. The split and imaginary
+two-pole cases use the elementary
+bounds in Section~\ref{sec:curveprice}.
+All these steps are unconditional.
+
+For the power bound use E or
+Theorem~\ref{thm:relativecurveV} on the
+positive log degree cases, and the
+bounded-format estimates for all
+remaining finite cases. On the
+constant-$x$ components the value of
+$x$ itself is bounded by $B_0^{O(1)}$
+by elimination. Finally $|M|=O(H)$
+for $H=\max(2,|x|,|y|,|z|)$, using
+$xM=y^2-2$ and $|x|\asymp H$.
+\end{proof}
+
+\begin{corollary}[A degree gap]\label{cor:fourcuts}
+On the first surface every geometrically
+integral curve defined over $\Q$ with
+infinitely many integral points has
+degree divisible by four and at least
+eight in the original projective cubic.
+\end{corollary}
+
+\begin{proof}
+By Siegel's theorem, the normalization
+must have genus zero and at most two
+places at infinity. The elementary
+bounds leave just the types of
+Theorem~\ref{thm:conicboundary}, with
+$x$ nonconstant. It remains to exclude
+degree four. A curve of that degree
+has class $A_0+L=2A_0-Q$, so adding
+$Q$ makes it a quadric section.
+Here the linear equivalence descends
+over $\Q$, since the ratio of two
+rationally defined line bundles that
+is geometrically trivial has a nowhere
+zero section by base change for $H^0$.
+All sections of $2A_0$ come from ambient
+quadrics by the hypersurface sequence.
+Every quadric through $Q$ has the form
+\eqref{eq:fourcutsquad}. Its coefficient
+$d$ cannot be zero, since otherwise
+the residual contains $L$. This
+contradicts Theorem~\ref{thm:fourcuts}.
+\end{proof}
+\flag{Checks.}
+Run \texttt{python3 check\_four\_cuts.py}
+with SymPy. It verifies the change to
+the elliptic equation, the two local
+exclusions, the halving identity, the
+two small point counts, the inverse
+level formulas and the two rank-one
+specializations on $Q$. The divisor
+argument and the proof of effectivity
+are on paper.

@@ -1,0 +1,302 @@
+\section{A stopping theorem at exponent three halves}
+\label{visibility}
+
+We now give an unconditional cutoff for a restricted
+first-witness problem. The restriction is on the cost
+of the unit comparisons as a function of the conductor.
+There is no input bound on the number, size or spacing
+of the support primes. We include the endpoint with
+an arbitrary constant.
+
+Let $L_n=\operatorname{lcm}(1,\dots,n)$, $L_0=1$.
+Take integral local solutions at all finite places
+with nonzero coordinates, real signs from a real solution,
+and the unit identities of \cite[(20.1)]{reciprocitynew}
+for all three coordinates. For a coordinate $f$ and
+$p$ with $e=v_p(f(P_p))>0$, expose the factor $p^e$
+at the first $n$ such that
+\[
+             p\le n\quad\text{or}\quad
+             p^e\not\equiv1\pmod{r^b}
+             \quad\text{for some }r^b\le n,\quad r\ne p .
+\]
+Here $r$ is prime and $b\ge1$. In other words include
+orders at places already inspected and every individual
+contribution seen by a unit character of prime power
+conductor at most $n$. The signed product $f_n$ through
+$n$ is finite by the convergence requirement. Put
+\[
+                   W_n=|x_n y_n z_n|.
+\]
+This is a cumulative product, counting a factor just
+once per coordinate. It is defined even when all three
+supports are infinite.
+
+\begin{theorem}\label{visiblebound}
+For either benchmark and supplied rational $C\ge1$
+and integer $n_0\ge1$, suppose
+\begin{equation}\label{visiblecost}
+                   W_n\le C L_{n-1}^{3/2}
+                             \qquad(n\ge n_0).
+\end{equation}
+All three finite local coordinates then coincide with
+one integral solution, of effectively bounded height in
+terms of $C,n_0$ alone. In particular it is decidable
+whether any such profile exists, and one can list all
+possible integer triples.
+\end{theorem}
+
+\begin{proof}
+Write $F$ for the displayed left side minus right side
+of the relevant equation, and $V_n=(x_n,y_n,z_n)$.
+Two consequences of the definitions are
+\[
+                 L_n\mid F(V_n),\qquad
+  p^e\text{ first exposed at }n\ \Longrightarrow\
+                            p^e\ge 1+L_{n-1}.
+\]
+Indeed for each $r^b\le n$ the signed product has the
+correct order and unit at $r$ to that precision, since
+all omitted factors are units congruent to one there.
+For the second assertion $p\ge n$ and every earlier
+prime power divides $p^e-1$.
+
+Call a change of $V_n$ a jump. At any sufficiently
+late jump $n$, writing $A=L_{n-1}$, exactly one factor
+appears since $A^2>C A^{3/2}$. Its coordinate has
+absolute value at least $A$, and
+\[
+                     W_{n-1}\le C\sqrt A .
+\]
+In particular both unchanged coordinates are at most
+$C\sqrt A$ in absolute value. A triple of this shape
+cannot solve either equation for large $A$. On $U_3$
+if $x$ jumps the product side is at most $2C^3 A^{3/2}$
+whereas $|6x^3+x^2+1|\ge4 A^3$. If $y$ jumps,
+$|yz(y+z)|\ge A^2/2$ and the other side is at most
+$8C^3 A^{3/2}$, and likewise for $z$. On $U_4$ divide
+by $x$ and use
+\[
+             (3-1/x)y^2+z^2=x^2-2/x,
+                           \qquad 2\le3-1/x\le4 .
+\]
+For example $A>(32 C^3)^2$ suffices for all these
+exclusions. Thus there is no last jump after this
+threshold, since a constant tail solves the equation.
+
+It remains to exclude infinitely many jumps. Consider
+a sufficiently late jump in $y$ or $z$ and the next
+jump $m$. Set $B=L_{m-1}$ and write $(x,y,z)=V_n=V_{m-1}$
+temporarily. We have
+\[
+    A\le |xyz|\le C\sqrt B,\qquad
+         |x|\le C\sqrt A\le C^{3/2} B^{1/4}.
+\]
+The nonzero residual is divisible by $B$. On $U_3$
+this gives
+\[
+         B\le 8|x|^3+ |yz|(|y|+|z|)
+            \le 8 C^{9/2} B^{3/4}
+                 +\frac{2 C^2 B}{|x|^2\min(|y|,|z|)} .
+\]
+On $U_4$ the corresponding bound is
+\[
+          B\le |x|^3+2+5 |x|\max(|y|,|z|)^2
+             \le C^{9/2} B^{3/4}+2+
+                    \frac{5 C^2 B}{|x|\min(|y|,|z|)^2}.
+\]
+Hence at every sufficiently late such jump $|x|$
+and the unchanged one of $|y|,|z|$ are bounded in
+terms of $C$. The denominator in these inequalities
+is what allows equality at exponent $3/2$.
+
+If $y$ jumps infinitely often, the monotonicity of
+absolute values forces $x,z$ to stabilize. Their
+constant signed products then give their actual values
+at every finite prime, by the unit identities.
+Consequently $y(P_p)$ divides $6x^3+x^2+1$ on $U_3$
+or has square dividing $x^3-2-xz^2$ on $U_4$, in
+$\Z_p$. The first integer is nonzero. The second
+cannot vanish either, since $3x-1\ne0$ and the local
+$y$ values are nonzero. Only finitely many primes
+can occur, a contradiction. For infinitely many $z$
+jumps use $6x^3+x^2+1$ or $x^3-2-(3x-1)y^2$ instead.
+Finally if only $x$ jumps infinitely often then
+$y,z$ stabilize and $x$ divides $yz(y+z)-1$ or
+$y^2-2$. These are nonzero by parity and nonsquareness
+respectively. This exhausts the possibilities.
+
+Take any $N\ge n_0$ with $L_{N-1}>(32 C^3)^2$.
+There are no jumps from $N$ on, so every coordinate
+is at most $C L_{N-1}^{3/2}$ in absolute value. The
+constant tail agrees at all precisions with every
+finite point. Conversely test the diagonal profile
+of each candidate in the box by factoring its
+coordinates. Once the largest prime has been passed
+the product stays constant, so only finitely many
+tests are needed.
+\end{proof}
+
+The proof needs all precisions. In particular, an
+infinite succession of false triples is excluded
+before the explicit bound for a last jump can be
+used. For a fixed genuine point some $C$ always works.
+No uniform value for a first point has been deduced.
+
+
+\subsection{Searching by the last exposed factor}
+
+A smaller search uses the last jump. Write $W=|xyz|$ and $H=\max(|x|,|y|,|z|)$ at a
+genuine point with nonzero coordinates. We have
+\[
+     U_3:\quad H^5\le16 W^3,\quad |x|^5\le W^2,
+         \qquad
+     U_4:\quad H^2\le4 W .
+\]
+Indeed on $U_3$ use $4|x|^3\le2|yz|^2$. If $H=|y|$
+and $|z|\le H/2$ then $H^2/2\le8|x|^3$, and otherwise
+$H^2\le2W$. Interchange $y,z$ as needed. On $U_4$
+use the divided equation above. If $H=|x|\ge2$ then
+$H^2/2\le5\max(|y|,|z|)^2$. If another coordinate
+is largest then $H\le2|x|$.
+
+Group by last jump $n>n_0$, taking $A=L_{n-1}$.
+It suffices to use prime powers $n$, since these are
+the only new tests. We have $W\le C A^{3/2}$ and some
+coordinate has absolute value
+\[
+                          d(1+kA),\qquad d,k\ge1.
+\]
+Consequently $A<256 C^6$ on $U_3$ and $A<16 C^2$ on
+$U_4$. For a last jump at or before $n_0$ or no jumps,
+use the direct bounds at $n_0$ without the restriction
+on the shape of a coordinate.
+
+For each signed candidate use the following completions.
+\begin{itemize}
+\item On $U_3$ at fixed $x$ try signed divisors $y$ of
+$6x^3+x^2+1$ and solve the quadratic in $z$. At fixed
+$y$ take every root of $6x^3+x^2+1$ modulo $|y|$,
+enumerate the representatives within the height bound,
+and use the same quadratic. Interchange $y,z$ for the
+other case.
+\item On $U_4$ at fixed $x$ take the roots of two
+modulo $|x|$ and their representatives $y$ with
+$|y|\le2|x|$. At fixed $y$ take the signed divisors $x$
+of $y^2-2$. At fixed $z$ take the signed divisors $3x-1$
+of $53+9z^2$, by multiplying the equation by 27 and
+reducing modulo $3x-1$. The remaining coordinate is
+found by a square test in each case.
+\end{itemize}
+Check the resulting triples against all budgets by
+factoring. For $n_0=1$, the number of signed coordinate
+candidates \emph{before completion}, with repetitions,
+is $O(C^{3/5}\log(2C))$ and $O(C^{1/2}\log(2C))$
+respectively. Indeed for each $A$ sum the height bound
+divided by $1+kA$ over $k$, obtaining these bounds
+times $O(A^{-1/10})$ and $O(A^{-1/4})$ respectively.
+Successive distinct $A$ at least double. These counts
+exclude the cost of completion and factorization.
+
+The accompanying \texttt{visible.py} with SymPy returns
+the empty list for $n_0=1$ at $C=1000000$ on both benchmarks. The last
+candidate conductors are 89 and 31 respectively. These are computer calculations for
+the restricted tests. An unbounded search for a first
+point cannot infer emptiness from them.
+
+\subsection{An exponential rate is insufficient in general}
+
+\begin{theorem}\label{visiblebad}
+On both benchmarks there exist profiles with the three
+unit identities at every precision and the full ambient
+Brauer and finite \'etale tests, with all three supports
+infinite, such that
+\[
+                 \log W_n=O(n).
+\]
+Thus $W_n\le C L_{n-1}^D$ for some absolute constants
+$C,D$. This assertion concerns the three readings,
+without the additional function-field and real estimates
+of Section~\ref{syncsupport}.
+\end{theorem}
+
+\begin{proof}
+We quantify \cite[Lemma 20.2 and Theorem 20.4]{reciprocitynew}.
+For a modulus $M$ divisible by eight, a new prime in a
+specified unit class modulo $M$ allowing a simple contact
+on the chosen coordinate can be found below $O(M^d)$
+for an absolute $d$, subject to the same restriction on
+$x$ on $U_4$ that the class split in $\Q(\sqrt2)$.
+Here and below fixed small bad primes may be included
+in $M$. For $x$ on $U_3$ and $y,z$ on $U_4$ the
+coordinate sections have smooth points with the other
+coordinates units for every sufficiently large prime,
+by the genus one counts in that lemma. On $U_4$ at
+$x=0$ use $y^2=2$. Linnik's theorem applies in these
+cases.
+
+For $y,z$ on $U_3$ require a simple root of $6T^3+T^2+1$.
+Write $E$ for its fixed $S_3$ splitting field. In
+$E\Q(\zeta_M)$ take a Frobenius class restricting to
+the required cyclotomic element and to the identity
+or a transposition on $E$. One is possible since the
+intersection is at most quadratic. The subgroup fixing
+one root fixed by the chosen element is abelian, by
+embedding in $S_2\times(\Z/M)^\times$, and its fixed
+field is the fixed cubic field generated by that root.
+Apply Thorner--Zaman \cite[Theorem 1.1]{leastprime}
+with this abelian subgroup and base field $\Q$. The
+character conductors over the fixed cubic field have
+norm $O(M^3)$. Indeed every character extends to the
+displayed abelian product, so it is a product of a fixed
+quadratic character or the trivial character and a
+cyclotomic character pulled back by the norm. The
+latter conductor divides the extension of $(M)$ by
+local reciprocity. This proves the required polynomial
+bound. Smooth lifting gives the individual contacts.
+
+Use successive precisions $M_j=L_{h_j}$ with
+$h_j=2^j h_0$ and $h_0$ a sufficiently large fixed
+integer. At the initial primes take the patterns of
+\cite[(20.2)]{reciprocitynew} with positive real signs,
+including the prescribed positive-branch choice at 53.
+At the other primes up to $h_j$ that have not yet been
+assigned take points with all coordinates units, available
+by \cite[Section 20.3]{reciprocitynew}. For each coordinate
+use one fresh correcting prime. If the current signed
+product is $c_f$, prescribe the class
+\[
+               f(P_r)/c_f \pmod{r^{v_r(M_j)}}
+                           \qquad (r\mid M_j).
+\]
+This is a unit even when $r$ divides $c_f$, since the
+order is already included. At two on $U_4$ the class
+for $x$ is one modulo eight by the initial choice and
+induction. Each new class for $j>0$ is one modulo
+$M_{j-1}$ by the preceding correction. Previously used
+large primes need not be inserted in the modulus early.
+To avoid them and other corrections in the same step
+adjoin one auxiliary prime between $2h_j$ and $4h_j$
+to the modulus and choose a nonzero residue different
+from those of all the $O(j+1)$ primes to avoid.
+The first bound now supplies the required fresh prime
+with logarithm $O(h_j)$ since $\log L_{h_j}=O(h_j)$.
+Assign the contact and retain its local point forever.
+
+Every prime is eventually assigned, and the unit
+identities hold because later corrections are individually
+trivial at earlier precisions. For $h_{j-1}< n\le h_j$
+no prime from a later stage is exposed at $n$. The sum
+of the logarithms through stage $j$ is $O(h_j)=O(n)$
+by the geometric progression. Each support is infinite.
+The last assertion follows from $\log L_{n-1}\sim n$.
+\end{proof}
+
+The two theorems place the infimum of exponents permitting
+infinite support in a finite interval with lower endpoint
+$3/2$. We have not determined the infimum. The stopping
+question for the original surfaces asks for a computable
+budget catching at least one genuine witness whenever
+there is one. Neither an arbitrary profile passing the
+unit tests nor a computable convergence rate supplies
+this budget.

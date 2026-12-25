@@ -1,0 +1,224 @@
+\section{Recovering a point from a single change}
+\label{multiplier}
+
+Can the change itself locate a point, with no bounds at
+all on the initial products? We give a positive criterion
+in arbitrary dimension. Only as many multipliers as there
+are coordinates need any size control. The other rows need
+only pass divisibility. The proof keeps the dependence on
+the length of the list, which is essential when even the
+controlled multipliers are exponentially large in that length.
+
+Let $r\ge1$, $V=(v_0,\ldots,v_{r-1})\in\Z^r$, and put
+\[
+ f_V(T)=T^r+2+4v_0+\sum_{i=1}^{r-1}2v_iT^i .
+\]
+This is irreducible by Eisenstein. For $r=1$ use odd
+indices so that the linear polynomial cannot vanish there.
+Take the block $I=\{t_0+2j:0\le j<m\}$ with fixed positive
+odd $t_0$. For $r=3$ these are the readings of
+Section~\ref{sharedclock}. For a change $V\ne W$ suppose
+\[
+            f_W(t)=(1+A k_t) f_V(t),\qquad
+                 k_t\in\Z,\quad t\in I,                    \tag{M}
+\]
+for a positive integer $A$. These are precisely the ratio
+conditions used here. We allow zero $k_t$ and arbitrary
+signs. In a product table one takes the modulus just
+before the change. We never assume that $W$ solves
+the equations.
+
+\begin{theorem}\label{singlechange}
+Let $m\ge6r$. If $|k_t|\le K$ at any $r$ distinct indices,
+where $K\ge1$, then for an effective $C=C(r,t_0)$
+\[
+             |v_i|\le C m^{r-i}K^{r/(m-3r+1)}
+                    \qquad (0\le i<r).                       \tag{1}
+\]
+In particular if $K\le 2^{b m}$ for fixed $b\ge0$ then
+the entire initial height is $O_{r,t_0,b}(m^r)$.
+No bound on $A$ or on any of the other multipliers is
+required for (1).
+\end{theorem}
+
+\subsection{What is lost when many rows share primes}
+
+The full Vandermonde determinant in Theorem~\ref{eisgap}
+would give a loss exponential in $m\log m$ even after
+taking an $m$-th root. We reduce the loss before taking
+the root. For a monic integral $f$ of degree $r$ and
+$h\in\Z[T]$ coprime to $f$ over $\Q$, suppose the
+positive integers $d_t$ divide both $f(t)$ and $h(t)$,
+on a block of length $m$ and positive step $a$. Assume
+$f(t)\ne0$ there. Then
+\begin{equation}\label{rootloss}
+              \prod_t d_t\ \mid\
+ |\Res(f,h)|\,\big(a^{m-1}(m-1)!\big)^r .
+\end{equation}
+This also works with $d_t=1$ on omitted rows.
+
+Indeed fix a prime $p$ and count the roots $\alpha$ of
+$f$ in $\overline{\Q}_p$ with multiplicity. For each
+choose a block member $s_\alpha$ maximizing
+$v_p(t-\alpha)$, with $v_p(p)=1$. Write $J$ for the
+set of distinct choices. Outside $J$,
+\[
+        v_p(d_t)\le \sum_\alpha v_p(t-\alpha)
+                    \le \sum_\alpha v_p(t-s_\alpha).
+\]
+Inside $J$ the evaluation argument for
+Theorem~\ref{eisgap} costs at most $v_p(\Res(f,h))$
+plus the valuation of the Vandermonde on $J$.
+Every pair in this last determinant is paid for by at
+least one of the differences $t-s_\alpha$ with $t\in J$
+and $t\ne s_\alpha$. Thus it suffices to charge each
+root for the product of differences from its selected
+position to \emph{all} other positions. If that position
+is $j$ counting from zero, the absolute product is
+$a^{m-1}j!(m-1-j)!$, a divisor of $a^{m-1}(m-1)!$.
+This proves \eqref{rootloss}. The selected positions need
+not be computable or common to different primes.
+
+\subsection{Keeping the height of the initial tuple}
+
+\begin{proof}[Proof of Theorem~\ref{singlechange}]
+Let $S$ be the maximum absolute coefficient of $f_V(mX)$.
+It is at least $m^r$. In increasing order let the absolute
+readings be $u_1,\ldots,u_m$. There is a constant $D$
+depending only on $r,t_0$ with
+\[
+                    u_j\ge D^{-1} S(j/m)^r\quad(j>r).
+\]
+Indeed among the $j$ corresponding positions take $r+1$
+in order with rank gaps $\lfloor(j-1)/r\rfloor$.
+After division of the indices by $m$ the separation is
+at least $j/(2rm)$, and all arguments lie in $[0,t_0+2]$.
+Lagrange interpolation gives the assertion, for instance
+with $D=(r+1)(2r(t_0+3))^r$. The first $r$ readings have
+absolute value at least one. Hence by $m!\ge(m/e)^m$,
+\[
+                 \prod_{t\in I}|f_V(t)|
+                        \ge (D e^r)^{-m} S^{m-r}.             \tag{2}
+\]
+
+Put $g=f_W-f_V$ and
+\[
+                   h=\frac{(r-1)!\,2^{r-1}}{A}\,g .
+\]
+This is integral. Indeed the values of $g/A$ are integral
+by (M), and interpolation at the first $r$ positions
+has denominators dividing $(r-1)!\,2^{r-1}$. The
+polynomial $h$ is nonzero of degree at most $r-1$, and
+$f_V(t)\mid h(t)$ on every row. At the $r$ controlled
+positions $|h(t)|\le D_1 K S$, since $|t/m|\le t_0+2$.
+Interpolating there, even if they are clustered, bounds
+its coefficients by $D_2 m^{r-1}KS$. Here one can take
+\[
+ D_1=2^{r-1}(r-1)!(r+1)(t_0+2)^r,\qquad
+ D_2=r(t_0+3)^{r-1}D_1 .
+\]
+All denominators in this last interpolation have absolute
+value at least one. By irreducibility the resultant is
+nonzero. The Sylvester determinant gives
+\[
+          |\Res(f_V,h)|\le
+          (2r-1)!\,S^{r-1}(D_2 m^{r-1} K S)^r.
+\]
+Combine (2) and \eqref{rootloss} with $a=2$ to obtain
+\[
+ S^{m-3r+1}
+    \le (2^r D e^r)^m (2r-1)!\,D_2^r
+                    m^{rm+r(r-1)} K^r.                       \tag{3}
+\]
+Writing $S=m^r S'$ leaves only $m^{4r^2-2r}$ on the
+right. Its $(m-3r+1)$-th root is bounded effectively
+since $m-3r+1\ge m/2$ and $m\le 2^m$. Reading the
+coefficients of $f_V(mX)$ proves (1).
+\end{proof}
+
+\subsection{A stopping criterion and an error correcting decoder}
+
+\begin{corollary}\label{changestop}
+Take any finite system of integral polynomials of degree
+at most $d\ge1$ in $r$ variables and let $B\ge1$ bound
+the sum of absolute coefficients of each polynomial.
+Suppose that $V$ solves the system modulo $A$ and a
+change as in Theorem~\ref{singlechange} exists. If
+\[
+            B\big(Cm^r K^{r/(m-3r+1)}\big)^d<A,              \tag{4}
+\]
+then $V$ is an integral solution. From any $2r$ correct
+labelled ratios alone one can recover both tuples.
+Among $n$ reported ratios at distinct indices, any $e$
+errors are correctable when $n\ge 2r+2e$.
+\end{corollary}
+
+\begin{proof}
+Every residual at $V$ is a multiple of $A$ of absolute
+value less than $A$. For decoding put $q_t=1+A k_t$.
+Solve the rational homogeneous linear equations
+\[
+        N(t)=(q_t-1)D(t),\qquad
+       \deg N\le r-1+e,\quad\deg D\le r+e,
+\]
+A nonzero solution exists by
+multiplying $f_W-f_V,f_V$ by the product of the linear
+factors at the errors. Every solution has
+$N f_V-D(f_W-f_V)=0$, since the degree is at most
+$2r-1+e$ and there are at least $2r+e$ correct positions.
+Thus for a nonzero solution $D\ne0$. Reduce $N/D$ with
+monic denominator. Irreducibility and $W\ne V$ recover
+$f_V$ and $f_W-f_V$ exactly. Their coefficients give
+the two tuples. With no promise one can check the
+resulting tuple directly.
+\end{proof}
+
+For the modular premise it suffices that the readings
+agree modulo $A$ with those of one modular solution, if
+we replace $A$ on the right of (4) by
+$A/\gcd(A,\det L)$ for any fixed invertible $r$-row
+matrix $L$ of the linear parts. This follows by the
+adjugate identity. Use the first $r$ positions so that
+this loss is constant. The value $A$ in the ratios
+is unchanged.
+
+For example on either benchmark, for all sufficiently
+large $A$ one can take
+\[
+         18\le m\le A^{1/18},\qquad
+                        K=A^{m/40}.
+\]
+Indeed $m^9\le A^{1/2}$ and
+$K^{9/(m-8)}\le A^{18/40}$, leaving a positive power
+to absorb every constant. Thus in a change from a
+false triple with correct modular readings, at most
+two of the $m$ increments $|q_t-1|$ can be as small
+as $A^{1+m/40}$. Only six labelled multipliers without
+errors are needed to recover the two triples. This
+uses no hypothesis on zeta functions or primes.
+
+One can also allow missing divisibilities. For example
+retain the control at $r$ positions and assume (M) on
+any $s\ge m/2$ positions including those $r$, for
+$m\ge12r$. Use $g$ instead of $h$ in the proof, with
+the size parameter $AK$ instead of $K$. In (2) restricted
+to those positions the power of $S$ becomes $s-r$
+and the same exponential factor works, by using their
+ranks in the smaller list with the original scale $m$.
+Use $d_t=1$ elsewhere. Thus (3) holds with exponent
+$s-3r+1$ on the left, and $AK$ on the right. This
+already gives a polynomial bound in $m$ whenever
+$AK\le 2^{O(m)}$. The error correction assertion uses
+only the ratios at positions with actual reports.
+
+\paragraph{Where selection enters.}
+A genuine point may give a constant table forever.
+Even when a table changes, neither the equation nor
+the reciprocity tests in the preceding section supply
+a controlled change. A modular tuple plus the
+\emph{guarantee} of a qualifying change suffices for
+a bounded search by (1), without the products, the
+ratios, or the successor itself. This still requires
+a scale and that guarantee. The construction of
+Theorem~\ref{effclock} shows why observing consistent
+readings alone cannot be substituted for them.

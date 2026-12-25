@@ -1,0 +1,140 @@
+\section{Eliminating the first possible powers}\label{lowpowers}
+
+\begin{theorem}\label{lowpolynomial}
+Unconditionally, there is no rational polynomial
+parametrization with nonconstant $x$ and image degree
+six on $U_3$ or four on $U_4$. Consequently, under V,
+\[
+                    N_{U_3}(B)\ll B^{1/9},\qquad
+                    N_{U_4}(B)\ll B^{1/8}
+\]
+with effective constants, counting every integral point.
+\end{theorem}
+
+Work throughout with the affine normalization, so the
+maximum degree of the three polynomials equals the
+image degree. This is legitimate by the single rational
+mark argument of Section~\ref{allcounts}.
+
+\subsection{The quartic}
+
+This case also follows for the counting problem from
+the hyperplane theorem in \cite[\texttt{fourcuts.tex}]{tools}.
+Here is a short direct exclusion. By the product at the
+crossings in \cite[\texttt{conicboundary.tex}]{tools}
+the unique boundary parameter satisfies $t^4=1$ in
+$\Q(\sqrt{-3})$, so $t=\pm1$. After changing the sign
+of $z$, both $d=x-z$ and $y$ have degree at most three,
+and $x$ has degree four. We have $\deg M\le2$ since
+$xM=y^2-2$, and
+\[
+                x(3M-2d)=M-d^2-6.
+\]
+Degree three for $d$ is impossible by comparison, so
+$3M-2d=c$ is constant. If $c=0$, then $d$ and $M$ are
+constant, with $M\ne0$. Here $d^2-2d/3+6=0$ is impossible
+over $\Q$. For $c\ne0$, substitute $M=(2d+c)/3$ to get
+\[
+         9c y^2=-6d^3+(4-3c)d^2+(4c-36)d+c^2 .
+\]
+Now $d$ is nonconstant since it determines $x$. The
+discriminant of the cubic on the right is
+\[
+  36(3c^5+c^4-396c^3-204c^2+9376c-30528),
+\]
+nonzero by the rational root test. This would give a
+nonconstant map from the projective line to a genus one
+curve, impossible.
+
+\subsection{Reducing the sextic to five coefficients}
+
+By the proof of Lemma~\ref{degreefloor} we can permute
+the factors so that $\deg y=3$, $\deg z=6$, $\deg x=5$.
+The image curve has class twice the plane class by
+\cite[\texttt{threeflexes.tex}]{tools}. Its restriction
+to the plane cubic at infinity is six times the flex
+$[0:0:1]$ in coordinates $[x:y:z]$. Every section of
+twice the plane class is cut by a quadric, by the
+hypersurface sequence. On the boundary this quadric is
+proportional to $y^2$, which has the same divisor,
+and no nonzero conic contains the cubic. Thus on the
+affine chart the image satisfies
+\[
+                       y^2+a_1 x+a_2 y+a_3 z+a_4=0 .
+\]
+Degree forces $a_3\ne0$.
+
+Translate the parameter $T$ to depress $y$. Write
+$x=a X$, $y=b Y$, $z+y/2=c W$ with $X,Y,W$ monic
+of degrees $5,3,6$. Since $bc^2=6a^3$, the equations
+become
+\begin{align*}
+       Y&=T^3+qT+r,\qquad W=Y^2+B X+C Y+D,\\
+       YW^2-LY^3&=X^3+uX^2+36u^3,\qquad
+           u=1/(6a)\ne0,\quad L=b^2/(4c^2)>0.
+\end{align*}
+If $B\ne0$, replacing $T$ by $BT$ and restoring monicity
+sets $B=1$ and replaces $L,u$ by $L/B^6,u/B^5$.
+All parameters remain rational.
+
+Let $E_i$ be the coefficient of $T^{15-i}$ in the
+difference of the last two sides, left minus right.
+For $i=1,\ldots,5$, compute the coefficient of $T^{5-i}$
+in $X$ by setting $E_i=0$. Its multiplier is $-3$
+since $X$ in $W$ has degree below six. Next $E_6$
+has multiplier two on $D$, so eliminate $D$.
+Keep the notation $E_i$ after each substitution.
+We give the remaining small elimination with an exact
+replay in \texttt{check\_sextic.py}.
+
+\paragraph{Case $B=0$.}
+If $q=0$ then $E_{10}=u^2/3$, impossible. Thus
+$E_7=-q^2(2C+5r)/9$ gives $C=-5r/2$. Now
+$81E_{10}=q^5+27u^2$, so $q<0$. If $r=0$ then
+$E_{15}=-974u^3/27$, impossible. Hence $E_9=0$
+gives $108L=4q^3+27r^2$. Substituting for $L,u^2$
+gives
+\[
+             729 E_{12}=(q^3-27r^2)(4q^3+27r^2).
+\]
+The first factor is negative and the second positive.
+
+\paragraph{Case $B=1$.}
+Eliminate $L$ using $E_7$ and $u^2=A$ using $E_{10}$,
+both with nonzero constant pivots. Retain the cubic
+power $u^3$ in $E_{15}=K-974u^3/27$. The following
+three polynomials in $r,C,q$ must vanish:
+\[
+        F=E_9,\qquad J=E_{12},\qquad
+                     T_0=K^2-(974/27)^2 A^3 .
+\]
+After clearing rational denominators compute
+\[
+   I=\Res_r(F,J)/(3q+1)^4,\qquad
+   V_0=\Res_r(F,T_0),\qquad Z=\Res_C(I,V_0).
+\]
+The division is exact. Retain $q=-1/3$ separately.
+The bidegrees in $(C,q)$ are $(10,16)$ and $(25,49)$.
+For the last resultant the script uses exact Newton
+interpolation on consecutive positive integers through
+the degree bound $10\cdot49+25\cdot16$, checking both
+degrees in $C$ at every sample. Up to content,
+\[
+              Z=q^6(3q+1)^{192}Z_0,\qquad \deg Z_0=340.
+\]
+The integral residual polynomial has nonzero leading
+coefficient modulo $67$ and no root among the $67$
+residues. Thus it has no rational root, including a
+possible denominator divisible by $67$. For each
+$q=0,-1/3$ the lexicographic Gr\"obner basis of
+\[
+                     (F,J,T_0,1-t A)\subset\Q[t,C,r]
+\]
+is $\{1\}$. Here $A=u^2\ne0$ justifies the auxiliary
+equation. This exhausts the cases.
+
+The script uses SymPy and python-flint for these finite
+identities. No exceptional set or height conjecture enters
+the elimination. Finally the next possible degrees are
+at least nine and eight by Lemma~\ref{degreefloor} and
+its proof. Apply Theorem~\ref{asymptotic} to conclude.

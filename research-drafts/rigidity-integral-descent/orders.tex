@@ -1,0 +1,154 @@
+\section{A zero test for simultaneous prime orders}\label{ordertest}
+
+There is a way to remove the unknown positive threshold
+altogether for a limiting question. It matters that the
+observations are fixed, but the rule applied to their orders
+can vary. In particular the same bound will work for all
+requested perfect-power exponents.
+
+Fix nonzero regular readings $F_1,\ldots,F_m$ on either
+benchmark, given by integer polynomials, and omit points
+where any reading is zero. Fix any congruences on the triple.
+A rule accepts a decidable subset $\mathcal A$ of
+$\Z_{\ge0}^m$ containing zero, with
+\[
+             v\in\mathcal A\ \Longrightarrow\
+                   jv\in\mathcal A\quad(j\ge1).
+\]
+Charge a prime once if it fails the rule:
+\[
+    R(P)=\prod_{p:\ (v_p(F_i(P)))_{i=1}^m\notin\mathcal A}p.
+\]
+For example each entry can be required to be zero or at
+least $k_i$, or to be divisible by $k_i$. The case $k_i=2$
+of the first test charges the union of the simple primes.
+One can instead require that if one entry is positive then
+another is at least twice as large. We do not assume that
+the readings have disjoint zeros.
+
+\begin{theorem}\label{orders}
+Assume V. Suppose some affine prime divisor has order vector
+outside $\mathcal A$. One can compute a rational $\delta>0$
+from the readings alone with the following alternative.
+\begin{enumerate}
+\item There is an explicit infinite sequence of distinct
+integral points in the specified classes for which all
+charged primes belong to a single computable finite set.
+\item Above a computable height every eligible integral
+point has $R(P)\ge H(P)^\delta$.
+\end{enumerate}
+One can decide which holds. In particular one can decide
+whether
+\[
+         \liminf_{H(P)\to\infty}\frac{\log R(P)}{\log H(P)}=0
+\]
+with empty tails assigned $+\infty$. Given $K\ge1$ and
+$0<\eta<\delta$ rational, one can decide existence and
+infinitude for $R(P)\le K H(P)^\eta$, select a point
+in the positive case and list all points in the finite case.
+One may replace the comparison by a strict one.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{private} to the union of the affine
+supports with tolerance less than half the least positive
+height coefficient. This gives a power lower bound off
+computable curves and a bounded set, simultaneously for
+all rules satisfying the hypothesis. A private simple hit
+on any rejected component has exactly the rejected vector.
+Keep all exceptional curves, treat intersections of conjugates
+and singular points separately, and normalize as before.
+Curves with positive log canonical degree contribute only
+a computable finite set by V. For the remaining curves use
+the integral curve procedure to keep just the infinite cases.
+Exclude curves where a reading vanishes identically.
+
+Write $r=1,2$ for the number of marks on such a genus-zero
+curve $C$, and $s$ for the degree of the hyperplane pullback.
+At each geometric point $a$ off the marks supporting some
+zero use the \emph{whole} order vector $v_a$. Put
+\[
+ e_a=\begin{cases}
+  1&v_a\in\mathcal A,\\
+  2&v_a\notin\mathcal A,\quad 2v_a\in\mathcal A,\\
+  3&\text{otherwise}.
+ \end{cases}
+\]
+Thus $3$ is only a lower bound for a possible first
+accepted multiplicity. For every rational $\epsilon>0$
+one has off a computable finite set
+\begin{equation}\label{orderineq}
+ \log R(P)\ \ge\
+ \left(\frac{r-2+\sum_a(1-1/e_a)}{s}-\epsilon\right)
+                    \log H(P)-O_\epsilon(1).
+\end{equation}
+Indeed apply V on $C$ with the marks and the reduced
+set of points having $e_a>1$. Outside fixed bad primes
+these points are disjoint in reduction, and at a contact
+of order $j$ the readings have orders $jv_a$.
+Subtract $1/e_a$ times the full count for each orbit of
+such points. The remaining weight $1-j/e_a$ is at most
+one and is positive only at a rejected vector. The marks
+have bounded finite count by integrality. The subtractions
+cost at most the corresponding divisor heights divided by
+$e_a$, up to constants. Degrees now give \eqref{orderineq}
+since $C\simeq\PP^1$ over $\Q$.
+A positive numerator is at least $1/6$. Thus a single
+effective small $\delta$ works on all the positive cases,
+even before the rule is supplied. For uniform constants
+one may take maxima over the finitely many assignments
+of the three labels to the known orbits.
+
+It remains to show that every nonpositive case on an
+infinite curve actually gives bounded prime support.
+For $r=2$ there can be no rejected point, so every
+integral point on the open works outside fixed bad primes.
+For $r=1$ use a rational affine parameter $T$ with the mark
+at infinity. The coordinates are polynomials and we have
+an entire arithmetic progression of allowed parameters up
+to finitely many omissions. All finite zeros with label
+one give only accepted multiples at good primes.
+There are at most two remaining geometric points.
+
+With none, the progression suffices. With one, the point
+$a$ is rational. Take a seed $T_0\ne a$ and use
+$T=a+(T_0-a)b^j$ with an integer $b>1$ sufficiently
+congruent to one to preserve the progression. This only
+adds primes dividing the fixed difference, denominators
+and $b$, even if no positive multiple is accepted.
+
+With two, both labels must be two. Let $f(T)$ be the monic
+quadratic with these two roots. Pick a large positive seed
+in the progression with $f(T_0)>0$ nonsquare in $\Q$.
+Such a choice is effective: after a fixed scaling of
+$T$ and multiplication of $f$ by a square, the progression
+has integral parameter and the quadratic is monic integral.
+The nonzero discriminant excludes squares for all sufficiently
+large parameters by difference of squares. Write
+$f(T_0)=D_0 t_0^2$ with $D_0>1$ squarefree. The conic
+$D_0t^2=f(T)$ has this rational point and two real conjugate
+marks. The unit construction of Section~\ref{freequadratic}
+gives infinitely many parameters in the same progression,
+by applying it to the integral progression index. Outside
+fixed bad primes and the primes of $D_0$, every contact
+with either root has even order. Every such multiple is
+accepted. This proves the bounded-support assertion in
+all cases, with infinitely many distinct images because
+normalization is finite on the affine curve.
+
+For the query, a bounded-support sequence eventually passes
+either comparison. In the other case enlarge the computed
+height cutoff to include $K^{1/(\delta-\eta)}$ and enumerate.
+\end{proof}
+
+For example, with the single reading $x$ the affine zero
+divisor is reduced on both benchmarks. A common exponent
+therefore works for every $k\ge2$ in the test charging
+$p$ when $0<v_p(x)<k$. The theorem decides whether the
+charged product can be subpolynomial along a sequence
+escaping every box. It does not assert the absence of
+charged primes on that sequence. Nor does a positive lower
+bound on the limiting exponent exclude a single isolated
+point at an unknown height. That is precisely the difference
+from the zero question for the unrestricted witness
+supremum in Section~\ref{extrema}.

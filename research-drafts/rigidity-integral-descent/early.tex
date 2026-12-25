@@ -1,0 +1,245 @@
+\section{Two linear readings at arbitrarily small conductors}
+\label{early}
+
+Here is a consequence of Theorem~\ref{independentdivisors}
+for the stopping problem. We can take an arbitrarily
+large fixed power in the budget, with just two general
+linear readings. We require V and isolation. A further
+version permits a computable exponent tending to infinity.
+The results concern genuine points. The profiles in
+Section~\ref{visibility} need not obey a global factorization.
+
+\begin{theorem}\label{twoshifts}
+Assume V. For every rational $0<\epsilon<1$ compute
+a nonempty Zariski open in the eight coefficients of
+two affine linear forms $f_1,f_2$, rational $\delta>0$
+and a cutoff $H_0$. Take integral coefficients in this
+open bounded by $H^\delta$ in absolute value. At every
+isolated integral point $P$ on either benchmark of
+height $H>H_0$,
+\[
+                  |f_i(P)|\ge H^{1-\epsilon}.
+\]
+For \emph{any} two integer divisors $d_i\mid f_i(P)$
+and integers $a_i$ with $0<|a_i|\le H^\delta$ and
+$d_i\ne a_i$, we have
+\[
+                \gcd(d_1-a_1,d_2-a_2)\le H^\epsilon.
+\]
+\end{theorem}
+
+The divisors can be chosen after seeing the point and
+the forms. For $a_i=1$ this bounds the common modulus
+at which both readings can still have a nontrivial
+invisible factor. The forms need not be chosen before
+$\epsilon$. No such statement with arbitrary prescribed
+forms is intended.
+
+\begin{proof}
+The first estimate follows from the moving point
+estimate of Section~\ref{divisorescape}, including
+exclusion of the vanishing locus. Also impose the open
+condition that the two linear parts are independent
+and the direction of their common kernel does not lie
+on the leading cubic. This ensures that any two fixed
+values specify at most three points of the surface.
+We prove a separate estimate for each subset
+$I\subseteq\{1,2\}$. For $i\in I$ retain $d_i$ as a
+free splitting variable and impose
+\[
+                      |d_i|,|e_i|\ge H^\alpha,
+                            \qquad e_i=f_i(P)/d_i
+\]
+for a given rational $\alpha>0$. For $i\notin I$
+put the nonzero integer $e_i$ in the small parameters,
+along with the coefficients and $a_i$. We claim the
+conclusion in this case for some computable small
+power bound on all parameters and some open in the
+coefficients.
+
+Use the same induction as in
+Section~\ref{divisorescape}. The only case needed
+is that over the parameters the image in $P,(d_i)_{i\in I}$
+is dense in $U\times\A^{|I|}$. Indeed if it is proper,
+an equation witnessing this over the parameter field
+can be cleared and specialized on a dense open. Its
+degree is fixed on that locus and its coefficient height
+is $O(u)$ in logarithms. Use
+Theorem~\ref{independentdivisors} for those forms,
+or just the smaller point image argument when $I$ is
+empty. Decrease the power allowed on the parameters
+accordingly. The theorem's open on a subtuple still
+gives a dense open of pairs. Specializations where the
+equation becomes an identity are proper exceptions
+and restart the induction. We work with the original
+parameter tuple, so equations over its function field
+have rational coefficients after specialization.
+
+In the dense case use the relative log volume
+\[
+                         \omega\wedge
+                         \bigwedge_{i\in I} d\log d_i .
+\]
+Its log zero divisor $R$ costs at most (E) as before.
+For details of the common divisor estimate take the
+graph with projective maps recording $P$, the parameters
+and the integral factors $d_i,e_i$. Use the inverse
+boundary of these affine charts and resolve also the
+common zero ideal of the two differences. Equivalently
+pull back the two point ideals at zero by the projective
+maps for the integral functions $d_i-a_i$, take their
+sum and principalize. Write $J$ for the resulting
+effective divisor. The sum of its finite local heights
+is the log gcd up to $O(1)$ by functoriality of ideal
+heights, since both differences are integers. This
+comparison also follows from the local minimum of the
+two Weil functions for zero on $\PP^1$.
+
+Outside boundary and vertical divisors, every component
+of $J$ occurs in $R$. In fact the two equations on the
+product are
+\[
+                d_i=a_i\ (i\in I),\qquad
+                f_j(P)=a_j e_j\ (j\notin I).
+\]
+Their common locus has codimension at least two by
+the kernel condition and nonconstancy of each form.
+The product log volume is regular and nonvanishing
+near this locus in the affine product with the free
+$d_i$ nonzero. Its pullback vanishes on a divisor
+contracted into this locus by the ordinary Jacobian
+criterion. Thus a fixed multiple of $R$, the boundary
+and a vertical divisor dominates $J$. Their finite
+proximities cost at most (E), by the integral charts
+and the same base twists as before. This proves the
+claim by decreasing the parameter power.
+
+To remove the size partition, a violation with sufficiently
+small parameter bound implies $|d_i|>H^{\epsilon/2}$
+for both $i$, by the nonzero differences. Choose
+$\alpha_0<\epsilon/2$. For $j=0,1,2$ apply the claim
+with $\alpha_j$ for every subset, then take
+$\alpha_{j+1}$ strictly smaller than $\alpha_j$ and
+all the resulting parameter powers. Intersect the
+finitely many opens and choose $\delta$ smaller than
+$\alpha_3$ and the previous first-estimate allowance.
+Among the three disjoint ranges
+$[H^{\alpha_{j+1}},H^{\alpha_j})$ at least one contains
+neither $|e_1|$ nor $|e_2|$. Use its index $j$ and
+take $I$ to consist of the complements $|e_i|$ at
+least $H^{\alpha_j}$. The claim excludes the violation.
+\end{proof}
+
+\subsection{Removing the fixed upper limit on the exponent}
+
+For a nonzero integer use the exposed product of its
+absolute value as in Section~\ref{quadraticcost}.
+The following conclusion also works when only some
+conductors in a specified interval are tested.
+
+\begin{corollary}\label{earlybound}
+Under V, given any rational $D\ge1$ choose two
+integral affine linear forms and an effective height
+threshold. At any isolated integral point of either
+surface above that threshold there is an index
+$n=O_D(\log H)$ with
+\[
+                  \max_{i=1,2}[\,|f_i(P)|\,]_n
+                              > H^{1/2} L_n^D .
+\]
+One can require $n\ge n_0$ for any supplied $n_0$
+by increasing the height threshold. In particular
+every isolated point with both products at most
+$C L_n^D$ for $n\ge n_0$ has effectively bounded
+height for supplied $C$. The readings are chosen
+depending on $D$, independently of $C,n_0$.
+\end{corollary}
+
+\begin{proof}
+Use $\epsilon=1/(10D)$ and choose any integral pair
+in the open of Theorem~\ref{twoshifts}. Take the first
+$n$ with $L_n>H^\epsilon$. Then $n=O_D(\log H)$ by
+the binomial bound, and $L_n\le n H^\epsilon$.
+If both readings have omitted products $d_i>1$,
+then each $d_i\equiv1\bmod L_n$. This contradicts
+Theorem~\ref{twoshifts}. Hence one reading is completely
+exposed, of size at least $H^{1-\epsilon}$. For large
+$H$ this exceeds $H^{1/2}L_n^D$ as required.
+\end{proof}
+
+There is also a density statement at this very cutoff.
+Use all integral forms with coefficient sizes at most
+$B$ for $1\le B\le H^\delta$. Apart from $O_D(B^3)$
+forms, every value has size at least $H^{1-\epsilon}$
+and is completely exposed. To see this take a nonzero
+polynomial whose nonvanishing suffices for the open
+of pairs. Outside $O_D(B^3)$ choices of the first form
+it is a nonzero polynomial in the second coefficients.
+If any such first form is bad, every other bad form
+belongs to that polynomial's zero set. Otherwise the
+original exceptions suffice. Both bounds are the
+elementary grid bound for zeros of one polynomial.
+Zero values count as bad.
+
+\subsection{A single computable schedule}
+
+\begin{corollary}\label{fasterbudget}
+Assume V. There are two computable integral linear
+readings with constants, depending only on the index
+$n$, and a computable nondecreasing sequence of positive
+integers $D(n)\to\infty$, with the following property.
+For any supplied $C,n_0$ there is an effective bound
+on isolated points satisfying
+\[
+            [\,|f_{i,n}(P)|\,]_n\le C L_n^{D(n)}
+                    \qquad(i=1,2,\ n\ge n_0)
+\]
+whenever the reading is nonzero. For each given point
+this condition is finitely testable. One may replace
+the two readings by the entire box of coefficients
+of size at most $n$.
+\end{corollary}
+
+\begin{proof}
+For $j=1,2,\ldots$ compute successively the pairs,
+thresholds and cutoff rules from Corollary~\ref{earlybound}
+with $D=j$. Use increasing integer heights $H_j$
+above the respective thresholds, sufficiently large
+that the selected cutoff for every $H\ge H_j$ is at
+least $j$ and at least the largest absolute coefficient
+in pair $j$. Enforce $H_{j+1}>H_j$. Phase $j$ uses
+heights $H_j\le H<H_{j+1}$. All its selected conductors
+are in the finite computable interval $[l_j,r_j]$
+between the cutoffs for $H_j$ and $H_{j+1}$.
+
+To avoid scheduling conflicts first perform this
+construction with the cutoff for height $H$ the first
+\emph{even} index with $L_n>H^{1/(10j)}$ in even
+phases and the first \emph{odd} one in odd phases.
+This changes the overshoot factor from $n$ to at most
+$n^2$, already allowed by increasing the thresholds.
+Choose $H_{j+1}$ also so $l_{j+1}>r_{j-1}$ when
+$j\ge2$. This is possible since $r_{j-1}$ is known
+from $H_j$. Thus the intervals for phases of the
+same parity are disjoint. At index $n$ use the pair
+of the matching phase if there is one and a default
+pair of size one otherwise. This is computable by
+checking $j\le n$. Take $D(n)$ to be the least $j$
+with $r_j\ge n$. It is computable, nondecreasing and
+unbounded, and at a selected index in phase $j$ it
+is at most $j$. The selected index exceeds the supplied
+start once $j>n_0$, and gives a contradiction as soon
+as $H^{1/2}>C$. These requirements give the promised
+effective bound. For any given point the readings
+have size $O(nH)$ while $L_n\ge2^n/(n+1)$, proving
+the finite test assertion also for the whole box.
+\end{proof}
+
+These results give finite searches containing every
+qualifying isolated point. Recognizing isolation is
+not required to run the searches. They leave open
+the choice of a coefficient catching some witness
+whenever one exists. In particular even a budget growing
+faster than every fixed exponential in the conductor
+can lose a genuine point before its eventual tail
+becomes automatic.

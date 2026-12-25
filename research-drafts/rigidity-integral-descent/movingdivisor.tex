@@ -1,0 +1,253 @@
+\section{An exact decision for large divisors after a shift}\label{movdiv}
+
+The whole radical in Theorem~\ref{movingbound} can be replaced
+by a test on \emph{any divisor}, at any positive exponent.
+This needs a new argument at the critical exponent. Write
+$N_c(x)$ for the absolute numerator of $x-c\ne0$ in lowest terms.
+
+\begin{theorem}\label{exactdiv}
+Assume V. On either benchmark, given a rational $q>0$,
+one can compute a rational $\eta_0>0$ with the following
+property. Given rationals $0<\eta\le\eta_0$, $K,F>0$,
+decide existence and infinitude of integral triples with
+$A=|x|\ge2$ admitting a rational $c\ne x$ and a positive
+integer $b$ such that
+\[
+       b\mid N_c(x),\qquad H(c)\operatorname{rad}(b)\le K A^\eta,
+                \qquad b\ge F A^q .
+\]
+One may replace the last inequality by a strict one.
+In the finite case list all triples and all choices of $c,b$.
+In the infinite case construct infinitely many with a single
+fixed shift and a single finite prime set. The same algorithm
+works if instead $c$ must be an integer, or must equal a
+specified rational, with the restriction supplied before
+computing $\eta_0$.
+\end{theorem}
+
+The companion \cite[Section 2.11]{shifts} treats asymptotic
+fractions at shift zero. The distinction here includes deciding
+the actual endpoint even with an arbitrarily large factor $F$.
+Lifting a simple root at one prime produces the right exponent
+but by itself need not give that factor.
+
+\subsection{Making the endpoint strict}
+
+\begin{lemma}\label{endpointdiv}
+Let $X\in\Q[n]$ have degree $d>0$, let $c\in\Q$, and
+suppose $X-c$ has at least two distinct geometric roots.
+Write $\mu$ for its largest root multiplicity. Given $F>0$
+rational, there are effectively constructible positive integers
+$n\to\infty$ and positive divisors $b$ of the absolute reduced
+numerator of $X(n)-c$ supported on a fixed finite set of primes,
+with
+\[
+                           b>F|X(n)|^{\mu/d}.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose an irreducible factor of multiplicity $\mu$ and let
+$\xi$ be one of its roots. Fix an integer $C$ such that
+$|X(n)|^{\mu/d}\le C n^\mu$ for all positive integers.
+We avoid primes dividing fixed denominators, leading
+coefficients, discriminants of the distinct irreducible factors
+and pairwise resultants, except where explicitly allowed.
+
+\paragraph{Rational root.}
+Write $\xi=a/t$ in lowest terms, $t>0$, and
+$X(n)-c=(tn-a)^\mu G(n)$ with $G$ nonconstant and $G(\xi)\ne0$.
+Take $D>0$ integral clearing denominators of $G$.
+Choose a good prime $\ell\nmid tD$ at which another
+irreducible factor has a simple root, different from $\xi$.
+Such primes exist by Schur's theorem. Lift it to $z$ modulo
+$\ell^k$ with $\ell^k>2^\mu D FC$. Choose a fixed positive
+$h$ satisfying
+\[
+            h\equiv-a\bmod t,\qquad h\equiv tz-a\bmod\ell^k.
+\]
+Take a prime $p$ away from $t\ell hD$ and let $j$ run
+through positive multiples of $\varphi(t\ell^k)$.
+Then $n=(a+hp^j)/t$ is an integer congruent to $z$ modulo
+$\ell^k$. In the numerator before reduction we have the
+divisor $(hp^j)^\mu\ell^k$ since $\ell^k\mid DG(n)$.
+Divide that divisor by its gcd with $D$ to obtain $b$.
+This loses at most $D$ and $n\le2hp^j$ eventually, as required.
+
+\paragraph{Irrational root.}
+Let $L$ be the splitting field of the chosen irreducible
+factor. Choose a large integer $s\ge4$ with
+$(s/3)^\mu>FC$. Take $s$ distinct good primes $\ell_i>4s^2$
+splitting completely in $L$ and unramified there. Put
+$M=\prod_i\ell_i$. For each prime choose two distinct roots
+$a_i,b_i$ of the factor modulo $\ell_i$.
+We will vary the residue between them. Choose nonzero
+$r_i\bmod\ell_i$ so that the least positive residue $k_i$ of
+\[
+               (b_i-a_i)\big(r_i M/\ell_i\big)^{-1}
+                              \pmod{\ell_i}
+\]
+satisfies $|k_i/\ell_i-1/s|<1/(4s^2)$. This is possible
+since the residue can be any nonzero class.
+There is a good prime $p\nmid M$ splitting completely in $L$
+with $p\equiv r_i\bmod\ell_i$ for every $i$. Indeed
+$L\cap\Q(\mu_M)=\Q$ since the intersection is unramified
+at every finite prime, hence trivial by Minkowski. Apply
+Chebotarev to the compositum with the specified actions.
+All prime searches terminate by enumeration.
+
+Take $j\equiv1\bmod\varphi(M)$ tending to infinity. Choose
+a lift of a simple root modulo $p^j$. Put $B=p^j M$.
+Combine this lift with the $a_i$ by the Chinese remainder
+theorem. Changing the first $l$ residues to $b_i$ changes
+$n/B$ modulo one by
+\[
+                     \sum_{i=1}^l k_i/\ell_i .
+\]
+For $0\le l<s$ these sums are within $1/(4s)$ of $l/s$.
+Regardless of the original lift we can therefore arrange
+$1/s\le n/B\le 3/s$ by aiming at $2/s$ on the circle,
+taking $0<n<B$. Now $b=B^\mu$ divides the reduced numerator
+and $B^\mu\ge(s/3)^\mu n^\mu>FC n^\mu$. The lower bound on
+$n/B$ ensures escape to infinity.
+\end{proof}
+
+This simultaneous choice uses no digit distribution assertion
+about algebraic numbers. The constants in the prime set may
+depend on $F$. The hypothesis about the second root is needed
+in general, as $X=n^d$, $c=0$ and $F=1$ show.
+
+\subsection{A local estimate on the product and on its covers}
+
+Use the bases and forms of Section~\ref{movrad}. Write $I$
+for the primes of $b$ and $J=h(c)+\log\operatorname{rad}(b)$.
+First work on $B\times\PP^1_c$ itself. Use the reduced
+boundary $G_0$ over $D$ and $\infty_c$, with $E$ the strict
+transform of the graph $x=c$. Resolve at the boundary only.
+The graph is smooth on the remaining open product and there
+$\lambda=x-c$ vanishes to order one. For any rational
+$\rho>0$, V on $G_0+E$ gives, off an effective proper exception,
+\begin{equation}\label{freeorder}
+       \log b\le h_N(P)+2J+\rho(h_B(P)+h(c))+O_\rho(1).
+\end{equation}
+Here are details to keep the coefficient of $h_N$ exact.
+The form $\omega\wedge dc$ gives an effective representative
+of $K+G_0+N+[\infty_c]$. Thus on the left of V we have
+at least $h_E-h_N-h(c)-O(1)$ off its zeros. Outside fixed
+bad primes the count for $G_0$ costs at most $h(c)$ and
+that for $E$ at primes in $I$ at most $\log\operatorname{rad}(b)$.
+At the remaining good primes outside $I$ charge the count
+for $E$ to its ordinary local height. Their total is at most
+$h_E-\sum_{p\in I}\lambda_{E,p}+O(1)$ by local lower bounds,
+including at the real place. At primes in $I$ the value $c$
+is integral, since $x$ is integral and $x-c$ has positive
+order. Thus the graph accounts for the whole order there,
+up to bounded cost. More explicitly, any other component
+of the full zero divisor lies over $D$ or $\infty_c$ and
+its proximity is bounded by a fixed multiple of the sum of
+the pullback proximities, bounded in total over $I$.
+This proves \eqref{freeorder}, also at the omitted primes.
+
+For $N=0$ pass to a dominant generically finite exceptional
+component as in Section~\ref{movrad}. On its resolution use
+$G_0$ over $D$ alone and $E$ the reduced zero components
+of $\lambda$ off $G_0$. The pulled back $\omega$ gives
+$K+G_0$ effective. If $m\ge1$ bounds the multiplicities off
+$G_0$, the identical cancellation gives
+\begin{equation}\label{coverorder}
+   \log b\le m\big(\log\operatorname{rad}(b)
+                  +\rho(h_B(P)+h(c))\big)+O_\rho(1).
+\end{equation}
+One may resolve the map $\lambda$ throughout. There is no
+contribution from poles at the primes in $I$.
+
+\subsection{Finite reduction and exact comparison}
+\begin{proof}[Proof of Theorem~\ref{exactdiv}]
+Use the two estimates with $N=0$ on the surface and then on
+normalized curves of nonnegative logarithmic canonical degree.
+As $h_B(P)\ll1+\log A$, first take $\rho$ small on each model
+and then restrict $\eta_0$ so that $J\le\eta_0\log A+\log K$
+forces $\log b\le(q/2)\log A+O_K(1)$ there off the indicated
+exceptions. Then $b\ge FA^q$ bounds $A$ effectively.
+The cover step leaves only nondominant projections. Process
+them as in Section~\ref{movrad}. This gives finitely many
+polynomial progressions and a bounded search. The progressions
+are actual integral triples for all integer parameters, with
+$x=X(n)$ nonconstant. They may be used in full even if only
+part of each was needed for the cover. Their list is independent
+of $K,F$, which enter only the bounded search.
+
+For each such polynomial of degree $d$ compute
+\[
+      M_X=\max_{c\ {\rm allowed}}
+             \frac{\max_\xi\operatorname{ord}_\xi(X-c)}{d}.
+\]
+Only critical values can change the generic answer $1/d$.
+Testing the allowed rational or integral critical values is
+finite, as is testing a prescribed shift. By Section~\ref{pure}
+we have $1/d\le M_X<1$.
+
+If any $M_X\ge q$, take a maximizing fixed shift and use
+Lemma~\ref{endpointdiv}. The bounded prime support and fixed
+shift meet the cost for every $\eta,K>0$ eventually. This gives
+infinitely many solutions even for the strict inequality.
+
+Otherwise $q>1/d$ on each remaining line. Apply
+\eqref{freeorder} there with $N=\infty$ and
+$h(n)=(\log A)/d+O(1)$. Choose $\rho$ and shrink $\eta_0$
+so the coefficient of $\log A$ is strictly below $q$.
+In the exception, curves with varying $n,c$ satisfy
+$\log A\ll1+h(c)$, again giving a bound upon shrinking
+$\eta_0$. Discard disallowed constant shifts. At an allowed
+constant shift use V on the parameter line with infinity
+and the reduced zeros of $X-c$. The same local cancellation
+with $K_{\PP^1}+\infty$ of degree $-1$ gives
+\[
+      \log b\le \mu\big(\log\operatorname{rad}(b)
+                    +(1+\rho)h(n)\big)+O_\rho(1)
+\]
+off a finite set, where $\mu/d\le M_X<q$. Again choose
+$\rho$ and then $\eta_0$ small enough. Constant parameters
+and isolated exceptions cost bounded searches. Take a common
+positive rational $\eta_0$ for the finite tree. For bounded
+$A$ enumerate the levels, shifts of bounded height and divisors,
+testing the original rational powers exactly.
+\end{proof}
+
+\begin{corollary}\label{shiftedlimit}
+Under V let $\sigma$ be the supremum of
+$\limsup\log b/\log A$ along sequences as above with
+$A\to\infty$ and $J=o(\log A)$, assigning zero to an empty
+supremum. For each of the three shift conventions,
+$\sigma$ is rational and strictly below one, with an effective
+gap from one. For any rational $q>0$ one can decide
+$\sigma\ge q$ and, if so, compute $\sigma$ exactly. Every
+positive $\sigma$ is realized with one fixed shift and powers
+of one fixed prime. Unrestricted rational shifts give
+$\sigma>0$ exactly when there is a nonconstant polynomial
+progression of integral triples.
+\end{corollary}
+\begin{proof}
+Run the first reduction at $q/2$ with $K=F=1$. Any sequence
+of upper limit at least $q$ passes along a subsequence through
+a listed progression realizing that upper limit. There the
+free estimate, the height comparison for varying shifts and
+the constant-shift estimate give upper limit at most $M_X$.
+Indeed for any proposed excess repeat those estimates with
+$\rho$ small enough for the excess, using $J=o(\log A)$.
+Conversely each $M_X$ is attainable by a single prime.
+Take a simple root of a maximizing irreducible factor modulo
+a good prime $p$ and let $n$ be $p^j$ plus the least residue
+of its lift modulo $p^j$. Use $b=p^{\mu j}$ and
+$\log A=dj\log p+O(1)$. Hence the maximum over the finite
+list, with zero for an empty list, decides the comparison
+and gives the value in the affirmative case. In particular
+running at $q=1/2$ supplies an effective strict upper bound
+below one even in the negative case. The equivalence follows
+by the same construction and reduction.
+\end{proof}
+
+Thus a positive limiting exponent can be read on a single
+prime. To decide the exact finite inequality at that exponent
+we allowed several primes. Neither assertion guarantees a
+positive exponent for a surface with only an isolated witness.

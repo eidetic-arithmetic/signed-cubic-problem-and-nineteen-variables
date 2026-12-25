@@ -1,0 +1,266 @@
+\section{Rational extrema and exact threshold tests}\label{extrema}
+
+Keep the hypotheses of Theorem~\ref{gapdecision} or
+Theorem~\ref{alllogsurfaces}, including V. Write $S$ and
+$S_\infty$ for the two numbers of Corollary~\ref{gapreal}, in
+that order. All assertions concern $A\ge2$. In particular
+each bounded range of $A$ can be listed.
+
+\begin{theorem}\label{rationalextrema}
+Both $S$ and $S_\infty$ are rational. For any given positive
+rational $q$ one can decide
+\[
+                        S\ge q,\qquad S_\infty\ge q .
+\]
+If $S_\infty>0$, an explicit polynomial progression and a
+sequence of parameters on it realize $S_\infty$ in the limit,
+with run lengths at least $S_\infty L-O(1)$.
+There is an algorithm which halts exactly when $S>S_\infty$.
+Whenever it halts it computes $S$ exactly and lists
+\emph{all} maximizing points.
+\end{theorem}
+
+\begin{proof}
+We record the finite output of the proof of
+Theorem~\ref{gapdecision} at an arbitrary rational
+$0<b<1$. Run the reductions with threshold
+$\lceil bL\rceil$. In this step we only seek a cover.
+On reaching a polynomial progression of reading degree $d$
+with $1/d\ge b$, retain the whole progression. Otherwise run
+the second product argument there, since $b>1/d$. Keep the
+finitely many remaining polynomial pairs $(X(s),T(s))$,
+with their underlying point parametrizations, separating
+the allowed tails. Keep the bounded tests throughout. In
+particular the cover includes the pairs of a point and its
+chosen block center whenever the second product argument
+was used. The degree of a retained progression and the
+degree of a retained pair refer to different parameters.
+
+A progression contributes a lower bound $1/d$ for $S_\infty$
+by $n=p^j$ on the positive tail after reorientation. In fact
+the block length is at least $L/d-O(1)$ by the fixed remainder
+$P(0)$ in the proof of Theorem~\ref{gapdecision}.
+A pair contributes the number
+\[
+                         \theta=(\mu-e)/D
+\]
+with the notation of that proof, discarding nonpositive
+values. Every such positive number is a lower bound for
+$S_\infty$. In the construction by residues of $\xi$, the
+exponent $m$ is at least $\mu j-O(1)$, $L=Dj+O(1)$, and
+$|X-T|\ll p^{ej}$. Thus we obtain at least
+$(\mu-e)j-O(1)$ digits by choosing a sufficiently large
+constant loss, even at equality. Conversely on every
+unbounded sequence passing through this pair with this center
+the upper limit of the chosen block fractions is at most
+$\theta$, by \eqref{simplepadic} and the lower bound on $m$.
+All these arguments apply to either permitted tail.
+
+If $S_\infty>0$, consider the covers along rational $b$
+increasing strictly to $S_\infty$. Eventually the interval
+$[b,S_\infty]$ contains no reciprocal of a positive integer
+other than possibly $S_\infty$ itself. This is a proof of
+existence of such a cut, without an assumed algorithm for
+recognizing it. Any retained whole progression now certifies
+$S_\infty=1/d$. If none occurs, take a sequence of longest
+blocks tending to $S_\infty$ at unbounded height. Eventually
+it passes the cut. One of the finitely many pairs occurs
+along a subsequence, and its upper bound and construction
+force $\theta=S_\infty$. This proves rationality and the
+bounded loss assertion. If $S>S_\infty$, above any strict
+intermediate threshold only finitely many points occur, so
+the supremum is an attained rational maximum.
+
+For $0<q\le1$ use the decidable threshold
+\[
+                 g(L)=\max(1,\lceil qL\rceil-\lceil\log_p L\rceil).
+\]
+Infinitely many successes are equivalent to $S_\infty\ge q$.
+The equality case uses precisely the bounded loss just proved.
+If there are infinitely many, $S\ge q$ as well. Otherwise
+the finite list contains every point of fraction at least
+$q$, and $S_\infty<q$, so an ordinary comparison on that
+list decides $S\ge q$. Larger $q$ are immediate.
+
+Finally search for an algebraic irrational strictly between
+the two computable reals, using successively finer certified
+intervals. When one is found, the exact ceiling test at that
+slope gives a nonempty finite list containing every maximizer.
+This proves the algorithmic assertion.
+\end{proof}
+
+For example, in base two on the promise of at least one
+point and no polynomial progression, this last algorithm
+halts and finds an exact maximum, even with infinitely many
+points. Removing the promise of a point would require handling
+$S=S_\infty=0$ as well. The rational comparisons are deliberately
+one-sided. Testing $S\ge q$ need not produce a witness of
+fraction $q$ when the supremum is approached from below.
+
+\begin{corollary}\label{reciprocalexception}
+For each positive rational $b<1$, if the above cover has
+no retained whole progression, then either $S_\infty<b$ or
+one can compute $S_\infty$ exactly, distinguishing the two
+cases. In particular the procedure trying finer cuts and also
+testing the value one computes $S_\infty$ whenever it is
+positive and is not the reciprocal of an integer.
+\end{corollary}
+\begin{proof}
+For equality at $b$ use the comparison of
+Theorem~\ref{rationalextrema}. If the maximum of the pair
+contributions (zero for an empty list) exceeds $b$, it is
+$S_\infty$ by the same subsequence argument. Otherwise
+$S_\infty\le b$. In the last assertion there is a cut
+immediately below $S_\infty$ excluding every reciprocal
+between the two, as in the theorem. Enumerate all rational
+cuts, skipping those with a retained progression.
+\end{proof}
+
+\subsection{One finite calculation for many precisions}
+\begin{lemma}\label{degreefloor}
+For every nonconstant polynomial parametrization over $\Q$ on
+\eqref{three} the degree of $x$ is at least five, provided $x$
+is nonconstant. On \eqref{four} every nonconstant $x$ in a
+polynomial parametrization has degree divisible by four.
+\end{lemma}
+\begin{proof}
+On \eqref{three} every irreducible factor of $6x^3+x^2+1$
+in the parameter has degree divisible by three. The field of
+any root contains the value of $x$ there, a root of the
+irreducible cubic $6u^3+u^2+1$. No entry in $y,z,-y-z$ can
+be constant. Indeed a nonzero constant entry $c$ would give
+a nonconstant map of $\PP^1$ into the smooth completion of
+\[
+                   (2z+c)^2=c^2+4(6x^3+x^2+1)/c
+\]
+after a permutation. The cubic on the right is separable.
+A repeated root would occur at $0$ or $-1/9$, requiring
+$c^3=-4$ or $c^3=-976/243$, neither a rational cube.
+This contradicts Riemann--Hurwitz. The three positive
+degrees have the form $3u,3v,3v$ with $u\le v$. Equality
+would give a rational point with $x\ne0$ at infinity on a
+one-place curve, excluded by the rational flex calculation
+of \cite[{\tt threeflexes.tex}]{tools}. To spell out the
+contact step, the image class is a multiple of the
+hyperplane over $\Q$, so its intersection supported at
+one rational point makes that point torsion with a flex
+as origin. The rational torsion consists of the three
+flexes with $x=0$. Thus $\deg x=u+2v\ge5$.
+
+On \eqref{four} the normalization of the image has just one
+place at infinity, since it is covered by $\PP^1$ with just
+one possible pole for all coordinates together. By the product
+at the crossings in \cite[{\tt conicboundary.tex}]{tools}
+the image misses the boundary line and has degree $4m$ for
+some positive integer $m$. The pencil of $x$ has the conic
+as its pole fiber after removing the line, so the degree of
+$x$ on the normalization is $4m$. Composition multiplies
+this by the parametrization degree.
+\end{proof}
+
+\begin{theorem}\label{precisionband}
+Set $b_0=1/5$ on \eqref{three} and $b_0=1/4$ on \eqref{four}.
+Given rational $b_0<b<1$, a single computation under V
+produces the following data.
+\begin{enumerate}
+\item A finite list of point tests and polynomial pairs covering
+all blocks of length at least $bL$, simultaneously.
+\item Either a certificate that $S_\infty<b$, or the exact
+rational $S_\infty$ with a polynomial pair realizing it in
+the limit.
+\end{enumerate}
+If $S_\infty\ge b$, one can also compute a pair with
+$R_p(A)\ge S_\infty L-O(1)$ even when $S_\infty=b$.
+\end{theorem}
+\begin{proof}
+Choose rational $b_0<b'<b$. Use the cover at $b'$ in
+Theorem~\ref{rationalextrema}. There is no retained whole
+progression by Lemma~\ref{degreefloor}. The maximum of the
+finite list of pair contributions, including zero, is at most
+$S_\infty$ and equals it if $S_\infty\ge b$. Using the lower
+cut ensures that a sequence approaching $b$ from below
+is included. The residue construction supplies the pair.
+\end{proof}
+
+\subsection{Removing the loss at rational slopes above one half}
+\begin{theorem}\label{exacthalf}
+On the two benchmarks assume V. For every rational $1/2<q\le1$
+one can decide existence and infinitude, with a witness when
+applicable and a full list when finite, for either
+\[
+                     R_p(A)\ge q L,\qquad R_p(A)> q L .
+\]
+When $S_\infty=q$, the successful lengths for each test are
+effectively ultimately periodic. On a promise $S\ge b$ for
+any supplied rational $b>1/2$, the exact value $S$ and whether
+it is attained are computable. The promise itself is decidable.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{precisionband} at a cut strictly between
+$1/2$ and $q$. Pairs with contribution less than $q$ leave
+only an effective finite box by \eqref{simplepadic}.
+A pair with larger contribution gives infinitely many successes
+for both comparisons by the residue construction. In the
+equality case
+\[
+                      \mu=e+qD>D/2 .
+\]
+There is just one such root $\xi$ of $T$ and it is rational,
+since otherwise a conjugate would have the same multiplicity.
+Write $\xi=a/c$ in lowest terms with $c>0$ and $p\nmid c$.
+Outside a sufficiently small $p$-adic neighborhood of $\xi$
+the argument for \eqref{simplepadic} applies with the next
+largest multiplicity, strictly smaller. Indeed in the reduced
+divisor estimate all terms from this root are then bounded.
+This leaves a finite box there as well.
+
+Inside that neighborhood set $j=v_p(cs-a)$. For large $j$,
+\[
+ s=(a+u p^j)/c,\qquad u\in\Z,\quad p\nmid u,\qquad
+ v_p(T(s))=\mu j+c_0
+\]
+with a computable fixed $c_0$, by the first nonzero Taylor
+coefficient. From the length requirement and the bound on
+the difference $X-T$ we obtain
+\[
+            \mu\log_p |s|-O(1)\le m\le\mu j+c_0 .
+\]
+Consequently $|u|$ is bounded effectively. It follows that
+$m=\mu j+v$ with $v$ in a computable finite list as well.
+The finitely many small $j$ give bounded cases by the same
+inequality. As always a zero value of $T$ is excluded.
+
+For fixed $u,v$ check $c\mid a+up^j$ periodically in $j$.
+On this progression $X(s)$ and $T(s)$ are polynomials in
+$p^j$, with fixed eventual signs. The length is eventually
+$Dj+c_2$ for an effective integer $c_2$. Compare with the
+adjacent powers of $p$ determined by the leading coefficient,
+using the lower terms for equality. All tail and divisibility
+conditions are now decidable. For the two requested comparisons
+the necessary lengths are $\lceil q L\rceil$ and
+$\lfloor qL\rfloor+1$ respectively. Each is affine in $j$
+on residue classes modulo the denominator of $q$, with slope
+$qD=\mu-e$. Thus $p^{m-g(L)}$ is a constant times $(p^j)^e$.
+Both endpoint comparisons of \eqref{gaptest}, including the
+closed carry endpoint, reduce to eventual signs of rational
+polynomials. Also check $g(L)\le m\le L$.
+Real root isolation supplies all cutoffs. This proves the
+periodicity claim and finishes the two tests.
+
+To compute $S$ on the promise, first compare $S_\infty$ with
+$b$ and recover it if at least $b$. If smaller, then
+$S>S_\infty$ and Theorem~\ref{rationalextrema} applies.
+Otherwise use the strict test at $q=S_\infty$.
+A positive answer again gives $S>S_\infty$. A negative
+answer gives $S=S_\infty$, and the weak test settles
+attainment.
+\end{proof}
+
+At $q=1/2$ the same proof works unless a critical pair has
+$e=0$ and $T$ is a constant times a power of an irreducible
+quadratic with a root in $\Z_p$. Indeed a nonrational root
+of multiplicity at least $D/2$ exhausts the degree with
+its conjugate. For a general positive critical slope,
+the degree of a contributing local root over $\Q$ is at
+most $\lfloor 1/q\rfloor$ by the same count. Irrational
+roots need not admit the bounded integer $u$ used above.

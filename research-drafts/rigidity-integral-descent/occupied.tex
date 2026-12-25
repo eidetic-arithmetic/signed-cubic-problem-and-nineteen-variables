@@ -1,0 +1,168 @@
+\section{Counting levels with a specified number of witnesses}
+\label{occupied}
+
+For an integer $n$ let $m_i(n)$ be the number of ordered
+solutions $(y,z)$ with $x=n$ on $U_i$, for $i=3,4$.
+Consider any fixed computable Boolean test $\Phi$ on two
+nonnegative integers with $\Phi(0,0)=0$. Examples include
+a specified nonzero multiplicity, occurrence on both
+surfaces, and occurrence on exactly one surface. Put
+\[
+      L_\Phi(X)=\#\{n\in\Z: |n|\le X,\
+                          \Phi(m_3(n),m_4(n))=1\}.
+\]
+Even for the test of occurrence on one surface, the
+coefficients of a level count need not be obtained by
+simply counting parametrizations. Different parameters
+can give the same level.
+
+\begin{theorem}\label{patterns}
+Assume V. For every rational $\epsilon>0$ one has
+effectively
+\[
+             L_\Phi(X)=\sum_{1\le j<1/\epsilon}
+                         b_j(\Phi)X^{1/j}
+                                +O_{\epsilon,\Phi}(X^\epsilon).
+\]
+Each coefficient is real algebraic and has an algorithm
+using no V input. In particular the counts of distinct
+occupied levels on the product and conic surfaces are
+respectively $O(X^{1/7})$ and $O(X^{1/8})$.
+
+The limit
+\[
+            \ell_\Phi=\lim_{X\to\infty}
+                \frac{\log(1+L_\Phi(X))}{\log X}
+\]
+exists and is either zero or the reciprocal of a positive
+integer. It is computable as a real. Both strict and weak
+comparisons with any prescribed positive rational are
+decidable. The same holds for the analogous exponent
+of the entire point count by height. For the test of
+occurrence on a given surface, a positive lower threshold
+met by the exponent also gives a procedure producing an
+integral point and an infinite polynomial family.
+\end{theorem}
+
+\begin{proof}
+For $|x|\le X$, all integral coordinates have size
+$O((1+X)^3)$ by the three nonzero divisors on $U_3$
+and the definite form on $U_4$. Use Section~\ref{allcounts}
+at precision $\epsilon/4$. Off an error affecting only
+$O_\epsilon(X^\epsilon)$ levels it suffices to consider
+the finite lists of polynomial images of degree
+$e<4/\epsilon$ computed there. Constant levels, singular
+image points, and intersections of distinct images on
+the same surface change the result by $O_\epsilon(1)$.
+The input to this list computation consists only of the
+equations and the degree bound. In particular neither
+a height cutoff from V nor the bound in
+Theorem~\ref{levelcap} is needed to compute the coefficients.
+
+Each normalization with integral samples contributes
+disjoint rational parameter progressions. Substitute
+each progression into its first coordinate to get a
+finite labeled list of nonconstant rational polynomials
+$g_\alpha(t)$ on integer parameters, each taking integer
+values. Outside the discarded levels the multiplicity
+on either side is now the number of pairs $(\alpha,t)$
+on that side giving the level. Each such number is at
+most the sum of the degrees on its side.
+
+Interpolate $\Phi$ on the resulting finite rectangle
+by a rational polynomial in two variables. It has zero
+constant term. Expand the sum of this polynomial of the
+two counts over the entire level interval. Its summands
+remain bounded on the discarded levels because the
+polynomial lists have bounded multiplicities. Only the
+Boolean value of the original test is needed there.
+Each nonconstant monomial counts ordered tuples, allowing
+repetitions. Expanding the choices of labels reduces it
+to counting integral tuples
+\begin{equation}\label{equalpolys}
+          g_{\alpha_1}(t_1)=\cdots=g_{\alpha_k}(t_k)=n,
+                                \qquad |n|\le X .
+\end{equation}
+This step accounts also for repeated levels from a single
+polynomial and for signed cancellations in the test.
+
+The reduced affine curve in \eqref{equalpolys} is finite
+over the $n$-line. On each geometric curve component
+the map to that line is nonconstant. Treat singularities
+and conjugate intersections separately at bounded cost.
+Mark all places over infinity on the smooth completion.
+For positive log degree the integral tuples give an
+effectively bounded contribution under V by the curve
+argument of Section~\ref{isolated}. The finite boundary
+count is bounded since $n$ is integral and all marks
+are over infinity. With two marks in genus zero there
+are at most $O(1+\log X)$ tuples. Indeed the split and
+imaginary cases are bounded as before. In the real
+quadratic case, if there is a rational point, a coordinate
+with divisor the difference of the two marks and its
+inverse are integral up to fixed denominators by finiteness
+over the affine line. Their heights are $O(1+\log X)$
+by the monic root bound. These elements have finitely
+many possible fractional ideals and the real quadratic
+unit count applies. Existence of a rational point on the
+genus zero completion can be tested via a conic.
+
+There remains genus zero with a single mark. Use its
+rational affine coordinate $s$, so $t_i$ and $n$ are
+polynomials in $s$. The integrality conditions on the
+$t_i$ yield the finite progression calculation of
+Section~\ref{allcounts}. If $n$ has degree $j$ and
+leading coefficient $a$, this contributes
+$2w |a|^{-1/j}X^{1/j}+O(1)$ with $w$ the resulting
+progression density in that coordinate. Summation
+with the rational interpolation weights proves the
+expansion. The coefficients agree as precision increases
+by uniqueness of a finite expansion above the error
+exponent. Unlike in the point count, lower terms here
+are allowed to have either sign.
+
+For the product, on a contributing original normalization
+we have $v\ge3$ by Section~\ref{lowpowers} and
+$\deg x=u+2v\ge7$ in the notation of
+Lemma~\ref{degreefloor}. On the conic cubic $\deg x$
+is the image degree and at least eight. Each $j$ in
+a tuple is a multiple of every participating degree
+since $n=g_{\alpha_i}(t_i(s))$. This proves the two
+bounds.
+
+Any first nonzero term is positive by nonnegativity
+of the count and gives the limit. If all vanish, the
+limit is zero by taking arbitrarily small positive
+$\epsilon$. For any positive threshold use precision
+strictly below it, and test the finitely many algebraic
+coefficients for zero. If there is no visible term,
+zero approximates the limit within the precision.
+The point count works identically. Finally for a
+positive occurrence threshold, the polynomial lists
+at that precision must include a progression on the
+requested surface. Every parameter in that progression
+gives an actual integral point, and the first coordinate
+is nonconstant. This proves the theorem.
+\end{proof}
+
+As a check on the signs, consider two abstract lists
+$g_1(t)=t^2$ and $g_2(t)=t^3$ on all integers, with
+the test of occurrence on either side. Counting the
+union of nonnegative squares and signed cubes gives
+\[
+ \lfloor X^{1/2}\rfloor+2\lfloor X^{1/3}\rfloor
+             -\lfloor X^{1/6}\rfloor+1 .
+\]
+The negative term comes from the common sixth powers.
+The lists illustrate the overlap calculation only.
+
+For a single surface, positivity of either exponent
+is equivalent under V to the existence of a polynomial
+image with a rational normalization parameter giving
+an integral sample. One direction follows by taking
+a progression. For the other, without those samples
+the expansions have no terms. No finite bound on the
+first degree with a sample has been obtained. Moreover
+even a proof that the exponent is zero would permit
+a finite nonempty set or an infinite real quadratic
+family.

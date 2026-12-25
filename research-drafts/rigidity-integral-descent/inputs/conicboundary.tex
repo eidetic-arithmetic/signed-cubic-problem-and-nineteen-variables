@@ -1,0 +1,167 @@
+\tools{Recover the directions when the boundary has two components}
+\label{sec:conicboundary}
+
+On the first surface $X$ write $A_0$
+for a hyperplane class. In homogeneous
+coordinates $[x:y:z:w]$ the boundary is
+\[
+       L+Q,\qquad
+         L:\ x=w=0,\qquad
+         Q:\ w=0,\quad 3y^2+z^2=x^2 .
+\]
+They meet in two conjugate nonreal
+points. The elliptic group used in
+Theorem~\ref{thm:boundarymarks} is
+replaced by multiplication of coordinates
+on a conic with two points removed.
+
+\begin{lemma}[Rational divisor classes]\label{lem:conicboundary}
+Every rationally defined divisor class
+represented by a rational divisor on $X$
+lies in the rational span of $A_0,L$.
+A geometrically integral rationally
+defined curve $C$ disjoint from $L$
+has class $m(A_0+L)$ for a positive
+integer $m$, degree $4m$ and arithmetic
+genus $2m^2-2m+1$.
+\end{lemma}
+
+\begin{proof}
+The pencil $[x:w]$ with the fixed
+line removed is a conic bundle of
+fiber class $A_0-L$. At a finite
+parameter $s$ its residual conic has
+equation
+\[
+                  (3s-1)y^2+s z^2=(s^3-2)w^2 .
+\]
+The fiber at infinity is $Q$.
+At zero and $1/3$ the two geometric
+lines are conjugate, using $\sqrt2$
+and $\sqrt{-53}$ respectively. At a
+root $s$ of $s^3-2$, the lines would
+split over $\Q(s)$ only if $1/s-3$
+were a square. Its norm is $-53/2$.
+These are all the singular fibers and
+none splits over the residue field.
+
+The restriction of $L$ to the generic
+conic has degree two. From twice a
+rational divisor subtract its generic
+fiber degree times $L$. Its restriction
+is principal since a degree-zero line
+bundle on a smooth conic is trivial.
+The rational function on the generic
+fiber is a rational function on $X$.
+Subtracting its divisor leaves a
+vertical divisor. Each rational prime
+vertical divisor is a whole fiber over
+a closed point by the nonsplitting just
+proved, so its class is an integer
+multiple of $A_0-L$. This proves the
+span assertion.
+
+For $C\cdot L=0$ use $A_0\cdot L=1$
+and $L^2=-1$ to obtain the asserted
+multiple. It is integral by intersecting
+with any geometric line skew to $L$,
+since $(A_0+L)$ has degree one on it.
+Now $(A_0+L)^2=4$ and $K_X=-A_0$ give
+the formulas by adjunction.
+\end{proof}
+
+\begin{theorem}[A product at the two crossings]\label{thm:conicboundary}
+Let $C$ be a geometrically integral
+rationally defined curve on $X$, meeting
+the affine chart, with $x$ nonconstant
+there. Suppose its complete
+normalization has either one place
+at infinity or two real quadratic
+conjugate places. Then $C$ is disjoint
+from $L$. Use $\rho=\sqrt{-3}$ and
+\[
+                   t=\frac{z+\rho y}{x}
+\]
+at the images on $Q$. If the pole
+multiplicities are $n_i$ and their
+images have parameters $t_i$, then
+\begin{equation}\label{eq:conicboundary}
+                  \prod_i t_i^{n_i}=1,\qquad
+                  \sum_i n_i=4m .
+\end{equation}
+In particular a single image has
+$t\in\mu_6$, and for distinct images
+$t_1t_2\in\mu_6$, where $\mu_6$ is
+the set of sixth roots of unity.
+\end{theorem}
+
+\begin{proof}
+The map $[x:w]$ has fiber $Q$ over
+infinity. Nonconstant $x$ has a pole
+on the complete curve, so one marked
+place lies above $Q$. By conjugacy
+all do. The two crossings with $L$
+are nonreal, proving disjointness
+from $L$. The lemma gives the degree
+and class of $C$.
+To evaluate this class on $L+Q$ take
+the quadric $3y^2+z^2-x^2=0$ and
+subtract its fixed component $Q$.
+Its residual divisor $C_*$ of class
+$A_0+L$ is the two conics
+\[
+             y=\pm\sqrt2 w,\qquad z^2=x^2-6w^2 .
+\]
+Indeed these account for the four
+remaining degrees. They miss $L$
+and cut $Q$ at the two points with
+$t=1,-1$, each point once per conic.
+
+Work over an algebraic closure. Take
+a rational function of divisor
+$C-mC_*$ on $X$. In a neighborhood
+of $L$ it is a unit and on $L$ it is
+constant. Its restriction to $Q$ has
+divisor $C|_Q-mC_*|_Q$, and takes the
+same nonzero value at both crossings.
+The normalization parameter $t$ on
+$Q$ has inverse formulas
+\[
+              y/x=(t-t^{-1})/(2\rho),\qquad
+                   z/x=(t+t^{-1})/2 .
+\]
+The two crossings are $0,\infty$.
+A rational function of $t$ of degree-zero
+divisor away from these two points,
+with equal values there, has product
+of zeros divided by product of poles
+equal to one, with multiplicities.
+For $C_*|_Q$ the corresponding product
+is $1^2(-1)^2$. This proves
+\eqref{eq:conicboundary}. Here restricting
+the curve to $Q$ counts exactly the
+orders of the boundary equation on
+the branches, by local intersection
+multiplicity.
+
+A single image is rational, so its
+parameter lies in $\Q(\rho)$. In the
+two-image case the product lies there
+by conjugacy and the two orders are
+equal. Equation~\eqref{eq:conicboundary}
+therefore gives a root of unity in
+$\Q(\rho)$ in either case.
+\end{proof}
+
+\flag{The omitted fibers.}
+For integral points with $x$ constant
+on a curve, it must be an integer.
+At $x=0$ the equation requires $y^2=2$.
+At every other integer the quadratic
+in $y,z$ is definite. Thus the integral
+list is effective and bounded in size
+of coordinates by $O(1+|x|)$.
+The nonconstant hypothesis in the theorem
+is necessary for arbitrary rational curves,
+since some nonintegral fibers are
+indefinite.

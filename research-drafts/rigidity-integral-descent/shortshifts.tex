@@ -1,0 +1,340 @@
+\section{Recovering arbitrary integers from short intervals of readings}
+\label{shortshifts}
+
+Here we change the arithmetic input. Write RH$_{\rm D}$ for the
+Riemann hypothesis for Dedekind zeta functions, as asserted in
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{OpenAI manuscript 384}.
+We use it as a hypothesis, specifically for the effective prime
+ideal theorem in bounded degree. No form of V enters this section.
+The integrality of the samples matters.
+
+\begin{theorem}\label{intervalfull}
+Fix a rational $0<\sigma<4$. Assume RH$_{\rm D}$.
+For all effectively large integers $A$, put
+$J=\lceil\log_2 A\rceil^6$. For every integer $v$ with
+$|v|\le A^\sigma$ there is a shift $|j|\le 4J$ with
+\[
+ v+j\ne0,\qquad
+ \{q>0:q\mid v+j,\ q\equiv 1\bmod A\}=\{1\}.
+\]
+In fact on one block of $J$ consecutive shifts at least
+$(5/6-o(1))J$ satisfy these conditions.
+\end{theorem}
+
+This includes arbitrary composite discarded products. There are
+no hypotheses on the prime divisors of $A$. In particular the
+interval works for each coordinate of an arbitrary integer
+tuple, independently of its defining equations. We prove the
+theorem in three steps. The first two are unconditional.
+
+\subsection{A small root with a variable translate}
+
+Suppose $A/2\le v\le A^\sigma$, $|j|\le4J$ and
+\[
+                  v+j=b(1+Aa),\qquad b\ge A/2,\quad a\ge1
+                                                        \tag{S}
+\]
+with integer factors. Thus $a\le 3v/A^2$. In the following
+estimates we may increase $\sigma$ to lie strictly between
+three and four.
+
+\begin{lemma}\label{variablecopper}
+The pairs $(a,j)$ in (S) lie on a bounded number of nonzero
+integral plane equations of bounded degree and coefficient
+size $A^{O(1)}$. The bounds are effective in $\sigma$.
+More precisely, one such equation suffices in each of
+finitely many bands $A^\alpha\le a\le A^{\alpha+\eta}$,
+where $0\le\alpha\le 3$ and the fixed rational width
+$\eta$ can be taken arbitrarily small.
+\end{lemma}
+
+\begin{proof}
+Use the small-root idea of Coppersmith, allowing the modulus
+$v+j$ to vary. For each $\alpha$ choose integers $d,m\ge1$
+and rational $t$ satisfying
+\[
+  (\alpha+\eta)d<t<m(1+\alpha),\qquad
+  t>\frac{(\alpha+\eta)d}{2}
+                +\frac{\sigma m(m+1)}{2(d+1)}.              \tag{S1}
+\]
+To see feasibility first set $\eta=0$. For $\alpha>0$
+take $d/m$ near $\sqrt{\sigma/\alpha}$ and $m$ large.
+After division by $m$ both lower limits approach
+$\sqrt{\sigma\alpha}<1+\alpha$. At zero take $d/m$
+large. Strict inequalities and compactness allow a common
+positive width, or enumerate finer uniform rational meshes
+and choices until all tests pass. Take $\eta<1/8$.
+
+For $f$ a sufficiently large fixed integer, consider the
+polynomials
+\[
+ B(X,Y)=\sum_{i=0}^d\sum_{k=0}^f b_{ik}X^iY^k,\qquad
+ 0\le b_{ik}\le A^{t-(\alpha+\eta)i},
+\]
+with integral coefficients. Prescribe vanishing to order
+$m$ at $(-1/A,-v)$ by taking a difference. Indeed record
+all Taylor coefficients of total order below $m$ there,
+multiplied by $A^d$. These are integers of absolute value
+$O_{d,f,m}(A^{d+t+\sigma f})$. The logarithm to base $A$
+of the number of choices is at least
+\[
+               (f+1)(d+1)(t-(\alpha+\eta)d/2).
+\]
+This exceeds $(d+t+\sigma f)m(m+1)/2$ for $f$ large
+by (S1). Two distinct choices have the same record for
+large $A$. Call their nonzero difference $B_0$.
+
+Taylor expansion gives $(1+Aa)^m\mid A^d B_0(a,j)$
+since both $1+Aa$ and $v+j$ are divisible by $1+Aa$.
+Cancel $A^d$ by coprimality. But
+\[
+              |B_0(a,j)|\ll A^t (4J)^f
+                              < A^{m(1+\alpha)} .
+\]
+This gives the required equation. The count is uniform
+even when some of the recorded coefficients vanish identically.
+\end{proof}
+
+\subsection{No rational graph on many of the shifts}
+
+Factor the equations over $\Q$, keeping primitive integral
+factors. Their degrees are bounded and their coefficients
+are still $A^{O(1)}$, for example by Kronecker substitution
+and the univariate factor bound. Pure $Y$ factors account
+for boundedly many shifts.
+
+\begin{lemma}\label{nolineargraph}
+In any band above, a fixed irreducible factor of degree one
+in $X$ accounts for only boundedly many shifts in (S).
+\end{lemma}
+\begin{proof}
+Write the factor $P(Y)X-R(Y)$ with joint content one and
+$e=\max(\deg P,\deg R)$. On its rows $a=R(j)/P(j)$.
+We give the short height calculation, a version of the
+graph interpolation in Section 10 of
+\href{https://github.com/Jason1649/Math/blob/main/research/tensor-galois/diophantine/Tangent-Tensors.tex}{\emph{What a short tangent forces}}.
+Choose fixed $l\ge e$ so large that
+$(\alpha+\eta)(l+1)/(l-e+1)<\alpha+1/3$.
+If more than $l+e$ distinct shifts occur, the kernel
+on columns $Y^k,XY^k$ for $0\le k\le l$ consists exactly
+of the multiples by $1,Y,\ldots,Y^{l-e}$ and their span.
+Indeed substitute $R/P$, clear $P$ and count roots.
+
+The matrix of these $q_0=l-e+1$ relations has primitive
+maximal minors since multiplication remains injective
+modulo every prime. One such minor has size at least
+$c_l\|(P,R)\|_\infty^{q_0}$ by compactness after normalization,
+with an effective positive constant by real elimination.
+The complementary minors on a maximal set of independent
+evaluation rows are, up to signs, a common nonzero integer
+multiple of the relation minors by exterior duality and
+primitivity. At most $l+1$ evaluation columns involve $a$.
+Consequently
+\[
+          \|(P,R)\|_\infty^{q_0}
+              \ll_l (4J)^{O_l(1)} A^{(\alpha+\eta)(l+1)} .
+\]
+In particular $\|P+AR\|_\infty\le A^{1+\alpha+1/2}$
+for large $A$. This polynomial is nonzero since its values
+on the rows are $P(j)(1+Aa)$.
+
+Every $1+Aa$ divides $(P+AR)(-v)$ by (S). For different
+shifts their gcd divides the shift difference. Thus for
+any fixed $s$ such rows the lcm is at least
+$A^s/(8J)^{s(s-1)/2}$, by comparing prime orders.
+Taking $s$ sufficiently large in terms of $e,\sigma$
+forces $(P+AR)(-v)=0$. Yet $v\ge A^{2+\alpha}/3$
+by (S), impossible by the root bound for integral
+polynomials. This proves the lemma.
+\end{proof}
+
+\subsection{The nonlinear factors}
+
+\begin{lemma}\label{smallhilbert}
+Assume RH$_{\rm D}$. Fix $D,K$. Let $F(X,Y)$ be irreducible
+over $\Q$, integral of total degree at most $D$, coefficient
+size at most $A^K$, with $\deg_X F\ge2$. In any interval of
+$J$ consecutive integers there are
+$O_{D,K}(J/(\log A)^{3/2})$ values $j$ for which
+$F(a,j)=0$ for some \emph{integer} $a$. Constants are effective.
+\end{lemma}
+
+\begin{proof}
+If $F$ is not geometrically irreducible, every rational point
+lies on two distinct conjugate components. B\'ezout suffices.
+Otherwise consider the open curve of triples
+\[
+ F(X,Y)=F(X',Y)=0,\qquad X\ne X',
+\]
+over the open line where the leading coefficient and
+discriminant in $X$ do not vanish. It is nonempty by
+separability. Choose one geometric component. It is defined
+over a number field of bounded degree and log discriminant
+$O_{D,K}(\log A)$. Outside $O_{D,K}(\log A)$ rational primes
+the original curve stays geometrically integral and, at any
+degree-one prime of this field, the chosen component reduces
+to a geometrically integral curve over the prime field still
+in the indicated open (taking its open part).
+
+Here are details on uniformity. One may stratify the fixed
+coefficient space over $\Q$. On each irreducible stratum with
+the stated absolute irreducibility and degrees, choose a
+component over a finite extension of its function field.
+After shrinking, a monic separable equation with regular
+coefficients gives a finite \'etale parameter cover for this
+choice. Spread out the component, its inclusion and its
+nonempty geometrically integral fibers of dimension one,
+shrinking again by constructibility and removing the image
+of any bad subset under the finite map. Repeat on the closed
+remainder. Equivalently one may find the strata by enumeration
+of equations and open conditions, verifying coverage and
+the fiber tests by elimination over algebraically closed
+fields. For the component test one can use a plane projection
+birational on a dense open, with inverse formulas, and test
+absolute irreducibility by coefficient comparison. All data
+thus have fixed complexity. At a given coefficient tuple,
+the defining polynomial, denominators and nonvanishing tests
+have logarithmic height $O_{D,K}(\log A)$. Take the field
+of any root, clearing denominators by scaling the root to an
+algebraic integer. The discriminant bound follows from the
+power basis discriminant for its minimal polynomial. Exclude
+the primes of the nonzero tests and denominators and the
+finitely many primes lost in spreading out. This gives the
+assertions, including uniform bounds on degrees of the models.
+
+Set $X_0=(\log A)^{9/4}$. There are
+$\gg X_0/\log X_0$ good rational primes in $[X_0,2X_0]$
+with a degree-one prime in this field. Indeed use the
+standard prime ideal theorem under RH$_{\rm D}$, with
+error for the weighted prime power count at $x$ of order
+\[
+  O\big(\sqrt{x}\log x\,(\log(2|\Delta|)+[K':\Q]\log x)\big)
+\]
+for field $K'$ of discriminant $\Delta$ (for example the
+explicit bounds of Greni\'e and Molteni). Higher powers and
+degrees cost $O_D(\sqrt{x}\log^2 x)$ here, and a rational
+prime occurs at most $[K':\Q]$ times. The stated errors
+and exclusions are absorbed for large $A$.
+
+At each such prime let $n_y$ count the points over $y$ of
+the first curve on the open line. The curve bounds over
+finite fields give
+\[
+  \sum n_y=p+O_D(\sqrt p),\qquad
+  \sum n_y(n_y-1)\ge p-O_D(\sqrt p).
+\]
+The second estimate counts the chosen component of ordered
+distinct pairs. Since $n_y\le D$, at least a fixed positive
+proportion of the residues are missed, even after restoring
+the bounded number of exceptional base values. An integer
+root would supply a root modulo every such prime.
+
+For completeness, let $Z_p(j)$ be the indicator of a missed
+residue minus its mean modulo $p$. For $R$ selected primes
+the mean square of $\sum_p Z_p$ on the interval is
+$O(R+R^2 X_0^2/J)$, by complete periods modulo $pp'$ for
+distinct primes and the trivial remainder estimate. Every
+successful shift contributes $\gg R^2$. Now
+$1/R+X_0^2/J\ll(\log A)^{-3/2}$, proving the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{intervalfull}]
+By reflection take $v\ge0$. For $v<A/2$ use shifts
+$1\le j\le J$. Otherwise Lemmas~\ref{variablecopper}--\ref{smallhilbert}
+exclude all but $o(J)$ shifts in any one block from (S).
+It remains to bound the number of rows with
+$1\le b<A/2$. Write $v=c+Au$, $0\le c<A$.
+If $c>A/2$ use shifts $-4J<j\le-3J$, otherwise use
+$3J\le j<4J$. There is no wrap modulo $A$, so a small
+$b$ must equal $c+j\ge J$. Moreover $b\mid u$ since
+$u=ab$. If $u=0$ there are no such rows.
+
+For $u\ge1$ sum the logarithms of these $b$. Each
+$p^i\mid u$ can contribute $\log p$ at most $J/p^i+1$
+times. Thus the sum is bounded by
+\[
+ J\sum_{p\mid u}\frac{\log p}{p-1}+\log u
+           \le J(\log\log A+O_\sigma(1))+O_\sigma(\log A).
+\]
+Indeed use the elementary Mertens estimate up to $\log A$
+and $\log u\le\sigma\log A$ beyond it. Division by
+$\log J$ gives at most $(1/6+o(1))J$ rows. Outside both
+exceptions there is no discarded factor $1+Aa>1$.
+\end{proof}
+
+\subsection{A decoder and a uniform stopping test}
+
+\begin{corollary}\label{intervaldecoder}
+Under RH$_{\rm D}$ and for the same range of $A,\sigma,v$,
+suppose we receive for every $|j|\le4J$ an unsigned positive
+divisor $b_j$ of $|v+j|$ with quotient one modulo $A$,
+using a zero symbol at zero. These data determine $v$ in
+polynomial time in the table length. The decoder requires
+no equations, factorization, or test for completeness.
+\end{corollary}
+\begin{proof}
+A zero symbol gives $v=-j$. Otherwise take the two largest
+entries with distinct indices. Both are full. Indeed if
+$|v|<A/2$ all entries are full. Otherwise every incomplete
+entry is at most $(|v|+4J)/(1+A)<|v|-4J$, whereas at
+least two entries are full by Theorem~\ref{intervalfull}.
+For full indices $i,j$ return
+\[
+                 \frac{b_i^2-b_j^2-i^2+j^2}{2(i-j)}.
+\]
+\end{proof}
+
+\begin{corollary}\label{intervalbudget}
+Assume RH$_{\rm D}$. For any fixed rational $0\le\rho<4$
+there is an effective $K_\rho$ as follows. At conductor
+$n\ge1$ take $A=L_n$ and shifts of magnitude at most
+$4\lceil\log_2 A\rceil^6$. Let $W_n$ be the maximum
+exposed product of the nonzero absolute shifted coordinates
+of an integral tuple, including also the constant one.
+If $C\ge1$ and
+\[
+                 W_n\le C L_n^\rho\quad(n\ge n_0\ge1),
+\]
+then its height $H=\max(2,\max_i |x_i|)$ satisfies
+\[
+              H\le \max(K_\rho,L_{n_0}^{\,4},
+                                  (2C)^{K_\rho}).
+\]
+Thus existence subject to the test is decidable for
+arbitrary polynomial systems, including arbitrary single
+cubics, with the bound independent of dimension and degree.
+\end{corollary}
+\begin{proof}
+Choose $\rho<\sigma<4$. At large $H$ use the first $n$
+with $L_n^\sigma\ge H$. Above the displayed start threshold
+$n\ge n_0$. The elementary binomial bound gives $n\ll_\sigma
+1+\log H$, so $A\le nH^{1/\sigma}$. The theorem on a
+largest coordinate gives $W_n\ge H-4J\ge H/2$. Thus
+$H/2\le C H^{(1+\rho/\sigma)/2}$ for all sufficiently
+large $H$. Increase $K_\rho$ to absorb the thresholds and
+the reciprocal power gap. To test a fixed tuple, for
+$\rho>0$ the bound $W_n\le H+4\lceil\log_2 L_n\rceil^6$
+gives an effective automatic tail. For $\rho=0$ the
+growing shifts make success impossible, since unbounded
+shifted values below $L_n$ are full.
+\end{proof}
+
+For fixed positive $\rho<4$ and fixed start, this also
+gives polynomial witness bit length in the binary length
+of $C$. Checking the tests can use certified prime
+factorizations through a polynomial number of conductors.
+Indeed $\log L_n\le n\log n$ and $L_n\ge 2^n/(n+1)$ give
+a cutoff $O_\rho(1+\log H)$ for the automatic tail.
+Thus the corresponding variable-dimension problem is in
+NP under RH$_{\rm D}$. It is NP-hard already for a smooth
+absolutely irreducible affine cubic by the reduction in
+Section~\ref{quadraticcost}, enlarging $C$ to admit all
+its small positive instances by this same elementary tail
+estimate.
+
+The restriction on $C$ remains essential to the inference.
+The theorem gives complete entries inside a table of unknown
+integers. Even a single complete entry near a large coordinate
+can carry essentially its full bit length. There is no rule
+here for producing the table or choosing $C$ from a cubic
+that has not yet yielded a point.

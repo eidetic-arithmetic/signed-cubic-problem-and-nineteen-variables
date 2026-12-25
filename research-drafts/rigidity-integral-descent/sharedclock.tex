@@ -1,0 +1,676 @@
+\section{One sequence of observations at every conductor}
+\label{sharedclock}
+
+In Theorem~\ref{samefalse} the finite places could be chosen
+again for a later window. What if the observer keeps them
+forever, compares the products at \emph{every} conductor,
+and checks exact affine relations between many different
+directions? We give a size gap for a change and a construction
+showing how a single profile can keep changing despite this gap.
+The results here use neither V nor a zeta hypothesis.
+
+For $V=(x,y,z)$ put $H(V)=\max(2,\|V\|_\infty)$ and use
+the readings
+\[
+       f_t(V)=t^3+2+4x+2ty+2t^2z .
+\]
+Take distinct positive odd integers $t$ beyond a fixed
+computable threshold. On either benchmark each of these
+planes cuts out a geometrically integral affine prime.
+Indeed a reducible or nonreduced geometric plane cubic would
+contain a line. At infinity the normal $(2,t,t^2)$ hits
+the mark of any given geometric affine line for at most
+two values of $t$. There are only 27 geometric lines on
+the smooth projective cubic and the plane does not contain
+the line at infinity of the conic model. This gives the
+threshold by elimination. The linear parts are pairwise
+nonproportional, and any three recover the triple from
+signed values. The restriction on the directions will
+matter in the construction.
+
+\subsection{A bound even if different rows keep different factors}
+
+\begin{theorem}\label{eisgap}
+Let $I$ be a fixed set of $m\ge3$ distinct integer indices.
+For distinct integer triples $V,W$ one has
+\[
+ \prod_{t\in I}\gcd(|f_t(V)|,|f_t(W)|)
+ \ \le\ \prod_{i<j,\ i,j\in I}|i-j|\,
+       |\operatorname{Res}(f_T(V), f_T(W))|
+ \ \ll_I H(V)^2 H(W)^2(H(V)+H(W)) .
+\]
+In particular if $f_t(V)\mid f_t(W)$ for every $t\in I$
+then
+\[
+                      H(W)^3\gg_I H(V)^{m-4}.
+\]
+More generally if $H(W)\ge H(V)$ and the log of the gcd product is at least
+$\theta\sum_{t\in I}\log |f_t(V)|$, the exponent $m-4$
+can be replaced by $\theta(m-2)-2$ for $0<\theta\le1$.
+All constants are effective.
+\end{theorem}
+
+\begin{proof}
+Put $f=f_T(V),g=f_T(W)$ in the variable $T$. Both are
+monic Eisenstein cubics at two, and they are different.
+The finite group $\Z[T]/(f,g)$ has order equal to the
+absolute resultant, by the matrix of multiplication by
+$g$ on the free rank-three ring modulo $f$. Evaluate into
+$\prod_{t\in I}\Z/d_t\Z$ where $d_t=\gcd(f(t),g(t))$.
+This is well-defined. Its image has index at most the
+absolute Vandermonde determinant, since it contains the
+reductions of all evaluations of polynomials of degree
+below $m$. This proves the first inequality even when
+many rows share primes. Expand the order-six Sylvester
+determinant along its first column, which has just two
+nonzero entries, both one. The remaining terms are
+$O(H(V)^2 H(W)^3+H(V)^3 H(W)^2)$.
+
+All but at most two of the $|f_t(V)|$ are
+$\gg_I H(V)$, by inverting each three-row linear system
+and absorbing the fixed constants at large height.
+Every other value is at least one. Under divisibility
+the largest of these values also gives $H(W)\gg_I H(V)$.
+Substitution gives both growth claims.
+\end{proof}
+
+Consequently suppose that at each late conductor the
+signed products on each fixed finite initial list are
+exactly its values at one integer triple $V_n$. Suppose
+also that the products are nested by divisibility.
+If the triples change infinitely often then $H(V_n)$
+tends to infinity, since three nonzero signed products
+of fixed signs determine the triple and some absolute
+product grows without bound. At changes, for every fixed
+$k$, eventually
+\[
+                         H(V_{n+1})>H(V_n)^k.
+\]
+Indeed choose $m>3k+4$. This implication has an effective
+finite version given the list and the two heights.
+For example, for $k=2$ eleven directions suffice at
+large height. It is uniform over the two triples, which
+need not be points on the surface.
+
+If the triples instead stabilize and all unit identities
+hold, they give a point. Three full signed products identify
+the three local readings at every prime by the identities,
+and the invertible linear system identifies the local
+coordinates over each $\Q_p$. Equivalently, an exact
+product table at conductor $n$ has
+$L_n\mid \det(D)^3 F(V_n)$, using any fixed three-row
+matrix $D$ of linear parts and the local equations.
+In particular a false triple must change by the time
+$L_n$ exceeds $|\det(D)^3 F(V_n)|$, provided those
+rows continue to be exact. This gives a deadline for
+a change without any bound on the size of its successor.
+
+\subsection{A single profile with exact affine readings at all late times}
+
+In the next theorem a conductor $n$ exposes each positive
+prime power $p^e$ of exact order $e$ in a local reading
+as soon as $p^e\not\equiv1\bmod L_n$. Write $Z_n(f)$
+for the signed product, with sign from the eventual real
+branch. This is different from the product $n_j(f)$
+through a cutoff on the primes themselves in
+Section~\ref{syncsupport}.
+
+\begin{theorem}\label{oneclock}
+On each benchmark there is a single collection of generic
+integral local points $P_p$, increasing primes $r_j$ and
+integer triples $V_j$ of increasing heights $H_j$, with
+the following properties. Enumerate the readings $f_t$
+above in increasing order.
+\begin{enumerate}
+\item For every $r_j\le n<r_{j+1}$, simultaneously on the
+first $j$ readings,
+\[
+                   Z_n(f_t)=f_t(V_j)>0,\qquad F(V_j)\ne0 .
+\]
+One may have $r_{j+1}>G(r_j)$ for any specified function
+$G$ on the integers. The prime $r_{j+1}$ can be required
+not to divide $F(V_j)$.
+\item At $r_{j+1}$ every one of these $j$ products
+changes by multiplication by a single fresh prime,
+different for each reading. Each fixed reading has
+infinite support. The gap conclusion above holds at the
+changes.
+\item All unit identities hold for every fixed rational
+function. There are real samples $R_j$ for which the
+full function-field reciprocity and cover avoidance of
+Theorem~\ref{jointghost}(1) hold. In particular the
+ambient Brauer and finite \'etale tests hold.
+We can have $\|R_j-V_j\|_\infty=o(H_j)$.
+\item There are also increasing prime cutoffs $T_j$
+at which the products of the first $j$ readings are
+the same exact values and for each fixed $f\in K_0^\times$
+the signed prime products satisfy
+\[
+                          n_j(f)/f(R_j)\longrightarrow1 .
+\]
+\end{enumerate}
+\end{theorem}
+
+Thus the obstruction is compatible with exact affine
+agreement across a growing list and with agreement of
+the products at two kinds of cutoffs. The relative error
+in (4) has no specified power saving. We do not claim the
+real error or the small prime cutoff of
+Theorem~\ref{jointghost} here. The list uses one translate
+per direction. Parallel translates will be discussed below.
+
+\subsection{Fitting a prescribed invariant at a prime still to be found}
+
+We spell out the part of reciprocity needed when the prime
+itself is an unknown in a system of linear forms.
+Let $D=(f=0)$ be a geometrically integral prime section
+of order one, with $f$ one of the active readings.
+For a finite group of classes with residues at $D$ in
+a finite subgroup $R_D\subset H^1(\Q(D),\Q/\Z)$,
+put $R_D^c=R_D\cap H^1(\Q,\Q/\Z)$, using restriction.
+For any functional $\lambda:R_D\to\Q/\Z$, all sufficiently
+large primes $q$ with
+\begin{equation}\label{constanttest}
+              \chi(q)=\lambda(\chi)\qquad(\chi\in R_D^c)
+\end{equation}
+allow a simple contact at $D$ at which all the specified
+classes evaluate by $\lambda$ on their residues. We can
+avoid any fixed finite list of other divisors. Characters
+are additive, with the Frobenius convention of
+Section~\ref{syncsupport}.
+
+Indeed take the connected abelian cover of a smooth open
+of $D$ cut out by these characters. Its group is
+$R_D^\vee$ and the quotient acting on the constant field
+is $(R_D^c)^\vee$, by exactness of the geometric fundamental
+group sequence and character duality. Outside finitely many
+primes the geometric components have good geometrically
+integral reductions. Twist the Frobenius descent by the
+inverse of the element $\lambda$. By \eqref{constanttest}
+the new Frobenius preserves each geometric component.
+A component with that descent has a rational point over
+$\mathbb F_q$ for large $q$, by the curve bound, omitting
+the bounded exceptional set. Its image has Frobenius
+$\lambda$ on the untwisted cover. This is the elementary
+abelian case of finite-field Chebotarev. Choose a transverse
+lift of order one, generic in the resulting open ball.
+The residue formula proves the assertion.
+
+\subsection{Synchronizing the correction primes}
+
+\begin{proof}[Proof of Theorem~\ref{oneclock}]
+Use the real path of Section~\ref{syncsupport}. In
+particular all the active affine readings have positive
+sign there, and their size is comparable to the path
+parameter for each fixed list. Use the finite residue
+groups $R_{j,D}$ and the saturated lists $B_j$ of that
+section. Include also in $B_j$, for each active $D$,
+the actual cyclic classes
+\[
+                         (\chi,f),\qquad\chi\in R_{j,D}^c .
+\]
+They already belong to the saturated group, since their
+only possible affine residue is $\chi$ at $D$.
+Only finitely many representatives or constant differences
+are added at any step. Begin at the ambient group and
+a compatible choice on the positive real branch.
+
+Index construction stages by $j=0,1,2,\ldots$, with
+$B_0$ enlarged from the ambient list if needed, and use
+the ambient list as predecessor at stage zero. At stage
+$j$ we prescribe one new prime for each of the first
+$j+1$ readings, called active. Only the first $j$ are
+reported in the conductor assertion. This gives a new
+reading one preliminary stage for its older factors to
+become visible. Maintain also a growing
+list of the other prime generators, exhausting the
+complement of the entire sequence of these readings.
+As in Section~\ref{syncsupport}, unused primes have an
+option giving zero evaluations for the preceding list and
+unit values for the preceding generators. Use the old
+option when freezing exceptions before introducing the
+new lists. Freeze enough primes to account for all
+constant differences in passing from the previous
+saturation, all bad reductions and the conductors of the
+characters in \eqref{constanttest}. Use the cover avoidance
+step of that section as well, always off the active
+divisors.
+
+Here are the timing details of this preliminary step.
+The prime $r_j$ was reserved in the preceding stage,
+left unassigned and chosen sufficiently large for
+the following finite avoidance. At $r_j$ take the old
+zero option, with the old readings units and different
+modulo $r_j$ from their preceding values $f_t(V_{j-1})$.
+These values are units since the preceding products
+use no $r_j$. Avoid also the new reading's zero.
+Such a choice exists by Lang--Weil on the old open:
+only finitely many plane sections of bounded degree
+are deleted, uniformly in their constants. For $j=0$
+choose a fresh large $r_0$ and omit the old comparisons.
+Process this prime before the other preliminary choices.
+
+After freezing the required exceptions let $C_i$ be
+the positive product of the frozen prime powers of
+active reading $f_i$, where $i$ here denotes its list
+position. For an old reading this is precisely its
+previous value. At a further large unused prime $s>r_j$
+choose the new zero option making every listed generator
+a unit and $f_i(P_s)\not\equiv C_i\bmod s$ for every
+active $i$. This will ensure exposure of the new
+reading's prime no later than $s$. No reading acquires
+a factor at $r_j$ or $s$.
+
+Choose $r_{j+1}$ beyond all currently frozen primes,
+all conductors needed to expose the factors of the
+$C_i$, and the required waiting bound. Make it large
+enough for the next stage's old open and list size.
+Fill all missing primes below $r_{j+1}$ by the new
+zero option with listed generators units. At each later
+choice in this stage use primes strictly above
+$r_{j+1}$. In particular $r_{j+1}$ is still free.
+
+The outstanding negative total on $B_j$ is now extended
+to separate functionals $\lambda_D$ on $R_{j,D}$
+killing the preceding residue groups, exactly as in
+Section~\ref{syncsupport}. Make the transverse corrections
+for all \emph{inactive} divisors first, away from every
+other listed divisor, in particular the active ones.
+These do not change any $C_i$. Include these new frozen
+places in the following CRT step.
+
+Seek an integer vector $V$ close enough at each frozen
+place $p$ to the chosen $P_p$ that each $f_i(V)$ has
+the exact prescribed order and prescribed unit part
+through $p^k$ for $p^k<r_{j+1}$ and for all character
+conductors in \eqref{constanttest}. Always include at
+least one unit digit. These are simultaneous open
+conditions achieved by a single coordinate congruence
+$V\equiv V_0\bmod M$ by CRT. Use only frozen primes
+in $M$ and include every one of them. Take their
+exponents greater than the orders in every $C_i$.
+Independently at the reserved prime $r_{j+1}$ prescribe
+a residue making $F(V)$ and all active readings nonzero.
+This is possible by polynomial counting for large
+$r_{j+1}$. Include this prime in $M$ as well.
+
+On writing $V=V_0+M Z$ we have integral affine forms
+\[
+                         Q_i(Z)= f_i(V)/C_i .
+\]
+They are units at all primes dividing $M$. At every
+other prime their zero hyperplanes cannot cover the
+whole space: all small primes were frozen, and the
+primitive linear parts up to factors of two remain
+nonzero there. No two linear parts are proportional.
+The finite-complexity linear forms theorem of
+Green--Tao--Ziegler \cite{linearprimes} gives arbitrarily
+large such $V$ with all $Q_i$ positive primes $q_i$,
+in any fixed open box of limiting directions where the
+forms are positive. The coefficients including $M,C_i$
+are fixed before using the theorem. In more detail,
+dilate a small box inside this cone by a parameter $B$
+and use the asymptotic on the corresponding box for
+$Z$. The fixed local factors are positive and those
+at large primes are $1+O_j(p^{-2})$ by pairwise
+independence. Prime powers of exponent greater than
+one and equalities of two distinct forms contribute
+negligibly even with logarithmic weights by elementary
+counting. Require the primes distinct and larger than
+all frozen primes and $r_{j+1}$.
+
+For $\chi\in R_{j,D_i}^c$, apply reciprocity on the
+rational number $f_i(V)=C_iq_i$. Its local cyclic
+invariants at the frozen primes agree with those
+computed at $P_p$, including at the conductor primes.
+Its sign agrees at infinity, and away from these
+places the sole possible contribution is $\chi(q_i)$.
+The correction required on $(\chi,f_i)$ is therefore
+exactly $\chi(q_i)$. This proves \eqref{constanttest}
+for $\lambda_{D_i}$. Use the preceding twist argument
+at each $q_i$, hitting just its own divisor and with
+the prescribed functional. This restores all totals
+and each new correction individually kills the preceding
+list. This argument is why imposing splitting in an
+uncontrolled nonabelian field on a prime linear form is
+unnecessary.
+
+For every old reading $q_i\equiv1\bmod L_{r_j-1}$.
+Indeed the old product $C_i$ already had all the
+correct units through that precision by the preceding
+CRT step, and $f_i(V)$ has them too. Cancel after
+removing their common local order. At $r_j$ the old readings have
+$q_i\not\equiv1\bmod r_j$ by the reserved comparison.
+Thus each old reading changes exactly there. For the
+new reading the comparison at $s$ ensures exposure by
+$s$, and all factors of its $C_i$ are also exposed
+before $r_{j+1}$. Its unit identities through
+$r_{j+1}-1$ hold by the CRT step, as needed for the
+next induction.
+
+It remains to fit real sizes. For each inactive generator
+in the current list use the filling step of
+Section~\ref{syncsupport}, with the same path $R(u)$
+and targets $|f(R(u))|$ divided by the finite product
+already assigned. The new active primes are units on
+these generators and hence do not affect the targets.
+All filling primes can be taken below $B^{1/2}$ on
+$B\le u\le 2B$, avoiding the reserved prime, all frozen
+places and all active divisors at contact. They have
+zero evaluations on the current group. Choose $u$
+among the good parameters of Theorem~\ref{splitsmooth},
+with generic real sample and with relative errors
+less than $1/(j+1)$ on this finite list by taking $B$
+large. For the active readings choose $V$ by the
+prime theorem within $o_j(1)B$ of $R(u)$, where
+the tolerance for stage $j$ is fixed positive before
+choosing $B$ and tends to zero as $j$ grows. Indeed
+a finite net of boxes on the scaled limiting path
+suffices at each fixed tolerance, and the prime theorem
+works eventually in every box of this finite net.
+The active primes are of size $\asymp_j B$ and so
+are disjoint from the filling primes automatically.
+Increase the scale to ensure strict growth of heights.
+Put $V_j=V$, $R_j=R(u)$.
+
+Take $T_j$ beyond all assigned primes. We cannot fill
+the reserved prime $r_{j+1}$ yet by an arbitrary choice.
+Instead make its prescribed old zero choice for the
+next stage now, avoiding the next reading's zero as
+well, then fill the remaining gaps through $T_j$ with
+the current zero option, making every currently listed
+generator a unit. This is exactly the preliminary
+choice allowed above, advanced by one step. The old
+list has zero evaluations there, and all its products
+are unchanged. This proves the prime-cutoff assertion
+on each generator. Multiplicative factorization in
+Section~\ref{syncsupport} passes it to rational functions.
+All later contacts after the introduction of a reading
+are private among the retained generators, and the only
+changes to an old active product are the successive
+primes just constructed. This proves the entire interval
+assertion, including that no future factor enters early.
+
+Every prime is eventually assigned. The endpoint sums
+and the individual vanishing on old lists give the
+full reciprocity assertion. The cyclic classes for
+each rational function give its unit identities as
+in Section~\ref{syncsupport}. The cover test used
+there can be scheduled repeatedly. Finally the reserved
+nonzero residual ensures that no $V_j$ solves the
+equation. Theorem~\ref{eisgap} now applies to every
+fixed initial list eventually.
+\end{proof}
+
+\subsection{What changes with parallel translates}
+
+There is a conditional strengthening illustrating which
+observation is still missing. Assume Dickson's conjecture
+for admissible finite lists of pairwise nonproportional
+affine polynomials in one variable with positive slopes.
+Here nonproportional includes the constant terms. In
+particular different parallel translates are permitted.
+
+\begin{corollary}\label{parallelclock}
+Under this additional hypothesis one can use all integer
+translates of each of the above directions (without
+duplicate readings), in any fixed enumeration. Parts
+(1)--(3) of Theorem~\ref{oneclock} hold with
+$\|V_j-R_j\|_\infty\le H_j^{o(1)}$. One may also include the
+shift families of Section~\ref{threecuts} for seven
+directions satisfying the finite exclusion of
+Theorem~\ref{samefalse}.
+No assertion (4) for general rational functions is
+needed here.
+\end{corollary}
+
+\begin{proof}
+For clarity take the original readings $f_t$ together
+with all their integer translates. Each affine divisor
+still has order one and is geometrically integral by
+the same line exclusion. The extra directions $(1,a,a^2)$ also satisfy the
+line exclusion and none is proportional to $(2,t,t^2)$
+for positive $a,t$. Fixed contents of the integral
+polynomials are included in the preliminary frozen
+places. On the product surface use a real path with
+fixed positive transcendental $x$, $z=u$ large and $y$
+the small positive root. On the conic model fix a small
+positive transcendental $y$, put $x=u$ and take the
+positive square root for $z$. These have directions
+$e=(0,0,1)$ and $e=(1,0,1)$ respectively, with bounded
+distance from $ue$. Every fixed active reading grows
+positively and linearly. Generic samples and eventual
+real evaluations exist by algebraic independence and
+semialgebraicity. The ambient branch is unchanged.
+
+Omit the real filling step for inactive generators.
+In the CRT step use
+\[
+                   V=V_0+M(Z_0+ne).
+\]
+Include the primes of every fixed nonzero directional
+slope of the active readings, and all primes up to
+the list length, in the preliminary freezing. The
+integers $Z_0$ can be chosen off the finitely many
+proper affine conditions making a pair proportional
+as polynomials in $n$. Indeed the two forms normalized
+by their slopes cannot agree identically on all offsets
+unless they were proportional already. Primes dividing
+$M$ have the unit property and every other prime has
+nonzero slopes and exceeds the list length. Thus
+Dickson's conjecture supplies arbitrarily large $n$
+making all quotients distinct primes. All residue,
+transverse contact and conductor arguments are unchanged.
+Take $u$ generic with $|u-Mn|<1$. The distance
+from the real path is bounded in terms of the stage
+data before choosing $n$. Taking $n$ sufficiently
+large gives the indicated subpower error. The growth
+conclusion follows by retaining the original Eisenstein
+subsequence.
+\end{proof}
+
+In particular following the same finite places forever
+does not by itself settle the first-point problem on the
+unconditional nonparallel list. If a different argument
+forced a bound on the size of the next update when
+there is one, the resultant inequality could matter.
+A bound applying only after an unknown first complete
+table would still not tell us how to find such a table.
+None of these constructions is a negative answer to
+either integral equation.
+
+\paragraph{A finite transition on each surface.}
+For $t=1,7,13$, the following triples $V,W$ give
+respectively the readings through conductor four and
+through conductors five and six:
+\[
+\begin{array}{c|r|r}
+ & V & W\\ \hline
+ U_3&(1,1,1)&(343655584801,55765928989,241261841239)\\
+ U_4&(34,2,15)&(53276645044126,38433324443828,35553505792809).
+\end{array}
+\]
+Neither triple solves its equation. The ratios, in order,
+are the primes
+\[
+\begin{array}{c|rrr}
+ U_3&178970716333&55963136197&32867564797\\
+ U_4&2087169021097&2140180237537&1774099232089 .
+\end{array}
+\]
+The script \texttt{check\_sharedclock.py} checks
+the residuals, exact factors and exposure times.
+It finds transverse contacts at every support prime
+so as to realize the specified exact orders on one
+local point per prime, with the other two readings
+units. At two, three and five take the reduction of $W$,
+a smooth solution with all three readings units. Agreement
+modulo two suffices for agreement of these readings
+modulo four. On $U_4$ use the lift $x=y=2,z^2=-7$ at
+two and the positive branch at 53. All other primes
+through 100 outside the support are checked by finding
+a smooth point avoiding the planes. Beyond 100 the
+fiber bound at the end of Section~\ref{commonfalse}
+exceeds $9p$, the bound for three planes. Positive
+real readings are available on the real path.
+This finite check does not assume a genericity test on
+the three plane sections or prove the infinite extension
+of these particular choices. The same script verifies
+the resultant divisibility in 600 pairs, including 564
+with a prime shared by different gcds.
+
+\subsection{Computing the entire sequence}
+
+\begin{theorem}\label{effclock}
+For any total computable $G$, Theorem~\ref{oneclock}
+holds with uniformly computable data. In particular
+one can compute the exact finite list of exposed prime
+powers for any of the specified readings at any conductor.
+The algorithm also gives, for each nonzero rational
+function, a rate for (4) and the unit deadline of
+Theorem~\ref{effghost}(1). For each central simple algebra
+it gives a bound on the number of primes with nonzero
+invariant as in Theorem~\ref{effghost}(3).
+\end{theorem}
+
+\begin{proof}
+The new difficulty in applying Section~\ref{effectiveprofile}
+is that the yet unknown prime of a linear form must
+realize the required action on the \emph{whole} constant
+part in \eqref{constanttest}. We give the algorithm without
+assuming a procedure to compute that part.
+
+Use stages $j\ge0$ as in Theorem~\ref{oneclock}, with
+$B_{-1}$ the ambient list and $C_{-1}=0$. Here $C_j$
+denotes the cyclic subgroup in Section~\ref{effectiveprofile},
+not the frozen numerical products in the construction.
+Keep the nested finite lists of that section, including
+$C_j$ on the first $j$ generators and characters of
+conductor at most $j$. Include the first $j+1$ active
+generators among the tracked functions. We can recognize
+the whole active family in the enumeration of affine
+prime ideals. Generators of one ideal differ by a
+rational unit, and their normal forms modulo the
+benchmark equation, in a degree order, can be compared
+up to scalar with $f_t$. The linear coefficients already
+determine $t$. Track every remaining generator eventually.
+
+At stage $j$ start with the previous lists and the
+scheduled additions. Write $B$ for this provisional
+group. Starting at $i=j-1$ do the following. Run in
+parallel for $m=1,2,\ldots$ separate trials with
+\[
+ B(m)=B+\langle(\chi,f): f\text{ active at this stage},
+                     \ \operatorname{cond}(\chi)\le m\rangle .
+\]
+For all sufficiently large $m$, this group contains the
+actual cyclic classes for every constant residue at each
+active divisor. Indeed the constant part for $B$ is
+finite, so Kronecker--Weber includes it at some finite
+step. Each new generator contributes only a constant
+residue and only at its own divisor. Thus any constant
+residue of the sum is a sum of an old constant residue
+and newly included characters. This proves the assertion
+without an iteration of constant field calculations.
+
+Each trial keeps all earlier frozen places, including the
+reserved comparison at $r_j$ once $j>0$. Tentatively
+perform the preliminary choices of Theorem~\ref{oneclock}
+for $B(m)$ through the choice of $r_{j+1}$ and the
+places below it. Include primes through $m$ in the
+preliminary freezing. Write $s$ for the total including
+the eventual real evaluations. It kills $B_{j-1}$ and
+the constants in $B(m)$, by the zero options. For each
+trial run two searches.
+\begin{enumerate}
+\item Seek a completion of this stage. Test zero total
+on $B(m)$, with each correcting prime individually zero
+on $B_i$ and $C_{j-1}$. For every $0\le l<j$ require
+at most $s_l=|S_l|$ correcting primes nonzero on $B_l$,
+using the computable ramification overestimates of
+Section~\ref{effectiveprofile}. Include the new primes of
+the active readings among these correcting primes.
+All other places added after the preliminary choices
+must give zero on $B(m)$.
+
+Require precisely one new simple prime per active
+reading beyond $r_{j+1}$ and no other added factors
+on these readings after the preliminary choices.
+Check the exact products, the unit digits through
+$L_{r_{j+1}-1}$, the prescribed times of exposure
+and the reserved comparison for the next stage.
+Check $r_{j+1}>G(r_j)$, height growth, nonvanishing
+of the residual modulo $r_{j+1}$, and the prime cutoff
+including all places used. Check all real signs and
+invariants on the current lists. Impose strict relative
+error below $1/(j+2)$ on each tracked generator at the
+prime cutoff and distance below $H_j/(j+2)$ for the
+real sample. Use the cover schedule and computable
+local and real searches of Section~\ref{effectiveprofile}.
+In particular only finitely many balls, digits, invariant
+values and strict inequalities are needed in a successful
+trial. The proof with the finite net allows these smaller
+positive tolerances at every stage.
+\item Seek a failure certificate as in
+Section~\ref{effectiveprofile}. This is a word
+$\beta\in B(m)$ with $s(\beta)\ne0$ whose residue at
+each possible ramification divisor $D$ agrees with that
+of some word of $B_i+C_{j-1}$ depending on $D$.
+\end{enumerate}
+
+For sufficiently large $m$ at least one search terminates.
+In fact in the absence of a failure certificate the
+negative total extends to separate residue functionals
+killing the images of $B_i+C_{j-1}$, by divisibility
+of $\Q/\Z$. The construction with \eqref{constanttest}
+then works because the corresponding cyclic classes are
+present. All their conductors are supported on the frozen
+primes, since the characters are generated by characters
+of conductor at most $m$ for sufficiently large $m$.
+The numerical CRT precision can be increased as needed.
+There is at most one correction per divisor, and outside
+$S_l$ its evaluations on $B_l$ vanish. This proves
+existence in the first search. No effective lower bound
+for the count of simultaneous prime values is used.
+
+Accept the first outcome found across all trials.
+On completion set $B_j=B(m)$ and commit its places.
+On failure \emph{retain} $B(m)$ as the new $B$, discard
+only tentative places, lower $i$ by one and repeat.
+At $i=-1$ failure is impossible by purity and the
+independent residues of $C_{j-1}$. Hence each stage
+terminates. No earlier comparison is reopened.
+
+For clarity, a discarded trial still charges the finite
+bound of Section~\ref{effectiveprofile}. If failure occurs
+at $i=l$, subtract a single element of $C_{j-1}$ from
+$\beta$ so its residues lie in the images of $B_l$ at
+all divisors. Its tentative total is still nonzero,
+so its class modulo constants was absent from $B_{j-1}$.
+It belongs to the final $B_j$ by retention. This proves
+the same strict increase in the finite group used there,
+irrespective of the eventual choice of places. Thus after
+stage $l$ at most $s_l\lfloor\log_2(N_l^{s_l})\rfloor$
+more primes can be nonzero on $B_l$. Together with the
+primes through $T_l$ this proves the support bound and
+gives finite support for reciprocity.
+
+The protected cyclic groups give the unit deadlines.
+For a fixed function factor into the tracked generators
+and a rational constant. Wait until all are tracked
+and all primes of the constant are included. If $b$
+is the sum of the absolute exponents, the ratio in
+(4) lies between $(1-1/(j+2))^b$ and its reciprocal,
+giving a computable rate. Finally, to read any active
+row even before its first report, run to a reporting
+interval for that row past the requested conductor.
+Factor its positive integer value and delete exactly
+the prime powers still trivial at the requested
+modulus. The later factors cannot enter earlier.
+\end{proof}
+
+The bound counts nonzero \emph{invariants}. Each active
+function still has infinitely many nonzero \emph{orders}.
+Even a computable delay $G$ chosen before constructing
+the sequence can be exceeded at every step. This does
+not rule out selecting different data from the equation.

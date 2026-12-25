@@ -1,0 +1,575 @@
+\section{Finite witness selection from one reading}\label{selection}
+The previous section prescribes two coordinates. Here we prescribe
+only one linear reading. Its generic fiber has genus one, so the
+projection is no longer finite. The result uses the effective
+bounded-degree arithmetic hypothesis $\mathrm V_{\rm bd}$ of
+Section~\ref{unitfamilies}, including the consequences of
+\cite{semi}. In particular this is a conditional selection theorem.
+
+\begin{theorem}\label{select}
+On either \eqref{four} or \eqref{three} put $a=y+2z$.
+Supply one rational-valued simple exponential sum
+\[
+       A(m)=\sum_{i=1}^k c_i\prod_{j=1}^r b_{ij}^{m_j},
+              \qquad m\in\mathbb N^r ,
+\]
+with algebraic coefficients and nonzero algebraic integer bases.
+Allow signed indices in columns of units. Under
+$\mathrm V_{\rm bd}$ one can compute
+\begin{enumerate}
+\item a finite union of points and curves containing every
+integral triple with $a=A(m)$ for some $m$,
+\item the exact Presburger set of successful indices, and
+\item a finite list of integer levels of $a$ in the prescribed
+family which preserves existence, and an actual triple and
+index if one exists.
+\end{enumerate}
+There is no bound on the number of independent indices in
+the input. The same assertions hold for any integral linear
+reading whose plane at infinity cuts the reduced cubic boundary
+transversely in three distinct smooth points and whose affine
+critical points are ordinary nondegenerate critical points.
+\end{theorem}
+
+For example, fix a number field, a finite set of prime ideals
+and $k$. Allow a sum of at most $k$ traces of arbitrary nonzero
+algebraic integers supported at those primes. This is covered:
+the exponent vectors of principal ideals in the nonnegative
+orthant form a finitely generated monoid by the finite class
+group and the Hilbert basis algorithm. Choose generators of
+those principal ideals, then include a basis of units and the
+finite torsion choices. Take the finite union over lengths,
+including zero. In particular the theorem tests bounded sums
+of signed powers of arbitrary fixed primes and sums of Pell
+sequences with independent exponents. It does not supply a
+bound on $k$ for an unrestricted witness.
+
+\subsection{Checking the reading}
+Write $X$ for the ordinary smooth projective cubic in each
+case, $D$ for its reduced boundary, $U=X\setminus D$.
+At $a=0$ on the boundary of \eqref{three} one has
+$z^3=3x^3$. On \eqref{four} the line and conic give
+$x=0$ and $x^2=13z^2$ respectively. All intersections are
+simple and away from crossings. On the product surface the
+affine fibers have equation
+\[
+         a^2z-3az^2+2z^3=6x^3+x^2+1.
+\]
+A singularity requires $x=0$ or $-1/9$ and
+$a^2-6az+6z^2=0$. Neither critical value on the right
+is zero, so $a\ne0$ and both second derivatives are nonzero.
+On the other surface the quadratic in $z$ has leading term
+$(13x-4)z^2$ and discriminant divided by four
+\[
+        C-a^2 B,\qquad C=(13x-4)(x^3-2),\quad B=x(3x-1).
+\]
+At $13x=4$ the linear term is nonzero unless $a=0$, when
+there is no point. Elsewhere complete the square. The two
+polynomials are coprime and
+\[
+ C'B-CB'=78x^5-51x^4+8x^3+78x^2-48x+8
+\]
+has discriminant $1127193343801344\ne0$. Every multiple
+root of $C-a^2 B$ is therefore double. This verifies the
+second critical point test. The generic projective plane
+fiber in either pencil is a smooth plane cubic.
+
+\subsection{Height control on a torus}\label{toricheight}
+All heights in the proof are logarithmic. For a torus $T$
+over $\Q$ take $h_T$ to be the sum of the heights of the
+coordinates in a character basis over a splitting field.
+Let $\Gamma$ be a given finitely generated group in $T(\Q)$.
+Its coordinates are units away from a fixed finite set.
+
+\begin{lemma}\label{baseheight}
+Let $F$ be a rationally defined Laurent polynomial on $T$
+whose exponents span the character space. Under
+$\mathrm V_{\rm bd}$, off a computable proper closed set,
+\[
+               h_T(t)\ll 1+h(F(t))\qquad(t\in\Gamma).
+\]
+\end{lemma}
+\begin{proof}
+Work over a fixed splitting field. Use the monomial projective
+map given by the support together with zero. Its height $h_M$
+is comparable with $h_T$ up to bounded terms: powers of the
+basis characters are products of integral powers of the listed
+monomials. Compactify on a smooth projective toric refinement
+of the normal fan of their convex hull. Resolve the pencil
+$[1:F]$ with base divisor $E$ upstairs, so
+\[
+                     h(F)=h_M-h_E+O(1).
+\]
+No toric stratum lies in the base locus. At its generic point
+the terms on the corresponding face survive, with distinct
+characters up to a common factor. If only zero survives the
+first section is nonzero.
+
+For detail on the exceptional divisors, use a resolution
+unchanged on the torus, with reduced boundary $G$. The
+invariant logarithmic volume form gives an effective divisor
+$R\sim K+G$. Every component of $E$ occurs in $R$.
+Indeed its center on the smooth toric model is properly inside
+a stratum closure, meeting that stratum generically. At the
+generic point of this center take local boundary coordinates
+and complete them by regular parameters. The pullback of a
+logarithmic top form can have a nonzero residue only if the
+ordinary differentials along the stratum remain independent
+on the exceptional divisor. They factor through the smaller
+center, so the residue vanishes. Hence $E\le cR$ for an
+effective $c$. The points of $\Gamma$ avoid $G$ in reduction
+outside fixed primes by spreading out the torus open chart.
+Apply $\mathrm V_{\rm bd}$ with arbitrarily small tolerance.
+An ample height on the resolution is $O(1+h_T)$ on the torus
+by projective formulas. This gives $h_E\le\delta h_T+O_\delta(1)$
+for any $\delta>0$, as required.
+\end{proof}
+
+\subsection{The incidence variety with one free coordinate}
+Let $F$ be as in Lemma~\ref{baseheight}, nonconstant. In
+$U\times T$ form
+\[
+                I=\{(P,t): a(P)=F(t)\}.
+\]
+It is geometrically integral of dimension $r+1$ for $r=\dim T$:
+the geometric generic plane fiber is smooth and integral,
+and no additional component can be vertical since all fibers
+have dimension one. We always use the reduced structure.
+
+\begin{lemma}\label{drop}
+Under $\mathrm V_{\rm bd}$ the pairs in $I$ with $P$ integral
+and $t\in\Gamma$ lie in an effective proper closed subset.
+\end{lemma}
+\begin{proof}
+Take a nowhere vanishing form $\omega$ on $U$ of divisor
+$-D$ on $X$, and an invariant logarithmic volume form $\tau$
+on the torus. Write $\omega=da\wedge\eta$ generically.
+On $I$ the top form
+\[
+                       \Omega=\eta\wedge\tau
+\]
+is independent of the choice of $\eta$ since $dF\wedge\tau=0$.
+It is nonzero by the smooth generic fiber. On a resolution
+of the projective closure in $X$ times a compactified torus,
+with reduced normal crossings boundary $G$ over the complement
+of $U\times T$, both $\Omega$ and $a\Omega$ are sections of
+$K+G$. We verify this at each divisorial valuation.
+
+On the affine smooth part of the pencil use a regular relative
+differential. At a critical point take local coordinates with
+$a-c=uv$ by the nondegenerate critical point assumption
+(or the \'etale Morse lemma). Up to sign and a regular unit,
+$\eta=du/u$ modulo $da$. This gives at most a logarithmic
+pole. On a divisor over the interior where $u$ vanishes,
+the possible residue is a multiple of the restriction of
+$\tau$, zero because the torus image lies in $F=c$.
+Thus no exceptional divisor over the interior needs to be
+added to $G$.
+
+At a boundary point where the numerator of $a$ does not
+vanish, $1/a$ defines the reduced boundary. At smooth points
+write $\omega$ as a regular multiple of $d\log(1/a)\wedge dv$.
+At crossings factor $1/a=uv$ in local coordinates, and
+use $d\log(1/a)\wedge d\log v$ instead. Both $\eta$ and
+$a\eta$ have logarithmic representatives. At a base point
+of the pencil take local parameters $w,b$ with $w=0$ the
+boundary and $a=b/w$. Here
+\[
+     \omega=\text{unit}\cdot (dw/w)\wedge db
+              =\text{unit}\cdot dw\wedge da .
+\]
+Use $dw$ for the relative differential up to a unit, and
+$a\,dw=db-w\,da$ for its multiple. These identities prove
+the claim also over all base points. Wedges of logarithmic
+differentials have at most a simple pole at any divisor by
+expansion in a local uniformizer.
+
+The ratio of the two sections is $a$. The height of this
+pencil is at most $h_{K+G}+O(1)$ off its base locus, by
+resolving the pencil and subtracting the effective base
+divisor. Outside fixed primes the lifted pairs avoid $G$ by
+properness and integrality. Thus for arbitrarily small
+$\delta>0$, outside a computable proper closed subset,
+\[
+           h(a)\le \delta(h(P)+h_T(t))+O_\delta(1).
+\]
+Here one uses inverse rational formulas on the open of the
+resolution to bound an ample height. On the other hand
+$h(P)\ll1+h(a)$ on the smooth plane fibers by the uniform
+curve theorem of \cite[Section 526]{tools}, using
+$\mathrm V_{\rm bd}$ on rational points. Indeed the plane
+equation has fixed degree, coefficient height $O(1+h(a))$
+and genus one. Remove the finitely many other fibers.
+Lemma~\ref{baseheight} supplies the same inequality for
+$h_T$. All implied constants in these last two comparisons
+are obtainable before choosing $\delta$. Absorption bounds
+both heights outside the exceptions. Add the finite box
+and take the closures of all excluded sets.
+\end{proof}
+
+\subsection{Why rational formulas on the lower-dimensional pieces suffice}
+Here it is important to allow denominators. Finite completion
+of a quasi-finite projection need not preserve regularity of
+the three coordinates at every new point.
+
+\begin{lemma}\label{rationaltorus}
+Let $T$ be a torus over $\Q$ and $\psi:T\dashrightarrow X$
+a rational map over $\Q$ with $a\circ\psi$ regular on $T$.
+Take a Zariski dense finitely generated monoid in $T(\Q)$
+on whose generators every character in the support of
+$a\circ\psi$ takes algebraic integer values.
+For members of this monoid where the map is defined and
+gives an integral point of $U$, the images lie in an effective
+proper closed subset of $X$ under $\mathrm V_{\rm bd}$.
+\end{lemma}
+\begin{proof}
+Assume dominance. Over the splitting field the pullback of
+$\omega$ has at most logarithmic poles on a coordinate
+compactification of $T$. In the torus itself it has none.
+Indeed a divisor mapping to $D$ must map to a base point of
+$a$, since $a\circ\psi$ is regular. There $\omega$ pulls
+back regularly by the $dw\wedge da$ calculation above.
+Properness gives definition at generic points of divisors.
+The form is therefore a constant alternating form in
+logarithmic coordinates, of rank two. Its kernel defines
+a subtorus: at a general smooth point of a general fiber of
+$\psi$ the tangent space in invariant coordinates is exactly
+this fixed kernel. The invariant vector fields in the kernel
+annihilate the coordinate functions. More explicitly, write
+each function as a reduced Laurent quotient $P/Q$. For
+such a derivative $\partial$ we have
+$Q\partial P=P\partial Q$. Coprimality and containment of
+Newton polytopes give $\partial P=cP$, $\partial Q=cQ$ for
+a scalar $c$ (including zero). Hence all exponent differences
+in the combined supports of numerator and denominator kill
+the kernel. Conversely killing those differences annihilates
+the functions. Their saturated lattice thus defines a
+two-dimensional quotient torus $B$ over $\Q$.
+
+Work now on $B$ with the projected group. Regularity of the
+reading descends since the quotient is a split projection
+in suitable geometric coordinates. The same local product
+description shows that the descended map is defined at the
+projection of every point of definition upstairs. On $B$ the
+two-form is a nonzero constant times the logarithmic wedge.
+Every toric divisorial valuation gives a pole of that wedge,
+so $a$ has a pole there too: an affine center is impossible,
+and at a base point with $a$ finite the form is regular.
+Every primitive lattice direction occurs as a toric divisor
+after a fan refinement. Thus the Newton polygon of $a|_B$
+contains zero in its interior, by the separating hyperplane
+test. For $X_3$ dominance is already impossible. A coordinate
+side on $(\PP^1)^2$ cannot map dominantly to the smooth
+elliptic boundary, and a constant image there gives zero
+residue.
+
+For $X_4$, valuations of character values on any projected
+generator are nonnegative on the support of $a|_B$. By the
+interior assertion every such functional vanishes. Thus the
+projected generators have unit values on all characters.
+Density implies irreducibility of the Galois representation:
+the determinant character is that of $\Q(\sqrt{-3})$ by
+the toric side calculation of Theorem~\ref{oneorbit}, and
+a decomposition into two rational lines gives a sign line
+negative at complex conjugation. The corresponding character
+takes values of absolute value one at all embeddings, hence
+torsion on these generators. This contradicts density.
+
+The map cannot be regular into $U_4$ on $B$ by
+Theorem~\ref{noorbit}. By normality some affine coordinate
+has a polar divisor in $B$. Over a splitting field take a
+Laurent equation for the reduced union $J$ of all such
+divisors. The differences of its exponents span the plane:
+they span a nonzero Galois-stable space, since equations
+for this union differ by units. Compactify $B$ on a smooth
+refinement of the normal fan of this Newton polygon.
+The closure $\bar J$ misses the toric corners by the vertex
+terms, and its height is comparable to $h_B$ up to bounded
+terms by the monomial map (translate one vertex to zero).
+
+Resolve the graph with projections $p,f$ to this compactification
+and $X$, taking the reduced inverse image $G$ of the union
+of the two boundaries, with normal crossings. The logarithmic
+volume form of the torus gives an effective divisor
+$R\sim K+G$ containing every component of $p^*\bar J$.
+Indeed each strict polar component maps into $D$, so is
+in $G$. Over a point in the torus the ordinary Jacobian
+vanishes on every exceptional divisor. Over a point of
+$\bar J$ on the toric boundary the residue vanishes, since
+it is a smooth boundary point and the image is constant.
+Here we use only that this point is smooth on the toric
+boundary, regardless of singularities of $\bar J$.
+Thus $p^*\bar J\le cR$ for computable $c$.
+
+This graph argument accounts for simultaneous numerator and
+denominator zeros in reduction. We need avoidance only of
+$G$, which follows outside fixed primes from the integral
+output and the torus units by properness. Off the loci where
+the graph is modified, $\mathrm V_{\rm bd}$ with small
+tolerance now bounds $h_B$ off a computable proper closed
+set, as in Lemma~\ref{baseheight}. Enumerate the bounded
+points. The discarded proper subsets of $B$ contribute
+at most curves by the rational map on its domain, and the
+proper exceptional subsets upstairs have dimension at most
+one as well. This proves the lemma.
+\end{proof}
+
+\subsection{Returning to actual witnesses}
+\begin{proof}[Proof of Theorem~\ref{select}]
+Represent the sum as a regular function on a rationally
+defined torus evaluated on a finitely generated monoid, by
+restriction of scalars and normalized trace as in
+Theorem~\ref{unitlift}. Replace signed indices by differences
+of nonnegative ones. Every support character takes algebraic
+integer values on the generators, including all conjugate
+terms of the trace. Split off finite components and absorb
+translates in the function as in Theorem~\ref{oneorbit}.
+Pass to the torus quotient given by the saturated span of
+the support. These operations leave the support condition
+on generators intact. A constant function gives a plane
+level immediately.
+
+We first compute a finite closed cover by points and curves,
+by induction on the resulting torus dimension. For positive
+dimension form $I$ and take the exception in
+Lemma~\ref{drop}. Stratify it into pieces projecting either
+nondominantly or dominantly and quasi-finitely to $T$.
+This is possible since the dimension of the exception is
+at most $\dim T$. In the nondominant case apply the closed
+immersion case of \cite{semi} to the proper closed image
+closure and the original exponent group. Successful indices
+are a finite union of lattice cosets intersected with the
+nonnegative orthant. Decompose each into translates of
+finitely generated monoids. The new generators map into a
+proper subtorus after the finite component split, since a
+translate of their closure lies in the image closure. Use
+induction with the reading restricted there. It is harmless
+at this step to cover all solutions above that image.
+
+On the quasi-finite pieces use the quasi-finite corollary
+of \cite{semi}. Each family gives a rational map to $X$ on a
+torus, with the reading given by a regular function via
+translation and a power map. To make the monoid restriction
+precise, write its indices as $m=m_0+eLk$, $k\in\Z^d$, with
+the deletions of that corollary. Decompose the allowed $k$
+with $m\ge0$ into translated monoids by Presburger arithmetic.
+For a generator $v$ the vector $eLv$ is nonnegative, because
+the entire ray is allowed. Hence every surviving character
+in the reading still has algebraic integer values there:
+before collecting equal characters these are products of
+the original bases to the powers $eLv$. Restrict to the
+connected closure after the component split and translation.
+The rational formulas are defined on the relevant points
+by the open immersion of the quasi-finite piece in its finite
+completion. Thus they restrict on a dense open of the new
+torus, with the same reading identity. Lemma~\ref{rationaltorus}
+gives the required proper closed subset. Taking the union
+finishes the induction.
+
+For clarity we explain how this geometric conclusion gives
+an exact selection algorithm. On the resulting curves
+separate singular points, pass to complete normalizations,
+and mark the geometric places over infinity. Distinct
+conjugate components contribute rational points only in
+their finite intersections. On a curve of genus $g$ with
+$q$ marks and $2g+q>2$, the effective height inequality
+lists the integral points by positive log canonical degree.
+This uses only avoidance of the marks outside fixed primes.
+For every fixed point the equality $A(m)=a(P)$ is tested
+by the closed immersion algorithm of \cite{semi}.
+
+For the remaining rational curves two individually rational
+marks give only finitely many integral points: the coordinate
+with those zero and pole places and its inverse are integral
+over the affine coordinate ring after clearing constant
+denominators, so both have bounded denominators at integral
+points. The same argument over the splitting field treats
+imaginary conjugates using a coordinate of norm one (choose
+a rational point as origin, or discard a conic with none).
+The absolute values are then bounded at both embeddings.
+These denominator statements follow from finiteness of affine
+normalization, or by clearing the coefficients of monic
+equations. A constant reading on any curve contributes either
+no index or the entire equality set for that constant. Test
+existence of an integral point there by the same curve
+algorithm as in Section~\ref{sheets}, or simply test the
+whole plane level of the original problem. In the latter
+case all components are permitted, since only the reading
+was prescribed.
+
+With one mark or two conjugate marks and a nonconstant
+reading, $a$ has a pole at every mark by conjugacy. Thus
+the affine normalization maps \emph{finitely} to the
+$a$-line. Pull back by $A$ on the original torus. Apply
+\cite{semi} once more to recover all rational lifts. The
+three coordinates on the affine normalization are integral
+over $\Q[a]$. Clear a fixed integer denominator in their
+monic equations so fixed multiples of the coordinates are
+integral over $\Z[a]$. First test $A(m)\in\Z$ by eventual
+periodicity modulo the coefficient denominator. On the
+resulting lift families the coordinates are Laurent sums,
+and the same least-weight proof as in
+Theorem~\ref{unitlift} applies to each scaled coordinate:
+if its least weight were negative, its top power in the
+monic equation would have uniquely least weight. Thus at
+the primes dividing the fixed multiples all surviving
+bases have nonnegative valuations on the monoid parameters
+after torsion splitting. Finite rings test the remaining
+divisibilities. Project back to $m$ and take the union.
+All index descriptions are exact.
+
+Finally choose one index from each nonempty linear set of
+a semilinear decomposition, evaluate $A$ there and return
+these finitely many levels. Each has a witness. Enumerating
+triples on any retained level terminates, or one can use
+the lift descriptions. For the two stated benchmarks the
+fixed plane tests of \cite[Sections 523 and 532]{tools}
+are unconditional. This completes the proof.
+\end{proof}
+
+\subsection{Only one independent power can remain unbounded}
+The index description forces a stronger conclusion when the
+summands have independent bases. It gives finite selection of
+all but one summand even when the expression is allowed to
+have arbitrarily large cancellation.
+
+\begin{theorem}\label{axes}
+Assume $\mathrm V_{\rm bd}$. Fix multiplicatively independent
+integers $p_i>1$, nonzero rational $c_i$, and $c\in\Q$.
+For either surface take $a=y+2z$ and
+\[
+                   a=c+\sum_{i=1}^k c_i p_i^{m_i},
+                   \qquad m_i\in\mathbb N .
+\]
+The successful tuples form a computable finite union of points
+and arithmetic progressions parallel to coordinate axes. In
+particular one can compute a bound on the second largest
+exponent for $k\ge2$. If one requires two specified exponents
+to grow with the maximum, for example both at least a fixed
+positive rational fraction of it, all successful tuples
+and all integral triples on the resulting levels can be listed.
+\end{theorem}
+\begin{proof}
+Take a linear set in the semilinear answer. If two coordinates
+vary, adding all the nonnegative generators gives a ray on
+which at least two increase strictly. Along this ray the
+reading has the form
+\[
+                 c_*+\sum_{i\in I} d_i q_i^n ,
+                 \qquad |I|\ge2 ,
+\]
+with the $d_i$ nonzero and the $q_i>1$ multiplicatively
+independent. It escapes any fixed finite set of values by
+the largest base. By Theorem~\ref{select}, infinitely many
+of the corresponding triples must occur on a single curve
+with nonconstant reading and infinitely many integral points.
+After dropping finitely many points its normalization has
+genus zero and either one mark or two conjugate marks, and
+maps finitely to the reading line, as in the preceding proof.
+
+Pull this finite map back by $c_*+\sum d_i t_i$ on the
+split torus with coordinates $t_i$, using the cyclic group
+generated by the tuple of the $q_i$. By \cite{semi} a
+positive-rank index coset must occur. Every nonzero power
+of the generator is Zariski dense in the sense that its
+powers are dense, by multiplicative independence. Thus
+over the algebraic closure we obtain an actual morphism
+from the whole torus to the affine normalization, with
+reading
+\[
+                      c_*+\sum_{i\in I} d'_i t_i^e,
+                     \qquad e>0,\quad d'_i\ne0.
+\]
+It has nowhere vanishing differential. With two marks any
+map to the punctured normalization has multiplicative
+coordinate a unit in the Laurent ring, hence a constant
+times a character. This cannot produce exponent support of
+rank at least two.
+
+With one mark the normalization is an affine line over
+$\Q$. In its affine parameter $u$ the reading is a polynomial
+$H(u)$ of degree at least two. To see this, the three
+coordinates are polynomials over $\Q$. On \eqref{three}
+their leading point is rational and cannot be a base point
+since $z^3=3x^3$ there. On \eqref{four}, $x$ is nonconstant
+since at fixed integer $x$ there are only finitely many
+integral points. In top degree $3y^2+z^2=x^2$ on the
+leading direction by dividing the affine equation by $x$
+at infinity. Thus this rational direction is on the conic
+and cannot satisfy $x^2=13z^2$ with $y=-2z$. In both cases
+$\deg H$ is the maximum coordinate degree. Degree one
+would give a rational line carrying infinitely many integral
+points, excluded by the plane results of
+\cite[Sections 523 and 532]{tools}.
+
+Now take a root $\alpha$ of $H'$ and let $u=W(t)$ be the
+morphism just obtained. By the differential test $W-\alpha$
+has no zero in the torus. It too is a unit by the
+Nullstellensatz. This again forces exponent support of
+rank at most one, a contradiction. Hence each linear set
+has at most one varying coordinate. Numerical semigroup
+arithmetic converts these sets to progressions and isolated
+tuples. The last enumeration uses the fixed plane algorithms.
+\end{proof}
+
+For example the possible levels $2^m+3^m$ are effectively
+finite on both surfaces under the stated hypothesis. With
+$2^m+3^n$ one obtains a simultaneous bound on $\min(m,n)$,
+not a bound on both independently. Unrestricted integers
+need not have any representation in these families.
+
+\subsection{A finite selection test on the digits of a witness}\label{digitselection}
+One can specify the restriction by a finite automaton, without
+giving generators of any multiplicative group.
+
+\begin{corollary}\label{language}
+Under the hypotheses of Theorem~\ref{select} on either surface,
+take a base $b\ge2$ and a regular language of canonical signed
+base-$b$ expansions of polynomial growth (the number of accepted
+words through length $n$ is polynomially bounded in $n$).
+There is an effective finite list of accepted levels preserving
+existence. One can also compute exactly the set of successful
+lengths, as an ultimately periodic set with its finite prefix.
+In particular for any given $k$ one can select witnesses
+among readings having at most $k$ binary runs, with no limit
+on the lengths of the runs. One may count only the runs of
+ones instead.
+\end{corollary}
+\begin{proof}
+Separate signs, handle zero separately, determinize and remove
+all states outside accepting paths. Each strongly connected
+component containing a cycle must be a simple directed cycle,
+counting edges with their labels. Otherwise some vertex has
+two internal exits. Complete them to two return words with
+different first letters, then repeat each to a common length.
+Arbitrary concatenations, with a fixed prefix and suffix,
+give exponential growth. Conversely the simple-cycle condition
+gives a finite list of expressions
+\[
+               w_0 v_1^{m_1} w_1\cdots v_r^{m_r} w_r
+\]
+by following the component graph and choosing entrances and
+exits. The $v_i$ are nonempty, the $w_i$ may be empty.
+This also tests the growth promise.
+
+Write $[w]$ for the unsigned value. Apply
+$[uv]=b^{|v|}[u]+[v]$ and
+\[
+            [v^m]=[v](b^{m|v|}-1)/(b^{|v|}-1).
+\]
+Each expression gives a simple exponential sum in the
+nonnegative $m_i$, with fixed denominators. Apply
+Theorem~\ref{select} and project its Presburger answer by
+the affine length function, restoring the sign convention.
+Binary words with bounded runs are a special case.
+\end{proof}
+
+For example, the bound on runs can admit arbitrarily long
+strings consisting almost entirely of ones. If a computable
+bound on the number of runs needed by \emph{one} witness
+whenever a witness exists were supplied, this would suffice
+for unrestricted selection on these tests under
+$\mathrm V_{\rm bd}$. No such bound follows by running
+the corollary at successive $k$: a negative answer for every
+$k$ would require a further termination argument. This is
+where a uniform selection problem remains.

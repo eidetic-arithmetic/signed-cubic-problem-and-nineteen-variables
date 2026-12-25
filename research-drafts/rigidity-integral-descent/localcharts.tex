@@ -1,0 +1,275 @@
+\section{Can higher orders detect a lone point?}\label{charts}
+
+The first-order test might lose information. Even if two
+short directions exist, the cubic gives a new integral
+condition at every order of a two-parameter expansion.
+We solve all of these conditions at once and compare
+the cost with the first-order cost. The coefficients
+at later orders are free to be chosen. We do not prescribe
+the higher derivatives of a previously chosen map.
+
+Write $g=\gcd(\nabla F(P))>0$, $n=\nabla F(P)/g$ and
+$L=\max(1,H/\lambda(P))$. Call $B\ge1$ feasible if
+there is a series
+\[
+       \Phi=P+\sum_{i+j>0}v_{ij}s^it^j,\qquad
+       v_{ij}\in\Z^3,\qquad
+       \|v_{ij}\|_\infty\le H B^{i+j},
+       \qquad F(\Phi)=0,
+\]
+whose two linear terms are independent. Define $B_m$
+using just coefficients and equations through degree $m$
+and taking the minimum feasible cost at that order.
+Use $B_\infty$ for the infimum with all equations.
+
+\begin{theorem}\label{alljets}
+Unconditionally, for either benchmark there are effective
+constants $c,C>0$ independent of the order and the point
+such that
+\[
+              c L\le B_1\le B_m\le B_\infty\le C L
+                          \qquad(m\ge1).
+\]
+A single recursive construction gives the upper bound at
+all orders. It converges on the complex polydisk of radius
+$1/(CL)$ and is a local parametrization at zero. At every
+prime $p\nmid g$ it maps $(p\Z_p)^2$ bijectively onto the
+solutions in $P+(p\Z_p)^3$. The excluded primes divide
+a fixed computable integer.
+\end{theorem}
+\begin{proof}
+By \eqref{covol} any two independent integral tangent
+vectors include one of length $\gg H^2/\lambda$ by taking
+the area with a shortest vector. This proves the lower
+bound. Take a Gauss reduced basis $r_1,r_2$ of $\Lambda_P$.
+Both lengths are $O(HL)$ by the spacing calculation in
+Corollary~\ref{tancorrect}. Set the linear terms to
+$g r_1,g r_2$. We keep every positive-degree coefficient
+divisible by $g$, which is uniformly bounded.
+
+At degree $m\ge2$ the equation of bidegree $(i,j)$ has
+the form
+\[
+              g n\cdot v_{ij}+E_{ij}=0 .
+\]
+The known part $E_{ij}$ is a sum of products of two or
+three earlier positive-degree coefficients with multipliers
+$O(H)$ or $O(1)$ respectively. Thus $g^2\mid E_{ij}$.
+Solve $n\cdot w=-E_{ij}/g^2$ and take $v_{ij}=gw$.
+One may start with any solution by B\'ezout, then subtract
+multiples of the basis vectors by rounding both coefficients
+of its orthogonal projection. By \eqref{covol} this gives
+\[
+               \|v_{ij}\|_2\ll |E_{ij}|/H^2+HL .
+\]
+In particular no growing prime denominator has to be
+introduced.
+
+For convergence put $a_m=H^{-1}\sum_{i+j=m}\|v_{ij}\|_2$
+and $A(z)=\sum_{m\ge1}a_m z^m$. For a fixed effective
+$D\ge1$ the inequalities just proved give coefficientwise
+\[
+        A\ \preceq\ D L\big((1-z)^{-2}-1\big)
+                                 +D(A^2+A^3).
+\]
+After replacing $z$ by $z/L$ the inhomogeneous part is
+bounded coefficientwise by its value for $L=1$.
+The equality series with $L=1$ majorizes the new series
+by induction. It has positive effective radius. For example
+iterate its right side from zero at a small positive rational
+$z_0$ for which the right side at $1/(4D)$ is at most
+$1/(4D)$. The monotone iterates bound every partial sum
+there. This proves $a_m\le(CL)^m$ and complex convergence.
+Independence gives the local assertion by the inverse
+function theorem in two suitable output coordinates.
+
+At $p\nmid g$, some component of $n$ is a unit. Omit that
+coordinate. The remaining linear minor is the corresponding
+component of $\pm g^2 n$, a unit, by saturation of the
+basis. Hence the two remaining series, after subtracting
+their constants, have an integral formal inverse over
+$\Z_p$ converging on $(p\Z_p)^2$. The omitted coordinate is
+uniquely determined in its residue class by Hensel's lemma.
+This proves the simultaneous assertion at every such prime.
+\end{proof}
+
+\begin{corollary}\label{nosaving}
+Assume V. For any rational $\eta>0$ there is a computable
+cutoff beyond which \emph{every isolated witness} admits
+one such integral series with
+\[
+                    \|v_{ij}\|_\infty\le
+                        H^{1+\eta(i+j)}
+                        \qquad(i+j>0).
+\]
+If any order fails this budget above that cutoff, the point
+belongs to one of a computable finite list of mobile families.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{tanstop} with $s=1-\eta$ and $K\ge C$
+and increase the cutoff so $H^\eta\ge C$. Off the successes
+$CL\le H^\eta$. Retain the infinite families and absorb
+the finite cases in the cutoff.
+\end{proof}
+
+The obstruction to this approach is now precise. Insisting
+on every order of the cubic identity, integral coefficients,
+arbitrarily small fixed power loss per order and even
+simultaneous parametrization of the good residue disks
+does not force a second integral witness. The center itself
+was needed by the construction. A nonzero integer parameter
+need not lie in the disk of complex convergence. The
+conclusion does not address polynomial termination or the
+cost of continuing past the unit circle.
+
+\texttt{jets.py} constructs the series through a requested
+total degree. More generally at a smooth input triple $P$
+it preserves the value $F(P)$, checking a translated constant
+level. \texttt{check\_jets.py} uses that option for its finite
+tests. None of those sample triples solves a benchmark.
+
+\subsection{A product bound for continuation}\label{jetvolume}
+
+In fact the unit threshold has a geometric obstruction even
+when the two parameter budgets may be different. We use
+the open surfaces themselves here, with no arithmetic
+height inequality.
+
+\begin{theorem}\label{radiiproduct}
+Suppose a triple of power series with integer coefficients
+satisfies either cubic identically and has differential
+of rank two at zero. If it converges on the open complex
+polydisk of radii $R_1,R_2>0$, then
+\[
+                             R_1 R_2\le1 .
+\]
+There is a simultaneous version over all places of $\Q$.
+Allow rational coefficients integral outside a fixed finite
+set of primes $S$. Give open polydisks of convergence at
+infinity and every $p\in S$, with radii $R_{v,i}$ for the
+absolute values normalized by $|p|_p=1/p$. Then
+\begin{equation}\label{volprod}
+                      \prod_{v\in S\cup\{\infty\}}
+                              \prod_{i=1}^2 R_{v,i}\le 1 .
+\end{equation}
+In particular one may allow a common fixed denominator
+without changing the complex bound.
+
+More generally the product inequality holds in dimension
+$d$ for a full-rank series into a smooth affine variety over
+$\Q$ having a smooth projective compactification with
+normal crossings boundary and a log volume form nonzero at
+the center. Use any fixed closed affine embedding and $d$
+parameters in the product.
+\end{theorem}
+\begin{proof}
+Write $\omega$ for the volume form and
+$\Phi^*\omega=J(z)\,dz_1\wedge\cdots\wedge dz_d$.
+For the cubics use the residue form of divisor $-D$
+on the ordinary compactification. Then $J(0)\ne0$.
+Since the target is affine the regular form on the
+open is a sum of polynomial multiples of coordinate
+wedges. On a smooth affine hypersurface this follows
+directly from an identity $\sum A_i F_i=1$ on the
+hypersurface. Hence $J$ has the same open radii of
+convergence, in the sense of convergence on the given
+polydisks, and its coefficients are integral outside
+$S$ up to a common fixed denominator.
+
+Suppose the product exceeds one. Choose smaller positive
+radii $r_{v,i}$ still giving product greater than one,
+and put $b_i=\sum_v\log r_{v,i}$. For each nonzero
+coefficient of $\Phi$ or $J$ with multi-index $I$,
+Cauchy's estimates at infinity and coefficient bounds
+on the smaller nonarchimedean polydisks give
+\[
+                              b\cdot I\le C_0
+\]
+by the product formula. At a finite place one may also
+use directly the defining coefficient convergence of
+a power series. The constant does not depend on $I$.
+Since $\sum b_i>0$, choose rational numbers strictly
+larger than $-b_i$ with sum still negative. Clearing
+denominators gives integers $a_i$ such that
+\[
+       \sum_i a_i<0,\qquad
+       a\cdot I\ge \delta |I|_1-C_1
+\]
+for all these indices and some $\delta>0$. Reorder so
+$a_1<0$.
+
+Put $z_1=u^{a_1}$ and $z_i=c_i u^{a_i}$ for $2\le i\le d$
+with independent indeterminates $c_i$. All the series now
+belong to $\Q[c_2,\ldots,c_d]((u))$. The strict margin
+ensures only finitely many terms at each bounded order,
+also after any fixed number of differentiations. Thus
+products and the chain rule hold formally. In the new
+$J$ the constant term in the $c_i$ at $u$-order zero is
+$J(0)$, since $a_1\ne0$. Its order is at most zero.
+The transformed volume form is
+\[
+ a_1 u^{\sum_i a_i-1}J(u^{a_1},c_2u^{a_2},\ldots,c_du^{a_d})
+                  \,du\wedge dc_2\wedge\cdots\wedge dc_d ,
+\]
+of order strictly less than $-1$.
+
+On the other hand the Laurent point has a center on the
+compactification by properness over
+$\Q(c_2,\ldots,c_d)[[u]]$. A regular function at the center
+has regular differential in these formal coordinates.
+For each local boundary equation its logarithmic
+differential pulls back to an integer multiple of $du/u$
+plus a regular differential, by factoring off its order.
+This calculation can be made in an \'{e}tale chart after
+an unramified extension, since the boundary has normal
+crossings. At most one $du/u$ survives in a wedge.
+This contradicts the order just computed.
+\end{proof}
+
+For a common fixed denominator take all finite radii equal
+to one. Thus even allowing varying prime denominators
+cannot give a net volume gain if one charges their actual
+loss of convergence at the finite places. The constant
+one is sharp in the general theorem, as seen on the split
+torus embedded by coordinates and their inverses, using
+$1+z_i$ and $(1+z_i)^{-1}$.
+
+In particular, over a large isolated point the geometric
+mean of the two radii achievable with integral coefficients
+has supremum between $H^{-\eta}$ and $1$ under V, for
+every prescribed $\eta>0$ above its effective cutoff.
+The proof of the upper bound uses integrality in an
+essential way. Without a discrete coefficient lattice
+one can simply rescale both variables.
+
+There is also a one-direction test. If one radius exceeds
+one, setting the other variable to zero gives a nonconstant
+polynomial curve through the point by Cauchy's estimate.
+This is impossible at an isolated point. Conversely, for
+a given degree bound $d\ge1$, under V one can compute all
+image curves of nonconstant polynomial triples over $\Q$
+of degree at most $d$ that take an integral value at a
+rational parameter. Indeed each such triple of actual
+degree $e$ takes infinitely many integral values on an
+arithmetic progression of parameters, by clearing
+denominators around the given rational parameter.
+Its derivative multiplied by a fixed integer is integral
+there, and has size $O(H^{1-1/e})$. Apply the proof of
+Theorem~\ref{tanstop} with $s=1-1/(2d)$ and $K=1$.
+The image must be one of the finitely many exceptional
+curves, since its intersection with their union is
+infinite. Keep just the rational normalizations with
+one mark, degree at most $d$ and a rational parameter
+giving an integral affine point. Necessity follows by
+lifting the polynomial map to the normalization, and
+sufficiency by putting the mark at infinity. The integral
+parameter test was given in Section~\ref{tanselect}.
+This argument gives no bound on $d$ for an arbitrary
+curve.
+
+Thus higher-order solvability at every fixed power loss
+and extension to a polydisk of product greater than one
+have opposite limitations. The former is automatic for
+all sufficiently tall isolated points and the latter
+is impossible even with a known center. Neither detects
+the existence of that center.

@@ -1,0 +1,602 @@
+\section{Stopping with two freely chosen coefficients}\label{freequadratic}
+
+The duplication bound of Section~\ref{doubling} depends on
+the unknown level. Here we obtain a bound independent of
+that level under an additional test. There is no supplied
+quadratic field, norm, or direction of motion for the two
+coefficients. The test can succeed at a point arbitrarily
+far from a least point.
+
+For a nonzero integer $m$ write
+$S(m)=\prod_{p\parallel m}p$. Put
+\[
+ H(P)=\max(2,|x|,|y|,|z|),\qquad
+ q(X)=X^2+uX+v,\quad \Delta=u^2-4v,\qquad
+ B=\max(2,|u|,|v|).
+\]
+Require $u,v$ integral, $\Delta\ne0$, $q(x)\ne0$.
+
+\begin{theorem}\label{quadraticstop}
+Assume V. On each benchmark one can compute an integer
+$c\ge1$ and a finite list of pairs $(u,v)$ and curves at
+those pairs such that every integral point satisfies
+\[
+                       H(P)\le (B S(q(x)))^c
+\]
+unless it lies on a listed curve at the indicated pair.
+The list may be taken to consist only of curves carrying
+infinitely many integral points with $S(q(x))$ bounded.
+
+In particular for rational $K\ge1$ and $0<\eta<1/c$
+one can decide existence and infinitude and give a finite
+witness selection for
+\begin{equation}\label{movingS}
+                   B S(q(x))\le K H(P)^\eta .
+\end{equation}
+One may impose any fixed congruences on $P,u,v$, or use
+strict comparison in \eqref{movingS}. Infinitude here means
+infinitely many distinct triples. In the finite case all
+successful triples and their pairs can be listed.
+\end{theorem}
+
+The moving Pell arguments of \cite{movingpell} motivated
+the residue test below. Those arguments work with a fixed
+quadratic field and a single integral parameter. The new
+steps are to count contacts of order one before introducing
+a field, to use the differential of both branch values,
+and to control degenerations when the two ends are defined
+over a varying quadratic extension. For example, if
+$(x-a)^2-Dz_0^2=N$ with integral variables, $N\ne0$,
+$Dz_0\ne0$, one can take $u=-2a$, $v=a^2-N$ and
+$S(q(x))\le\operatorname{rad}|D|$. No bound on $z_0$
+or squarefreeness of $D$ is needed. The decision in
+\eqref{movingS} is for the displayed prime test itself.
+
+\subsection{The relative contact estimate}
+
+Use the induction of Section~\ref{adaptive} on closed loci
+of pairs $(P,(u,v))$. We describe the differences in detail.
+Write $h_X$ for the ordinary projective log height,
+$h_X=\log H+O(1)$, and $h_0=\log B$. After discarding a
+proper locus, the projection to the parameter image has
+normalized geometric generic fibers of dimension zero,
+one or two. As in that section, pass to the Stein base
+when needed, whose height costs $O(1+h_0)$ on an open.
+For dimension zero, or if $x$ is constant on the geometric
+generic fiber, elimination gives $h(x)=O(1+h_0)$.
+On integral points this suffices, since
+$H\ll(2+|x|)^3$ on \eqref{three} by divisibility, and
+$H\ll 2+|x|$ on \eqref{four} by definiteness at nonzero
+integer $x$ and insolubility at zero.
+
+In dimension two the generic surface is the entire cubic.
+The finite zero divisor of $q(x)$ is reduced over the
+generic parameter field since all affine fibers of $x$
+are reduced and $\Delta\ne0$. Its closure has height
+$2h_X+O(1+h_0)$: each plane of the pencil has class $H$
+in the notation of \eqref{ht}, less the fixed line $L$
+on the second model, where $h_L=O(1)$. Apply the last
+subsection of Section~\ref{adaptive} with the strict transform
+of this one reduced divisor. In detail, use V on the boundary
+alone to make exceptional heights at most
+$\epsilon h_X+O_\epsilon(1+h_0)$ and then add the strict
+transform in a second application. The truncated finite count
+for $q(x)=0$ is at least
+$(2-\epsilon)h_X-O_\epsilon(1+h_0)$ after adjusting
+tolerances. Outside fixed bad primes, reduction to the
+strict transform forces reduction to $q(x)=0$ because
+$P,u,v$ are integral. The full count is at most
+$\log|q(x)|\le 2h_X+O(1+h_0)$. Twice the truncated count
+minus the full count is a lower bound for $\log S(q(x))$.
+This yields the required positive saving.
+
+For a normalized generic curve let $g$ be its genus, $s$
+its degree for the pulled-back hyperplane, and $r\ge1$
+the number of marks (poles of any affine coordinate).
+Let $l$ count the geometric simple zeros of $q(x)$
+\emph{off the marks}. We have on an open, for every
+$\epsilon>0$,
+\begin{equation}\label{simplecurve}
+ \log S(q(x))\ \ge\
+ \left(\frac{l+2(2g-2+r)}s-\epsilon\right)h_X
+                   -O_\epsilon(1+h_0).
+\end{equation}
+Indeed use the curve calculation of Section~\ref{adaptive}
+with only the $l$ simple zeros $E$ and the reduced boundary
+$\Gamma$ marked. Twice the truncated count for $E$ minus
+the full count for $E$ is bounded below, up to tolerance
+and parameter costs, by the height of $2(K+\Gamma)+E$.
+Here and below $K$ in a divisor expression denotes the
+canonical divisor. Its generic degree gives \eqref{simplecurve}
+by subtracting a slightly smaller multiple of the hyperplane.
+For the comparison with $S$, away from the discarded base
+locus these simple zeros are disjoint from all other zeros
+and poles on the family of curves. Contacts lost at places
+of bad parameter reduction cost $O(1+h_0)$. To see this,
+spread out over an open of the base where all horizontal
+components are disjoint, with the stated multiplicities.
+The omitted places outside a fixed finite set meet a
+proper closed set of the base and their sum of $\log p$
+is bounded by a hypersurface height on the base. The
+quantity $2\mathbf 1_{j>0}-j$ at an omitted contact of
+order $j$ is at most one, even for arbitrarily deep
+contacts. Vertical components of the inverse boundary
+cost at most the same type of height. This proves the
+comparison without bounding the depth of a collision.
+
+Only $g=0$ and $r\le2$ can remain without a positive
+coefficient. Put $d=\deg x>0$ and let $p\le r$ be its
+number of geometric poles. Ramification at the poles
+already costs $d-p$, leaving at most $d+p-2$ over the
+two targets, the roots of $q$. Each unit of ramification
+eliminates at most two simple preimages. Thus
+\[
+           l\ge 2d-2(d+p-2)-(r-p)=4-r-p .
+\]
+If the numerator in \eqref{simplecurve} is nonpositive,
+we must have $p=r$, $l=4-2r$, and equality throughout.
+In particular the only finite branch values are among
+the two targets and all ramified points over them have
+index two. This equality condition will let us keep the
+actual exceptional curves.
+
+\subsection{Why the critical values cannot vary independently}
+
+Suppose the parameter image has positive dimension.
+The family of images on the benchmark cannot be a fixed
+curve. Otherwise on its normalization any finite branch
+value of $x$ must be a constant root of the moving quadratic,
+and there is at most one such root. It would be rational
+by uniqueness. The normalization of the fixed image is
+geometrically rational, dominated by a rational curve.
+A map of degree greater than one with at most one finite
+branch value is totally ramified over that value and
+infinity by Riemann--Hurwitz. In a rational parameter it
+gives a translated power, with $y,z$ polynomial since all
+marks are over infinity of $x$. This contradicts
+Section~\ref{pure}. Degree one gives the same contradiction.
+The fixed image is defined over $\Q$ by descent. Thus the
+family dominates the surface.
+
+Write $k$ for the function field of the Stein base. The
+pullback of the logarithmic volume form $\omega$ of the
+cubic is nonzero. Its contraction along a base direction
+restricts to a differential on the geometric generic fiber
+with at most simple poles at the marks. More precisely use
+the component in base one-forms tensored with relative
+one-forms, modulo pure base two-forms. This component is
+nonzero since the map is dominant and the fiber is not
+contracted. It follows that $r=2$, and at each mark the
+residue is nonzero as a base differential. A mark mapping
+to the smooth part of the boundary must move, since there
+the residue is the order of contact times the pullback of
+the boundary differential.
+
+Write $a=-u/2$ and $N=\Delta/4$. The divisor of
+$(x-a)^2-N$ on the geometric generic rational curve is
+even. Its square root is a rational function there.
+The product of the two conjugate factors $x-a$ plus or
+minus this root is $N$. The factors have zeros and poles
+only at the two marks and are nonconstant. Hence, after
+finite extension of $k$ and a choice of parameter $w$,
+\begin{equation}\label{twoends}
+                   x=a+(w^n+N w^{-n})/2,\qquad n\ge1 .
+\end{equation}
+In particular both finite critical values occur.
+
+Write the pulled-back form on this product chart as
+\[
+              (dw/w)\wedge\beta+\gamma
+\]
+with $\beta\ne0$ a base one-form and $\gamma$ a base
+two-form with coefficients a priori rational in $w$.
+The form of the first term follows from the two logarithmic
+poles. The entire two-form is closed, as a pullback from
+a surface. Consequently $w\partial_w\gamma$ is constant
+in $w$ and must vanish by the Laurent expansion at zero.
+So $\gamma$ too is independent of $w$. Wedge with $dx$,
+which gives zero by pullback. At $w^n=\pm\sqrt N$ the
+relative derivative of $x$ vanishes. Taking the mixed
+component there gives
+\[
+                    d(a+\sqrt N)\wedge\beta
+                  = d(a-\sqrt N)\wedge\beta=0 .
+\]
+Equivalently this follows directly from the mixed component
+without using closedness, since the term containing
+$\gamma$ is then multiplied by the relative derivative.
+The two critical values cannot be algebraically independent.
+Thus the parameter image is a curve.
+
+\subsection{The base and its real ends}
+
+Let $B_0$ be the smooth complete curve with function
+field $k$. Its map to the complete parameter image is
+finite. Integral pairs $(u,v)$ with rational lifts to
+$B_0$ are subject to the integral curve test: on the
+preimage of the affine curve take integral generators
+over its coordinate ring and clear constant denominators.
+At every rational lift their scaled values are integral.
+As usual, exceptional levels where the base map was
+undefined are treated by induction on the discarded loci.
+By V and the genus-zero procedure the base supplies
+only finitely many computable pairs unless $B_0$ is
+rational with one rational end or two real quadratic
+conjugate ends. Here ends are poles of $u$ or $v$. In
+particular they form one Galois orbit.
+
+We may moreover restrict to specializations where the two
+marks on the fiber are real. If they are a nonreal pair,
+the real points cannot approach them closer than a fixed
+inverse power of the parameter height in bounded projective
+charts. Here is a precise way to use this observation.
+On a smooth proper model of the family over an open base,
+on each real fiber without real marks the continuous
+function $\max(1,|x|)$ has a finite maximum. It is
+semialgebraic in the base point by real quantifier
+elimination. On the real base curve its growth at the
+finitely many endpoints of semialgebraic intervals is
+bounded by a computable inverse power of distance, by
+the polynomial equations for its graph. One can also
+use a rational coordinate on $B_0$ and the ordinary
+univariate root bound on each graph piece. At a rational
+parameter, nonzero polynomial coefficients have lower
+bounds inverse polynomial in its height, by clearing
+denominators. The coordinate height is $O(1+h_0)$ in
+logarithms by finiteness. This gives the required bound
+on $H$ in the nonreal case, allowing finitely many extra
+parameter values.
+
+Let $B_1$ be the normalization of $B_0$ in the algebra of
+the two marks, of total degree two, possibly split. The
+direction of a mark is defined here, before the extra
+extension used to obtain \eqref{twoends}. If arbitrarily
+large integral parameter pairs have real marks, then
+above one real end every point of the double cover is
+real, by properness and the degree-two condition (allowing
+a double point in the fiber). This is a geometric statement
+about the points of the normalization: two distinct points
+interchanged by complex conjugation have neighborhoods
+without real points. If there is no such end, real quantifier
+elimination gives a bound on the parameter pairs with
+real marks, since the coordinate functions are bounded
+on the remaining real locus. We may therefore assume there
+is such an end. Each Galois orbit over the ends contains
+a real point, since the ends downstairs are conjugate.
+In particular every component field of the marks admits
+an ordering by expansion at a smooth real point.
+
+\subsection{Three flexes and at most two orbits}
+
+On \eqref{three} both marks must move on the smooth
+elliptic boundary. Thus they generically avoid $x=0$
+and the three entries $y,z,-y-z$ have pole order exactly
+$n$ at both ends of the fiber. In particular multiplying
+them by $w^n$ gives three degree $2n$ polynomials $Y_i$
+with nonzero constants, whose sum is zero. Their product
+is $-w^{3n}P(x)$ with $P(x)=6x^3+x^2+1$.
+Over each of the three geometric roots $\theta$ of $P$
+each entry has $2n/3$ roots with multiplicity. Indeed
+the generic fiber before choosing $w$ is geometrically
+integral over $k$, the base is geometrically integral
+over $\Q$, and the three $\theta$ are conjugate over $k$.
+Count the zeros of the original entry on the fiber.
+There are $2n$ in all and none at the marks.
+
+Consider any geometric place of the base away from its
+ends. Extend its valuation to the field of the chart.
+Normalize each $Y_i$ to be monic. All three monic
+polynomials are integral there: their roots satisfy
+\[
+            w^{2n}+2(a-\theta)w^n+N=0 .
+\]
+The product of the leading coefficients is constant
+nonzero. If any has a pole, exactly two have the same
+maximal pole order and the third tends to zero by the
+sum and product. Dividing the sum relation by a coefficient
+of maximal pole order shows that the two corresponding
+monic polynomials have identical reductions.
+
+Write $a_0,N_0$ for the residues. If $N_0\ne0$, choose
+$\theta$ different from both $a_0\pm\sqrt{N_0}$. The
+displayed polynomial for that $\theta$ has $2n$ simple
+nonzero roots in reduction, shared with no other group.
+If $N_0=0$ choose $\theta\ne a_0$. There are still $n$
+simple nonzero roots private to that group. In either case
+none can belong to either of the two identical reductions,
+since its total multiplicity is one. The third polynomial
+has room for only $2n/3$ roots from this group. This
+contradiction excludes every such pole.
+
+The direction at $w=\infty$ has first coordinate one
+after division by the leading coefficient of $x$ and
+the other coordinates just twice the leading coefficients
+of the corresponding polynomials. The argument works
+with either mark chosen first. Thus the inverse images
+on $B_1$ of the three rational flexes with $x=0$ lie
+over the ends of $B_0$. There are at most two Galois
+orbits there. A moving direction would hit all three
+flexes by surjectivity on a complete component, requiring
+three distinct orbits. This excludes the product family.
+
+\subsection{The collision on the conic}
+
+On \eqref{four}, at either mark $y,z$ have pole orders
+at most $n$. Indeed larger orders would force cancellation
+of $3y^2+z^2$ in the leading terms, impossible in the
+ordered mark field. The direction therefore lands on the
+smooth conic away from its intersections with the boundary
+line. The two ratios $Y,Z$ to the leading term of $x$
+satisfy $3Y^2+Z^2=1$ on $B_1$. They have no poles over
+the ends of $B_0$ since each orbit there has a real point.
+Again the nonzero residue requires the direction to move.
+
+At any other place use \eqref{twoends} and the Gauss
+valuation in $w$ as in \cite{movingpell}. If a coefficient
+of $y$ or $z$ has a pole, multiply both by the same power
+of a uniformizer, obtaining reductions $y_0,z_0$ not both
+zero with exponents between $-n$ and $n$. They satisfy
+\[
+          (3x_0-1)y_0^2+x_0 z_0^2=0,\qquad
+          x_0=a_0+(w^n+N_0w^{-n})/2.
+\]
+Hence $(1-3x_0)/x_0$ is a square. When $N_0=0$ at least
+one of $0,1/3$ has simple nonzero preimages, and the
+same is true for $N_0\ne0$ unless
+\[
+                      a_0=1/6,\qquad N_0=1/36 .
+\]
+We must handle this collision since both input coefficients
+can vary freely.
+
+Put $t=w^n$, $c_0=1/6$, and $\rho^2=-3$. Then
+$x_0=(t+c_0)^2/(2t)$ and, with a choice of sign,
+\[
+         w^n y_0=(t+c_0)h(w),\qquad
+         w^n z_0=\rho(t-c_0)h(w)
+\]
+for a nonzero polynomial of degree at most $n$. This
+follows by coprimality and the degree bounds. The three
+roots $\theta$ of $X^3-2$ avoid $0,1/3$. Thus $x=\theta$
+gives $6n$ distinct nonzero points also distinct in
+reduction, after passing to a splitting extension. At
+each point the ratio $z/y$ is defined, with square
+$1/\theta-3$, since simultaneous vanishing would give
+a multiple zero of $x^3-2$.
+
+Let $\zeta$ be a primitive $n$th root of unity. Except at
+most $2n$ of these points, neither $w$ nor $\zeta w$
+reduces to a root of $h$. There the two values of $z/y$
+agree in reduction by the displayed formulas and hence
+agree exactly, since the two possible values are distinct
+constants in residue characteristic zero. It follows that
+\[
+       w^{2n}\big(z(\zeta w)y(w)-z(w)y(\zeta w)\big)
+\]
+vanishes at at least $4n$ distinct points. Its degree
+is at most $4n-1$ by cancellation of the top coefficient.
+It is identically zero. Since $x$ is rotation invariant,
+the equation shows that $y,z$ are preserved up to a
+common sign. At least one has a nonzero coefficient of
+$w^n$ by the conic equation, so the sign is positive.
+
+Thus the functions on the image are Laurent polynomials
+in $w^n$ with exponents only $-1,0,1$. In particular the
+image is planar and has degree at most two. This is
+impossible even over the generic parameter field. A plane
+containing the image can be chosen over $k$ by linear
+descent. A line image is itself defined over $k$, and
+a conic image leaves a residual line defined over $k$.
+All 27 lines are constant and $k$ has no new algebraic
+constants. The only rational line on this cubic is $L$:
+a rational line has class in the span of $H,L$ by
+Section~\ref{sec:poles}, and for a line different from
+$L$ the intersections with $H,L$ are $1$ and $0$ or
+$1$. Solving for the class gives self-intersection
+different from $-1$ in both cases. A plane through $L$
+has constant affine $x$, also impossible.
+
+This excludes the collision. The leading ratios at the
+first mark in \eqref{twoends} are now regular everywhere
+because its leading coefficient is $1/2$ even at zeros
+of $N$. The same holds on every component by choosing
+the mark first. They must be constant, the required
+contradiction.
+
+\subsection{Fixed pairs and an effective stopping index}
+
+It remains to handle fixed coefficient pairs. The preceding
+induction gives only finitely many such pairs to examine
+on the exceptional loci. Apply the same dimension and
+degree tests there. For each remaining curve with equality
+in the ramification calculation, use its smooth completion
+$C$. Handle the finitely many singular points of the image,
+excluded points and zeros of $q(x)$ directly, respecting
+the exclusions in the theorem. The ordinary integral curve
+algorithm (including any congruences) lists a finite set
+or gives infinitely many solutions on the open. Explicitly,
+one tests for rational points on the genus-zero model by
+the conic algorithm. With one mark the affine coordinates
+are polynomials, and an integral generator after clearing
+denominators confines the parameter to a fixed rational
+lattice. With two marks the coordinate sending the marks
+to zero and infinity and its inverse are integral over
+the affine ring after scaling by constants. Their fractional
+ideals therefore have bounded numerator and denominator.
+In the split or imaginary case the remaining units are
+finite. In the real quadratic case impose conjugacy (a
+fixed norm), then integrality and the prescribed residues
+on the finitely many orbits by reduction modulo a common
+denominator times the modulus. This gives periodic tests
+on norm-one units. These procedures use finiteness of
+normalization and work even when the affine model is singular.
+
+Whenever this gives an infinite set we claim that it
+contains an infinite subset on which even the squarefree
+part
+\[
+                 \kappa(m)=\prod_{v_p(m)\ {\rm odd}}p,
+                 \qquad m=q(x)
+\]
+is constant. Indeed choose an allowed smooth point with
+$|x|$ large enough that $q(x)$ is positive and nonsquare.
+Only bounded $x$ can give a square by factoring
+$(2x+u)^2-4q(x)=\Delta\ne0$, and every level is finite.
+Put $D_0=\kappa(q(x))>1$ at this seed. Normalize the cover
+\[
+                         D_0 t^2=q(x)
+\]
+of $C$. For one mark it has precisely two simple branch
+points, by $l=2$ and the equality conditions. It has genus
+zero, a rational lift of the seed, and two conjugate real
+marks: the leading term of $q(x)$ at the pole of $x$ is
+a square, so the residue field there becomes
+$\Q(\sqrt{D_0})$. For two marks the divisor is even and
+$C\simeq\PP^1$ over $\Q$. Thus $q(x)$ is a constant times
+a square in $\Q(C)$ by the degree-zero Picard group.
+The seed makes the cover split and either component has
+the original two real conjugate marks.
+
+In both cases the original coordinates and $t$ have poles
+only at the two marks. Use a coordinate taking these to
+zero and infinity and the lifted seed to one, so conjugation
+inverts the coordinate. All four functions are Laurent
+polynomials in it. Powers of a nontrivial norm-one unit
+congruent to one modulo all denominators times the required
+modulus give rational integral values with the seed residues.
+They avoid any finite exclusions eventually and $|x|$
+tends to infinity. This proves the claim. In particular
+$S(q(x))\le D_0$ along this sequence.
+
+Run the unrestricted curve tests first to keep only
+infinite curves on the list. Absorb all isolated points
+and finite sets into $c$, possible since $B\ge2$.
+All open-set arguments above discard only computable
+proper closed loci. Take their closures at each stage
+and repeat in smaller dimension, separating conjugate
+components by placing rational points on their intersections
+when necessary. Thus the construction terminates.
+
+For the query with congruences, off the list enumerate
+\[
+           H\le K^{c/(1-c\eta)},\qquad B\le K H^\eta .
+\]
+On the list repeat the curve tests with the congruences.
+Finite outputs can be tested directly. An infinite output
+supplies a successful representative by the unit construction,
+even with strict comparison, since $\eta>0$. All comparisons
+can be made by integer powers. This proves
+Theorem~\ref{quadraticstop}, also with $\kappa$ in place of
+$S$ throughout.\hfill$\square$
+
+For clarity, take $A_*$ to be the maximum of two and the
+absolute levels in the finite output including one successful
+representative for each infinite case. Then
+\[
+          J=2+\left\lceil(9/4)\log_2 A_*\right\rceil
+\]
+is a computable stopping index in Corollary~\ref{stopping}
+for the restricted query, checking $0,\pm1$ separately.
+The same $J$ suffices for ordinary existence in any
+given congruence class under the promise that if the class
+has a point, \emph{some} point there admits the indicated
+test with the given $K,\eta$. None of this requires
+that a least point pass the test.
+
+\subsection{How expensive is universal coverage?}
+
+The next result measures the loss in replacing successful
+cubic levels by all integer levels. Define
+\[
+ M(x)=\min_{u,v\in\Z,\ \Delta q(x)\ne0} B S(q(x)).
+\]
+This is computable: any admissible pair gives a cutoff on
+$B$ for all competitors. In the language of \cite{necessary}
+we retain all successful choices at the cost threshold.
+No common field or common coefficient is required.
+
+\begin{theorem}\label{halfprice}
+Unconditionally, for $X\ge2$ and $2\le T\le\sqrt X$,
+\[
+ M(x)\le 2\sqrt{|x|}+2\quad (|x|\ge2),\qquad
+ \#\{|x|\le X:M(x)\le T\}
+      \ll X^{2/3}T^{2/3}\log^2(2X).
+\]
+Thus the optimal exponent for universal coverage is exactly
+$1/2$, even for coverage on a set of positive upper density.
+The same conclusions hold with $\kappa$ instead of $S$.
+\end{theorem}
+\begin{proof}
+For positive $x$ take $j=\lfloor\sqrt x\rfloor$,
+$u=2j+1$, $v=j^2-x$. Then $q(x)=(x+j)^2$ and
+$\Delta=4x+4j+1$. Change the sign of $u$ for negative $x$.
+This proves the upper bound with either cost.
+
+For the counting assertion use the cheaper cost $S$ and
+positive levels by symmetry. We may ignore $x\le100T^2$,
+within the stated estimate. Sort pairs into dyadic boxes
+\[
+ B\asymp b,\qquad \max(\sqrt b,|u|)\asymp U,\qquad
+               \sqrt b\le U\ll b,\quad b\le T ,
+\]
+using lower endpoints. Here $q(x)>0$. Write it as
+$s d^3 h^2$, taking $s=S(q(x))\le T/b$ and putting
+the primes of odd order at least three into $d$, once
+each. Use positive $h$. With $n=2x+u$ we have
+\begin{equation}\label{strip}
+       0<|n^2-4sd^3h^2|=|\Delta|\ll U^2 .
+\end{equation}
+For given $n,s,d,h$ there are only $O(b/U)$ possible
+$u$, since $|u^2-\Delta|\le 8b$. This follows by interval
+length for $|u|\ge U$, and by the size bound for
+$U=\sqrt b$. Each determines $x$. Counting just one level
+per near-square could lose an unbounded factor here.
+
+Fix $s,d$ and put $\lambda=2\sqrt{sd^3}$. In each dyadic
+range $n\asymp R$ the integer pairs $(n,h)$ lie in
+\[
+            |n|\ll R,\qquad |n-\lambda h|\ll U^2/R ,
+\]
+a symmetric parallelogram of area $O(U^2/\lambda)$.
+If the pairs span the plane their number is bounded by
+a constant times the area. Indeed triangulate their convex
+hull together with the origin using every point, and use
+area at least $1/2$ per lattice triangle. If they lie on
+one line through zero, write them as multiples of a primitive
+vector. Its norm difference in \eqref{strip} is a nonzero
+integer, so there are $O(U)$ possible multiples. This is
+where exclusion of zero discriminant matters. The total
+over ranges is therefore
+\[
+                O\big((U+U^2/\lambda)\log(2X)\big).
+\]
+There is also a bound $O(X/\lambda)$: there are this many
+possible $h$, and $n$ is within bounded distance of
+$\lambda h$ as $x>100T^2$.
+
+Sum the first estimate up to
+$D=(X/(U\sqrt s))^{2/3}$ in $d$, and the second beyond.
+Including the multiplicity $O(b/U)$ gives for this $s$
+\[
+ \ll \log(2X)\left(bU/\sqrt s+
+              b X^{2/3} U^{-2/3}s^{-1/3}\right).
+\]
+Here $D\ge1$ in the relevant range, or the tail estimate
+alone suffices. Summing over $s\le T/b$ and then geometrically
+over $U$ gives
+\[
+       \ll \log(2X)\left(b^{3/2}T^{1/2}+X^{2/3}T^{2/3}\right)
+\]
+per $b$. Summing over $b$ proves the claim.
+\end{proof}
+
+In particular, for each $\epsilon>0$ almost every positive
+integer has $M(x)>x^{1/2-\epsilon}$. This does not exclude
+coverage on the two surfaces. Even a zero-density set of
+levels could contain every successful one. We may enlarge
+$c$ in Theorem~\ref{quadraticstop} to at least six. Then
+$H\ll (2+|x|)^3$ makes every permitted window with fixed
+$K$ lie in the sparse range of Theorem~\ref{halfprice}.
+Using the universal construction as the missing witness
+selection would require a stronger estimate or an additional
+property of cubic points.

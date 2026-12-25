@@ -1,0 +1,221 @@
+\section{Counting isolated points on the product cubic}\label{spacing}
+
+Write $P,Q$ for points of \eqref{three}, $x_1,x_2$ for
+their first coordinates. We prove a bound with an
+arbitrary positive exponent. Both the interval and the
+prime support can move without a description length charge.
+
+\begin{theorem}\label{uniformclusters}
+Assume V. Given rational $\epsilon>0$ one can compute
+$N$ so that for every real $B\ge2$ the following hold
+for isolated integral points of $U_3$ with $B\le H\le 2B$.
+\begin{enumerate}
+\item Any real interval of length $B^{1-\epsilon}$ contains
+the first coordinates of at most $N$ such points, counting
+all points above each coordinate.
+\item Given any positive integer $q\ge B^\epsilon$,
+at most $N$ such points have $q\mid x$.
+\end{enumerate}
+Consequently the number of isolated integral points of
+height at most $B$ is effectively $O_\epsilon(B^\epsilon)$.
+If the integral set is finite the very same bounds hold
+for the entire set.
+\end{theorem}
+
+Unlike a test for a prescribed relation, the first assertion
+allows the difference between two levels to be nearly as
+large as the levels. The second assertion does not require
+a fixed set of primes or an upper bound on their product.
+Neither assertion requires the points to be distinguishable
+from mobile points by an algorithm.
+
+\subsection{A drop by two dimensions}
+
+We will bound the pairs with either
+\begin{equation}\label{paircharge}
+      |x_1-x_2|\le B^{1-\epsilon}
+           \qquad\text{or}\qquad
+      \gcd(x_1,x_2)\ge B^\epsilon .
+\end{equation}
+We may decrease $\epsilon$ to assume $0<\epsilon<1$.
+We show that off an effective box all such pairs lie
+on a computable finite union of surfaces generically
+finite over both factors. First take the full product,
+then each remaining threefold $W$ dominating both
+factors. Any proper image in either factor gives an
+effective bound by isolation and comparability of heights.
+As usual replace geometrically reducible components
+containing rational points by conjugate intersections.
+It suffices at each step to force a proper closed
+exception or an effective height bound.
+
+Use a smooth model $Z$ of the current variety of pairs
+with projections $p,q$ to $X$ and reduced normal crossings
+inverse boundary $G$ from both factors. Use $q$ here for
+the second projection only. Resolve also the rational
+map $x_1/x_2$ to the projective line and the divisor of
+$f=x_1-x_2$ together with $G$ when $f\ne0$ generically.
+All birational changes are used on an isomorphism open,
+retaining omitted loci for the induction. Write
+$A=K_Z+G$ and $h=\log B$.
+The pullback of a product polarization is big with
+height $O(h)$, and $N^{(1)}(G)=O(1)$ by integrality.
+Thus given any small rational $\tau>0$, V gives
+\begin{equation}\label{pairupper}
+                      h_A\le\tau h+O_\tau(1)
+\end{equation}
+off a computable exception. In dimension four the product
+of the two log volume forms gives $h_A\ge-O(1)$.
+
+In dimension three there is a canonical vertical
+direction on the first surface. Indeed the map
+\[
+       p^*\Omega_X^1(\log D)\longrightarrow A,\qquad
+       \alpha\longmapsto p^*\alpha\wedge q^*\omega
+\]
+defines a nonzero section $\sigma$ of $p^*E\otimes A$.
+Here $\omega$ is the residue volume form. It is nonzero
+as a map at the generic point since the kernel of $dq$
+has dimension one and injects under $dp$ there.
+Resolve its projective direction so it gives a morphism
+to $Y$ with tautological line $L$. The same formula
+on the new model still factors through $L\otimes A$,
+by agreement on the dense open. Thus
+\[
+                  A=\xi_Z+R,\qquad \xi_Z=L^\vee ,
+\]
+in line bundle notation, with $R$ the effective zero
+divisor of this section of a line bundle. Off its support
+the direction at a rational pair has a primitive integral
+representative $v$ at $P$.
+
+By \eqref{dirheight} and the uniform minimum estimate of
+Section~\ref{tanselect}, $h_{\xi_Z}\ge-\tau h-O_\tau(1)$
+for large isolated $P$. From \eqref{pairupper} and
+effectivity of $R$ it follows that
+\begin{equation}\label{pairdirection}
+  -\tau h-O_\tau(1)\le h_A,\qquad
+  h_R\le 2\tau h+O_\tau(1),\qquad
+  \|v\|_\infty\ll_\tau B^{1+\tau}.
+\end{equation}
+In particular we can apply Theorem~\ref{allvelocities}
+with tolerance $\epsilon/10$ by choosing $\tau$
+sufficiently small. We get
+\[
+ |v_x|\gg B^{1-\epsilon/10},\qquad
+             \gcd(x_1,v_x)\ll B^{\epsilon/10}.
+\]
+As this direction is vertical for the second projection,
+if $f=0$ identically it would have $v_x=0$. Hence we may
+assume $f\ne0$ and put its zero locus into the next step.
+
+\subsection{The real estimate}
+
+Write $F$ for the reduced zero divisor of $f$ outside
+$G$, taking closures. All its poles are on $G$. Apply
+V with $G+F$. In the truncated count the terms from
+$G$ are bounded and the others are at most
+$h_F-\lambda_{F,\infty}+O(1)$ by the effective divisor
+height comparison. Here $\lambda_{F,\infty}$ is a
+local height at the real place. Thus in either dimension
+\begin{equation}\label{pairreal}
+      \lambda_{F,\infty}\le \tau h-h_A+O_\tau(1)
+                                  \le2\tau h+O_\tau(1).
+\end{equation}
+The logarithmic form $df/f$ has norm as a section of
+$\Omega_Z^1(\log G)$ at most
+$O(\exp(\lambda_{F,\infty}))$. Indeed multiplication
+by the local equation of $F$ removes its additional
+poles, since $G+F$ has normal crossings. All bundle norms
+here may be given by fixed algebraic presentations with
+bounded comparison factors on compact charts.
+
+In dimension three wedge with $q^*\omega$. The result
+is evaluation of $\sigma$ on $dx_1/f$. At the real
+place the norm of $\sigma$ in $L\otimes A$ is
+$\gg\exp(-h_R)$, as the sum of its remaining local
+heights is bounded below. The norm of $v$ in $E$
+is comparable to $\|v\|_\infty/H(P)$ by the local
+calculation of \eqref{dirheight}. Therefore
+\[
+       \frac{B^{1-\epsilon/10}}{|f|}\,
+           B^{-\tau}\exp(-h_R)
+                  \ll_\tau \exp(\lambda_{F,\infty}).
+\]
+Equations \eqref{pairdirection} and \eqref{pairreal}
+exclude the first alternative in \eqref{paircharge}
+for large $B$.
+
+In dimension four the determinant of the logarithmic
+differential to the product is the above volume section
+of $A$. The inverse differential has norm $O(\exp(h_A))$
+by the adjugate formula, since the differential itself
+has bounded norm. Here we use the determinant
+of the differential, bounded below
+by a constant times $\exp(-h_A)$. On the first factor
+$\|dx_1\|\gg |x_1|$ in log cotangent norm for large
+$|x_1|$ near a general point of $D$. To avoid any need
+for uniformity near the zeros of its leading coefficient,
+use a primitive shortest tangent vector at $P$ instead.
+Its norm in $E$ is bounded by Section~\ref{tanselect},
+and its first component is $\gg B^{1-\epsilon/10}$ by
+Theorem~\ref{allvelocities}. Pull the vector paired with
+zero in the second factor back by the inverse matrix.
+Evaluation of $df/f$ gives
+\[
+          B^{1-\epsilon/10}/|f|
+              \ll_\tau \exp(h_A+\lambda_{F,\infty}).
+\]
+This again suffices.
+
+\subsection{The finite primes}
+
+The divisor $x=0$ on $U_3$ is reduced, of total height
+weight one. Indeed its closure is a plane section with
+no boundary component, and $yz(y+z)=1$ is smooth in
+the affine plane. By Theorem~\ref{private}, applied to
+its components with sufficiently small tolerances, for
+each point the part of $|x|$ left after removing the
+simple primes outside any fixed finite set is at most
+$O(B^{\epsilon/10})$. Isolation disposes of the exceptional
+curves. Thus if the second alternative of \eqref{paircharge}
+holds, the product of primes simple on both sides
+outside the bad set is $\gg B^{4\epsilon/5}$.
+
+At each such prime $x_1/x_2$ is a unit on the chosen
+chart of the resolved map, and $G$ is avoided in
+reduction. Differentiate $x_1=(x_1/x_2)x_2$ modulo
+the prime. The first differential is a multiple of
+the second. In dimension four the product differential
+therefore has zero determinant in reduction, provided
+$dx_1$ on the first surface is nonzero there. This
+last condition follows from smoothness of the section
+at all good primes. The product of these primes is then
+$O(\exp(h_A))$ by the effective volume divisor. In
+dimension three wedge with $q^*\omega$. The resulting
+vanishing gives either reduction into $R$ or divisibility
+of $v_x$ by the prime. Indeed the line in the model
+tangent bundle is saturated and generated locally by
+the primitive vector at every good prime. The product
+is thus
+\[
+                \ll \exp(h_R)\gcd(x_1,v_x).
+\]
+Both bounds contradict the lower estimate for small
+$\tau$, for example after also requiring $\tau<\epsilon/20$.
+This proves the asserted drop in dimension.
+
+\subsection{Counting}
+
+Remove the proper images over which the surviving
+surfaces are not quasi-finite. The number of geometric
+points over a remaining first point is uniformly and
+effectively bounded, for example by degree. Fix any
+one point in a proposed cluster and pair it with every
+member. Both types of cluster satisfy \eqref{paircharge}
+for all these pairs. This gives the constant bound,
+including the diagonal. All ignored bounded boxes are
+effective and can be included in the constant.
+Cover $[-2B,2B]$ by $O(B^\epsilon)$ intervals of the
+indicated length and sum over dyadic shells to obtain
+Theorem~\ref{uniformclusters}.

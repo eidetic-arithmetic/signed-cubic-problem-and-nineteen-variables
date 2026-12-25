@@ -1,0 +1,285 @@
+\section{Testing one witness by all integral tangent directions}
+\label{tanselect}
+
+Use either affine equation $F=0$ from Section~1. Write
+$H=H(P)=\max(2,|x|,|y|,|z|)$ and define
+\[
+  \Lambda_P=\{v\in\Z^3:\nabla F(P)\cdot v=0\},\qquad
+  \lambda(P)=\min_{0\ne v\in\Lambda_P}\|v\|_\infty .
+\]
+The directions are unrestricted and can depend on every
+digit of $P$. They are first-order variations. A second
+point of the cubic is unnecessary.
+
+\begin{theorem}\label{tanstop}
+Assume V. Given rational $s<1$ and rational $K>0$ one can decide
+existence and infinitude of integral points with
+\[
+                       \lambda(P)\le K H(P)^s .
+\]
+One can require strict inequality and any fixed congruences,
+produce a point on success, and list all points in the
+finite case. In the infinite case one obtains finitely
+many explicitly parametrized families and finitely many
+additional points describing all successes. The families
+use polynomial or real quadratic unit parameters.
+
+In particular one can compute a bound for every
+\emph{isolated} point passing the test, without knowing
+whether the surface has any points at all. In the other
+direction, unconditionally $\lambda(P)\le 10 H(P)$ at
+every point. Thus the exponent one with this constant
+already asks the original existence question.
+\end{theorem}
+
+The proof has two parts. Short logarithmic tangents as
+in \cite{tanopen} suggest an estimate outside curves.
+We give a derivation just from V and geometric positivity
+to keep the same arithmetic assumption as in
+Section~\ref{isolated}. Then we compute the exact power
+and the endpoint comparison on the exceptional curves.
+
+\subsection{A bound uniform in the choice of a line}
+
+At integral points of either surface
+\begin{equation}\label{covol}
+      \det\Lambda_P=
+      \frac{\|\nabla F(P)\|_2}{\gcd(\nabla F(P))}
+                       \asymp H^2
+\end{equation}
+with effective constants. Indeed the gradient gcd divides
+a fixed nonzero integer by the affine Jacobian criterion
+and clearing a Nullstellensatz identity. The formula is
+the covolume of the kernel of a primitive row. At real
+infinity the leading gradient cannot vanish on the real
+leading curve. On \eqref{three} this is smoothness, and
+on \eqref{four} the only crossings are nonreal. Compactness
+and real quantifier elimination give the lower estimate.
+For the upper bound, on \eqref{three} the three components
+are bounded by $20H^2,3H^2,3H^2$ in absolute value and
+on \eqref{four} by $7H^2,7H^2,2H^2$. In either case
+a disk of radius $10H$ in the tangent plane has area
+greater than four times the covolume. Minkowski proves
+the asserted unconditional bound.
+
+By the short tangent theorem of \cite{tanopen}, or
+the frame argument in \cite[\texttt{inputs.tex}]{tools},
+off computable curves two independent integral tangent
+vectors have lengths $O_\epsilon(H^{1+\epsilon})$.
+Taking the area with a shortest vector in \eqref{covol}
+then gives $\lambda\gg_\epsilon H^{1-\epsilon}$.
+Here is the promised alternative for this step.
+
+Take the ordinary cubic $X$, plane class $A$, reduced
+boundary $D$ and logarithmic tangent bundle
+$E=T_X(-\log D)$. Thus $\det E$ is trivial. For the
+normal crossings boundary with conjugate branches the
+log bundles can equivalently be defined after splitting
+the branches and descending. Let $p:Y\to X$ parametrize
+lines in $E$, with $\xi$ the dual tautological class.
+At an integral point with rational line $[v]$ in its
+tangent plane one has
+\begin{equation}\label{dirheight}
+              h_\xi(P,[v])=h([v])-\log H+O(1).
+\end{equation}
+Indeed the three affine differentials give a bundle map
+$E\to\mathcal O_X(A)^3$. In local coordinates with
+denominator $w$ a logarithmic derivative of $a/w$ has
+at most the same pole. On the affine chart the map is
+the ordinary tangent inclusion. Near a smooth point of
+the boundary use one homogeneous numerator equal to one.
+After multiplying the derivatives by the local denominator
+we read its logarithmic derivative and the ordinary
+derivatives of the numerator ratios, so the map is
+injective on fibers. Thus the projective coordinate
+calculation gives \eqref{dirheight} at infinity by
+compactness away from crossings. At finite places
+integrality keeps the point on the affine chart, with
+saturated inclusion at all good primes. The finitely many
+remaining places cost a bounded amount by compactness or
+the Jacobian identity. This also proves effectivity.
+
+We show that $h_\xi\ge-\epsilon\log H-O_\epsilon(1)$
+for every such line away from computable curves downstairs.
+On the full projective bundle
+\[
+                K_Y+p^*D\sim -2\xi .
+\]
+Use V with this boundary and an ample class
+$\xi+c p^*A$, $c$ sufficiently large. If needed blow up
+the intersection of the conjugate boundary branches
+before applying V. This preserves the log class and the
+pulled back ample class is big. The truncated count is
+bounded by integrality downstairs. Rearranging the height
+inequality with small tolerance gives the assertion off
+a computable proper closed subset of $Y$.
+
+Only surface components dominating $X$ require attention.
+Resolve one such component to a smooth projective surface
+$Z$, with $f:Z\to X$ generically finite and $G$ the
+reduced inverse boundary with simple normal crossings.
+Use the isomorphism open of the resolution and discard
+smaller images. Denote the tautological line on $Z$ by
+$L\subset f^*E$. The logarithmic differential
+\[
+        T_Z(-\log G)\longrightarrow f^*E
+\]
+has determinant divisor $R\ge0$ with $R\sim K_Z+G$.
+Taking the adjugate on $L$ and dualizing gives a
+generically surjective morphism
+\[
+         \Omega_Z^1(\log G)\longrightarrow L^\vee(R).
+\]
+Its image is a rank-one torsion-free quotient. Since
+$K_Z+G$ is pseudoeffective, the quotient theorem of
+Campana and P\u{a}un \cite[Theorem 1.3(2)]{cpquot}
+and movable curve duality give pseudoeffectivity of its
+first Chern class. Adding the effective divisorial part
+of the cokernel gives the same for $L^\vee(R)$.
+
+For any rational $\delta>0$ the class
+$L^\vee+R+\delta f^*A$ in additive notation is big.
+Search for a nonzero section of a cleared positive
+multiple. Its height is bounded below off its divisor.
+Apply V on $Z$ with big class $f^*A$ and tolerance
+$\delta$, obtaining
+\[
+           h_{L^\vee}\ge -h_R-\delta\log H-O(1)
+                    \ge -2\delta\log H-O(1).
+\]
+Every discarded subset here projects to a proper subset
+of $X$. Components split over a larger field cost only
+intersections of conjugates for rational points. This
+proves the claimed uniform estimate and hence the power
+lower bound by \eqref{dirheight}.
+
+\subsection{The exact minimum on an infinite exceptional curve}
+
+Choose $\epsilon<(1-s)$ in the preceding argument and
+enumerate the resulting bounded part. Use the integral
+curve procedure on each remaining component. As in
+Section~\ref{isolated}, after a finite calculation the
+only infinite cases have normalization $\PP^1$ and
+either one rational mark or two real quadratic conjugate
+marks. Write the projective map as
+\[
+     [u:v]\longmapsto [A_1:A_2:A_3:W]
+\]
+in coprime forms of common degree $e$, with $r=1$ or $2$
+marks. Let $j$ be the sum, over the geometric points
+\emph{off} the marks, of the common vanishing order of
+the three derivatives of the affine coordinates in a
+local parameter. It is a computable nonnegative integer.
+We claim that with $a=e+r-2-j$,
+\begin{equation}\label{tgcurve}
+         \lambda(P)\asymp H(P)^{a/e},\qquad
+                 0\le a\le e .
+\end{equation}
+
+The tangent line of the parametrization is given by
+the three differentials $d(A_i/W)$. They are sections
+of the canonical bundle on the parameter line twisted
+by the zero divisor
+of $W$ and by the reduced marks. Indeed at a mark of
+multiplicity $m$ some coordinate has pole order exactly
+$m$, so some derivative has pole order $m+1$. Consequently
+the common zero divisor of these sections has degree $j$.
+Removing it gives a base-point-free triple $V_i$ of
+degree $a$, defined over $\Q$. In particular this is a
+rational integral tangent direction after clearing
+denominators. For primitive integers $u,v$, put
+$T=\max(|u|,|v|)$. The projective heights give
+\[
+      H\asymp T^e,\qquad
+      \left\|(V_1,V_2,V_3)(u,v)/g\right\|_\infty
+                         \asymp T^a,\qquad
+      g=\gcd_i V_i(u,v)
+\]
+using integral forms. The gcd divides a fixed integer
+by the two homogeneous B\'ezout identities for powers
+of $u$ and $v$. Every independent integral tangent
+direction has length $\gg H^{2-a/e}$ by \eqref{covol}.
+This proves \eqref{tgcurve}. For $a<e$ the displayed
+primitive direction is the unique shortest one up to
+sign above an effective cutoff. The estimates also
+show exactly what can cause a power saving on a
+twice-punctured curve: the affine parametrization
+must lose its derivative somewhere over the algebraic
+closure.
+
+If $s\ne a/e$, comparison is now constant above an
+effective bound. At equality $s<1$ we use the exact
+primitive direction. Fix $g$ by residues of the
+primitive parameter pair modulo its fixed bound
+taken as a common multiple. With that choice the
+two height maxima and the proposed comparison,
+including equality, are semialgebraic in $u,v$ after
+clearing denominators and taking positive powers.
+
+For clarity, the primitive parameter pairs for integral
+points can be obtained directly here. Integrality makes
+$W(u,v)$ divide every $A_i(u,v)$, so it divides a fixed
+nonzero integer by the same B\'ezout argument applied
+to the four forms. Up to a rational constant $W$ is
+a power of a linear form or an irreducible indefinite
+binary quadratic form. Fix its value and then that of
+the underlying primitive form. This gives finitely many
+integer progressions or finitely many two-sided Pell
+orbits, effectively by reduction in a real quadratic
+order. Primitivity is a finite residue check since a
+common prime divisor must divide the fixed nonzero
+form value. Integrality, the requested congruences and
+the gcd test are periodic on each progression or orbit.
+Real polynomial sign tests stabilize effectively on
+each tail: in the Pell case substitute the two conjugate
+powers of a positive unit to get Laurent polynomials in
+one positive exponential. Isolate the positive roots,
+also checking the identically zero case. This decides
+the endpoint with either convention and proves
+Theorem~\ref{tanstop}.
+
+\subsection{An equivalent obstruction in terms of integer corrections}
+
+One can also use the test without
+guessing a direction. Put $n=\nabla F(P)/\gcd(\nabla F(P))$
+and let $\pi$ denote orthogonal projection to the real
+plane perpendicular to $n$. Define
+\[
+       R(P)=\sup_{k\in\Z}
+          \min_{v\in\Z^3:\ n\cdot v=k}\|\pi v\|_2 .
+\]
+This is the cost of solving an arbitrary integral
+linearized error after removing the unavoidable normal
+component.
+\begin{corollary}\label{tancorrect}
+With absolute effective constants,
+\[
+                 R(P)+1\asymp H(P)^2/\lambda(P).
+\]
+In particular under V, outside computable curves and
+a bounded box, every right hand side has an integer
+correction of length at most
+$|k|/\|n\|_2+H^{1+\epsilon}$, for any given rational
+$\epsilon>0$.
+\end{corollary}
+\begin{proof}
+The projected solutions form a coset of $\Lambda_P$.
+As $k$ varies they cover the projection of $\Z^3$,
+which comes within $\sqrt3/2$ of every point in the
+plane by rounding. Hence $R$ differs from the Euclidean
+covering radius by at most $\sqrt3/2$. For a shortest
+Euclidean vector of length $l$, the parallel rows in
+the lattice have spacing $b=\det\Lambda_P/l$. The
+covering radius lies between $b/2$ and $(b+l)/2$ by
+rounding first the row and then the position on it.
+Since $l\ll b$ by Minkowski and $l\asymp\lambda$, the
+claim follows from \eqref{covol} and the uniform estimate
+with a smaller tolerance.
+\end{proof}
+
+Thus any isolated point escaping all the computable
+exceptions for a given tolerance has two independent
+integral tangent directions at essentially the scale of
+the point. It can absorb every linearized error at that
+scale. This is also why linearization alone does not
+give a smaller integral point of the nonlinear equation.

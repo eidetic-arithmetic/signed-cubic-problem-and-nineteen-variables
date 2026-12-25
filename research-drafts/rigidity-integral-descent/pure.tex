@@ -1,0 +1,349 @@
+\section{No translated power on the product cubic}\label{pure}
+
+An extremal shape in the block calculation can be excluded
+in \emph{every degree}, unconditionally. This will also apply
+to two equal or complementary strings, with no restriction
+on their contents. Write $P(x)=6x^3+x^2+1$.
+
+\begin{theorem}\label{nopure}
+There are no $a,b\in\Q$, $a\ne0$, $d\ge1$, and
+$y,z\in\Q[T]$ satisfying
+\[
+                y z(y+z)=P(b+aT^d).
+\]
+In particular a polynomial triple on \eqref{three} cannot
+have nonconstant first coordinate with only one distinct
+geometric zero after subtracting a constant.
+\end{theorem}
+
+\begin{proof}
+Choose a counterexample of smallest $d$. As in
+Lemma~\ref{degreefloor}, permuting $y,z,-y-z$ if needed,
+we have
+\[
+   \deg y=3u,\qquad \deg z=\deg w=3v,\qquad
+   w=y+z,\qquad 0<u<v,\qquad d=u+2v .
+\]
+Let $A$ be the leading coefficient of $y$ and $B$ the common
+one of $z,w$. Then $AB^2=6a^3$.
+
+\paragraph{The three sets of roots.}
+Let $\theta$ be the real root of $P$ and $K=\Q(\theta)$.
+The three roots $\theta_i$ are distinct, none equal to $b$.
+Thus $P(b+aT^d)$ has $3d$ distinct nonzero roots, in three
+groups over the $\theta_i$. Each of $y,z,w$ uses respectively
+$u,v,v$ roots in \emph{each} group by Galois symmetry.
+In particular $z(0),w(0)$ have the same absolute value, since
+within a group the complex magnitudes are the same.
+They are opposite since $y(0)\ne0$. Only the group over the
+real $\theta$ can contain real roots. The numbers of real
+roots of $z$ and $w$ have the same parity. If both are even
+the products of their real roots must have opposite signs,
+so one has two real roots and the other none. We must address
+this possibility as well as the two odd counts below.
+
+Choose $\alpha^d=(\theta-b)/a$. Any nontrivial subgroup of
+translations of the roots by roots of unity arising from
+$\operatorname{Gal}(K(\mu_d,\alpha)/K(\mu_d))$
+preserves the three subsets in that group. A subgroup of
+order $k>1$ gives the same invariance in every conjugate
+group, since $\mu_k$ is preserved by conjugation. The three
+polynomials are then in $\Q[T^k]$, by grouping the factors
+into orbits, contrary to minimality. Thus $\alpha\in K(\mu_d)$.
+The extension $K(\mu_d)/K$ is abelian. There must be a real
+root, or the constant terms of $z,w$ would agree.
+For odd $d$ there is just one real root and $z,w$ could only
+have zero real roots each. Hence $d$ is even and we may
+choose $\alpha$ real. Every conjugate over $K$ of this real
+root is real, by commutativity with complex conjugation.
+Consequently $\alpha^2\in K$.
+
+In the group over the real root the product of the selected roots divided
+by $\alpha$ to the power of the subset size is a real root
+of unity, hence $\pm1$. Taking absolute values of the
+corresponding products in all three groups gives
+\[
+              |A/B|=2\,|N_{K/\Q}(\alpha^2)|^{(v-u)/2}.
+\]
+Here the group over each $\theta_i$ uses roots whose squares
+are roots of unity times the corresponding conjugate of
+$\alpha^2$. Thus the formula holds before knowing that
+$\alpha$ itself is in $K$.
+
+\paragraph{Separation at three.}
+Write $\nu(3)=1$ for the additive valuation. Over $\Q_3$
+there is one root $\theta_1$ of valuation $-1$ and two unit
+roots $\theta_2,\theta_3$ in the unramified quadratic extension,
+with distinct reductions outside $\mathbb F_3$. This follows
+by lifting the two roots of $x^2+1$ and taking the sum of
+the three roots. Write $r_i$ for the valuation of a $d$th
+root above $\theta_i$. These are half integers since
+$\alpha^2\in K$, and $r_2=r_3$. With $m=v-u$ we have
+\[
+          3\nu(B/a)+m(r_1+2r_2)=1 .
+\]
+Thus $3\nmid m$, $3\nmid d$ (since $d=3v-m$), and
+$r_1\ne r_2$. If $b$ is integral at three the difference
+$r_1-r_2$ would be $-1/d$, impossible for $d\ge5$.
+If $\nu(b)<-1$ the two orders agree. Hence $\nu(b)=-1$ and
+$r_1>r_2$.
+
+For this paragraph scale the parameter locally by a factor
+of valuation $r_2$, allowed in $\overline{\Q}_3$, and divide
+the three polynomials by their resulting leading coefficients
+to make them monic. Denote them by $Y,Z,W$. The equation is
+\[
+               W-Z=C Y,\qquad \nu(C)=m(r_1-r_2)>0.
+\]
+All roots are integral. The first group reduces to zero,
+and the other two reduce to the same set of $d$ distinct
+nonzero roots. Indeed the two scaled $d$th powers differ
+by a number of valuation one, since
+$\nu(\theta_2-\theta_3)=0$ and $\nu(a)+dr_2=-1$.
+As $Z$ and $W$ have the same reduction, a root of $Z$
+in the second group must have its unique partner in the third
+group in $W$, and conversely. The partner is at distance
+of valuation exactly one by $3\nmid d$. No root of $Y$
+reduces there. Evaluation gives
+\[
+                           m(r_1-r_2)=1 .
+\]
+In particular $m=1$ or $2$.
+
+In fact $m=1$. All roots are now in unramified extensions
+at three, since $\alpha\in K(\mu_d)$, all completions of
+$K$ there are unramified and $3\nmid d$. Thus $r_1-r_2$
+is integral. As $d$ is even, $u$ is even, so $v=u+1$ is
+odd. Both $z$ and $w$ have a real root. They therefore
+have one each. The real root $\alpha$ is fixed over $K$,
+since its only other possible conjugate $-\alpha$ belongs
+to a different factor. This proves $\alpha\in K$.
+Scale the original parameter over $\Q$ so that the three
+conjugates $\alpha_1,\alpha_2,\alpha_3$ above the corresponding
+$\theta_i$ have valuations $1,0,0$ at the chosen place.
+
+\paragraph{The same roots of unity in all groups.}
+The field $K$ has trivial intersection with $\Q(\mu_d)$:
+it has prime degree and is not Galois (the cubic has just
+one real root). Thus the three sets of roots of unity
+$S_y,S_z,S_w$ obtained by dividing the first, real group's
+subsets by $\alpha$ are individually stable under the full
+cyclotomic Galois group. The three groups at our chosen place
+are exactly $\alpha_i S_y,\alpha_i S_z,\alpha_i S_w$.
+The ratio of the reductions of $\alpha_2$ and $\alpha_3$
+has order dividing four, being a quotient of conjugate units
+in $\mathbb F_9$. By the partner rule this ratio carries
+the reduction of $S_z$ to that of $S_w$ and conversely.
+It cannot have order one. Order four would make $S_z$
+stable under negation, impossible for odd cardinality.
+Reduction on $\mu_d$ is injective, so
+\[
+                        S_w=-S_z,\qquad S_y=-S_y .
+\]
+
+Write $q=\alpha_1\alpha_2\alpha_3$ and
+$c=\sum_{\zeta\in S_z}\zeta\in\Z$. Use reciprocal polynomials,
+with constant term one, for the monic factors, for instance
+\[
+ Z^*(t)=\prod_{i=1}^3\prod_{\zeta\in S_z}(1-\alpha_i\zeta t).
+\]
+Then $W^*(t)=Z^*(-t)$, and the constant-term comparison
+earlier, now with $m=1$, gives
+\[
+           Z^*(-t)-Z^*(t)=C t^3 Y^*(t),\qquad C=\pm2q .
+\]
+The linear coefficient of $Z^*$ is zero. Its cubic coefficient
+is therefore minus one third of the third power sum by
+Newton's identities. Cubing permutes $S_z$ since $3\nmid d$.
+Thus $c$ is nonzero, or the cubic coefficient would vanish.
+The linear coefficient now gives $\sum_i\alpha_i=0$, whence
+$\sum_i\alpha_i^3=3q$. The cubic coefficient gives
+$C=2qc$ and $c=\pm1$.
+
+\paragraph{Two reductions and a derivative.}
+Work in the residue field at three, using the same notation for
+reduced roots of unity and for $c$. Set
+\[
+ f(U)=\prod_{\zeta\in S_z}(1-\zeta U),\quad
+ g(U)=f(-U),\quad h(U)=\prod_{\zeta\in S_y}(1-\zeta U).
+\]
+They are pairwise coprime and $fgh=1-U^d$. At the scale
+$t=U/\alpha_1$ divide the reciprocal identity by
+$(\alpha_2\alpha_3/\alpha_1^2)^v U^{2v}$.
+In reduction, each pair of large groups contributes only
+the leading terms. The extra factor from those terms is
+the square of the product of a Galois-stable set of roots
+of unity, hence one. On the right the exponent is $v-1$
+instead of $v$, and $q=\alpha_1\alpha_2\alpha_3$.
+We obtain
+\begin{equation}\label{firstthree}
+                         g-f=2cU h .
+\end{equation}
+
+For the other scale write the minimal polynomial of $\alpha$
+as $s^3+P_0s-q$. In the product for $Z^*$ each $\zeta$
+contributes $1+P_0\zeta^2 t^2-q\zeta^3t^3$.
+Divide the reciprocal identity by $2qt^3$ before reduction.
+As $\nu(q)=1$, only the terms linear in $q$ survive on the
+left. Writing $U=\bar\alpha_2 t$, we have
+$\bar\alpha_3=-\bar\alpha_2$ and $\bar P_0=-\bar\alpha_2^2$.
+Since $S_y$ is stable under negation, the result is
+\begin{equation}\label{secondthree}
+         fg\sum_{\zeta\in S_z}
+                     \frac{\zeta^3}{1-\zeta^2 U^2}=c h^2 .
+\end{equation}
+Put $R=f/g$. Its logarithmic derivative is
+\[
+ \frac{R'}R=-2\sum_{\zeta\in S_z}\frac{\zeta}{1-\zeta^2U^2}
+       =-2c-2c\,\frac{U^2h^2}{fg}.
+\]
+By \eqref{firstthree} and $c^2=1$, in characteristic three
+this gives $R'=c(R+1)^2$. Set $A_0=(g+f)/2$. Hence
+\[
+          \left(\frac{Uh}{A_0}\right)'
+          =\frac1c\left(\frac{1-R}{1+R}\right)'=1 .
+\]
+The numerator and denominator on the left are coprime by
+\eqref{firstthree}. Therefore $A_0\mid A_0'$, giving
+$A_0'=0$ and $(Uh)'=A_0$. Now
+\[
+                 U-U^{d+1}=U fgh=A_0^2 Uh-(Uh)^3 .
+\]
+Differentiation gives $1=A_0^3$ since $d+1=3v$.
+But $A_0$ retains the coefficient of degree $v-1$ of $f$,
+an even degree. Up to sign this is the product of $S_z$
+times the sum of the inverses in $S_z$. This sum is $c$ since
+inversion permutes the set. This coefficient is nonzero
+and $v-1=u>0$, a contradiction.
+\end{proof}
+
+For the last assertion of Theorem~\ref{nopure}, the unique
+root of a translate, if the translating constant is algebraic
+but not assumed rational, would still be rational by comparing
+the top two coefficients of the original polynomial. Evaluation
+at that root makes the constant rational as well.
+
+\subsection{The other benchmark by odd square roots}
+
+\begin{lemma}\label{oddquartic}
+Let $K$ have characteristic zero, $D,\lambda\in K^\times$,
+and $m$ be odd. If an odd rational function $R$ over $K$
+is defined at all the roots of $T^{4m}=\lambda$ and there
+satisfies $R(T)^2=D$, then
+\[
+                         -\lambda\in 4D^2 K^{\times4}.
+\]
+\end{lemma}
+\begin{proof}
+For $B^4=\lambda$ take the product of $R(T)$ over $T^m=B$
+and divide by $D^{(m-1)/2}$. This gives an odd function of
+$B$ with square $D$ at all four roots. Indeed $m$ is odd,
+and the product is rational over $K$ by the norm formula.
+Reduce modulo $B^4-\lambda$ to write it as $B(a+b B^2)$.
+Then $a^2+\lambda b^2=0$ and $2ab\lambda=D$.
+In particular $-\lambda=D^2/(4a^4)$, as required.
+\end{proof}
+
+\begin{theorem}\label{nopurefour}
+There are no $a,b\in\Q$, $a\ne0$, $d\ge1$, and
+$y,z\in\Q[T]$ satisfying \eqref{four} with $x=b+aT^d$.
+\end{theorem}
+\begin{proof}
+Again minimize $d$. By Lemma~\ref{degreefloor}, $4\mid d$.
+Both $y,z$ have degree at most $d$, by comparing leading
+coefficients in $(3-1/x)y^2+z^2=x^2-2/x$ over the reals.
+Moreover $\deg z=d$, since otherwise a rational square
+would equal $1/3$. Neither $y$ nor $z$ is identically zero,
+as is seen by setting $x=0$ or $x=1/3$ over the algebraic
+closure. At $T=0$ we get $b\ne0$ since $y(0)^2=2$ would
+be impossible.
+
+\paragraph{Parity from the three conjugate fibers.}
+Let $\theta=\sqrt[3]2$ be real,
+$K=\Q(\theta)$ and $D=1/\theta-3$. The class of $D$ is
+not rational modulo squares in $K$. Indeed
+$N_{K/\Q}D=-53/2$ and 53 is unramified in $K$ by the
+discriminant of $X^3-2$. The factor $1-3\theta$ vanishes
+at just one prime above 53, with order one by its norm,
+and $\theta$ is a unit there. The degree-one prime so
+obtained is not the only prime above 53, and rational
+elements have equal orders at all of them.
+Consequently $\sqrt D\notin K(\mu_d)$. In fact $K$ is
+disjoint from the cyclotomic field by prime degree and
+nonnormality, so every quadratic subextension of this
+compositum over $K$ comes by adjoining a rational square root.
+
+At each of the $d$ simple roots of
+\[
+                  T^d=\lambda=(\theta-b)/a
+\]
+the ratio $z/y$ is defined and has square $D$. The two
+coordinates cannot vanish together, as the right side
+$x^3-2$ has a simple zero. Over $K(\mu_d)$ the splitting
+group of this binomial is a cyclic group of rotations
+of the roots. It acts nontrivially on $\sqrt D$ since this
+element is obtained by evaluation. The order is therefore
+even, and the unique element of order two sends each root
+to its negative. Its action on $\sqrt D$ has a single sign
+$\epsilon$ for all the roots. Conjugating to the other
+two values of $\theta$ preserves this sign. Hence
+\[
+                 z(-T)y(T)-\epsilon z(T)y(-T)
+\]
+vanishes at $3d$ distinct points, so vanishes identically
+by its degree. Substitution in \eqref{four} shows that
+$y(-T)^2=y(T)^2$ and $z(-T)^2=z(T)^2$.
+Since $z$ has even degree it is even. Minimality of $d$
+excludes both being even by using $T^2$ as parameter.
+Thus $y$ is odd and $z/y$ is odd.
+
+\paragraph{The power of two in the degree.}
+Write $d=2^s m$ with $m$ odd and $s\ge2$. On $T^d=\lambda_0
+=-b/a$, the odd function $y$ has square two. We must have
+$\lambda_0<0$, since otherwise a purely imaginary root
+exists and $y$ is purely imaginary there.
+We claim $s=2$. As in Lemma~\ref{oddquartic}, taking the
+product over $T^m=B$ gives an odd rational function over
+$\Q$ of square two at every root of $B^{2^s}=\lambda_0$.
+If $s\ge3$, the field $K_0=\Q(\mu_{2^s})$ contains $\sqrt2$.
+An even-order rotation group over $K_0$ is impossible since
+negation changes the value of the odd function. Its order
+divides $2^s$, so all these roots belong to $K_0$. In
+particular for a primitive $2^{s+1}$st root $\zeta$ the
+positive number $r=|\lambda_0|^{1/2^s}$ belongs to $\Q(\zeta)$,
+since $\zeta r\in K_0$. All conjugates of $r$ are real
+by commutativity with complex conjugation. Its Galois action
+is therefore by signs. The automorphism taking
+$\zeta$ to $-\zeta$ is a square in the Galois group:
+$(1+2^{s-1})^2\equiv1+2^s\bmod 2^{s+1}$.
+It fixes $r$, contradicting $\zeta r\in K_0$.
+
+\paragraph{A contradiction in the pure cubic field.}
+Apply Lemma~\ref{oddquartic} to $y$ over $\Q$ and to
+$z/y$ over $K$. We get
+$-\lambda_0\in\Q^{\times4}$ and $-\lambda\in4D^2K^{\times4}$.
+Dividing and taking norms gives, for some $q\in K^\times$
+and $w\in\Q^\times$,
+\[
+       1-\theta/b=4D^2q^4,\qquad
+       1-2/b^3=53^2w^4 .
+\]
+If $\nu_2(b)<0$ the second equation gives $1\equiv9\bmod16$.
+If $\nu_2(b)=0$ its left side is $3\bmod4$. Thus
+$b=2^k u$ with $u$ a two-adic unit and $k>0$.
+Then $1-3k\equiv0\bmod4$, so $k\ge3$.
+
+In $\Q_2(\theta)$ use the uniformizer $\theta$, since its
+polynomial is Eisenstein. Multiply the first equation by
+$\theta^{3k-1}$ to get
+\[
+              \theta^{3k-1}-1/u
+                 =(1-3\theta)^2
+                        \big(\theta^{(3k+3)/4}q\big)^4 .
+\]
+The fourth power is a unit. Modulo $\theta^3=2$ every unit
+has fourth power one, as the residue ring is
+$\mathbb F_2[\theta]/(\theta^3)$. Thus the left side is one
+and the right side is $1+\theta^2$. This contradiction proves
+the theorem.
+\end{proof}
