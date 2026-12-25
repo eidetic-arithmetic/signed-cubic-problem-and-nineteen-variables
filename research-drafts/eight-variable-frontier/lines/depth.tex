@@ -1,0 +1,89 @@
+\section{Recovering the second block digit by digit}
+One cannot charge the cube loss at all digits just because the
+first digit is a cube. A second Hessian becomes available as
+soon as the spatial frequency rows separate.
+
+\begin{theorem}\label{depth}
+Put $m=\lfloor n/2\rfloor$. For primitive $b$ with nonzero
+transform, the spatial matrix has a unit entry. Let $s\le m$
+be the capped minimum valuation of its two-row minors. For
+$s>0$ the entire nine-row matrix of Theorem~\ref{allpowers}
+has rank one modulo $p^s$ in the sense of a unit pivot and
+vanishing minors. We have
+\[
+ |\widehat\sigma_n(b)|\ll_G
+ \begin{cases}
+ p^{-an},&s=0,\\
+ p^{-an+as+(n-2m)a/2}, &1\le s\le m .
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+We count points critical modulo $p^m$, equivalently
+$b=\xi dP$ there, with $\xi$ unique by smoothness. In binary
+coordinates with $G_x=g_0T_1^2+g_1T_1T_2+g_2T_2^2$, the
+two spatial columns of $b$ are the image under the split
+injection $(g_0,g_1,g_2)$ of
+\[
+             (\xi_0,\xi_1,\xi_2),\qquad(\xi_1,\xi_2,\xi_3).
+\]
+Thus at least one entry is a unit, and $s=0$ forces a noncube
+modulo $p$, already treated. For $s>0$ use a binary change
+depending only on $b$ to put a unit in the first column
+and kill the entry of the second in that pivot row, modulo
+$p^m$. The height row changes with the basis, so the same
+line is used throughout. Write the new columns as $b_1,b_2$.
+Then $p^s\mid b_2$, and hence
+\[
+           \xi=(\lambda,p^s\beta,p^s\gamma,p^s\delta)
+\]
+with $\lambda$ a unit. This forces the auxiliary direction
+modulo $p^s$ as claimed, by differentiating the evaluation
+term in $R$. If $s<m$, $b_2/p^s$ is independent of $b_1$
+modulo $p$ by the pivot choice. Consequently $(\gamma,\delta)$
+is primitive.
+
+Fix these coefficients. Impose the first column equation to
+precision $m$ and the second, divided by $p^s$, to precision
+$m-s$. At the first digit the derivative of the first column
+in $X,Y$ is $(\lambda A_1,0)$, where $A_i$ evaluates $A$
+at the corresponding spatial column with its height.
+The derivative in $Y$ of the divided column is
+$\gamma A_1+\delta A_2$, since $g_1$ is the mixed coefficient
+of a quadratic. Both ranks are at least $l$ by the line
+condition. Hence for $m-s$ digits the equations cost $2l$
+per digit and for $s$ more digits they cost $l$ each.
+At the first digit use the bounded-degree dimension estimate,
+then linearize for every further digit. When $s=m$ use the
+first equation only. The auxiliary pair has bounded multiplicity
+over the spatial columns even modulo powers: the leading
+coefficient fixes $d$ up to two choices and the quadratic
+coefficient fixes $j$ since $d$ is a unit.
+
+There are at most $p^{m+3(m-s)}$ coefficient choices.
+The proportion of critical points modulo $p^m$ is thus at most
+\[
+ O_G\left(p^{16m-l(2m-s)+m+3(m-s)-14m}\right)
+                 =O_G(p^{-a(2m-s)}).
+\]
+Use the last-digit argument of Theorem~\ref{allpowers}, including
+its middle quadratic digit for odd $n$.
+\end{proof}
+
+\begin{lemma}\label{thin}
+In a centered box of radius $B\ge1$ in eighteen entries,
+at most $O(B^9+B^{18}/p^{8s})$ matrices have a unit pivot
+and rank one modulo $p^s$, $s\ge1$.
+\end{lemma}
+\begin{proof}
+For each projective direction over $\mathbb Z/p^s$ all nine
+rows lie in its inverse-image lattice of determinant $p^s$.
+There are $p^s+p^{s-1}$ directions by the two affine charts.
+If the lattice has two independent vectors in the box, the
+number of choices per row is $O(B^2/p^s)$: take a shortest
+vector, count parallel translates by their separation, and
+count along each translate. Both counts absorb their additive
+ones by the two independent vectors. Otherwise the matrix has
+ordinary rank one. Sum over primitive integer directions of
+norm $h\le B$ to obtain $O(\sum_h h(B/h)^9)=O(B^9)$.
+\end{proof}

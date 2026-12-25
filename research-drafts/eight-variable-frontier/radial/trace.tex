@@ -1,0 +1,293 @@
+\section{The five differences of exceptional classes}
+\label{sec:trace}
+The six marks give a second intersection inequality on the
+model of Theorem~\ref{thm:boundarycover}. It applies before
+choosing a relation, including in the balanced case.
+
+\begin{theorem}\label{thm:covertrace}
+In Theorem~\ref{thm:boundarycover} one has
+\[
+ \begin{array}{c|ccc}
+ d&3&6&9\\ \hline
+ \text{upper bound for }f &e&8e/9&4e/3 .
+ \end{array}
+\]
+In particular $3b\le4e^2$. If $J_E[2]$ is irreducible
+over $\Q$, every such cover with $e\le2$ has $f=1$.
+Consequently every geometrically non-Galois cover carrying
+infinitely many rational lifts of integral witnesses has
+$e\ge3$ under this torsion hypothesis.
+\end{theorem}
+
+\begin{proof}
+Use geometric numerical divisor spaces with real coefficients.
+On $Y$ write $A_i$ for the exceptional curves over the six
+points. The five-space
+\[
+ V=\{\textstyle\sum c_i A_i:\sum c_i=0\}
+\]
+lies in $D^\perp$ and carries the irreducible standard
+representation of $S_6$. Indeed subtracting a transposed
+vector from any nonconstant vector gives a nonzero multiple
+of a difference for a suitable transposition, and these
+differences are conjugate. Use the negative intersection
+pairing as Euclidean metric on $D^\perp$.
+
+For every effective cycle $C$ of curves on $Y$, let $C_V$
+be its orthogonal projection to $V$. We claim
+\[
+                 \|C_V\|^2\le \tfrac43 (D\cdot C)^2 .
+\]
+By the triangle inequality and nefness it suffices to treat
+an integral curve of degree $k=D\cdot C$. The strict conic
+$L=2H-\sum A_i$, with $H$ the plane class, has zero
+projection. All other curves have positive degree:
+the exceptionals have degree one and a strict transform
+of plane degree $a>0$ distinct from the conic has sum of
+multiplicities at most $2a$ by B\'ezout, giving $k\ge a$.
+Since $K_Y=-D$, adjunction gives $C^2\ge k-2$. Thus
+\[
+ \|C_V\|^2\le -(C-kD/3)^2
+        \le k^2/3-k+2\le 4k^2/3.
+\]
+The last constant is attained by a chord through two marks.
+
+Use the resolution $\pi:X\to Y$ and smooth blowdown
+$\rho:X\to X_0$ in the proof of
+Theorem~\ref{thm:boundarycover}. For $d=3$ the old
+inequality suffices. Otherwise $X_0$ has geometric Picard
+number $10-d<5$ by rationality. Hence the equivariant map
+$\rho_*\pi^*$ kills $V$. Write $U_j$ for the total
+transforms on $X$ of the individual exceptional curves
+of the successive geometric point blowups giving $\rho$.
+They are effective, mutually orthogonal of square $-1$
+and span the orthogonal complement of the pullback from
+$X_0$. Set $C_j=\pi_*U_j$, allowing zero. The projection
+formula and $\rho_*\pi^*D=eP$ give
+\[
+ \sum_j(D\cdot C_j)^2=e^2d-3b.
+\]
+For an orthonormal basis $v_1,\ldots,v_5$ of $V$, each
+$\pi^*v_i$ lies entirely in the exceptional space.
+Consequently
+\[
+ 5b=-\sum_i(\pi^*v_i)^2
+   =\sum_{i,j}(v_i\cdot C_j)^2
+   =\sum_j\|(C_j)_V\|^2
+   \le \tfrac43(e^2d-3b).
+\]
+This gives $27f\le4ed$ since $b=ef$.
+
+For $e=1,2$ the only possible value besides one is two.
+A degree-two map $P\to D$ would induce a degree-two
+isogeny whose dual kernel gives a rational order-two
+subgroup of $J_E$, impossible. A separable extension
+of degree at most two is Galois, also geometrically.
+\end{proof}
+
+The mod-two condition can be retained in the reduction.
+Use the same meridians as in Section~\ref{sec:cover}.
+On two-torsion a line invariant under the whole group
+would give a fixed nonzero vector, already excluded by
+Lemma~\ref{lem:generic}. The joint specialization in
+Section~\ref{sec:torsion} includes this representation.
+With the mod-three condition as well, $e=3$ leaves only
+$f=1,4$, the latter requiring $d=9$ and equality throughout
+the trace estimate. In particular every nonzero $C_j$
+then consists of copies of a single chord, possibly with
+copies of the strict conic: degree at least two on an
+irreducible component makes the adjunction bound strict,
+and among degree-one curves only chords attain equality
+(the exceptional projections have squared norm $5/6$).
+Distinct chord projections are never positively proportional,
+as seen by subtracting the mean from the two-entry
+indicator vectors.
+
+\subsection{Division on a pencil with two fixed marks}
+
+\begin{lemma}\label{lem:twofixed}
+Let the planes vary in a fixed pair consisting of a cubic
+and a quadric admitting a projective three-space section
+on which the cubic surface is smooth and the intersection
+is an integral curve of degree six. For each prime $\ell$
+the geometric monodromy fixing all six marks and all
+$J_E[\ell]$ acts by the full translation group on the
+$\ell$-division points of any one marked difference.
+\end{lemma}
+\begin{proof}
+Work over $\C$ and restrict to the indicated three-space.
+Write $S$ for the surface and $\Gamma$ for the curve.
+The label image is $S_6$ by the ordered-pair and simple
+tangency argument of Section~\ref{sec:six}, applied on
+the smooth locus of the nonplanar curve (a general tangent
+plane avoids its finitely many singular points).
+The torsion image is $\mathrm{SL}_2(\mathbb F_\ell)$
+by the meridian argument of Section~\ref{sec:cover}:
+Lemma~\ref{lem:generic} applies on $S$ itself and the
+two transvections generate by taking powers. Shrinking
+the smooth parameter open preserves these images.
+
+First order just two marks $a,b$. Over this parameter
+field $[a-b]$ is not divisible by $\ell$. Indeed specialize
+to the pencil through a general fixed pair on $\Gamma$.
+The incidence over pairs is a projective line bundle
+before removing bad planes, so a rational division section
+would restrict to the generic member for general $a,b$.
+The joining line meets $S$ simply in $a,b,c$: a general
+second mark avoids the tangent plane at the first, and
+conversely. None of the three lies on a line of $S$.
+For $c$ this follows by avoiding for $b$ each plane
+spanned by $a$ and one of the 27 lines. Thus all pencil
+members are integral, since a line component would meet
+the axis. Blow up the three base points and denote the
+exceptionals by $U_a,U_b,U_c$. Restriction to the generic
+fiber has kernel generated by the fiber class
+$H_S-U_a-U_b-U_c$, with $H_S$ the hyperplane pullback:
+take closures of divisors and use integrality of all
+fibers. The generic curve has a section, so a division
+point would make $U_a-U_b$ divisible modulo this class.
+Comparing the coefficients at $U_c$ and $U_a$ gives
+a contradiction.
+
+Here is why adjoining the remaining labels and torsion
+cannot destroy this obstruction. By the common quotient
+description of subdirect products the joint image is
+the product, or for $\ell=2$ possibly the product with
+signs identified. Indeed the only nontrivial proper
+quotient of $S_6$ is of order two, and for odd $\ell$
+the transvections have odd order and generate, excluding
+even a sign quotient. In the ordered-pair stabilizer
+the torsion projection is therefore still full.
+If the translation group in the statement vanished,
+the division torsor would yield a cocycle of this finite
+stabilizer with coefficients in $J_E[\ell]$. On the
+kernel of the torsion projection it is an equivariant
+homomorphism from $S_4$ or $A_4$. In the product case
+the commuting torsion group has no fixed vector, and
+in the sign case $A_4$ has no quotient of order two.
+Thus the cocycle descends to the torsion image. There
+it is a coboundary: for odd $\ell$ compare the two
+orders of multiplication by the central $-I$ in the
+cocycle identity. For $\ell=2$ the normal subgroup of
+order three has a unique fixed point on the affine
+torsor by averaging and absence of invariant vectors,
+so the whole group fixes that point. This contradicts
+nondivisibility over the ordered-pair field. The nonzero
+translation subgroup is full by irreducibility.
+\end{proof}
+
+\begin{corollary}\label{cor:four}
+For the ternary data of Theorem~\ref{thm:covertrace}
+retain the mod-three hypothesis, irreducibility at two
+and the condition that no marked difference has a half
+over the splitting field of the marks. Then $e\le3$
+forces $f=1$. Thus every surviving geometrically non-Galois
+cover of index at most three is a totally ramified cubic
+at infinity.
+\end{corollary}
+\begin{proof}
+Only the equality case $e=3,f=4,d=9$ remains.
+Let $P'$ denote the strict transform of $P$ on $X$.
+In the total transform basis $P'\cdot U_j$ is one for
+centers on the successive strict transforms of $P$ and
+zero otherwise. Intersecting
+$\pi^*D=e\rho^*P-\sum_j(D\cdot C_j)U_j$ with $P'$ gives
+\[
+           \sum_{j:\,P'\cdot U_j=1}D\cdot C_j
+                    =ed-3f=15.
+\]
+The blowup centers at each stage form Galois sets by
+the simultaneous contractions in Section~\ref{sec:boundarycover}.
+By equality in the trace estimate every positive summand
+carries a chord label. These labels form one orbit of
+length fifteen. Thus each occurs exactly once with weight
+one. The support of $U_j$ is connected, and the strict
+conic is disjoint from every strict chord. Hence for such
+a summand the image of its support is precisely the chord.
+
+Write $a_i$ for the six marks on $D$. The point of $P'$
+on the corresponding exceptional tree is unique since
+the intersection number is one. It is defined over the
+label splitting field and maps to the residual point
+$q_{ij}$ of the chord through $a_i,a_j$, by intersection
+with $D$ on $Y$. Subtract the points for $ij$ and $ik$.
+Their difference maps under the degree-four isogeny to
+$[q_{ij}-q_{ik}]=[a_k-a_j]$. But the dual kernel of
+order four contains a nonzero invariant subspace of
+$J_E[2]$, hence equals $J_E[2]$. The isogeny is therefore
+multiplication by two up to rational isomorphism,
+contradicting the hypothesis.
+\end{proof}
+
+The extra condition is available in the plane selection
+of Section~\ref{sec:torsion} whenever the section hypothesis
+of Lemma~\ref{lem:twofixed} holds. In particular the integral
+base intersection of the tangent construction in
+\cite{pencils} cuts to an integral curve by Bertini,
+and Lemma~\ref{lem:radical} supplies smoothness on a
+general three-space. Include the finite permutation action
+on halves of all ordered differences in the joint Hilbert
+specialization and in the same conjugacy-class prime tests.
+The subgroup fixing the labels then retains translations,
+so no half is defined over their splitting field.
+
+\begin{proposition}\label{prop:allmarks}
+Under the hypotheses of Lemma~\ref{lem:twofixed}, at
+each prime $\ell$ the simultaneous translation group on
+division points of $[a_i-a_6]$, $1\le i\le5$, fixing
+labels and $\ell$-torsion, is
+\[
+ \begin{cases}
+ \{(t_i)\in J_E[2]^5:\sum_i t_i=0\},&\ell=2,\\
+ J_E[\ell]^5,&\ell\ne2.
+ \end{cases}
+\]
+Thus the prime-level groups of \cite[\S23]{pencils}
+already follow from a surface pencil, including at two
+and three.
+\end{proposition}
+\begin{proof}
+Let $W=\mathbb F_\ell^6/\langle\mathbf1\rangle$,
+identified with five coordinates by subtracting the sixth
+entry. The group is a subspace of $W\otimes J_E[\ell]$
+stable under the joint image, since conjugation acts by
+permuting differences and applying the torsion action.
+That image contains the pure torsion group for odd primes,
+and at least its order-three subgroup for two. For odd
+primes the linear span of the torsion action is the full
+matrix algebra (subtract identity from elementary matrices
+and multiply). Thus the subspace is $W_0\otimes J_E[\ell]$
+for an $S_6$-stable $W_0$, by applying matrix units. At
+two identify the torsion with the additive group of
+$\mathbb F_4$ using the order-three action. The translation
+space is then linear over $\mathbb F_4$ and stable under
+pure $A_6$, even in the sign case.
+
+For odd primes $W_0$ is nonzero by Lemma~\ref{lem:twofixed}
+and contains all differences of coordinate vectors by
+subtracting transposes. At two the same conclusion over
+$\mathbb F_4$ follows as follows. In a nonconstant
+representative some value repeats. Choose two equal
+entries leaving two unequal ones among the remaining
+four (if a value occurs five times take two of those).
+Subtract the simultaneous interchange of these two pairs.
+The result is a nonzero multiple of a coordinate difference
+and $A_6$ is doubly transitive. These differences span
+the image of the sum-zero hyperplane. This is everything
+away from two and three. At two it is also an upper bound
+since $\sum_{i=1}^5[a_i-a_6]=2[L_D-3a_6]$, with $L_D$
+the plane class on $D$.
+
+At three, if the image lay in the sum-zero hyperplane
+modulo constants, a third of $2[L_D-3a_6]$ would be
+defined over the field of labels and three-torsion.
+The same cocycle descent as in Lemma~\ref{lem:twofixed},
+now with stabilizer $S_5\times\mathrm{SL}_2(\mathbb F_3)$,
+would give a third already over the single-mark field.
+Pull back to the ordered-pair incidence with $a=a_6$
+and restrict to the same general pencil. The class
+$2(H_S-3U_a)$ cannot be divisible by three modulo the
+fiber class: comparison at $U_b$ forces the fiber
+coefficient divisible by three, while $H_S$ intersects
+a line in one. This proves the missing quotient.
+\end{proof}

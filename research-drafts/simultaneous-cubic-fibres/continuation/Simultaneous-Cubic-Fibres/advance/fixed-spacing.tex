@@ -1,0 +1,269 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.89in,top=.96in,bottom=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ink}{HTML}{142D45}
+\definecolor{grey}{HTML}{405769}
+\definecolor{wash}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={One remaining inert prime at fixed spacing}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}NUMBER THEORY\quad / \quad RESEARCH SUPPLEMENT}
+\fancyhead[R]{\footnotesize\sffamily\color{grey}22 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Simultaneous local selection \quad / \quad Fixed spacing}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\pagehead}[2]{\pdfbookmark[1]{#2}{ch#1}{\sffamily\bfseries\color{teal}#1\quad}\textcolor{ink}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\slabel}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\td}{\mathrm d}
+
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Pn}{\mathcal P}
+\newcommand{\Sift}{\mathcal S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dd}{\,\mathrm d}
+\pdfbookmark[1]{Results}{r}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont One remaining inert prime\\at fixed spacing\par}
+\vspace{4pt}
+{\large A sieve for the three consecutive fibres, with results for other cubics\par}
+\sub{Main result for the original experiment}
+Let \(K=\Q(\sqrt[3]2)\). For every fixed \(m\ge1\), there are \(\gg_m X/\log X\) integers \(X<t\le2X\), \(t\equiv3\bmod m\), with the following properties.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The equation \(x^3-2y^3=-t(t-1)(t-2)/6\) passes at 2 and 3.
+\item The product \(t(t-1)(t-2)\) has at most one inert prime divisor. If present, it exceeds \(X^{1/5}\) and occurs to exponent one.
+\end{itemize}
+Thus every local test passes with at most one exception. This improves the two-exception conclusion of the preceding note. A positive proportion on this scale with \emph{zero} exceptions would give the desired lower bound. The argument below does not prove that step.
+\sub{Fixed-spacing theorem}
+Let \(K\) be any cubic field, \(D\in\Z[t]\) squarefree over \(\Q\) of degree two or three, \(D(t_0)\ne0\), \(t_0\in\Z\). Count distinct unramified inert divisors of \(D(t)\) not dividing \(D(t_0)\). For each row and each fixed progression through \(t_0\), the number of \(X<t\le2X\) with all counted primes \(>X^{1/s}\) and at most the stated number of them is \(\asymp X/(\log X)^\kappa\). Here \(\kappa\) is the mean number of fixed roots at inert primes, counting zero at all other primes, as in [1, \S5]. In the split rows the counted primes may also be required to occur simply.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrr@{}}
+\toprule
+Factorization over \(\Q\) and field type & \(\kappa\)&\(s\)&Maximum\\
+\midrule
+Two linear factors, non-Galois \(K\)&\(2/3\)&4&\textbf{0}\\
+Three linear factors, non-Galois \(K\)&1&5&\textbf{1}\\
+Three linear factors, cyclic \(K\)&2&10&\textbf{4}\\
+Irreducible cubic &\(1/3\)&6&2\\
+Cubic with a nonlinear factor &\(0<\kappa\le2/3\)&8&3\\
+Linear times irreducible quadratic &\(2/3<\kappa\le4/3\)&8&4\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Where two rows apply, either conclusion is available. If \(\kappa=0\), avoiding the finitely many relevant primes by a progression suffices. For the original equation use \(t\equiv3\bmod\operatorname{lcm}(108,m)\), so \(D_{\rm bin}(t)=\binom t3\equiv1\bmod18\). Neither 2 nor 3 is unramified inert in this field. Section 1 of [1] now identifies the remaining local tests.
+\panel{\slabel{Conductor seven.} For \((8n+1)(4n+1)(2n+1)\), take \(n\equiv0\bmod 7m\). The four-prime bound leaves at most two nonempty blocks in the quotient of order three. At least one factor is entirely clean. This gives no guarantee that all three are clean at the same \(n\).}
+\newpage
+\pagehead{02}{Sieve estimates and notation}
+Enlarge a finite set \(S\) to contain the small and ramified primes, the primes in the given modulus, and all primes of the leading coefficient, discriminant and \(D(t_0)\). Take \(t=t_0+M v\) on a deeper progression with prime support \(S\), and write \(Y=X/M\). At primes in \(S\) prevent new divisibility by imposing the seed residue. Let \(\Pn\) denote the inert primes outside \(S\). For \(p\in\Pn\) retain the \(b_p\) forbidden roots of \(D\) modulo \(p\). Let
+\[
+ z=X^{1/s},\quad V(z)=\prod_{p\in\Pn,\,p\le z}(1-b_p/p),
+ \qquad \Sift(z)=\{v:X<t\le2X,\ p\nmid D(t)\ (p\in\Pn,\ p\le z)\}.
+\]
+Chebotarev for a fixed extension gives \(V(z)\sim C(\log z)^{-\kappa}\), \(C>0\), and the dimension condition for the sieve. At squarefree index \(d\), CRT gives error \(O(3^{\omega(d)})\). With one extra prime \(q\) fixed at one of its roots use size \(Y/q\) and the same error for \((d,q)=1\). The levels \(X^{1-\delta}\) and \(X^{1-\delta}/q\), respectively, allow any fixed logarithmic divisor weights on the errors, even after summing over \(q\le X^{1-\delta}\). Take \(X\to\infty\) before \(\delta\downarrow0\).
+
+\sub{Upper and lower constants}
+For \(k>0\) let \(F_k\) be the distribution function of the sum of the points of a Poisson process of intensity \(k\,\dd u/u\) on \((0,1]\). Use
+\[
+ U_k(w)=1/F_k(w/2),\qquad
+ L_k(s)=1-\int_s^\infty \frac{k}{s}\left(\frac ys\right)^{k-1}
+                         (U_k(y-1)-1)\dd y. \tag{1}
+\]
+At level \(R\) with \(\log R/\log z\to w>0\), the Selberg upper bound divided by size times the sifting product is \(U_k(w)+o(1)\) for dimension \(k\) here. Indeed its denominator at cutoff \(\sqrt R\), multiplied by that product, is the probability that independent contributions \(\log p/\log z\), taken with probabilities \(g(p)\), sum to at most \(\log R/(2\log z)\). Here \(g(p)=b_p/p\) or one of the densities on p.~5. The Laplace transform tends to \(\exp(k\int_0^1(\e^{-\lambda u}-1)\dd u/u)\) by the prime mean and \(g(p)\ll1/p\). The law is continuous by conditioning above a small threshold. The Selberg error is bounded by the absolute level errors with weights \(3^{\omega(d)}\), from grouping the coefficient pairs by their least common multiple. This proves uniformity on compact positive intervals.
+
+For the original CRT sequence the corresponding lower ratio is at least \(L_\kappa(s)+o(1)\). Start the fundamental lemma at \(X^\epsilon\), then subtract by the least forbidden prime \(p=X^v\). The unit part of the upper estimate telescopes exactly against the product. The excess costs at most
+\(\int_\epsilon^{1/s}\kappa(sv)^{-\kappa}(U_\kappa(1/v-1)-1)\dd v/v\)
+in the limit. Send \(\epsilon\) to zero, absorbing the initial factor \(O(\epsilon^{-\kappa})\) by the fundamental lemma, and put \(y=1/v\). This is the argument of [1, \S14] with the actual dimension. By Poisson thinning, replacing \(k\) by a larger dimension weakens both bounds. At dimension one we use the sharper classical linear lower function \(f(s)\) [2].
+
+The progression restriction is for the lower bound. For an upper bound on the entire original progression ignore all primes in \(S\) and apply the same upper sieve with the original modulus. In particular the implied constants may depend on the fixed data. Throughout, a normalized factor is clean when it has no prime divisor in \(\Pn\).
+\newpage
+\pagehead{03}{The distribution on one linear factor}
+Write \(b=2\) or 3 for the number of linear factors in the split case. Let \(\beta=1/3\) for non-Galois fields and \(2/3\) for cyclic fields, so \(\kappa=b\beta\). For each integral linear factor \(A_it+B_i\) take
+\[
+ n_i=\left|\frac{A_it+B_i}{A_it_0+B_i}\right|=Q_i v+\epsilon_i,\qquad
+ \epsilon_i\in\{1,-1\},\quad Q_i>0,
+\]
+for large \(X\). Enlarge \(S,M\) so that every \(Q_i\) is integral with prime support exactly \(S\), and divisible by the conductor of the maximal abelian subextension of the normal closure. Include the primes of all slopes, seed values and pairwise determinants in \(S\), then take the valuations of \(M\) sufficiently high there. This ensures distinct roots outside \(S\), and \(n_i\) is a unit throughout \(S\). Put \(V_1(z)=\prod_{p\in\Pn,\,p\le z}(1-1/p)\).
+
+Fix one shift \(n=n_i\), and first ignore the other shifts. Require \(p\nmid n\) for all \(p\in\Pn,\ p\le z\). Let \(j\) be the number of remaining inert divisors, counted with multiplicity. For fixed integer \(s>1\), the number with a given \(0\le j<s\), divided by \(YV_1(z)\), tends to
+\[
+ d_j B_j(s),\quad
+ d_j=\begin{cases}1& K\text{ non-Galois},\\
+ 1+2(-1/2)^j& K\text{ cyclic},\end{cases}
+ \qquad C(a)=\e^{-\gamma a}/\Gamma(1+a),
+\]
+\[
+ B_j(s)=\frac{C(-\beta)s^{-\beta}\beta^j}{j!}
+ \int_{\substack{u_i>1/s\\\sum u_i<1}}
+ (1-\textstyle\sum u_i)^{-\beta}\prod_{i=1}^j\frac{\dd u_i}{u_i}. \tag{2}
+\]
+The empty integral is one. The total contribution for \(j\ge s\) is negligible.
+
+\textbf{Proof.} Factor \(n=p_1\cdots p_j a\) into large inert primes and a cofactor free of every inert prime outside \(S\). Repetitions of any prime \(>z\) cost \(O(X/z+\sqrt X)\). For \(a\) coprime to \(Q_i\), the mean of its clean indicator among units through \(H\) is asymptotic to \(C(-\beta)V_1(H)\), by Selberg--Delange [3] and Mertens. Indeed the Euler product for the mean over all integers contributes \(\prod_{p\mid Q_i}(1-1/p)\) and the factor \(1/\Gamma(1-\beta)\), with the Mertens correction \(\e^{\gamma\beta}\).
+
+Expand \(n\equiv\epsilon_i\bmod Q_i\) into fixed characters. Equal prime mean for a twist requires triviality on every allowed Frobenius class. In particular the character must factor through the abelianization, by testing completely split primes in the compositum. For \(S_3\) the sign is excluded by transpositions. For the cyclic field precisely the three powers of its cubic character survive. Each nontrivial power averages \(-1/2\) on the inert primes relative to their density, and takes value one at \(\pm1\). This gives \(d_j\). Other twists have smaller real prime mean and are negligible by [3].
+
+For \(\prod p_i\le X^{1-\eta}\), sum the uniform cofactor asymptotics for fixed \(\eta>0\). The interval length for the cofactor is \(Q_iY/\prod p_i\), so the progression normalization cancels. Partial summation with \(u_i=\log p_i/\log X\) gives (2) restricted to \(\sum u_i\le1-\eta\). The omitted boundary is handled on the next page.
+\newpage
+\pagehead{04}{Distribution in progressions}
+\textbf{Boundary of (2).} On the omitted range \(a\ll X^\eta\). Fix \(a\) and all but the last prime, then use the prime number theorem upper bound with \(p_j>z\). The remaining prime reciprocal sums are \(O_s(1)\). The clean reciprocal sum through \(H\) is \(O((\log(2H))^{1-\beta})\) by the positive Euler product. Hence the cost for \(j\ge1\) is \(O_s(X(\log X)^{-1}(\log(2X^\eta))^{1-\beta})\), with fixed data understood. This also covers \(j\ge s\), since \(n\ll X\) and \(j\le s\) for large \(X\). Send \(\eta\downarrow0\).
+
+\sub{Marking a prime gives a bilinear sum}
+Let \(w(0)=0\) and \(0\le w(j)\le j\). For \(n\asymp X\) with no small inert divisor, write \(j(n)\) for its inert count with multiplicity. Use the weight
+\[
+ A(n)=\sum_{\substack{p a=n,\ p\in\Pn\\z<p\le X^{1-\eta}}}
+ {\bf1}_{a\ {\rm has\ no\ small\ inert\ divisor}}\,
+            \frac{w(1+j(a))}{1+j(a)} . \tag{3}
+\]
+This vanishes on a small inert divisor, is bounded by \(w(j(n))\) otherwise, and equals it when the large inert primes are simple and \(\le X^{1-\eta}\). Each \(n\) is restricted to its interval and to \(\epsilon_i\bmod Q_i\). Write \(A_*\) for the total weight there. For any fixed \(B,\delta>0\), with \(R=X^{1/2-\delta}\) and \(d\) squarefree supported on \(\Pn\cap[2,z]\), we claim
+\[
+ \sum_{d\le R}\max_{(c,d)=1}
+ \left|\sum_{n\equiv c\bmod d} A(n)-\frac{A_*}{\varphi(d)}\right|
+ \ll_{B,\delta,\eta} X(\log X)^{-B}. \tag{4}
+\]
+The principal character gives the stated main term since the weight vanishes off the units modulo \(d\).
+
+\textbf{Details of (4).} Split the two variables into their finitely many unit classes modulo \(Q_i\) and dyadic rectangles \(p\asymp P,\ a\asymp H\). Here \(PH\asymp X\), \(P\gg X^{1/s}\), \(H\gg X^\eta\). For characters of conductor \(1<r\le(\log X)^C\) the twisted prime sum has arbitrary log saving uniformly in its endpoints. Indeed impose the fixed \(Q_i\) class in the fixed normal compositum with \(\Q(\zeta_{Q_i})\), then apply the Chebotarev Siegel--Walfisz estimate for moduli prime to its discriminant [4]. All primes of \(r\) lie outside \(S\), and the main term cancels by character orthogonality. Removing imprimitive prime divisors costs nothing since \(p>z\). Sum trivially over \(a\) with the actual interval restriction. The sum over multiples \(d\) of \(r\) costs \(O(\log X/\varphi(r))\) with the character normalization, so arbitrary savings remain.
+
+For larger conductors write \(d=r l\). The inducing character is primitive modulo \(r\), with the extra restriction \((a,l)=1\). After expanding the discrepancy by characters, the maximum over \(c\) is bounded by the sum of the absolute twisted sums over nonprincipal characters divided by \(\varphi(d)\). For each \(l\) the coprimality condition on \(a\) is independent of \(r\), and the primitive character automatically handles \((a,r)=1\). For a dyadic block \(r\asymp T\), Cauchy and the multiplicative large sieve give the bound on p.~5.
+\newpage
+\pagehead{05}{Completing the sieve on the other shifts}
+For fixed \(l,T,P,H\) and a rectangular sum, after the \(1/\varphi(d)\) normalization the bound is
+\[
+ \ll\frac{(\log X)^{O(1)}}{T\varphi(l)}
+ \sqrt{(P+T^2)P(H+T^2)H}
+ \ll \frac{(\log X)^{O(1)}}{\varphi(l)}
+ \left(\frac X T+\frac X{\sqrt P}+\frac X{\sqrt H}+\sqrt X\,T\right).
+\]
+Indeed the large sieve on primitive characters applies separately to the two bounded coefficient sequences, the second containing \({\bf1}_{(a,l)=1}\). To impose the product interval, use truncated Perron for each endpoint at a half-integer with height \(X^4\) and real part \(1/\log X\). The factors separate with bounded modulus and logarithmic integral loss. Each term's error is \(O(X^{-3})\) by the half-integer separation. Since \(T\le R\), summing using \(\sum_{l\le R}1/\varphi(l)\ll\log X\) proves (4) on choosing \(C\) large. The estimate survives any fixed weight \(C_1^{\omega(d)}\) by Cauchy, the trivial discrepancy \(O(X/\varphi(d))\), and Euler products.
+
+\sub{The cost on the full sifted set}
+When we sieve the other \(b-1\) shifts, their roots are distinct nonzero classes of \(n\) modulo each \(p\in\Pn\). By (4) the local density is \((b-1)/(p-1)\). The survival factors combine as \((1-1/p)(1-(b-1)/(p-1))=1-b/p\). The Selberg estimate of p.~2 and (2) imply
+\[
+ \limsup_{X\to\infty}\frac{\sum_{v\in\Sift(z)}A(n_i)}{YV(z)}
+ \le U_{(b-1)\beta}(s/2)\,\sum_{0\le j<s}w(j)d_jB_j(s), \tag{5}
+\]
+after letting \(\delta\downarrow0\). We need only the upper bound for \(A_*\) from (2).
+ 
+The discarded primes \(p>X^{1-\eta}\) have negligible cost here as \(\eta\downarrow0\), \(\eta<1/(2s)\). Indeed write \(n_i=a p\), with \(a\ll X^\eta\) clean. For fixed \(a\) sieve the variable \(p\) up to \(O(X/a)\), excluding zero at every prime \(q\notin S\) through \(X^c\), and another \(b-1\) distinct nonzero roots for \(q\in\Pn\), \(q\nmid a\). These are obtained by substituting \(n_i=ap\) and clearing fixed denominators. The progression may be dropped for this upper bound. Take \(c<1/s\) sufficiently small. The upper sieve at level \(X^{1/3}\) gives
+\[
+ \ll \frac{X/a}{(\log X)^{1+(b-1)\beta}}+X^{1/3+o(1)}.
+\]
+There is no loss at \(q\in\Pn\) since \(a\) is clean. Summing as on p.~4 costs \(O((\eta+1/\log X)^{1-\beta} YV(z))\). Large prime squares cost \(o(YV(z))\) by the linear factors. Thus (5) holds with \(w(j(n_i))\) in place of \(A(n_i)\).
+\newpage
+\pagehead{06}{Positive margins for the split cases}
+Let \(R_0\) be a positive integer. Use \(w(j)=\min(j,R_0)\) for non-Galois fields and \(w(j)=j\) in the cyclic case. For any sifted input define
+\[
+ W(v)= R_0-\sum_{i=1}^{b} w(j(n_i)).
+\]
+Since an inert prime outside \(S\) cannot meet two shifts, a positive value implies at most \(R_0-1\) inert divisors. Also \(W(v)\le R_0\). Write \(\ell=L_{b\beta}(s)\) except that \(\ell=f(5)\) in the dimension-one row. Set
+\[
+ u=U_{(b-1)\beta}(s/2),\qquad
+ P_w=\sum_{0\le j<s} w(j)d_j B_j(s).
+\]
+The lower sieve and (5) give
+\[
+ \liminf_{X\to\infty}\frac{\sum_{v\in\Sift(z)}W(v)}{YV(z)}
+       \ \ge\ R_0\ell-buP_w. \tag{6}
+\]
+The following are outward bounds. The final column is bounded directly before rounding the other entries.
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+\(\beta\)& \(b\)& \(s\)& \(R_0\)&\(\ell\) lower&\(u\) upper&\(P_w\) upper&(6) lower\\
+\midrule
+\(1/3\)&2&4&1&.985574&1.082437&.436087&.04150\\
+\(1/3\)&3&5&2&.997625&1.180161&.555366&.02899\\
+\(2/3\)&3&10&5&.993049&1.100018&1.456069&.16014\\
+\bottomrule
+\end{tabular*}
+\end{center}
+It follows that \(\gg YV(z)\) inputs meet the claimed bounds. The original upper sieve gives the reverse order estimate. Dropping inputs with a repeated large prime changes the result by \(o(YV(z))\). This proves the split rows on p.~1.
+\sub{Why the distinction between one and zero matters}
+In the non-Galois triple row, a shift with several failures needs only two units of cost to exclude the input. This truncation saves part of the first moment. For the stronger conclusion of zero failures one would instead need to control the union of the three failing-shift events. Already the \(j=1\) term in the upper-bound calculation, summed over the three shifts, is about \(3(1.180)(0.398)>1.40\). The available lower factor is below one. This explains the gap for this particular inequality.
+
+For the cyclic triple each normalized shift is \(\pm1\) modulo the conductor. Its cubic character is one. The nontrivial characters of its prime factors must cancel in inverse pairs or triples of equal classes. With at most four simple inert divisors, the only nonempty possibilities are one inverse pair, one equal-class triple, or two inverse pairs. The pairs may belong to the same factor. This is where the allowance of four exceptions still falls short of the fixed conductor-seven problem.
+\panel{\slabel{Scope.} All estimates here are at the original fixed spacings. The proof uses no inference from almost all dilations, and no assumption of stochastic independence among shifted values.}
+\newpage
+\pagehead{07}{Cubics with a nonlinear factor}
+Let \(h\) be the number of irreducible factors over \(\Q\). For \(h\le2\), the mean number of roots at all primes is \(h\) by the orbit formula. Each orbit contributes \(0,1/3\) or \(2/3\) to \(\kappa\) by projecting the root stabilizer to the permutation group on the cubic field embeddings [1]. Hence \(0\le\kappa\le2h/3\). Use an upper dimension \(k\ge\kappa\) in the sieve and a lower bound \(h_0\le h\). At \(\kappa=0\) no good inert prime supplies a root, by Chebotarev.
+
+Write \(v_p^*=\log p/\log X\). For \(0<B<1\), \(1<u\le s\), set \(c=1-u/s\). For each \(v\in\Sift(z)\), use the weight
+\[
+ W=r-\frac3B
+  +\frac1B\sum_{\substack{q\mid D(t),\ q\notin S\cup\Pn\\q\le X^c}} v_q^*
+  -\sum_{\substack{p\mid D(t),\ p\in\Pn\\ z<p\le X^B}}(1-v_p^*/B).
+\]
+All sums count distinct primes. If \(j\) inert primes outside \(S\) divide \(D(t)\), then
+\(W\le r-j+O(1/\log X)\) since \(\log|D(t)|\le3\log X+O(1)\) and the omitted terms for \(p>X^B\) could only increase \(W\). In particular \(W\le r+o(1)\).
+
+For the positive prime sum, mark each root at \(q\) and apply the lower sieve of p.~2 at parameter at least \(u-o(1)\). For the negative sum use the Selberg upper sieve with \(p\) marked. The corresponding prime means are \(h-\kappa\) and \(\kappa\). These estimates apply uniformly since \(B<1\) and \(u>1\). Partial summation, using \(\sum_{q\le X^c}\#\{\text{roots at }q\}\log q/q\) on the non-inert primes, gives the lower bound for the normalized weight sum
+\[
+ \left(r-\frac3B\right)A
+ +\frac{(h_0-k)c}B L_k(u)
+ - k\int_{1/s}^B (1-v/B) U_k(s(1-v))\frac{\dd v}v. \tag{7}
+\]
+Here \(A=L_k(s)\) if \(r-3/B\ge0\), and \(A=U_k(s)\) otherwise. The gain term is used only with \(h_0\ge k\) and \(L_k(u)>0\). Monotonicity in \(s\) follows from (1).
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrrr@{}}
+\toprule
+\(k\)&\(h_0\)&\(s\)&\(B\)&\(u\)&\(r\)&Gain lower&Cost upper&(7) lower\\
+\midrule
+\(1/3\)&1&6&.99&2&3&.429619&.325315&.07399\\
+\(2/3\)&1&8&.95&8&4&0&.797644&.04423\\
+\(4/3\)&2&8&.90&5&5&.252768&1.704647&.20756\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The total contribution from \(j\ge r\) is at most \(o(YV(z))\) by the upper sieve. Thus \(\gg YV(z)\) inputs have \(j\le r-1\). This completes the theorem, including the bound of four throughout the cubic case. No squarefree-value theorem for irreducible cubics is needed.
+\newpage
+\pagehead{08}{Verification of the numerical inequalities}
+The companion \texttt{certificate.py} uses integer arithmetic and rational comparisons. The proof requires the six margins to be positive. Here are the enclosures used in that computation. Put \(J=20000\) and take fixed-point units \(10^{-15}\).
+
+\textbf{Gamma factors.} Euler's product is \(C(a)=\prod_{n\ge1}(1+a/n)\exp(-a/n)\). Up to \(10^5\), the exponential is enclosed by Taylor's formula through degree \(k\) with error \(8|a/n|^{k+1}/(k+1)!\). The tail lies in \([1-a^2/10^5,1]\) by \(\log(1+x)-x\ge-x^2\) for \(|x|\le1/2\). All nonintegral powers in the code reduce to integer cube roots with directed rounding.
+
+\textbf{Selberg distribution.} Differentiating the Laplace transform on p.~2 and integrating gives
+\[
+ xF_k(x)=\int_0^x F_k(v)\dd v+k\int_{\max(0,x-1)}^x F_k(v)\dd v .
+\]
+For \(0\le x\le1\) this yields \(F_k(x)=C(k)x^k\), since the transform is asymptotic to \(\e^{-k\gamma}\lambda^{-k}\) at infinity. Lower bounds follow inductively by left sums on the mesh \(1/J\). For (1), on steps \(2/J\) in \(y\), use the reciprocal at the left endpoint and bound \((y/s)^{k-1}\) by 1 for \(k\le1\), otherwise by the right endpoint of \(y/s\). Beyond 41 the loss is below \(10^{-4}\) for \(s\ge2,\ k\le2\). Indeed the moment generating function at one is \(\exp(k\sum_{j\ge1}1/(j!\,j))<15\), so use \(1-F_k(x)\le15\e^{-x}\) and integrate with prefactor at most \(y/2\). In (7) use steps \(2/(sJ)\), with the decreasing elementary factor on the left and \(U_k(s(1-v))\) on the right.
+
+\textbf{Linear sieve.} Divide \(tf(t),tF(t)\) for the linear lower and upper sieve functions by \(2\e^\gamma\). The resulting nondecreasing functions start at 0 through 2 and 1 through 3, respectively. Beyond those cutoffs each derivative is the other function at \(t-1\) divided by \(t-1\). Take the left numerator and right denominator for lower sums. Use \(2\e^\gamma>3.56\), for instance from \(\gamma>0.577\) by the harmonic sum through \(10^4\) and the integral remainder.
+
+\textbf{Single-shift constants.} Put \(h_j(s)=B_j(s)s^\beta/C(-\beta)\). Moving the lower faces in (2) and rescaling the remaining simplex gives \(h_0=1\), \(h_j=0\) for \(s\le j\), \(j>0\), and
+\[
+ h'_j(t)=\beta\,t^{\beta-1}(t-1)^{-\beta} h_{j-1}(t-1)\qquad(t>j).
+\]
+Thus each function is nondecreasing. On a mesh interval use the left endpoint of \(t^{\beta-1}\) and the right endpoint of \(h_{j-1}(t-1)\). Integrate \((t-1)^{-\beta}\) exactly by differencing powers, rounding the difference upwards. This covers the integrable singularity at one.
+\newpage
+\pagehead{09}{What is still needed}
+The open problem for \(\Q(\sqrt[3]2)\) has a useful formulation after the one-prime result. Let \(Z=X^{1/5}\). Within the progression on p.~1 let \(S_j\) count inputs with no small inert divisor through \(Z\) and exactly \(j\) inert divisors outside the fixed set. Discard repeated large prime divisors throughout. The result gives \(S_0+S_1\gg X/\log X\). A single remaining prime cannot be absorbed by a cube valuation.
+
+For any fixed \(0<\eta<1/10\), the part of \(S_1\) with its prime above \(X^{1-\eta}\) is \(O((\eta+1/\log X)^{2/3}X/\log X)\) by p.~5. In the complementary range one has an exact sum. For each \(i\) write \(n_i=a p\) as on p.~3. With \(\rho\) the indicator of no primes in \(\Pn\), this part of \(S_1\) equals
+\[
+ \sum_i\ \sum_{\substack{Z<p\le X^{1-\eta}\\p\in\Pn}}
+ \ \sum_{\substack{a\ge1,\ ap\equiv\epsilon_i\bmod Q_i\\
+ v=(ap-\epsilon_i)/Q_i,\ X<t_0+Mv\le 2X}}
+ \rho(a)\prod_{l\ne i}\rho(n_l(v)).
+\]
+The two remaining clean conditions here are evaluated at forms with slopes depending on \(p\). The two-shift theorem supplies lower bounds for fixed forms. It gives no uniform upper estimate with the constant needed to subtract this sum. In particular the one-prime bound alone is compatible with \(S_0=o(X/\log X)\).
+
+The conductor-seven example still requires eliminating the last one or two blocks. For an arbitrary irreducible active cubic with positive exponent the bounds here likewise leave possible failures. These arguments do not establish infinitude with zero forbidden primes for all fixed three-root data, or the conjectural asymptotic constant in the original experiment.
+\sub{Sources and reproducibility}
+{\small
+[1] J. Gray, \href{https://github.com/Jason1649/Math/blob/main/research/incident-recovery/volume-ii/Simultaneous-Cubic-Fibres.tex}{\emph{Simultaneous local selection on integral cubic fibres}}, 22 December 2026. Revised source blob \texttt{09225202caf02638b5aac2fb42487102ead5221d}. The midpoint theorem is now in \S9. The six-exception sieve in \S14 supplies the starting point for (1).\par
+[2] J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, AMS, 2010, chs.~11--12. See also K. Ford, \href{https://ford126.web.illinois.edu/sieve2023.pdf}{\emph{Sieve Methods}}, on the Selberg and linear sieves.\par
+[3] R. de la Bret\`eche and G. Tenenbaum, \href{https://arxiv.org/abs/2010.12929}{\emph{Remarks on the Selberg--Delange method}}, Theorems 1.2 and 2.1. Bounded coefficients and the fixed-extension Chebotarev prime estimate give the hypotheses, also for each fixed character twist.\par
+[4] J. Thorner, \href{https://arxiv.org/abs/1405.5486}{\emph{A variant of the Bombieri--Vinogradov theorem in short intervals with applications}}, (1.8), recalling the Murty--Petersen estimate. Only logarithmic moduli are needed for the prime input. The larger moduli in (4) are handled bilinearly.\par}
+\panel{Run \texttt{python3 certificate.py} in the extracted directory, then compare with \texttt{certificate.txt}. No network or third-party packages are required. The certificate checks the numerical inequalities. It does not formally verify the analytic argument.}
+\end{document}

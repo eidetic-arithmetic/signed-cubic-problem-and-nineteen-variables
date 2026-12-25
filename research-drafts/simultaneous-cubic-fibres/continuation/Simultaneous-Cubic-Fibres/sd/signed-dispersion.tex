@@ -1,0 +1,288 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.89in,top=.96in,bottom=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ink}{HTML}{142D45}
+\definecolor{grey}{HTML}{405769}
+\definecolor{wash}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Signed dispersion for the third shift}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}NUMBER THEORY\quad / \quad RESEARCH SUPPLEMENT}
+\fancyhead[R]{\footnotesize\sffamily\color{grey}22 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Simultaneous local selection \quad / \quad Fixed spacing}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\pagehead}[2]{\pdfbookmark[1]{#2}{ch#1}{\sffamily\bfseries\color{teal}#1\quad}\textcolor{ink}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\slabel}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\td}{\mathrm d}
+
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Pn}{\mathcal P}
+\newcommand{\Sift}{\mathcal S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dd}{\,\mathrm d}
+\pdfbookmark[1]{Results}{start}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont Signed dispersion for the third shift\par}
+{\large Two exact factors, a power cutoff, and a pointwise remainder\par}
+\sub{Problem and conclusions}
+Let \(\Pn\) be the unramified inert primes of \(\Q(\sqrt[3]2)\) outside the divisors of \(M=\operatorname{lcm}(108,m)\) for fixed \(m\). Write \(\rho\) for the indicator of integers with no divisor in \(\Pn\), \(Y=X/M\), and
+\[
+ {\cal A}=\{X<t\le2X:t\equiv3\bmod M,\ \rho(t)\rho(t-1)=1\}.
+\]
+For \(2\le h\le X/2\) write \(C_h=\sum_{t\in{\cal A}}\rho(t-h)\). At \(h=2\) each counted parameter passes all local tests in Gray [1]. Indeed \(\binom t3\equiv1\bmod18\), and inert primes dividing \(M\) miss all three factors. Other shifts below concern the specified prime set only.
+\panel{\slabel{Partial theorem.} There exist fixed \(\delta,c>0\) such that for all large \(X\):
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Uniformly in \(h\), including \(2\), at least \(\gg_m X/\log X\) members of \(\mathcal A\) have no prime of \(\Pn\) through \(X^\delta\) dividing \(t-h\).
+\item Except for \(O_m(X^{1-c})\) integers \(h\) in the indicated interval, \(C_h\gg_m X/\log X\). For \emph{every} \(h\), inequality (8) gives a signed lower bound.
+\end{itemize}}
+The exceptional-set estimate does not exclude the single shift 2. This is a partial result on the fixed-spacing question. It also keeps the spacing of the first two factors fixed as the last shift varies.
+\sub{Normalizations}
+Put \(L=\log X\), \(z=X^\delta\), \(Z=X^{1/4}\), and define products over \(p\in\Pn\) by
+\[
+ V_j(y)=\prod_{p\le y}(1-j/p),\quad
+ H_h(y)=\prod_{\substack{p\le y\\p\nmid h(h-1)}}(1-1/(p-2)),\qquad
+ B_h=Y V_2(Z) H_h(X).
+\]
+The inert prime density is \(1/3\). Fixed-field Chebotarev and Mertens give \(B_h\asymp_m K_h X/L\), where \(K_h=\prod_{p\mid h(h-1),\,p\in\Pn}(1-1/(p-2))^{-1}\). For fixed \(\delta\), primes above \(z\) dividing \(h(h-1)\) have total reciprocal mass \(O_\delta(1/z)\). Thus \(H_h(X)/H_h(z)\sim\delta^{1/3}\) uniformly.
+ 
+We use the pair sieve and marked-prime estimates of the accompanying supplement [2]. Pages 2--3 below give the changes required for the extra residue. All limits take \(X\) to infinity with the auxiliary powers fixed, before making these powers smaller.
+\newpage
+\pagehead{02}{Presieving a third shift at fixed spacing}
+Claim, uniformly for all sufficiently small fixed \(\delta>0\),
+\[
+ T_h=\sum_{t\in\mathcal A}\mathbf1_{(t-h,\prod_{p\le z,\,p\in\Pn}p)=1}
+       \ \ge\ .03\,Y V_2(Z)H_h(z). \tag{1}
+\]
+First sieve \(t,t-1\) through \(Z\) with the additional class \(h\) through \(z\) when distinct. Call the resulting set \(\mathcal B_h\). The product of survival densities is exactly \(V_2(Z)H_h(z)\). On these survivors subtract the indicator of a larger inert prime in each of \(t,t-1\), counting a shift only once. The loss from repeated prime divisors \(>Z\) in these two factors is \(O(X/Z+\sqrt X)\).
+
+\sub{Lower sieve}
+Let \(F_k\) denote the distribution function of the Poisson sum with intensity \(k\,\dd v/v\) on \((0,1]\), and \(U_k(s)=1/F_k(s/2)\). In the ordinary two-class problem the Selberg upper bound for the least-prime subtraction gives the lower ratio [2, (1)]
+\[
+ L_k(s)=1-\int_s^\infty (k/s)(y/s)^{k-1}(U_k(y-1)-1)\dd y.
+\]
+Here \(k=2/3,\ s=4\), with \(L_{2/3}(4)>.98557\) by the integer certificate [2]. Adding the third class through \(z\) reduces the certified lower ratio by at most \(o_{\delta\to0}(1)\) in the iterated limit, as follows.
+
+Start the fundamental lemma at \(X^a\), \(0<\delta<a<1/4\), using the dimension bound three and CRT level \(X^{1-o(1)}\) (for instance \(X/L^{100}\)). The initial relative error after normalization is \(o_{a\to0}(1)\), since the product ratio is \(O(a^{-2/3})\). In Buchstab subtraction at \(p=X^v\), \(a\le v\le1/4\), the additional class is absent at the marked prime. The ratio of products from \(p\) to \(Z\) is exactly the ordinary one. The normalized Selberg denominator is a distribution function of a sum of independent Bernoulli contributions \(\log q/\log p\) as in [2, p.~2]. Coupling with the ordinary sum adds expected mass at most
+\[
+ \sum_{q\le z}\frac{\log q}{q\log p}\ll\delta/a.
+\]
+Markov's inequality and continuity of \(F_{2/3}\) therefore change the upper factor by \(o_{\delta\to0}(1)\) uniformly for fixed \(a\). The arguments of the distribution functions lie in a compact subset of \((0,\infty)\) for that \(a\). The integrated change tends to zero too. First choose \(a\) small and then \(\delta\) small. This proves the asserted uniform lower bound for \(\mathcal B_h\).
+\newpage
+\pagehead{03}{The marked prime and its cofactor}
+Fix \(i=0,1\). On the sequence where \(n=t-i\) has no inert divisor through \(Z\), the proportion with at least one larger inert divisor, measured relative to \(YV_1(Z)\), is at most \(.436087+o(1)\) by [2, (2), (6)]. The shift is in a fixed progression and a fixed factor \(3-i\) may be divided out. This factor has no prime in \(\Pn\). The constant is the sum of the three upper bounds for \(j=1,2,3\) at \(s=4\).
+
+Mark a prime \(Z<p\le X^{1-\epsilon}\) in \(n=pr\), for fixed \(\epsilon>0\), weighting each representation by \(1/(1+j(r))\), with \(j(r)\) the number of inert factors in \(\Pn\) counted with multiplicity. Require \(r\) to have no such prime through \(Z\). This counts each bad shift once unless a large prime repeats or the upper cutoff intervenes. The coefficients are bounded and separate, apart from the interval and fixed progression.
+
+For clarity, the distribution estimate used here has level \(X^{1/2-\xi}\) for each fixed \(\xi>0\), with arbitrary logarithmic savings. In dyadic ranges \(p\asymp P,r\asymp N\), \(PN\asymp X\), the expansion in characters of squarefree moduli supported through \(Z\) gives at conductor \(q\asymp Q\) and complementary modulus \(l\) the bound
+\[
+ \ll\frac{L^{O(1)}}{\varphi(l)}
+ \left(X/Q+X/\sqrt P+X/\sqrt N+\sqrt X\,Q\right).
+\]
+This follows by Cauchy and the multiplicative large sieve on each factor, with \((r,l)=1\) on the cofactor side. Separate the interval by Perron at half-integers. For \(Q\le L^C\) use Chebotarev--Siegel--Walfisz on \(p\) after fixing its class modulo \(M\), as in [2, (4)]. The normal compositum ramifies only over primes of \(M\). All other blocks save any prescribed logarithmic power on taking \(C\) large. Cauchy and the trivial discrepancy bound absorb fixed divisor weights.
+
+Conditionally on \(n\) being a unit, the other shift forbids one class modulo \(q\le Z\), and the third forbids one more for \(q\le z\) when distinct. Thus the new local fractions are \(1/(q-1)\) or \(2/(q-1)\). The survival product is \(V_2(Z)H_h(z)/V_1(Z)\). The coupling on p.~2 now adds expected mass \(O(\delta)\), so the upper factor tends to \(U_{1/3}(2)<1.082437\) as \(\xi,\delta\downarrow0\).
+
+For \(p>X^{1-\epsilon}\), \(r\ll X^\epsilon\) is clean if \(\epsilon<1/4\). Sieve \(p\) for primality and the two remaining shifts through \(X^{c_0}\) for small fixed \(c_0<\delta\). Outside collisions the two additional roots at inert primes are nonzero and distinct. The cost is \(O_{\delta,m}(K_h X L^{-5/3}(\log(2X^\epsilon))^{2/3})\), by summing \(1/r\) over clean cofactors. Send \(\epsilon\downarrow0\) for fixed \(\delta\). Since \(.98557-2(1.082437)(.436087)>.0414\), (1) follows.
+\newpage
+\pagehead{04}{A signed minorant with large frequencies}
+Choose a small fixed \(\eta>0\), \(D=X^{1-\eta/2}\), \(P=X^{1-\eta}\). Take \(0<\lambda<\eta/4\), then take \(\delta\) sufficiently small relative to \(\lambda\). All sieve divisors below are squarefree and supported on \(\Pn\). On the primes \(z<p\le P\) define
+\[
+ B(n)=1-\sum_{z<p\le P}\mathbf1_{p\mid n}
+ \left(\sum_{\substack{e\mid n,\ e\le\sqrt{D/p}\\ q\mid e\Rightarrow z<q<p}}\xi_{p,e}\right)^2
+ =\sum_{d\mid n}\lambda_d ,
+\]
+where \(q\) denotes a prime. Use the standard optimal Selberg upper weights for density \(1/q\) in the inner sum, normalized at \(e=1\). Equivalently minimize the quadratic form \(\sum_{e,f}\xi_{p,e}\xi_{p,f}/[e,f]\) with \(\xi_{p,1}=1\) on the indicated support. The first prime dividing \(n\) makes its square one, so \(B\) minorizes survival. We have \(d\le D,\ |\lambda_d|\le3^{\omega(d)}\), since the largest prime of each nontrivial index is the marked one.
+
+\sub{Mean of the minorant}
+Put \(b=\sum_d\lambda_d/d\), its mean in the independent residue model. Then
+\[
+ b\ge(.56+o(1))\,V_1(P)/V_1(z). \tag{2}
+\]
+Indeed apply the least-prime subtraction on p.~2 in the model, now starting exactly at \(z\) with no initial error. Omitting primes through \(z\) makes the Selberg Bernoulli sum stochastically smaller. The ordinary density \(1/q\) on \(\Pn\) therefore bounds its reciprocal distribution factor from above. As \(\eta,\delta\) are fixed, the relevant level parameters lie in a compact positive interval. After telescoping the unit term and extending the nonnegative loss integral, the lower ratio is at least \(L_{1/3}(\log D/\log P)\ge L_{1/3}(1)\).
+
+Write \(F=F_{1/3}\), \(C=\e^{-\gamma/3}/\Gamma(4/3)\in(.923,.924)\). On \([0,1]\), \(F(x)=Cx^{1/3}\), and the corresponding random variable has mean \(1/3\). Thus
+\[
+ 1-L_{1/3}(1)\le \frac23\int_0^\infty (1/F(x)-1)\dd x
+ \le\frac23\left(\frac{3}{2C}-1+
+ \frac{1/3-1+3C/4}{C}\right)<.44 .
+\]
+For the tail use \(F(x)\ge C\) and integrate \(1-F\). This proves (2).
+
+The mean \(1/d\) used here is for translations in \(h\). Switching to the conditional density \(\prod_{p\mid d}(p-2)^{-1}\) costs \(O_\delta(1/z)\) in this mean: expand the difference by one prime at a time and use \(\sum_{z<p\le P}1/p=O_\delta(1)\).
+\newpage
+\pagehead{05}{Controlling the small-prime error}
+Let \(U(n),L_0(n)\) be universal upper and lower fundamental-lemma divisor sums for primes through \(z\), of level \(X^\lambda\), with coefficients bounded by one. Use weights valid for dimension three. Write \(G=U-L_0\ge0\). We need
+\[
+ \sum_{t\in{\cal A}}G(t-h)\ \le\ o_{\delta\downarrow0}(1) B_h \tag{3}
+\]
+in the iterated limit for fixed \(\eta,\lambda\). This step is important: the small-prime weights in the dispersion calculation must be independent of \(h\).
+
+For this upper bound alone, delete the primes dividing \(h(h-1)\) from the small-prime divisor sums, retaining the same coefficients on the remaining indices. This changes no value on \(\mathcal A\). The combinatorial fundamental lemma weights are universal under setting local densities to zero. Majorize the pair restriction by a nonnegative upper sieve \(R(t)\) for the two roots \(0,1\) at primes through \(X^\nu\), with \(\nu>\delta\) fixed sufficiently small, of level \(X^{1/4}\). Use the ordinary fundamental lemma with universal dimension-three weights. The CRT evaluation of the product \(R(t)G(t-h)\) has total error \(O(X^{1/4+\lambda+o(1)})\), since the lcm of two indices supports at most \(2^{\omega(\operatorname{lcm})}\) choices of residues. Its main term is \(Y\) times the independent residue expectation.
+
+Condition in this model on the bits \(E_q=\mathbf1_{q\mid t(t-1)}\) through \(X^\nu\). The variable \(R\) is then fixed. At noncollision primes \(q\le z\), the events \(q\mid t-h\) remain independent with probabilities \((1-E_q)/(q-2)\). Hence the conditional expectation of the modified gap is bounded by
+\[
+ O_A\left((\delta/\lambda)^A H_h(z)
+             \prod_{q\le z}(1+C_0/q)^{E_q}\right) \tag{4}
+\]
+for every fixed \(A\), with an absolute \(C_0\) large enough. The dimension condition holds uniformly by domination by \(1/(q-2)\) on the inert primes. The estimate uses the fundamental lemma for both upper and lower weights.
+
+The expectation of \(R\) times this last product is \(O(V_2(X^\nu))\). Indeed tilting the independent bit probabilities \(2/q\) by the indicated factors has normalizing product \(\prod(1+O(q^{-2}))\), and the tilted probabilities are \(2/q+O(q^{-2})\). The upper fundamental lemma still applies, removing any fixed small primes first if needed. As \(H_h(z)/H_h(X)\sim\delta^{-1/3}\), (4) proves (3).
+
+Finally, if \(I,J\) indicate survival in the small and middle prime ranges, then
+\[
+ IJ\ \ge\ U B-G .
+\]
+This follows from \(U\ge I\ge L_0\), \(U\ge0\), \(J\ge B\) and \(0\le J\le1\).
+\newpage
+\pagehead{06}{The signed discrepancy and its dispersion}
+The sole oscillatory term we retain is
+\[
+ {\cal E}(h)=\sum_{t\in{\cal A}}U(t-h)(B(t-h)-b). \tag{5}
+\]
+For \(U(n)=\sum_{a\mid n}u_a\) this equals
+\[
+ \sum_{a,d}u_a\lambda_d
+ \left(\#\{t\in{\cal A}:ad\mid t-h\}
+ -d^{-1}\#\{t\in{\cal A}:a\mid t-h\}\right).
+\]
+Here \((a,d)=1\). In particular there is no separate absolute-value estimate over the small moduli.
+
+\sub{Exact Fourier support}
+Expand the centered periodic function \(U(n)(B(n)-b)\) as \(\sum_{q,r}c_q\,\e^{2\pi i rn/q}\), using reduced fractions \(1\le r<q\). In the product of an \(a\)-term and a \(d\)-term the frequencies with reduced denominator dividing \(a\) cancel exactly. The others have coefficient \(u_a\lambda_d/(ad)\) when \(q\mid ad\). Consequently
+\[
+ X^\delta<q\le X^{1-\eta/2+\lambda}=X^{1-\sigma},
+ \qquad |c_q|\le X^{o(1)}/q,\qquad \sigma=\eta/2-\lambda>0 .
+\]
+The coefficient bound follows by summing over multiples of \(q\), since the small and large prime parts of \(ad\) determine \(a,d\) uniquely. Put \(S(\alpha)=\sum_{t\in{\cal A}}\e^{2\pi i\alpha t}\). Then exactly
+\[
+ {\cal E}(h)=\sum_{q,r}c_q S(r/q)\e^{-2\pi i rh/q}. \tag{6}
+\]
+
+\sub{Two large-sieve applications}
+In a dyadic block \(q\asymp Q\) the frequencies have spacing \(\gg Q^{-2}\) on the circle. By the dual and ordinary additive large sieve in that order, the block satisfies
+\[
+ \sum_{2\le h\le X/2}|{\cal E}_Q(h)|^2
+ \ll (X+Q^2)\sum_{q\asymp Q,r}|c_q S(r/q)|^2
+ \ll X^{o(1)}\frac{(X+Q^2)^2}{Q^2}|{\cal A}|.
+\]
+Summing blocks by Cauchy proves, for \(\tau=\min(\delta,\sigma)\),
+\[
+ \sum_{2\le h\le X/2}|{\cal E}(h)|^2\ll X^{3-2\tau+o(1)}. \tag{7}
+\]
+This is an unconditional signed estimate even for an arbitrary bounded input sequence in place of the clean pair. In particular \(|{\cal E}(h)|\le X^{1-\tau/4}\) outside \(O(X^{1-\tau})\) shifts. The centering in (5) is essential for removing every small denominator.
+\newpage
+\pagehead{07}{Removing the final prime range}
+If \(t-h\) survives through \(P\) but fails later, write \(t-h=rp\), where \(p>P\) and \(r\le2X^\eta\). Then \(\rho(r)=1\) since \(2X^\eta<P\). We estimate the loss by an upper sieve in the variable \(p\), dropping the inert condition on this prime.
+
+For each \(r\), sieve the interval up to \(2X/r\) by primes \(q\nmid M\) through \(X^{c_0}\), with \(c_0>0\) fixed sufficiently small independently of \(0<\eta<1/10\). Exclude \(0\bmod q\) for primality and, at \(q\in\Pn\), the roots of
+\[
+ (rp+h)(rp+h-1)\equiv0\bmod q.
+\]
+Here \(q\nmid r\) at inert primes. The two extra roots are distinct, and exactly one coincides with zero if \(q\mid h(h-1)\). The density product is therefore
+\[
+ \ll_m K_h L^{-5/3},
+\]
+by Mertens, since the collision correction is \((q-2)/(q-3)\). The upper fundamental lemma of dimension three at level \(X^{1/3}\) costs \(O(X^{1/3+o(1)})\) per \(r\) in CRT errors. Also
+\[
+ \sum_{\substack{r\le2X^\eta\\\rho(r)=1}}1/r
+ \le\prod_{\substack{q\le2X^\eta\\ q\notin\Pn}}(1-1/q)^{-1}
+ \ll_m(\log(2X^\eta))^{2/3}.
+\]
+Thus the loss is \(O_m((\eta+1/L)^{2/3}B_h)\), uniformly. The same argument with \(c_0<\delta\) justifies the endpoint estimate on p.~3, using the two differences from the marked shift.
+
+\sub{Combining the inequalities}
+Choose \(\eta\) small enough that the final loss is at most \(.002 B_h\) for large \(X\). Fix \(\lambda<\eta/4\), then choose \(\delta<\min(\lambda,10^{-4})\) small enough for (1) and for (3) to cost at most \(.002 B_h\). The product of (1) and (2) gives \(bT_h\ge .0167 B_h\) eventually, since \(V_1(P)/V_1(z)\sim(\delta/(1-\eta))^{1/3}\). Sum the minorant on p.~5 and use \(\sum_{\mathcal A} U(t-h)\ge T_h\). This gives
+\panel{\[
+ C_h\ \ge\ .012 B_h+{\cal E}(h). \tag{8}
+\]}
+Equation (7) now proves the exceptional-set assertion. A one-sided bound \({\cal E}(2)\ge-.01 B_2\) would suffice at fixed spacing. The following calculation removes part of that sum at the specified shift itself.
+\newpage
+\pagehead{08}{A pointwise bilinear reduction}
+Write \(N(r,s,k)\) for the number of \(X<t\le2X\) with residues \(0,1,2,3\) modulo \(r,s,k,M\), respectively. Expand both clean indicators in (5) by inclusion-exclusion. Exactly
+\[
+ {\cal E}(2)=\sum_{r,s,a,d}\mu(r)\mu(s)u_a\lambda_d
+ \{N(r,s,ad)-N(r,s,a)/d\}. \tag{9}
+\]
+Here \(r,s\le2X\) run over squarefree products of primes of \(\Pn\), and \(d>1\). All moduli other than \(M\) are odd. Thus \(N\) vanishes unless \(r,s,k\) are pairwise coprime. Subtract the CRT main term \(Y/(rsk)\) on compatible tuples, zero otherwise, and call the result \(\Delta(r,s,k)\).
+
+The main terms in (9) cancel except when \((rs,d)>1\) and the second term is compatible. Their absolute total is
+\[
+ \ll X^{1+o(1)}\sum_{p>z}p^{-2}\ll X^{1-\delta+o(1)}.
+\]
+Indeed the common prime occurs in two harmonic sums, and all divisor coefficients are \(X^{o(1)}\).
+
+\sub{Which boxes can be discarded?}
+Split \(r,s,a,d\) separately into dyadic intervals with lower endpoints \(R,S,A,D_0\), using powers of two starting at one. Set \(K=AD_0,\ T=RSK\). Let \({\cal R}\) be the sum (9) with \(N\) replaced by \(\Delta\), retaining only boxes \emph{outside} the following union:
+\begin{align*}
+ &T\le X^{.999},\\
+ &T\le X^{1.003},\qquad
+ \min(R,S,K)\le X^{.005},\qquad \max(R,S,K)\le X^{.53}.
+\end{align*}
+Then for the fixed shift,
+\[
+ {\cal E}(2)={\cal R}+O_m(X^{1-\delta/2}). \tag{10}
+\]
+For the first range use \(|\Delta|\le1\). In the second, group \(k=ad\) in the positive count, with coefficient \(O(X^{o(1)})\) supported on \([K,4K)\). It is independent of \(r,s\). For the subtracted count use the three lengths \(R,S,A\), with scalar multiplier \(\sum_{d\asymp D_0}\lambda_d/d\ll X^{o(1)}\). The same size restrictions persist or the product falls into the trivial range. Page 9 proves the required estimate for either triple. All box counts are polylogarithmic.
+
+In particular this calculation crosses the product \(X\) without averaging the target residue. The saving concerns a specified part of (9), not the entire discrepancy.
+
+\newpage
+\pagehead{09}{Cancellation across the product threshold}
+Consider a triple of lengths \(J,N,W\) in the second range, \(W\) the smallest and \(T'=JNW>X^{.999}\). Allow any separated coefficients bounded by \(X^{o(1)}\). Fix the variable \(w\asymp W\), put \(v=Mw\), and name the other variables \(m',n\) of lengths \(J,N\). Write \(b_0,b_1,b_2\) for the corresponding residues for \(m',n,w\). Combine the last residue with \(3\bmod M\) into \(c\bmod v\). For compatible tuples the CRT solution \(t_0\) satisfies
+\[
+ \frac{t_0}{m'nv}\equiv\frac{b_0}{m'nv}
+ +(b_1-b_0)\frac{\overline{m'}}{nv}
+ +(c-b_1)\frac{\overline{m'n}}{v}\pmod1 .
+\]
+Inverses are taken modulo the denominator. Multiplication by \(m'nv\) verifies the formula at all three moduli.
+
+Use the degree \(H=\lfloor X^{.004}\rfloor\) Vaaler approximation [4] for the two sawtooth functions at \((x-t_0)/(m'nv)\), \(x=X,2X\), in the floor difference defining \(\Delta\). The positive error polynomial has constant coefficient \(O(1/H)\) and other coefficients \(O(1/H)\), including a bound at jumps. Sum it against absolute coefficients, which remain separated. The constant costs \(O(T'X^{o(1)}/H)\).
+
+At mode \(1\le |j|\le H\), first omit the smooth phase with argument \(j(x-b_0)/(m'nv)\). Split \(m'\) into unit classes modulo \(v\). The last inverse phase now depends only on \(n\). Apply Bettin--Chandee [3, Thm.~1] with singleton numerator and parameter \(\pm j(b_1-b_0)\ne0\) to the variables \(m',nv\), supporting the second sequence on multiples of \(v\) with \((n,v)=1\). The theorem gives the product of the two Euclidean norms times
+\[
+ X^{o(1)}\{(JNv)^{7/20}(J+Nv)^{1/4}
+                 +(JNv)^{3/8}(J+Nv)^{1/8}\}.
+\]
+Cauchy over the classes costs \(\sqrt v\), so the summed norm product is \(\ll X^{o(1)}\sqrt{JNv}\). Relative to \(JN\) the bound is at most
+\[
+ X^{o(1)}v\{(JNv)^{-.15}(J+Nv)^{.25}
+             +(JNv)^{-.125}(J+Nv)^{.125}\}\ll X^{-.011+o(1)}.
+\]
+Here \(v\ll_m X^{.005}\), \(J+Nv\ll_m X^{.535}\). Constant-factor interval splits are harmless.
+
+Restore the omitted phase by Fourier inversion in \(\log(m'n/(JN))\) with a smooth compact cutoff equal to one on the support. Its transform has \(L^1\)-norm \(\ll1+|j|X/T'\ll X^{.005}\) by Cauchy--Schwarz and Plancherel with one derivative. The separated twists preserve the norms. Summing weights \(O(1/|j|+1/H)\) and then \(w\) gives \(O(T'X^{-.004+o(1)})\) including the constant error. This is \(O(X^{.999+o(1)})\), proving (10).
+\newpage
+\pagehead{10}{What is left at shift two?}
+\panel{\slabel{Sufficient remaining inequality.} With precisely the coefficients and retained boxes on p.~8, it suffices to prove \(\mathcal R\ge-.009 B_2\) for all large \(X\). By (8) and (10) this would imply \(C_2\ge .002 B_2\).}
+For example, the region \(R,S,K\) all near \(X^{1/3}\) is retained. Fixing one variable as on p.~9 makes \(v\) of order \(X^{1/3}\). The first relative estimate then has exponent \(1/3-.15+(2/3)/4>0\). There are also boxes with product much larger than \(X\), for which even moderate cancellation relative to the number of tuples is insufficient. These are failures of this estimate, not lower bounds on the actual errors.
+
+\sub{A test of the dispersion step}
+At a single \(h\), Cauchy in (6) gives only \(X^{o(1)}((X+Q^2)|\mathcal A|)^{1/2}\) per block. In fact an estimate \(o(X/L)\) for general bounded input is false even with all three small-prime tests imposed.
+
+Take as input the indicator of \(t\equiv3\bmod M\) in the same interval passing all three tests through \(z\) and having an inert prime \(z<p\le z^2\) in \(t-2\). This set has size \(\gg_{\delta,m} X/L\). To see this, mark \(p\), apply the lower fundamental lemma through \(z\) at level \(X^{1/2}\) in its progression, and sum. The main lower bound is a constant times
+\[
+ YV_3(z)\sum_{\substack{z<p\le z^2\\p\in\Pn}}1/p\asymp_{\delta,m} X/L .
+\]
+The total CRT error is \(O(X^{1/2+2\delta+o(1)})\), and multiplicities are at most \(2/\delta\). On this input \(U\ge1\) and \(B\le0\), so the signed discrepancy is at most minus \(b\) times the size of the set. Any successful pointwise estimate must exploit further structure. Marking \(t=pr\) alone leaves \(\rho(pr-1)\) coupling the two variables, invalidating a direct use of the separated estimate from p.~3.
+
+\sub{Sources and dependencies}
+{\small
+{}[1] J. Gray, \href{https://github.com/Jason1649/Math/blob/main/research/incident-recovery/volume-ii/Simultaneous-Cubic-Fibres.tex}{\emph{Simultaneous-Cubic-Fibres.tex}}, December 22 manuscript.\\
+{}[2] Accompanying \emph{Fixed-spacing} supplement and its numerical certificate, supplied in the source archive. For the fundamental lemma and large sieve see also Friedlander--Iwaniec, \emph{Opera de Cribro}, and Iwaniec--Kowalski, \emph{Analytic Number Theory}.\\
+{}[3] S. Bettin and V. Chandee, \href{https://arxiv.org/abs/1502.00769}{\emph{Trilinear forms with Kloosterman fractions}}, Theorem 1.\\
+{}[4] J. D. Vaaler, \emph{Some extremal functions in Fourier analysis}, Bull. AMS 12 (1985), 183--216.
+}
+\end{document}

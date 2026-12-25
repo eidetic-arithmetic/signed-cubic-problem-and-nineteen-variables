@@ -1,0 +1,282 @@
+\section{What a genuine first carry cannot imitate}
+\label{sec:carry}
+Work on the original scalar cubic $F$ over $\Z$ in
+eight variables, with smooth projective leading form
+$C$. Write $\mathcal B$ for any product of eight
+intervals of $p$ consecutive integers, in particular
+the centered one. On the low zeros in this box put
+\[
+             r(x)=F(x)/p\bmod p .
+\]
+We keep the chosen representatives throughout. Subtracting
+a quadratic includes the first-order effect of translating
+the entire box by $p$ times an arbitrary integer vector.
+
+\begin{theorem}\label{thm:carry}
+For every integer quadratic polynomial $Q$ of degree at
+most two, every nonzero $a\bmod p$, and all large primes,
+\[
+ \left|p^{-7}\sum_{x\in\mathcal B,\ p\mid F(x)}
+       \e\big((a r(x)+Q(x))/p\big)\right|
+             \ll_{C,\epsilon}p^{-1/2+\epsilon}.
+\]
+Consequently for every interval $I$ of residues and
+every such $Q$, the number of low zeros with
+$r(x)-Q(x)\in I$ is
+\[
+          p^6|I|+O_{F,\epsilon}(p^{13/2+\epsilon}).
+\]
+The same statements hold on discarding singular low zeros.
+\end{theorem}
+
+\paragraph{A Weyl bound including the approximation error.}
+Let $\alpha$ be real and $(b,q)=1$ with
+$q\le 2p^{3/2}$ and $|q\alpha-b|\le 2p^{-3/2}$. Put
+$R=\max(q,p^3|q\alpha-b|)$. For any real lower terms
+of degree at most two,
+\[
+ p^{-8}\left|\sum_{x\in\mathcal B}
+        \e(\alpha C(x)+\text{lower terms})\right|
+                   \ll_{C,\epsilon} p^\epsilon/R .
+\]
+Here are details to specify the uniformity. Put
+$M(h,k)=\nabla^3 C(h,k,-)$, an integral vector. Two
+applications of differencing and Cauchy bound the
+fourth power of the normalized sum by
+\[
+ p^{-16}\sum_{|h|,|k|\le p}
+ \prod_{i=1}^8\min(1,(p\|\alpha M_i(h,k)\|_{\R/\Z})^{-1})
+\]
+up to a constant, by summing linear phases on intervals.
+For each fixed $h$ divide the fractional coordinates
+into intervals of length at most $1/p$, using the
+regular grid. Subtract one representative $k$ per
+occupied box. Summing the weights of the boxes costs
+$O(\log^8(2p))$. Thus it suffices to count pairs with
+$|h|,|k|\le 2p$ and all distances at most $1/p$.
+
+For a symmetric matrix $A$ the number of integer pairs
+$(x,y)$ with $|x|\le H$, $|Ax-y|\le K$, $HK\le2$,
+is at most $O(Z^{-8})$ times the count with both bounds
+multiplied by $0<Z\le1$. Indeed the lattice of
+$(x/H,(Ax-y)/K)$ has at most eight successive minima
+below a sufficiently small absolute constant in the
+unit cube. Such short vectors pair to zero under the
+standard symplectic form since the pairings belong to
+$(HK)^{-1}\Z$ by symmetry. The claim follows from the
+successive minima lattice count
+$\asymp\prod_i\max(1,t/\lambda_i)$ at radii $t=1,Z$.
+Apply this first in $k$, then in $h$, using symmetry
+and uniqueness of the nearest integer. The loss is
+$O(Z^{-16})$, the new vector bounds $2pZ$ and the
+new distances at most $Z^2/p$.
+
+Choose $Z^2=cR/p^2$ with sufficiently small fixed
+$c>0$. For each entry $m$ of $M(h,k)$ we have
+$|m|\ll_C cR$. Since $R\le2p^{3/2}$,
+\[
+        q Z^2/p+|q\alpha-b|\,|m|<1/2.
+\]
+Thus if $l$ is the nearest integer to $\alpha m$,
+$ql=bm$. When $R=q$, divisibility by $q$ forces
+$m=0$. Otherwise $|m|\le q Z^2/(p|q\alpha-b|)
+=cq<q$, again giving zero.
+The variety $M=0$ has dimension at most eight since
+its intersection with the diagonal is just the origin
+by smoothness, and it is a cone. The bounded-degree
+grid bound gives $O_C((1+pZ)^8)$ pairs. Substitution
+gives the displayed Weyl estimate.
+
+\begin{proof}[Proof of Theorem~\ref{thm:carry}]
+By orthogonality we must sum the normalized Weyl bounds
+at $\alpha_j=(a+pj)/p^2$, $0\le j<p$. Use Dirichlet
+approximation as above for each. No denominator is
+divisible by $p$: if $q=pu$ then $0<u<p$ and the
+distance is at least $1/p$. Thus
+\[
+ m=q(a+pj)-bp^2\ne0,\qquad m\equiv qa\bmod p,
+ \qquad R=\max(q,p|m|).
+\]
+In a dyad $R\asymp X$ we have $X\gg p$.
+There are $O(X/p)$ choices of $m$, each fixing
+$q\bmod p$, hence $O(X/p)$ choices of $q$. Each
+pair fixes $j\bmod p$ by reduction modulo $p^2$.
+The total dyadic cost is therefore
+$O_{C,\epsilon}(p^\epsilon X/p^2)$, giving the claim
+since $X\ll p^{3/2}$. Fourier expansion of an interval
+costs only a logarithm. The zero frequency uses
+Lang--Weil on the geometrically integral affine cubic;
+its singular locus is finite by smoothness at infinity,
+uniformly at good primes.
+\end{proof}
+
+\begin{corollary}
+At every large prime there are choices of representatives
+of the smooth low zeros, differing from the centered ones
+by at most $p$ in one coordinate per point, for which the
+first carry never vanishes, yet all the quadratic Fourier
+and interval bounds of Theorem~\ref{thm:carry} persist.
+\end{corollary}
+\begin{proof}
+Only when $r(x)=0$ add $p e_i$ for an index with
+$F_i(x)\ne0\bmod p$, where $F_i$ is the partial derivative.
+The new carry is $F_i(x)\bmod p$. The singleton interval
+estimate bounds the number of altered terms by
+$O_{F,\epsilon}(p^{13/2+\epsilon})$. Thus the change
+is within the errors even simultaneously for every
+quadratic twist. The low point and Jacobian are unchanged.
+\end{proof}
+
+These altered representatives need not come from a single
+box. An adversary who could choose them would preserve even
+the polynomial equation at the new representatives. The
+remaining information is the common choice of section of
+reduction, including the actual integer carries at its cuts.
+
+\subsection{A line test that detects sparse surgery}
+Write $V=\{F=0\}$ over $\mathbf F_p$, and $s$ for the
+section into $\mathcal B$. For an affine line on $V$,
+choose integer lifts $A,B$ of its base and direction. Put
+\[
+ k(t)=(A+tB-s(\overline{A+tB}))/p,\qquad
+ g(t)=\nabla F(A+tB)\bmod p.
+\]
+A table $u$ on $V(\mathbf F_p)$ passes the test if on every
+such line
+\[
+ u(\overline{A+tB})+g(t)\cdot k(t)
+\]
+is polynomial of degree at most three in $t\bmod p$.
+Indeed for $u=r$ this is $F(A+tB)/p$ reduced coefficientwise,
+by Taylor expansion and the low line identity. Thus the test
+is independent of lifts, since it just requires $u-r$ to
+be cubic or lower on every line.
+
+\begin{theorem}\label{thm:surgery}
+For all sufficiently large primes two passing tables either
+agree on the open set $U$ defined below or differ at at least
+$\binom{p-8}{7}$ smooth points.
+\end{theorem}
+\begin{proof}
+First consider points $x$ where the quadratic Taylor term
+$H_x$ on the tangent direction space $T_x=\ker dF_x$
+has rank at least five and $F_8(x)\ne0$. Write $U$ for this locus and call these points
+regular for this proof. The directions of lines through $x$
+are cut out in $\mathbf P(T_x)=\mathbf P^6$ by
+$H_x=C=0$. They form a geometrically integral fourfold
+spanning this projective space.
+
+Here are details over the algebraic closure. The projective
+closure $X$ of $V$ cannot contain a $\mathbf P^5$, since
+its section at infinity would contain a $\mathbf P^4$ in
+the smooth cubic in $\mathbf P^7$. On such a plane the
+three normal partials have a common zero and all tangential
+partials vanish. In coordinates $[w:v]$ representing
+$[w:wx+v]$ on the projective tangent hyperplane the equation
+is $wH_x(v)+C(v)=0$. The homogeneous coordinate ring of
+$H_x=0$ is factorial by Nagata's criterion. Indeed write
+$H_x=ab+Q$ with $Q$ of rank at least three, so $a$ is prime
+and inverting it gives a Laurent polynomial ring. If $C$
+vanishes in this ring or factors there, grading gives
+$C=L D+M H_x$ with $L,M$ linear and $D$ quadratic
+(possibly zero). Then $L=w+M=0$ gives the forbidden plane.
+Thus the ideal of the two forms is prime, with no linear
+element, as claimed. Uniform Lang--Weil gives
+$p^4+O(p^{7/2})$ directions, of which only $O(p^3)$
+can lie in any hyperplane by the degree bound.
+
+The open set $U$ misses only $O_F(p^6)$ rational points.
+Indeed $X$ is geometrically integral by smoothness of the
+section at infinity, and $F_8$ is nonzero by smoothness of
+$C$. The rank condition is open and nonempty. At infinity
+the Gauss map of the smooth cubic is finite onto its image
+(its hyperplane pullback is ample), hence generically
+separable in characteristic zero, so the second fundamental
+form there has rank six generically. This is a restriction
+of the projective second fundamental form of $X$. Thus
+the required rank holds generically on the affine chart
+and persists by reduction for large primes. Explicitly
+the bordered Hessian
+\[
+ \begin{pmatrix}0&dF\\ (dF)^t&\operatorname{Hess} F\end{pmatrix}
+\]
+has rank $2+\operatorname{rank} H_x$ at smooth points by
+choosing a tangent basis and one transverse vector.
+Its seven-row minors have degree at most nine. The asserted
+exceptional bound follows by degree.
+
+Let $S$ be the disagreement set in $U$. On every line
+through any $x\in S$ at most three points have equal values.
+At most eleven points fail membership in $U$, by restricting
+$F_8$ and one seven-row minor nonzero at $x$. Thus any
+polynomial $P$ in the first seven coordinates of degree
+at most $p-15$ vanishing on $S$ vanishes identically along
+every such line. Differentiating at $x$ shows that its
+gradient kills all projected directions. These span the
+seven-space because projection identifies $T_x$ with it.
+Thus all first partials vanish on $S$. Iterating gives
+the same for every partial of every order. As the degree
+is below $p$, Taylor expansion at a single member of $S$
+forces $P=0$. If $S$ is nonempty, evaluation on it is
+therefore injective in this polynomial space, giving
+the stated dimension bound.
+\end{proof}
+
+In particular, changing just the smooth zero carries as
+above must fail a line test if even one zero lies in $U$,
+by Theorem~\ref{thm:carry}. This implication has a real
+limitation. Every constant translate passes, and the test
+alone supplies no initial zero.
+
+\subsection{The wraps force high degree}
+\begin{theorem}
+On the low zeros, any polynomial of degree $D$ agrees
+with the genuine carry on a proportion at most
+\[
+  \tfrac12+O_F((D+1)p^{-1/8}).
+\]
+\end{theorem}
+\begin{proof}
+Shrink $U$ further by requiring
+$\nabla F(x)\cdot v\ne0$ for every nonzero integer vector
+of sup norm at most two. This still costs $O_F(p^6)$ points,
+since no such directional derivative of $C$ vanishes
+identically by smoothness. Call the resulting set $W$.
+
+Take any line through $x\in W$. Choose its integer step
+$B$ with $0<H=\|B\|_\infty\ll p^{7/8}$ by placing all
+$p$ multiples of a direction in a grid with
+$\lfloor(p-1)^{1/8}\rfloor$ bins per coordinate and
+subtracting two in the same cell. Take $A=s(x)$.
+Write $P(t)$ for the proposed polynomial on this line
+and $R(t)=F(A+tB)/p\bmod p$. For each integer $t$ mark
+it if the following is an identity in $T$ over the field:
+\[
+      P(T)=R(T)-g(T)\cdot k(t).
+\]
+Marks are periodic modulo $p$ since $k(t+p)=k(t)+B$
+and $g(T)\cdot B=0$ by differentiation. Put
+$M=\lceil p/H\rceil$. The difference $k(t+M)-k(t)$
+has sup norm at most two and is nonzero, since a fastest
+coordinate travels at least $p$ and none travels more
+than $2p$. Hence $t,t+M$ cannot both be marked, by
+evaluating the difference of identities at $T=0$.
+At most half the residues are marked.
+
+On $0\le t<p$ there are at most $1+8H$ intervals of
+constant $k$, by counting crossings in each coordinate.
+On each unmarked interval at most $\max(D,3)$ parameters
+give agreement by the root bound. This proves the estimate
+on the line. Only $O(1)$ points on it lie outside $W$,
+by restricting the defining nonvanishing conditions as
+before. Sum over all lines meeting $W$, counting only
+incidences in $W$. Each point there has weight
+$p^4+O(p^{7/2})$ by the preceding proof. Removing these
+weights and restoring the exceptional points gives the
+claim by Lang--Weil.
+\end{proof}
+
+Thus even after allowing a vanishing fraction of errors,
+a polynomial description needs degree $\gg_F p^{1/8}$.
+This excludes constant tables using the actual cuts.
+It does not exclude a complicated table omitting one value.

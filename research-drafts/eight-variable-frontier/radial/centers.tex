@@ -1,0 +1,187 @@
+\section{The eight-variable implication}\label{sec:eight}
+
+\begin{theorem}\label{thm:eight}
+Let $F$ be a cubic in eight variables without a nonzero
+translation direction preserving the entire polynomial. Suppose both
+its projective closure $X$ and its section at infinity $D$
+have at most isolated geometric singularities. Unless $F$ is
+a translated cone, any failure of integral approximation at
+smooth finite points on a full lattice coset forces failure of
+$\mathcal U_4$. More precisely, such a failure produces
+\begin{enumerate}
+\item a smooth septenary form $C'$ and a fixed $a\in\Q^\times$
+such that for every sufficiently large prime $l$ in a reduced
+progression, $C'=al$ has a locally soluble coset with no
+global solution, and
+\item for each such prime the family of quaternary failures
+in Theorem~\ref{thm:frames}.
+\end{enumerate}
+Thus a positive answer to $\mathcal U_4$ would give a decision
+in this eight-variable class. Translated cones in the class
+are already decidable.
+\end{theorem}
+
+Here failure means a tuple of smooth integral points at all
+finite places and finitely many open neighborhoods of its
+components with no simultaneous global solution in the coset.
+This includes an everywhere smoothly soluble empty coset.
+The proof uses the smooth eight-variable projective Hasse
+and finite approximation theorem over $\Q$ of \cite{smooth},
+including its Tate--Shafarevich finiteness input. As in
+\cite{center}, we choose a finite center. We can now allow
+isolated singularities at infinity. A hyperplane chosen
+before the center confines all potential bad reductions of
+the center to a finite list.
+
+\subsection{Two uniform sections}
+Write $C=F_3$ and let $G$ be the homogenization. The forms
+$C,G$ are geometrically integral by the dimension of the
+intersection of two factors. In characteristic zero, and
+outside finitely many primes in reduction, \emph{every}
+hyperplane restriction of $C$ is geometrically integral.
+Indeed the singular locus of $D$ remains at most finite by
+upper semicontinuity. A zero restriction gives a linear factor.
+For a reducible restriction in $\mathbb P^6$ the intersection
+of two factors has dimension at least four and annihilates
+all derivatives along the hyperplane. Intersecting also with
+the normal derivative leaves dimension at least three of
+singular points of $D$, impossible. This includes repeated
+factors. Every hyperplane restriction of $G$ is therefore
+geometrically integral as well, by taking the highest part
+on the affine chart, or using $C$ at infinity.
+
+Consequently at all sufficiently large primes, uniformly in
+the hyperplane, every affine hyperplane section of $F$ defined
+by a row with a unit variable coefficient and integral constant
+has a smooth integral point. Eliminate the unit coordinate.
+Lang--Weil gives an affine residue point off the singular
+locus, by the fixed degrees and strict dimension drop there.
+Lift on the section. If a projective hyperplane reduces to
+infinity one still has smooth projective residue points of
+the section, by the same bound for $D$.
+
+\subsection{Tangent hyperplanes in general position}
+At a general smooth affine point $P$ of $X$ put
+$T_P=\ker dF_P$. We need two open conditions, smoothness
+of $C|_{T_P}$ and nonvanishing of the quadratic Taylor term
+$B_P$ on $T_P$. For the latter, the map $P\mapsto[dF_P]$
+is nonconstant, since otherwise each direction in a fixed
+hyperplane is dead by the degree bound. Its differential
+is therefore generically nonzero in characteristic zero.
+It is the Hessian on tangent vectors modulo the gradient
+row, giving the assertion by polarization.
+
+We rule out general tangency of $\mathbb P(T_P)$
+to the smooth locus of $D$. If it occurs, choose a smooth
+point $v$ of contact varying on a generically finite
+separable cover of the open of $P$'s. Such a choice comes
+from a closed point of the generic incidence fiber.
+In homogeneous coordinates write $L_A=dG_A$, taking
+$P$ at height one and $v$ at height zero. Differentiate
+$L_P(v)=0$. The term $L_P(dv)$ vanishes since the spatial
+row of $L_P$ is proportional to $dC_v$. Hence the Hessian
+row $\nabla^2G(P)v$ kills affine tangent vectors, and
+also $P$ by Euler. It is proportional to $L_P$.
+Pairing with $v$ gives $L_v(P)=0$ by polarization.
+Thus $L_v$ itself is proportional to $L_P$, by their
+spatial parts and evaluation at $P$. The line $Pv$ lies
+on $X$, with gradient a scalar binary quadratic times
+$L_P$ along it. A zero of this quadratic gives a singular
+point of $X$ on the line. There are finitely many such
+points. For each, the set of $P$ joined to it by a line
+in $X$ is closed, so one joins to every $P$. This makes
+$X$ a cone. A vertex at infinity is a dead direction by
+the directional derivative identity and the degree bound.
+A finite vertex makes $F$ a translated cone, excluded.
+
+A general $\mathbb P(T_P)$ also avoids the finite singular
+set of $D$, since a fixed direction killed by $dF_P$ on
+all of $X$ would again be dead. Thus $C|_{T_P}$ is smooth.
+
+\subsection{Choosing the center and paying for its poles}
+Take $S$ containing all fixed exceptions above, prescribed
+primes, lattice exceptions and any primes of nonintegral
+coefficients. A general rational projective hyperplane $J$
+gives a smooth $Y=X\cap J$ by Bertini and avoidance of
+the finite singular set. Choose it to contain local points
+of $X$ in the specified boxes at $S$, meaning that each
+box meets $Y$ over its completion. Locally start with a
+transverse hyperplane through a smooth point and use the
+implicit function theorem, then approximate the hyperplanes.
+Off $S$ reduce a primitive row for $J$ and use the uniform
+sections above. The real point is automatic by odd degree.
+We may also require $Y$ to meet the good open of centers,
+by the dimension of a general section of its complement.
+The smooth cubic in eight homogeneous variables $Y$ has
+a rational point $P$ in the open meeting the finite requests
+by \cite{smooth}. We can enforce the open by shrinking one
+local patch, since $Y$ is geometrically integral.
+
+Consider the affine tangent section $P+T_P$ with equation
+\[
+                 C'(w)+B_P(w)=0,\qquad C'=C|_{T_P}.
+\]
+At every prime where $P$ is in the requested local set,
+there are smooth points of this section arbitrarily near
+$P$. If the nonsingular part of $B_P$ is isotropic, take
+a smooth null vector with $C'\ne0$, using irreducibility
+of $C'$ and density of smooth quadric patches (use one
+hyperplane in split rank two). Nearby directions with both
+values nonzero have $B_P/C'$ arbitrarily small. Otherwise
+the rank is at most four by the local quadratic theorem.
+On the kernel take a nonzero vector. Either $C'$ does not
+vanish there or it has nonzero differential there. On a
+general line through that vector the numerator then has
+order two and the denominator order at most one. In both
+cases radial projection gives the required smooth points
+by the simple nonzero root on the line.
+
+At every remaining prime, hence outside $S$, $P$ has a
+pole. Here is the additional finite precaution in choosing
+$J$ and then $P$ when $D$ is singular. Take $J$ disjoint
+from the finite singular set of $D$ in characteristic zero.
+Thus its primitive reduction meets the singular set of
+the reduced $D$ only at finitely many primes, by properness.
+At these primes outside $S$ require $P$ to reduce away
+from that set. This is possible by the uniform projective
+section count above, since the singular set of $D$ has
+bounded finite size. Impose these finitely many extra
+opens in the same use of \cite{smooth}. This replaces the
+general projective avoidance argument of \cite{avoid}.
+
+Now $A=t(P,1)$ primitive locally reduces to a smooth point
+of $D$. Thus the spatial row of $L_A$ is a unit row, and
+the integral hyperplane $L_A(x,1)=0$ cuts out exactly the
+affine tangent section. The uniform affine assertion gives
+a smooth integral point on it. This works at every order
+of pole.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:eight}]
+Parametrize $T_P$ by a rational basis. The local lattice
+conditions on the displacement are full local cosets in
+seven coordinates, standard almost everywhere, hence give
+a global coset by CRT after shrinking at exceptional primes.
+We have just proved smooth local solubility there. Absence
+of a global solution on the original input implies absence
+on this section. Run the proof of Theorem~\ref{thm:transfer}
+up to the invocation of $\mathcal A(C')$. It gives exactly
+the first assertion for every prime in the progression.
+Apply Theorem~\ref{thm:frames} to get the second.
+
+A cone vertex is unique by finiteness of the singular set,
+hence rational, and cannot be at infinity. Translation to
+it leaves just $C$, which must be smooth projectively since
+a singularity of $D$ would give a singular line on $X$.
+Use the translated-cone decision of \cite{smooth}. The
+translate test is linear in the candidate shift at quadratic
+order, with uniqueness for smooth $C$ by polarization,
+followed by comparison of the remaining terms. In the
+noncone case under $\mathcal U_4$ use the two searches of
+Theorem~\ref{thm:transfer}. In fact one can avoid any
+proper closed set by shrinking a smooth local box.
+\end{proof}
+
+This is a reduction of a sufficient arithmetic assertion.
+A negative reply from an oracle on one particular section
+does not decide the original equation. In particular the
+unconditional oracle bound of \cite{eight} has not dropped.

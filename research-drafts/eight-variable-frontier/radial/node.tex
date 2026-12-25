@@ -1,0 +1,110 @@
+\section{Removing the pole at a singular septenary direction}
+\label{sec:node}
+
+\begin{theorem}\label{thm:node}
+Let $H$ be a rational cubic form in seven variables with zero
+translation radical and no rational vector three-space of zeros.
+If $H=0$ has a rational projective singular point, every
+nonzero rational level admits integral approximation on full
+lattice cosets at finite places.
+\end{theorem}
+\begin{proof}
+Take the singular direction as the $h$ axis. Then
+\[
+ H=hq(x)+P(x,z),\qquad \dim x=r=\rank q,\quad \dim z=6-r.
+\]
+Zero radical gives $r>0$. The first theorem of \cite[\S4]{pencils}
+handles indefinite $q$ and ranks at most two. Change the sign
+of $h$ to take $q$ positive definite. Write $m\ne0$ for the
+level. Work in rational coordinates, requiring integrality
+outside a finite set $S$ containing all model and lattice
+exceptions and prescribing small local balls within the
+allowed sets there. We can perturb to $q(x)\ne0$ since the
+level is smooth by Euler and $q=P-m=0$ has codimension two
+by evaluation at the origin on the irreducible quadric.
+Thus we can keep independent balls in $x,z$ at $S$, solving
+for $h$ by division.
+
+For $r\ge5$ the class of $P_3=P(x,0)$ modulo $q$ is nonzero
+and has no rational linear factor. Indeed $P_3=qL+\ell D$
+would give zeros on $z=0,\ h=-L,\ \ell=0$ of dimension at
+least four. Over $\ol\Q$ the graded ring $A=\ol\Q[x]/(q)$
+is factorial by Nagata's criterion: invert a hyperbolic
+coordinate, which is prime since the remaining quadratic
+has rank at least three, to get a Laurent polynomial ring.
+Moreover $P_3$ cannot be a cube in its fraction field.
+Normality would put the root in $A$, necessarily linear by
+grading, and uniqueness up to cube roots of unity descends
+its line to $\Q$, contradicting the factor exclusion.
+Consequently
+\[
+                P(x,zT)-mT^3
+\]
+is prime in $A[T]$ at $z=0$ by the cubic root test and
+Gauss's lemma. This persists for general fixed $z$: reducibility
+in degree three is closed by projective multiplication of
+the degree one and two pieces. Choose such $z$ by approximation
+at $S$ with integrality elsewhere. At every other prime we
+can take $q(x)$ a unit and solve for $h$. Apply the rank-five
+theorem of \cite{strips5} or the geometrically prime case
+of \cite{strips6} (the approximation argument after separation
+of cases), with critical value zero. This proves the assertion
+in these ranks.
+
+For $r=3,4$ put $D(z)=P(0,z)$. It is nonzero since otherwise
+$h,z$ give a forbidden space. We claim that for general
+geometric $x$ on $q=0$ the polynomial $P(x,z)-m$ is
+geometrically irreducible in $z$. If $D$ is not a geometric
+cube, homogenize in $z$ and specialize to $x=0$.
+The same cubic root test proves the claim. A geometric
+cube has rational linear direction by descent, so its
+kernel together with $h$ rules out $r=3$.
+
+In rank four write $z=(s,t)$ with $D=a s^3$. Some coefficient
+of a positive power of $t$ in $P(x,s,t)$ is nonzero as a
+polynomial in $s$ for general $x$ on the quadric. Otherwise
+$\partial_tP=cq$ for a constant $c$, giving the radical
+direction $\partial_t-c\partial_h$. Fix such a geometric $x$.
+Any reducible $P(x,s,t)-b$ has an affine line factor, necessarily
+$s-u$ up to scalar by the leading part. Thus $u$ is among
+the finitely many roots of the indicated coefficient and
+$b=P(x,u,0)$. Replacing $x$ by $\lambda x$ and scaling $s,t$
+by $\lambda$ tests exactly $b=m/\lambda^3$. This proves the
+claim by openness.
+
+Hence there is a rational polynomial $J$ nonzero modulo $q$
+such that the claim holds on $J\ne0$ on the quadric, also
+in all sufficiently large characteristics by spreading out
+the closed factorization condition. Enlarge $S$ accordingly.
+Uniform Lang--Weil on the smooth locus now supplies a smooth
+residue zero in $z$ whenever $q(x)=0,\ J(x)\ne0$ over a
+remaining residue field, since $\dim z\ge2$.
+
+Choose $x_0$ in the balls, integral elsewhere, with
+$q(x_0)\ne0$. A general affine line through it misses
+$q=J=0$ geometrically by projection from $x_0$ and codimension
+two. Choose its second point $x_1$ integral outside $S$
+with $q(x_1)$ a unit at every outside divisor of $q(x_0)$,
+possible by CRT and Zariski density. Along
+$x=x_0+u(x_1-x_0)$ the two polynomials are coprime, so
+a cleared B\'ezout identity leaves only finitely many possible
+outside common primes for integral $u$. At each take $u$
+congruent to zero or one making $q$ a unit. Take $u$ close
+to zero at $S$ and avoid the finitely many exact roots of
+$q$. At each outside divisor of the resulting $q(x)$ lift
+the smooth residue zero by Hensel through its full valuation.
+Approximation in $z$ with these congruences and the old balls,
+integral elsewhere, makes $(m-P)/q$ admissible everywhere.
+\end{proof}
+
+In particular, at a center with the local radial patches of
+\cite[\S1]{pencils}, second form of rank at least five and
+septenary top as in Theorem~\ref{thm:node}, the original
+integral problem has a solution. Indeed the squarefree-level
+construction in the second corollary of \cite[\S2]{pencils}
+prescribes soluble local conditions on a nonzero level,
+including divisibility of the second form at its new primes.
+Our theorem realizes these simultaneously, so radial projection
+cancels the denominator. This criterion concerns the selected
+tangent; a rational singularity of the ambient leading form
+need not lie on it.

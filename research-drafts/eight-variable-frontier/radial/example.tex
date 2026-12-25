@@ -1,0 +1,71 @@
+\section{A smooth eight-variable example with a rank-one tangent term}
+\label{sec:example}
+The transfer can apply to a single section even when the
+original affine equation is smooth. We give a family for
+which the proof uses neither open question. Use the ternary
+form from \cite{bridge},
+\[
+ T(a,b,c)=a^3+b^3+c^3+a^2b+b^2c+c^2a+abc .
+\]
+Write $w=(x,y,u)$ with triples $x,y$, and $s=\sum w_i$.
+Put
+\begin{align*}
+ C(w,t)&=T(x)+2T(y)+4(u^3+u^2t+t^3)+40t\,x^ty,\\
+ F(w,t)&=C(w,t)+20s^2+t+5R(w,t),
+\end{align*}
+where $R$ is any integral homogeneous quadratic divisible by
+$t$. One can also replace $20s^2$ by any integral homogeneous quadratic form
+$B(w)$ congruent coefficientwise to $20s^2$ modulo $35$.
+
+\begin{proposition}
+For all these choices, both the projective closure and the
+boundary are smooth. There is no nonzero $2$-adic boundary
+vector, and the top admits no decomposition as a sum on
+two nonempty disjoint sets of linear coordinates even over
+$\C$. On the tangent section $t=0$ there are Zariski dense
+integral solutions with $w\equiv e_1\bmod7$. They approximate
+any finite list of smooth integral points of that section
+consistent with this congruence.
+\end{proposition}
+
+\begin{proof}
+Modulo two, $T$ and $u^3+u^2t+t^3$ are one on every
+nonzero input. In a primitive $2$-adic zero, reduction
+modulo two first forces $x$ even. Reduction modulo four
+then forces $y$ even and reduction modulo eight forces
+$u,t$ even. In particular no rational affine line on any
+of the equations can supply the asserted points.
+
+Modulo five the three blocks separate. The binary form has
+discriminant $-31$, and the ternary gradient ideal is the
+unit ideal in each chart obtained by setting one coordinate
+to one. This last small calculation is reproduced in
+\texttt{check\_radial.py}. Thus the leading form is smooth.
+On the reduced affine equation $C+t=0$ a singularity would
+give $3C+t=0$ by Euler, hence $t=0$. The two ternary
+gradients and the $u$ derivative now force $x=y=u=0$,
+where the $t$ derivative is one. This proves smoothness
+of both projective models by reduction.
+
+For indecomposability put $H=\nabla^2 C$. The coefficient
+equations in a constant matrix $M$ for $HM=M^tH$ have
+rank 63 modulo eleven, by the exact row reduction in the
+same script. Over characteristic zero only scalars remain,
+since they always solve the equations. A splitting would
+give the nonscalar projection onto one summand, self-adjoint
+for every Hessian by the absence of mixed terms.
+
+At the origin the affine tangent is $t=0$. Its equation
+has top $T(x)+2T(y)+4u^3$, so Corollary~\ref{cor:blocks}
+applies. At $e_1$ the value and first derivative are congruent
+to $21$ and $43$ respectively modulo $35$. Hensel gives the prescribed
+class. Elsewhere the origin can be approximated by smooth
+points by the kernel argument of Section~\ref{sec:eight}
+(or the isotropic argument for a changed $B$). This proves
+the assertions. For $B=20s^2$ one witness for every $R$ is
+\[
+               w=(-6,0,14,0,0,0,-7),\qquad t=0 .
+\]
+The density assertion concerns the section. The argument
+does not approximate arbitrary targets away from $t=0$.
+\end{proof}

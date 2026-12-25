@@ -1,0 +1,191 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.89in,top=.96in,bottom=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ink}{HTML}{142D45}
+\definecolor{grey}{HTML}{405769}
+\definecolor{wash}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Middle primes at fixed spacing}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}NUMBER THEORY\quad / \quad RESEARCH SUPPLEMENT}
+\fancyhead[R]{\footnotesize\sffamily\color{grey}22 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Simultaneous local selection \quad / \quad Fixed spacing}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\pagehead}[2]{\pdfbookmark[1]{#2}{ch#1}{\sffamily\bfseries\color{teal}#1\quad}\textcolor{ink}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\slabel}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\td}{\mathrm d}
+
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Pn}{\mathcal P}
+\newcommand{\Sift}{\mathcal S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathcal M}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Zs}{Z^{[s]}}
+\pdfbookmark[1]{Middle primes}{start}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont Middle primes at fixed spacing\par}
+{\large Switching the two prime variables at \(\sqrt{2X}\)\par}
+\sub{What the switch achieves}
+Let \(n_i=t-i\), \(i=0,1,2\), with \(X<t\le2X,\ t\equiv3\bmod M\), \(M=\operatorname{lcm}(108,m)\) for fixed positive \(m\). Let \(\Pn\) be the inert primes of \(\Q(\sqrt[3]2)\) outside \(M\). Write \(A(n)\) for avoidance of \(\Pn\), \(J_w(n)\) for avoidance through \(w\), and
+\[
+ z=X^{1/5},\quad U=X^{.14},\quad V=X^{.9999999},\quad S=\sqrt{2X},
+ \quad \HH=\frac XM\prod_{\substack{r\in\Pn\\r\le z}}(1-3/r).
+\]
+The ordered indices \(i,j,k\) are distinct. For \(p>z,\ p\equiv1\bmod3\) prime put \(\chi(p)=\#\{x\bmod p:x^3\equiv2\bmod p\}-1\), equal to \(2\) or \(-1\). Set \(Q_i=\min\{q\in\Pn:q\mid n_jn_k\}\), with empty minimum infinity. Our target is
+\[
+ E_{\rm mid}=\sum_{t,i}\ \sum_{\substack{p\mid n_i,\ p>z\\p\equiv1\bmod3}}
+ \chi(p)A(n_i/p)\,\mathbf1_{U<Q_i\le V}.
+\]
+In each summand with a finite first prime \(q=Q_i\), assign \(j\) to the unique other position divisible by \(q\). Let \(H_2\) denote the exact portion with \(p,q>S\).
+
+\panel{\slabel{Partial result.} For small fixed \(\epsilon>0\), define two signed sums \(C_L,C_R\) on p.~2. Then
+\[
+ \limsup_{X\to\infty}
+ \frac{|E_{\rm mid}-H_2-C_L-C_R|}{\HH}\ll_m \epsilon^{1/6}.
+\]
+Each term of \(C_L,C_R\) requires at least one additional inert divisor. A product involving those divisors must exceed \(X^{1/2+\epsilon}\). This includes a reduction on the side \(q>S\), where marking \(q\) as a modulus gives no useful level.}
+The sums \(C_L,C_R\) have signs from inclusion-exclusion and are not subsums of \(E_{\rm mid}\). They cannot be discarded by positivity. A bound of \(.037\HH\) for the entire middle range remains unproved.
+
+The previous first-divisor estimate [1] gives \(32C\ge .03789\HH-E_{\rm mid}\), where \(C=\sum_t\prod_i A(n_i)\). This is the strict subfamily relevant to Gray [2]. The partial result therefore isolates three terms for the matching lower bound, without resolving their combined sign.
+\newpage
+\pagehead{02}{Two exact expansions}
+Use \(0<\epsilon<.01\) sufficiently small, \(\delta=\epsilon^{9/8}\), \(Y=X^\delta\), \(D=X^{1/2-\epsilon}\), \(D'=X^{1/2+\epsilon}\). We may delete terms where \(p^2\mid n_i\) at cost \(O(X/z+\sqrt X)=o(\HH)\). All bounds in the proof take \(X\) large with \(\epsilon\) fixed. All sums below include the ordered positions, \(t\) as on p.~1, and the stated prime restrictions, including \(p\equiv1\bmod3,\ p>z\).
+
+\sub{Left side, \(U<q\le S\)}
+Require \(n_i=ap,\ A(a)=1,\ q\in\Pn,\ q\mid n_j\) and \(J_Y(n_jn_k)=1\). Define
+\[
+ R_L=\prod_{\substack{Y<r<q\\r\in\Pn,\ r\mid n_jn_k}}r .
+\]
+Here \(q\) is a candidate. It is the first prime precisely when \(R_L=1\). The left sum is therefore obtained by weighting the candidates by \(\chi(p)\sum_{d\mid R_L}\mu(d)\).
+
+\sub{Right side, \(S<q\le V\)}
+Require \(n_j=bq,\ q\in\Pn,\ A(b)=1\). Since \(b<S<q\), this is exactly the first-prime condition at \(j\). Require \(p\mid n_i\) and \(J_Y((n_i/p)n_k)=1\). Define
+\[
+ R_R=\prod_{\substack{r\in\Pn,\ r>Y\\r\mid n_i/p\;\text{or}\;(r<q,\ r\mid n_k)}} r .
+\]
+The product includes all large inert primes of the marked cofactor, even those exceeding \(q\). The combined remaining test is \(R_R=1\). Use weight \(\chi(p)\sum_{d\mid R_R}\mu(d)\). The part \(p>S\) of the original right sum is \(H_2\), so in this expansion take \(p\le S\).
+
+\sub{The two residual sums}
+In the left and right lists set \((w,R)=(q,R_L)\) and \((p,R_R)\), respectively. Define \(C_L,C_R\) by summing over their lists the weight
+\[
+ \boxed{\displaystyle
+ \chi(p)\mathbf1_{wR>D'}\sum_{\substack{d\mid R\\wd>D}}\mu(d).}
+\]
+Since \(w\le S<D'\) eventually, \(R=1\) contributes nothing. If \(w>D\) and \(R>1\) the inner sum is zero. Thus even the surviving terms have \(w\le D\), \(R>1\). A single further prime \(r\) with \(wr>D'\) then gives weight \(-\chi(p)\). For several primes the full alternating sum is needed.
+
+\newpage
+\pagehead{03}{Distribution for the short products}
+We first discard the terms \(wd\le D\) from both expansions, with normalized error \(O_m(\epsilon^{1/2})\) in the limit. On this range every \(r\mid d\) on the right is below \(q\), so the moving cutoff in \(R_R\) imposes no further restriction. All \(d\) are squarefree, have primes above \(Y\), and are coprime to \(w\). The last assertion on the right uses the deletion of \(p^2\).
+
+\sub{Two different choices of variable}
+On the left the distributed variable is \(ap=n_i\). On the right it is \(bq=n_j\). In either case call its index \(c\). A prime \(r\) assigned to another position \(h\) imposes the unit class \(n_c\equiv h-c\bmod r\). The two classes available for each \(r\mid d\) are distinct. The prime \(w\) always has its own prescribed position. For the small inert primes through \(Y\) the two forbidden classes likewise give the unit density \(2/(r-1)\). This is where the simultaneous differences among all three integers enter.
+
+We use the bilinear progression argument of [3, pp.~4--5] and [4, p.~3]. Here are details needed for its extended support. On the left first take \(p\le X^{1-\eta}\) with fixed small \(\eta>0\). On the right \(q\le V\) already leaves a cofactor \(\gg X^{10^{-7}}\). Use level \(X^{1/2-\epsilon/2}\). The modulus \(l\) is supported outside \(M\), with arbitrary fixed divisor weights. The main term for a unit class is the total mass restricted to \((n_c,l)=1\), divided by \(\varphi(l)\).
+
+For each nonnegative prime class (or their signed combination), the sum over moduli of maximal unit-class errors saves any fixed power of \(\log X\) relative to \(X\). Indeed split the prime and cofactor into lengths \(P,N\), \(PN\asymp X\), and fixed residue classes modulo \(M\). Expand in characters modulo \(l\). For primitive conductor of size \(T\) and complementary modulus \(f\), Perron separation at half-integers and the multiplicative large sieve on each variable give, up to log powers,
+\[
+ \frac{1}{\varphi(f)}
+ \left(X/T+X/\sqrt P+X/\sqrt N+\sqrt X\,T\right).
+\]
+The conditions of coprimality to \(f\) separate. For nonprincipal conductors below a large log power use the fixed-field Chebotarev progression estimate as in [3]. All variable conductors are coprime to the discriminant of the fixed compositum. Removing primes dividing \(l\) now costs \(O(N\log X)\) per character before the \(1/\varphi(l)\) normalization. This is negligible since \(P\) exceeds a fixed power of \(X\). Cauchy and the trivial unit-class bound \(O(X/l)\) restore fixed divisor weights.
+
+The left endpoint omission \(p>X^{1-\eta}\) in the short sum can be made before approximating \(J_Y\). Each integer supports \(O_\delta(1)\) choices of \(q,d,p\). The upper sieve of [1, p.~3] through a power below \(Y\) costs \(O_{\delta,m}((\eta+1/\log X)^{2/3}\HH)\). Send \(\eta\) to zero for fixed \(\epsilon\).
+\newpage
+\pagehead{04}{Why the right main term cancels}
+Apply upper and lower fundamental lemma weights of level \(X^{\epsilon/2}\) to the two small-prime exclusions through \(Y\). Their indices \(e\) are coprime to \(wd\). The combined modulus \(wde\) fits p.~3. The number of assignments at a given modulus is bounded by a fixed divisor power. When imposing the congruences on the right require \(p\nmid d\), then restore terms with \(p^2\mid n_i\) for the progression calculation alone. At worst \(X^{o(1)}\) divisor choices per integer multiply the power-saving square error. The same harmless restoration applies on the left.
+
+\sub{Principal terms}
+On the left every modulus prime is inert. The clean cofactor is automatically a unit. The prime \(p\) could divide the modulus, but omitting such primes costs \(O(X^{1-1/5}(\log X)^{O(1)})\) in the summed principal terms by summing harmonic multiples of \(p\) for each representation. For the unrestricted prime sum, the mean trace is zero in every compatible fixed class, since the standard character of \(S_3\) averages to zero on its alternating subgroup. Fix \(a\) and use the fixed-field prime theorem. All remaining harmonic sums cost only log powers.
+
+On the right \(q>S>wde\). The cofactor \(b\) avoids all the inert primes of \(de\), but may share \(p=w\). Dropping the coprimality to \(p\) in the principal term costs \(O(X^{1-1/5}(\log X)^{O(1)})\), since for each \(b\), \(\sum_{p\mid b,\ p>z}1/(p-1)\ll(\log X)/z\). The distributed mass is now independent of \(p\). For each \(d\) the remaining signed factor is
+\[
+ \sum_{\substack{z<p\le D/d\\p\equiv1\bmod3,\ p\nmid d}}
+ \frac{\chi(p)}{p-1}\ll_A(\log X)^{-A}.
+\]
+This follows by partial summation of the fixed-field prime theorem and the same bound on the deleted divisors. In particular the right cancellation comes from summing the prime in the \emph{modulus}, not from treating the first inert prime \(q\) as equidistributed with a different splitting type.
+
+\sub{Cost of the small-prime approximation}
+For signed coefficients use the upper sieve, bounding the replacement error by the upper-minus-lower gap with absolute weights. Its relative cost is \(O((2\delta/\epsilon)^{16})\) by the fundamental lemma of dimension at most three. The unsifted mass on either side is \(O_m(X/(\log X)^{1/3})\) by [3]. The small product is \(O_m((\delta\log X)^{-2/3})\). The \(w\)-reciprocal sum is bounded since \(w>X^{.14}\), and
+\[
+ \sum_d 2^{\omega(d)}/\varphi(d)\le
+ \prod_{\substack{Y<r\le X\\r\in\Pn}}(1+2/(r-1))\ll_m\delta^{-2/3}.
+\]
+Thus the total normalized cost is \(O_m(\delta^{-4/3}(\delta/\epsilon)^{16})=O_m(\epsilon^{1/2})\). The implicit constants are uniform in the iterated limit.
+
+\newpage
+\pagehead{05}{The transition near the square root}
+It remains to account for the omitted terms
+\[
+ D<wd\le wR\le D',\qquad d\mid R .
+\]
+Write \(R=df\), so \(f\le X^{2\epsilon}\). We estimate the absolute mass of this strip. Bounding \(d\) alone without using the complementary factor \(f\) would lose the small-prime density needed below.
+
+\sub{An upper bound from the three positions}
+Fix \(w,d,f\) and an assignment of every prime of \(df\) to one of the two tested positions. There are at most \(2^{\omega(d)+\omega(f)}\) assignments. The prime \(w\) has a prescribed position. For each compatible assignment, \(t\) lies in one class modulo \(Mwdf\). All primes in \(wdf\) exceed \(Y\).
+
+At every inert prime \(r\le X^{.01}\) outside \(wdf\), all three positions must avoid divisibility by \(r\). Indeed the distributed position has clean cofactor and a prime larger than \(X^{.01}\). At the other positions such a divisor would either violate \(J_Y\) or belong to \(R\), since \(q>U\). On the right \(p>z\) also exceeds this limit. This is an actual simultaneous restriction on \(t\).
+
+Apply the ordinary upper sieve to the progression at level \(X^{1/4}\), excluding the three distinct roots. Its main upper bound is
+\[
+ \ll_m \frac{\HH}{wdf}.
+\]
+The deleted prime correction is bounded uniformly in the limit since \(wdf\le D'\) has \(O(1/\delta)\) primes, all above \(Y\). The CRT errors summed over all choices are \(O_m(X^{1/4+1/2+\epsilon+o(1)})\) by divisor bounds. The number of representations of the distributed position is bounded, since the prime in it exceeds \(X^{1/5}\) on the left or \(S\) on the right. The trace has modulus at most two.
+
+\sub{A thin interval for the marked modulus prime}
+For fixed \(d\), \(w\) lies in \((D/d,D'/d]\) and exceeds \(X^{.14}\). Mertens, even with all primes allowed, bounds its reciprocal sum by \(O(\epsilon)+o(1)\), uniformly in \(d\). The \(d\)-sum costs \(O_m(\delta^{-2/3})\) as on p.~4. The \(f\)-sum costs at most
+\[
+ \prod_{\substack{Y<r\le X^{2\epsilon}\\r\in\Pn}}(1+2/r)
+ \ll_m(\epsilon/\delta)^{2/3}.
+\]
+The normalized strip therefore costs \(O_m(\epsilon^{5/3}\delta^{-4/3})=O_m(\epsilon^{1/6})\). Together with p.~4 this proves the partial result. It is an estimate with an unspecified constant in an iterated limit, not a numerical error guarantee at any particular finite \(X\).
+\newpage
+\pagehead{06}{What the consecutive triples actually contribute}
+For \(m=1\) the program sieves \(36u+1,54u+1,108u+1\), where \(t=108u+3\). These remove only the fixed divisors \(3,2,1\). Compute the least inert prime on each factor, the single inert obstruction test with multiplicity, and distinct split primes above \(z\). A split mark contributes \(+2\), an inert mark \(-1\). The middle interval excludes the old upper endpoint \(Q_i>V\), even when \(Q_i>X\).
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+\(X\)&\(E_{\rm mid}\)&\(E_{\rm mid}/\HH\)&\(H_2\)&\(H_2/\HH\)\\\midrule
+\(10^4\)&$-38$&$-.410400$&$-6$&$-.064800$\\
+\(10^5\)&$-113$&$-.213570$&$-16$&$-.030240$\\
+\(10^6\)&$-237$&$-.058231$&46&.011302\\
+\(10^7\)&623&.018177&$-43$&$-.001255$\\
+\(10^8\)&$-6,935$&$-.022020$&$-963$&$-.003058$\\
+\(10^9\)&$-208,295$&$-.069557$&$-2,719$&$-.000908$\\
+\(10^{10}\)&167,902&.006566&6,792&.000266\\\bottomrule
+\end{tabular}
+\end{center}
+At \(10^{10}\) the exact upper cutoff is \(9{,}999{,}976{,}974\). Of the \(170{,}362\) in the earlier combined region, \(2{,}460\) are above that cutoff. The true middle sum is \(28{,}991{,}718-28{,}823{,}816\). Grouping by the number of positions with at least one inert divisor gives the following signed contributions.
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Range & One & Two & Three\\\midrule
+\(U<q\le S\)&11,520,894&$-1,838,217$&$-9,551,200$\\
+\(S<q\le V\)&6,105,590&$-4,330,820$&$-1,738,345$\\
+\bottomrule\end{tabular}
+\end{center}
+These are disjoint counts on the consecutive shifts. The table does not evaluate the signed inclusion-exclusion sums \(C_L,C_R\).
+
+\sub{A remaining simultaneous prime problem}
+In \(H_2\) one has \(ap-bq=j-i\) with \(a,b<S\) clean, \(p,q>S\) prime, \(q\) inert and \(p\equiv1\bmod3\). The third integer \(ap+i-k\) must avoid every inert prime below \(q\). Fixing \(a,b\) leaves two primality tests on affine forms with this additional restriction. The estimates on p.~3 do not separate those tests. Nor do they control the alternating signs of the two residual sums. These are the gaps in the proposed proof.
+
+{\footnotesize
+[1] \emph{The first inert divisor of the other two shifts}, previous supplement, pp.~1--5.\par
+[2] J. Gray, \href{https://github.com/Jason1649/Math/blob/main/research/incident-recovery/volume-ii/Simultaneous-Cubic-Fibres.tex}{\emph{Simultaneous local selection on integral cubic fibres}}, 22 December 2026.\par
+[3] \emph{One remaining inert prime at fixed spacing}, pp.~2--5.\quad
+[4] \emph{A prime switch at fixed spacing}, pp.~2--4. Supporting notes are included.}
+\end{document}

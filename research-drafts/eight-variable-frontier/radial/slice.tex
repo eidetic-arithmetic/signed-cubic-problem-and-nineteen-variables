@@ -1,0 +1,186 @@
+\section{A fourth moment with a moving linear frequency}
+\label{sec:slice}
+
+The short-box estimate in \cite{qmean} gives a saving
+for a ternary block after integrating a second frequency.
+We need its complete-sum estimate on ten variables, even
+though the original equation has only eight.
+
+\begin{theorem}\label{thm:slice}
+Let $x$ be a triple, $y$ a pair and $z,u,v$ scalars.
+Consider a rational cubic
+\[
+               G(x,u)+H(y,v)+J(z,u+v).
+\]
+Suppose the cubic tops in $x$ alone and in $(y,v)$
+are smooth projective ternary forms. Suppose $J_3(z,t)$
+has nonzero $z^3$ coefficient and is not a scalar times
+a cube. Then smooth integral local points at all finite
+primes on a full lattice coset imply Zariski dense
+integral points with simultaneous finite approximation.
+On suitable scalar subprogressions and real weights
+the count is $B^5\mathfrak S\mathfrak J+O(B^{5-\eta})$
+with positive leading constant. Solubility including
+singular points is decidable.
+\end{theorem}
+
+\begin{proof}
+Clear denominators and use equal-step progressions.
+The restriction of $H_3$ to $v=0$ is nonzero by
+smoothness. At fixed parameters the private gradients
+therefore give critical codimension at least $3+1+1=5$,
+by taking their highest parts in the private variables.
+This gives geometric irreducibility and the major arcs
+of \cite{bridge} with $\delta=1/40$. A smooth real
+leading zero comes from matching nonzero values at
+$u=v=0$. Projection to $(y,v)$ is dominant, also
+for the affine equation.
+
+For the weighted sum $D(\alpha,\theta)$ on $(y,v)$
+with phase $\alpha H(y,v)+\theta v$, we prove
+\[
+       \int_{\mathfrak m}\int_0^1 |D(\alpha,\theta)|^4
+                           \,d\theta\,d\alpha\ll B^{8-\eta}
+\]
+on suitable small patches. Write $h=(y,v)$,
+$\sigma=(1,1,-1,-1)$ and
+\[
+     R=\sum_i\sigma_i H(h_i),\qquad
+     W=\{\sum_i\sigma_i v_i=0\}.
+\]
+The inner integral is the sum with phase $\alpha R$
+on the eleven-dimensional lattice in $W$ with product
+weights. Its leading critical set has dimension at most
+one: the four gradients of $H_3$ must equal the same
+multiple of the last coordinate vector, and the gradient
+map is finite.
+
+\paragraph{Choosing the slice.}
+Choose a fixed rational hyperplane $U$ in $W$ such
+that $R_3|_U$ is projectively smooth and the restricted
+Hessian on $U$ at a general diagonal $(h,h,h,h)$
+is invertible. The first condition follows by Bertini
+and avoidance of finitely many projective singularities.
+For the second, the full twelve-variable Hessian at
+that diagonal is invertible for general $h$ by separability
+of the finite gradient. Its restriction to $W$ has rank
+at least ten, so a general ten-space works. Use integral
+coordinates on $W$ adapted to the primitive equation
+of $U$, with last coordinate $s$. The same determinant
+condition is open and nonempty for the affine Hessian
+by its leading term.
+
+As in \cite{five}, shrink the real patch around a
+leading zero with this determinant nonzero, and at
+the finitely many exceptional primes of the smooth
+ten-variable top take smooth local points with the
+affine determinant nonzero. Dominance and density of
+smooth local neighborhoods allow both choices. Pass to
+a common scalar subprogression fixing its valuation
+throughout each of these local boxes. In particular
+the valuation is fixed for all quadruples in the boxes,
+not just on the diagonal. Translation by four identical
+residues respects $W$ and scalar dilation preserves $U$.
+At good primes the step is a unit; include any primes
+of the initial progression and approximation requirements
+in the exceptional set before shrinking.
+
+\paragraph{Sum numerators before slicing.}
+Use the Dirichlet cover of \cite{qmean} with
+$Q=\lceil B^{3/2}\rceil$, $q\asymp X\le Q$,
+$\alpha=a/q+\beta$, $1+B^3|\beta|\asymp V\ll Q/X$.
+Only dyads with $X$ or $V$ at least a constant times
+$B^\delta$ are needed. At fixed $q,\beta$ extend to
+all reduced numerators by nonnegativity of the inner
+fourth moment. Only now split into $O(B)$ slices $s$.
+No individual slice needs to be nonnegative.
+
+For clarity, on each slice use (2) of \cite{qmean}
+for the complete sums of $R_s$ in the ten remaining
+coordinates, summed over reduced numerators. The bound
+for a frequency box of radius $L\ge X^{1/3}$ is
+\[
+             \sum_{q\asymp X}\sum_{|w|\le L}|S_{q,s}(w)|
+                  \ll_\epsilon B^\epsilon X^{33/5} L^{10}
+\]
+for polynomially bounded $L$, uniformly in $s$. Here
+are the details of the transfer from that proof.
+Its prime estimate (3) uses the fixed smooth top and
+its dual, with arbitrary affine terms: transversality
+at infinity is unchanged, and the bounded-degree
+families have uniform cohomology bounds (constructibility
+over the coefficient space). Its fixed-prime argument
+uses precisely the Hessian valuations just arranged.
+The good prime-power estimates (4)--(6) use the finite
+leading gradient and translated Hessian rank loci,
+uniform in the translation. The dual-cone estimate (7)
+and the divisor sum use only the fixed top. Thus no
+splitting into two copies of a quinary cubic is required
+in this complete-sum estimate.
+
+Poisson summation gives the factor $B^{10}q^{-10}$
+and integral bound
+$O_A(V^{-5}(1+B|w|/(qV))^{-A})$ as there. The
+scaled derivatives are uniformly bounded since $s=O(B)$
+and the restricted Hessian is uniformly close to one
+invertible matrix on the small patch. With
+$L=\max(X^{1/3},XV/B)$ sum the outer shells by decay.
+After integration in $\beta$ and summing the slices,
+the bound divided by $B^8$ is
+\[
+ \ll_\epsilon B^\epsilon X^{-17/5}V^{-4}L^{10}.
+\]
+The first choice of $L$ gives $X^{-1/15}V^{-4}$
+apart from $B^\epsilon$, and the second gives at most
+$O(B^{-1}X^{3/5})$. Both save a power, proving the
+fourth moment.
+
+\paragraph{Three Fourier factors.}
+Impose $t=u+v$ by Fourier inversion, with a smooth cutoff
+on $t/B$ equal to one on the required sums. On the two
+circles take exponents $2,4,4$ for the $(x,u),(y,v),(z,t)$
+sums respectively. The first squared moment is
+$O_\epsilon(B^{4+\epsilon})$ by fixing $u$ through
+orthogonality and using the ternary collision estimate
+of Section~\ref{sec:triangle}. The last fourth moment
+is $O_\epsilon(B^{4+\epsilon})$ by the seven-variable
+calculation in Section~\ref{sec:convolution}. The middle
+fourth moment just proved saves a power over $B^8$.
+This gives the required saving over $B^5$. Varying
+the real patch and applying the singular-prime decision
+as in Section~\ref{sec:sf} finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:slice}
+Use $T$ of Proposition~\ref{prop:triangle} and $t=u+v$.
+Every integral level of
+\[
+ T(x,y,z)+1715ux^2+42T(X,Y,v)
+             +294(Z^3+2t^3+35Zt^2)+v
+\]
+has Zariski dense integral solutions with finite
+approximation. The top is smooth and has no projective
+point over $\Q_7$. The private binary cubic in $X,Y$
+cannot be separated into two rational cubes with
+rational coefficients by a rational linear substitution.
+\end{corollary}
+\begin{proof}
+Modulo five use the independent coordinates $t,v$,
+the two smooth copies of $T$ checked in
+Proposition~\ref{prop:triangle} and the smooth binary
+block. At seven the three blocks on $(x,y,z),(X,Y,v)$
+and $(Z,t)$ are norm forms or a binary restriction
+modulo seven after removing their scalar factors.
+On a primitive vector the first block nonzero in
+reduction in this order determines valuation zero,
+one or two. The coupling is divisible by $7^3$.
+At two, three and seven use $v$ alone with $u=0$,
+giving a unit derivative and the identity modulo
+the prime. Elsewhere use the smooth origin for level
+zero modulo the prime and $42X^3+294Z^3$ for nonzero
+residues, as in Proposition~\ref{prop:triangle}.
+Finally the Hessian determinant of $T(X,Y,0)$ is
+$-196X^2+72XY+168Y^2$ with nonsquare discriminant
+$136896$, whereas a separated binary cubic has split
+Hessian. Apply Theorem~\ref{thm:slice}.
+\end{proof}

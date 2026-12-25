@@ -1,0 +1,139 @@
+\section{Uniform ordinary-prime counts for the chord equations}
+\label{sec:pairgeometry}
+
+Use the noncone hypotheses of Section~\ref{sec:move}, with
+no rational singular line on the boundary. In particular
+$k(C)\le2$, the translation radical of $C$ has dimension at
+most one, $\dim\Sing D\le3$ and $\dim\Sing X\le3$.
+For $\mu\ne0$ consider
+\[
+                 F(x)=F(y)=0,\qquad C(y-x)=\mu .
+\]
+\begin{theorem}\label{thm:ordinary}
+At every sufficiently large prime $l$, uniformly for
+$\mu\in\F_l^\times$, the number of solutions with Jacobian
+rank three is
+\[
+                          l^{13}+O_F(l^{23/2}).
+\]
+\end{theorem}
+\begin{proof}
+First work geometrically in characteristic zero. Write $T$
+for the symmetric polarization of $C$.
+
+\paragraph{Small Hessians.}
+The locus of projective $a$ with $\rank T(a,-,-)\le1$
+has dimension at most two. Otherwise the rank-one rows
+$T(a,-,-)=L_a^2$ on a component give a family of projective
+$L_a$ of dimension at least two, since the linear map to
+quadrics has kernel of dimension at most one. The squares
+then span at least six dimensions: take three independent
+linear coordinates giving dominant projection of that family
+to $\PP^2$. But $T(a,b,-)$ is simultaneously proportional
+to $L_a$ and $L_b$, hence zero for general pairs. Thus the
+span of the $a$'s, of dimension at least six, is killed by
+at least three independent linear forms, a contradiction.
+
+We need one further exclusion. There cannot be a
+three-dimensional family of projective singular points $a$ of Hessian rank
+two for which $C$ vanishes on $K_a=\ker T(a,-,-)$.
+Indeed the vector six-spaces $K$ on which $C$ vanishes are
+finite. Their two normal quadrics on $K$ have no common
+factor since their common zero set in $\PP K$ is precisely
+$\Sing D\cap\PP K$, of dimension at most three. Thus they
+have no linear syzygy, and the tangent map to the restriction
+equations on the Grassmannian is injective. For a fixed such
+$K=K_a$ with $a$ singular on $D$, $a\in K$ and the two
+normal quadrics have $a$ in their common radical. We need
+the exclusion only for these singular $a$. If they move
+in dimension three, the common radical has vector dimension
+at least four. The quadrics consequently descend to a binary
+pair without common zero, and $\Sing D\cap\PP K$ is one
+projective three-space $R$.
+
+If $K$ descends we contradict $k(C)\le2$. For any different
+Galois conjugate $K'$ the two three-spaces $R,R'$ coincide.
+Indeed if $K+K'$ is the whole ambient space, their projective
+intersection $\PP K\cap\PP K'$ is a three-space singular
+on $D$ by differentiation. Otherwise the intersection is a
+four-space and all but one normal derivative vanish there,
+so at least a three-dimensional subset is singular.
+In both cases $\dim(R\cap R')\ge3$. Hence $R$ descends,
+again impossible.
+
+\paragraph{At infinity.}
+Consider the projective intersection in $\PP^{15}$ given
+by $C(x)=C(y)=C(w)=0$, $w=y-x$. We bound the affine cone
+of the rank-deficient locus by dimension ten. If one gradient
+vanishes, say at $x$, the choices of $x$ cost at most four.
+Unless $x$ is a radical vector, $C(y)$ and $C(y-x)$ cut out
+dimension six since $C$ is irreducible and translation
+invariance would imply a radical vector. At a radical vector
+the cost is at most $1+7$. Interchanging the three vectors
+up to signs covers the other cases.
+
+Otherwise dependence forces all three nonzero gradient rows
+to be proportional. Dependent $x,y$ cost at most eight.
+For independent vectors their projective line lies on $D$
+by tangency at both ends. On the line the gradient is a
+fixed row times a binary quadratic by interpolation at the
+three points. Two distinct roots give two singular points,
+costing at most six parameters and four for the vectors
+on their line. For a double root $a$ we have $x\in K_a$
+by polarization. On a singular stratum of dimension $d$
+and Hessian rank $r$, the cost is at most
+\[
+                 d+(8-r)+2 ,
+\]
+as $y$ is in the span of $x,a$. Save one more if $C$
+does not vanish on $K_a$. For $r\ge3$ this suffices,
+and for $r=2$ use the six-space exclusion above if $d=3$.
+For $r=1$ use $d\le2$ and irreducibility of $C$ on the
+ambient space to save one. Rank zero has $d\le0$.
+Thus the projective rank-deficient locus has dimension
+at most nine.
+
+\paragraph{In the affine chart.}
+If $dF_x=0$, the singular point $x$ costs at most three
+parameters and the other point costs at most six: $F(y)$
+cannot divide $C(y-x)-\mu$, since the latter equality up
+to scale would contradict $F(x)=0$. Likewise for $y$.
+Euler gives $dC_w\ne0$. In the remaining case of dependence
+the gradient along the entire affine line has the form
+\[
+                   dF_{x+tw}=dC_w(t^2+bt+a)
+\]
+by its leading term and the endpoint values. The critical
+locus $dF=0$ in affine space has dimension at most four,
+since its closure at infinity lies in $\Sing D$. Distinct
+roots determine two critical points and hence the line,
+with finitely many zero endpoints since $C(w)\ne0$.
+For a double root the critical point $z$ has $w$ in the
+kernel of its Hessian. On a stratum of critical points of
+dimension $d$ and Hessian rank $r$ the cost is at most
+$d+7-r$ by the nonzero level of $C(w)$ and the finite
+endpoint choice. For $r\ge2$ this is at most nine.
+For $r\le1$ we have $d\le3$, since at infinity the Hessian
+condition specializes to the preceding small-rank locus.
+When $r=0$ we have the stronger $d\le1$, because the
+affine linear equation for the vanishing of the entire Hessian
+has direction space equal to the radical of $C$.
+This proves the same bound in the affine chart.
+
+\paragraph{Counting.}
+The projective homogenization in $\PP^{16}$ thus has
+rank-deficient locus of dimension at most nine, as does its
+section at infinity. Both are complete intersections of the
+expected dimensions thirteen and twelve: any larger component
+would be rank-deficient throughout. They are generically
+reduced and normal by the complete intersection criterion.
+The same bounds hold in all large characteristics for every
+nonzero $\mu$ by constructibility of the exceptional parameters
+and their projection to $\operatorname{Spec}\Z$.
+Apply Ghorpade--Lachaud, \emph{\'Etale cohomology, Lefschetz
+theorems and number of points of singular varieties over
+finite fields}, Theorem 6.1, to both with singular dimension
+bound nine. The error exponents are $23/2$ and $11$.
+Subtract the section at infinity and discard $O_F(l^9)$
+singular points by bounded degree.
+\end{proof}

@@ -1,0 +1,232 @@
+\section{The third conductor with singular top}
+\begin{theorem}\label{residual}
+Under the residual noncone hypotheses of Lemma~\ref{rankline},
+there is a dense smooth open on which the conclusion of
+Theorem~\ref{translate} holds for both $n=2,3$. In particular
+the bound $O_G(1/p)$ for the relative variance at side $p$
+does not require a smooth top.
+\end{theorem}
+\begin{proof}
+We prove the unconditional pair moment, allowing the first
+point as well as the second to vary. All dimension arguments
+are geometric; the constructions have bounded degree and
+use only finitely many incidences. Thus a dimension bound $D$
+gives $O_G(p^D)$ points, including on constructible sets,
+by taking closures of bounded degree. One can do the dimension
+arguments in characteristic zero and spread out by fiber
+dimension and constructibility. The frame is normalized first.
+
+\paragraph{Choosing the open.}
+Use the independence in Section 8. Call a parameter bad if
+the rank of $A$ is below seven. There are boundedly many
+bad parameters on the line, by generic rank at least seven.
+Every rank is at least four. At $K$, giving the affine root
+$u$, require rank at least five and projective Gauss rank at
+least five on $G=0$. Indeed a drop from generic rank $s\ge7$
+to four along the cubic would give $3(s-4)>s$ in the minor
+argument. The Gauss rank follows from the full Hessian rank
+at least seven on the cubic in Pencils, Lemma 1.2: restriction
+to the tangent hyperplane costs at most two ranks. The point
+$u$ is general since one may permute the three ordered roots
+of a general line in the pair chart. At the parameter where
+$[2R+D,T]=0$ require rank at least seven. Its affine value
+is the midpoint of $x,y$, general in affine space since the
+tangent hyperplanes at general $x,y$ are nonparallel and the
+addition differential is surjective.
+
+At every other parameter the map taking the spatial value
+$XT_1+YT_2$ at that fixed parameter has surjective differential
+on $V$. Otherwise a nonzero spatial evaluation row with zero
+auxiliary part belongs to the normal space. The split injection
+in Theorem~\ref{depth} forces the corresponding frequency to
+be evaluation there. Its auxiliary derivative is a nonzero
+row times $[K,T][2R+D,T]$, a contradiction.
+
+\paragraph{The strata of a projective normal space.}
+Identify this space with binary cubics by its multiplier
+$\xi$ as before. Write $e_T$ for evaluation. A noncube is
+on a unique secant or tangent of the twisted cubic of evaluations.
+Indeed a rank-two Hankel matrix in Theorem~\ref{depth} has a
+unique quadratic relation on its three rows. The binary
+quadratic thus obtained has two roots with multiplicity;
+the multipliers satisfying the relation form a two-dimensional
+space, spanned by the two evaluations or by evaluation and
+its first derivative at a double root. This follows also by
+putting the roots at coordinate points.
+
+Use three strata, of projective dimensions at most $j=3,2,1$.
+The first has two good distinct parameters. The second has
+one good and one bad, or is tangent at a good parameter.
+The last has two bad parameters or is tangent at a bad one.
+Its closure is contained in a bounded union of lines for
+each point. The respective spatial Hessian ranks are at least
+\[
+                        L_3=14,\quad L_2=11,\quad L_1=8 .
+\]
+This uses the block calculation of Theorem~\ref{shortnormal}.
+For a fixed projective ambient normal the probability of
+membership in stratum $j$ at a random point is at most
+$O_G(p^{6-L_j})$: normalize the ambient row, allow all four
+multiplier entries, and bound the spatial fiber by $16-L_j$.
+We improve the bounds for $j=2,1$ to $O(p^{-6})$ and
+$O(p^{-4})$ respectively.
+
+\paragraph{Recovering a parameter from a rank-four value.}
+If the minimum rank is at least five, the spatial ranks for
+$j=2,1$ are already at least twelve and ten. Otherwise let
+$J$ be a geometric rank-four divisor in the projective space
+of $(z,t)$. All lower dimensional rank-four components are
+missed. The multiplicity $s-4$ in a nonzero $s$-minor shows
+that the orbit of $J$ has total degree at most two. A rational
+hyperplane is impossible by the argument of Lemma~\ref{rankline}
+(kernel dimension four still gives a rational zero three-space).
+Thus we have one irreducible quadric or two conjugate
+hyperplanes. There is no other divisor of rank at most five,
+since $2(s-4)+(s-5)>s$.
+
+Write $Y_J$ for the closure of the projective spatial gradient
+image of $J$. It has dimension at most four by the differential
+bound: the full derivative of $G_x$ adds just one column to
+$A$, and projectivization loses the radial direction. The
+image of the whole ambient space has dimension at least six.
+The eight spatial derivatives are linearly independent as
+polynomials by absence of a radical of $G$. Thus for a quadric
+$J$ the span of $Y_J$ has projective dimension at least six,
+since at most one independent quadric vanishes on $J$.
+In particular $Y_J$ is nonlinear.
+
+For a general line meeting the quadric twice the two image
+points are general in $Y_J\times Y_J$, by joining two general
+points of $J$. Their joining line is not contained in $Y_J$,
+since a variety containing its general secants is linear.
+For conjugate hyperplanes the two image varieties cannot
+coincide if linear: otherwise at least three independent
+spatial derivatives in suitable directions would be divisible
+by both equations. If nonlinear and equal use the preceding
+secant argument; if distinct neither contains the other by
+conjugacy. The joining line therefore meets each image in
+only finitely many points.
+
+For a tangent multiplier at a rank-four parameter, the line
+spanned by the value and derivative of the spatial gradient
+also meets $Y_J$ only finitely on a general input line.
+Indeed at a general point of $J$ the other direction is general
+in the ambient tangent space. If every such image line lay in
+$Y_J$, it would contain the whole projective tangent space
+to $Y_J$ there by generic smoothness on $J$, forcing linearity.
+In that case all derivatives of the gradient transverse to
+$J$ would also be in this linear space. At least three
+independent quadratic combinations of partials would vanish
+to order two on $J$, impossible. These generic line conditions
+can be imposed simultaneously: the incidence of a point of
+each divisor and a line through it is irreducible and generically
+finite over the line space. We shrink $V$ accordingly.
+
+The spatial columns of the prescribed normal span exactly the
+joining line of the two gradient values, or the value-derivative
+line in the tangent case. For a secant this follows from
+$b_{\rm sp}=\lambda g(T)T^t+\mu g(S)S^t$, writing $g$ for
+the spatial gradient. Each recovered gradient direction fixes
+the \emph{opposite} parameter by taking its annihilator on
+the two-dimensional image. For a tangent the value direction
+fixes the repeated parameter in the same way. Consequently
+with two rank-four parameters we have at most two scalar
+multiplier variables left. With one rank-four and one rank-seven
+or better, we have at most three, provided the latter gradient
+is outside $Y_J$. This proviso costs no dimension for the count
+at a fixed point of the normal space except for finitely many
+second parameters on that line: the general input line has
+gradient image not contained in $Y_J$. Put these finitely many
+secants in stratum one instead, where rank at least eleven
+already suffices.
+
+For two rank-four parameters the spatial count now gives
+$p^{16-8+2-14}=p^{-4}$. For the mixed case it gives
+$p^{16-11+3-14}=p^{-6}$. At a repeated rank-four parameter
+the same $p^{-4}$ bound holds by using the two coefficients
+of evaluation and derivative. This proves both improvements.
+
+\paragraph{Common directions.}
+For a common projective cube the parameter is identical at
+both points. If both ranks are at least seven, its expected
+count is $O(p\,p^{-4})$ by the fixed-direction spatial bound.
+Otherwise start at an end with a bad parameter, with $O(1)$
+choices. At the other end rank at least six gives probability
+$O(p^{3-6})$. In rank four or five use the spatial evaluation
+map on $V$. Its differential has rank at least seven everywhere
+by the split injection (at most one evaluation normal), and
+eight at rank four by the open conditions at $K$ and the
+midpoint. Thus over a fixed value its fibers have dimension
+at most seven or six respectively. The gradient proportionality
+condition allows at most $8-r+1$ dimensions of values in
+rank $r$. The total is at most eleven in either case, as needed.
+
+For common projective noncubes order the strata at the ends
+as $i\le j$. The expected number in that pair of strata is
+$O(p^{i-2j-2})$ by counting at the first end and using the
+improved probability at the other. This proves the needed
+$O(p^{-3})$ probability for $d_*=1$. For $d_*=3$ a general
+common multiplier lies in stratum three at each end: the
+tangent surface is irreducible and not a plane, and secants
+through any fixed exceptional parameter fill a quadric cone,
+as seen by projecting the twisted cubic from that point to
+a conic. No such surface contains a plane. Hence $\gg p^2$
+directions are in stratum three at both ends, giving probability
+$O(p^{-7})$. For $d_*=4$ the proportional gradient quadratic
+argument of Theorem~\ref{pairmoment} still works. At two
+independent parameters of rank at least seven at both ends,
+each fixed gradient costs at least seven dimensions. Use a
+fixed sufficiently large finite list of parameters so two
+always work. This gives dimension at most $1+2=3$ for the
+other point and probability $O(p^{-11})$.
+
+\paragraph{A common projective line.}
+When $d_*=2$ the expected count suffices unless the common
+line is contained in the exceptional lines of stratum one
+at both ends. Indeed otherwise all but boundedly many of its
+directions have $j\ge2$, giving $O(p^{-4}/p)=O(p^{-5})$.
+In the exception fix the first point. There are boundedly
+many candidate lines, secants or tangents. Their cube directions
+recover the same unordered parameter pair at the other end,
+including multiplicity, since the rank-one spatial locus is
+exactly the twisted cubic in each normal space. This argument
+is geometric even for nonsplit pairs.
+
+For two distinct fixed parameters the two spatial values are
+independent coordinates on the sixteen entries. Their gradients
+are prescribed up to separate scalars, leaving dimension at
+most $(9-r_1)+(9-r_2)$. This is at most nine unless both
+ranks are four. In that case neither parameter is $K$.
+Dimension ten would force a full product of two five-dimensional
+irreducible components of the proportional-gradient loci to
+satisfy $F(u)=0$, since the auxiliary projection has finite
+fibers. Here $u$ is a linear combination with both coefficients
+nonzero. Fix a general smooth point of the first factor.
+For varying second point all tangent rows of $F$ annihilate
+the fixed five-dimensional first tangent space. Their projective
+image therefore has dimension at most two. To see the contradiction without discarding the constant
+term of the projective tangent, use the tangent quadratic
+directly. The two five-dimensional tangent spaces inside
+the seven-dimensional affine tangent hyperplane are mutually
+orthogonal for that quadratic by mixed differentiation of
+the product identity. Its radical has dimension at most two,
+so the orthogonal space of the first has dimension at most
+$7-5+2=4$.
+
+For a tangent, use the value and derivative as spatial
+coordinates. The gradient value is prescribed up to scale
+and its derivative modulo that value is prescribed up to
+the \emph{same} scale, by differentiating the cube normal.
+Thus the same bound $2(9-r)$ holds. At rank four, for a
+fixed first value the second ranges in an affine space of
+dimension at most five, by the linear derivative condition.
+Equality in dimension ten would put such a five-space on
+$F=0$ since $K$ is distinct from the repeated parameter.
+This is impossible at a general point of the chosen open:
+the tangent quadratic has rank at least five in dimension
+seven and admits no totally isotropic five-space.
+
+We have probability $O(p^{-5})$ in the line case as well.
+The four estimates give $\mathbb E(p^{2d_*}-1)\ll_G p^{-1}$.
+Apply the common translation argument of Theorem~\ref{translate}.
+\end{proof}

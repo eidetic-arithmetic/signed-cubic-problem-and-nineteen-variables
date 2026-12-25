@@ -1,0 +1,123 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.89in,top=.96in,bottom=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ink}{HTML}{142D45}
+\definecolor{grey}{HTML}{405769}
+\definecolor{wash}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Prime marks on the determinant surface}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}NUMBER THEORY\quad / \quad RESEARCH SUPPLEMENT}
+\fancyhead[R]{\footnotesize\sffamily\color{grey}22 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Simultaneous local selection \quad / \quad Fixed spacing}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\pagehead}[2]{\pdfbookmark[1]{#2}{ch#1}{\sffamily\bfseries\color{teal}#1\quad}\textcolor{ink}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\slabel}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\td}{\mathrm d}
+
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Pn}{\mathcal P}
+\newcommand{\Sift}{\mathcal S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathcal M}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Zs}{Z^{[s]}}
+\pdfbookmark[1]{Results}{start}
+{\sffamily\bfseries\fontsize{22}{26}\selectfont Prime marks on the determinant surface\par}
+{\large A stronger averaged bound with the third shift retained\par}
+\sub{Setting and conclusions}
+Use the notation and progression estimates of the accompanying notes [1--3]. Take \(X<t\le2X,\ t\equiv3\bmod M,\ M=\operatorname{lcm}(108,m)\) for fixed \(m\). Write \(n_i=t-i\) for the three indices \(0,1,2\), and \(\Pn\) for inert primes of \(\Q(\sqrt[3]2)\) outside \(M\). Let \(A\) indicate no such divisor. Put \(z=X^{1/5}\) and
+\[
+ \HH=\frac XM\prod_{r\in\Pn,\ r\le z}(1-3/r),\quad
+ L(n)=\sum_{\substack{p\mid n,\ p>z\\p\equiv1\bmod3}}\chi(p) A(n/p).
+\]
+Here \(p\) is prime and \(\chi(p)\) equals 2 on split primes and \(-1\) on inert primes. For each \(i\) let \(Q_i\) be the least inert prime in the other two positions, or infinity. Define
+\[
+ D_{ij}(q)=\sum_{t:\ Q_i=q,\ q\mid n_j}L(n_i),\quad
+ T(b)=\sum_{i\ne j}\sum_{X^b<q\le X^{.9999999}}D_{ij}(q).
+\]
+Thus \(T(.14)=E_{\rm mid}\). Let \(C,S_1\) count triples with zero inert factors, or exactly one counted with multiplicity above \(z\) and none below or equal to \(z\), respectively.
+
+\panel{\slabel{Partial theorem.} For sufficiently large \(X\),
+\[
+ \sum_{i\ne j}\sum_{X^{.14}<q\le X^{.165}} |D_{ij}(q)|\le .033119\HH,
+ \qquad 2C+S_1\ge .22888\HH .
+\]
+Moreover
+\[
+ 32C\ge .21748\HH-E_{\rm mid},\qquad
+ 32C\ge .01775\HH-T(.215).
+\]}
+For the requested estimate on \(E_{\rm mid}\), it would suffice to prove \(T(.165)\le .003881\HH\). For the matching lower bound alone it would suffice to prove \(E_{\rm mid}\le .217\HH\), or alternatively \(T(.215)\le .017\HH\). None of these three upper bounds has been established here.
+
+\sub{What is averaged}
+Each mark has \(ap-bq=j-i\) with \(A(a)=1\) and both \(p,q\) prime. The sieve enforces the least-prime condition on \(bq\) and \(ap+i-k\), where \(k\) is the remaining index. Absolute values are taken after summing over \(a,b,p\) at each fixed \(i,j,q\). No separate equidistribution at fixed \(a,b\) is asserted.
+\newpage
+\pagehead{02}{Using the level below the sieve cutoff}
+For a primary Eisenstein generator \(\pi\) of norm \(p\), cubic reciprocity gives \(\chi(p)=3\mathbf1_{\pi\equiv1\bmod2}-1\). Both conjugates give the same value. Thus summing once per norm is exact, or one can average the two orientations of each prime. This step avoids trying to permute the prime generators at fixed norm.
+
+As in [1, pp.~2--4], distribute \(ap\) with \(p\le X^{1-\eta}\) on each of the two nonnegative sequences (split with weight 2 and inert with weight 1). Their leading masses agree. The condition at \(q\) is one unit class, and at each \(r<q\) in \(\Pn\) the two excluded classes are \(j-i,k-i\bmod r\). Their density is \(2/(r-1)\). In particular the third shift is still tested at every required prime. The progression level \(X^{1/2-\xi}\) leaves level \(D=X^{1/2-\xi}/q\). Use the endpoint bound of [1] and let \(\eta,\xi\) tend to zero after \(X\) tends to infinity. The same unit-class estimate applies when \(q>z\). If \(p=q\), the unit class already rules it out, and the cost of removing modulus primes in the principal terms is negligible as in [2, p.~4].
+
+\sub{Two changes to the alternating sieve}
+Write \(\kappa=2/3\), \(s=\log D/\log w\) at sieve cutoff \(w\), and use upper factor \(1+u(s)\) and lower factor \(1-l(s)\). Start at \(l=1\) and \(u(s)=1/F_\kappa(s/2)-1\) for \emph{every} \(s>0\), using the Selberg distribution function in [3]. Define
+\[
+ (\TT f)(s)=s^{-\kappa}\int_s^\infty f(v-1)\,d(v^\kappa).
+\]
+In each of six passes perform these operations in order:
+\begin{align*}
+ l(s)&\gets\min(l(s),\TT u(s)) &&s>1,\\
+ u(s)&\gets\min(u(s),\TT l(s)) &&s\ge1,\\
+ u(s)&\gets\min(u(s),s^{-\kappa}(1+u(1))-1) &&0<s<1 .
+\end{align*}
+The first line previously started at 2. For fixed \(s>1\) the subtracted prime \(r\le w\) leaves parameter \(v-1\ge s-1>0\), with \(v=\log D/\log r\). The Selberg upper bound is valid even below 1. Its growth at zero is \(O(s^{-2/3})\), integrable, and the computation never uses its value at zero. Keep \(l=1\) through 1. In the second line a trivial zero lower bound suffices for \(v\le2\).
+
+The third line follows by sieving only to \(D<w\) for an upper bound. The ratio of the two survival products tends to \(s^{-\kappa}\). Each function remains decreasing in the weak sense, by scaling \(v\) by \(s\) in the integral and using the minimum at the junctions. The least-prime subtraction proof and absolute summation of progression errors in [1] apply at this fixed recursion depth. One can first round parameters down on a fixed mesh, using the trivial lower bound in the first cell above 1, to keep all nontrivial levels separated from zero.
+\newpage
+\pagehead{03}{Numerical bounds and the unsolved tail}
+With \(B=B_1(5)\) from [1], put \(g=u+l\). The normalized limiting upper bound for the absolute sum over \(X^a<q\le X^b\) is
+\[
+ I(a,b)=\frac{3B}{(5/2)^{2/3}}\int_{1/(2b)}^{1/(2a)}g(s-1)\,d(s^{2/3}).
+\]
+Indeed the principal terms cancel, leaving the gap between the upper and lower factors. The six ordered pairs, prime density \(1/3\), and relative survival product \((5v)^{-2/3}\) at \(q=X^v\) give the displayed expression by \(s=1/(2v)\). The ranges used below all have \(b<1/4\).
+
+\begin{center}
+\begin{tabular}{lr}\toprule
+Quantity & Rounded upper bound\\\midrule
+\(1+u(2.5)\)&1.060178\\
+\(I(1/16,.14)\)&.010995\\
+\(I(.14,.165)\)&.033119\\
+\(I(1/16,.215)\)&.210726\\
+\bottomrule\end{tabular}
+\end{center}
+
+Apply the upper factor at \(2.5\) also to the one-position cost \(\min(j_i,2)\) in [3], with \(j_i\) counting remaining inert factors on the triple sifted through \(z\). This is the same dimension and level, without the prime modulus \(q\). The linear lower bound and cost in [1] give
+\[
+ \liminf (2C+S_1)/\HH\ge
+ 2(.997625)-3(.555366)(1.060178)>.22888 .
+\]
+The pointwise comparison of [1] gives \(32C\ge 2C+S_1+Z_2\), where \(Z_2\) sums the marks when both other positions are clean. Write \(Z_2=Z^{[16]}-I_{\rm signed}(1/16,b)-T(b)-E_{\rm end}\), using the actual signed sum in place of its integral bound. From [1] the short and endpoint absolute costs are at most \(.000000012\HH\) and \(.0004\HH\). Substitution gives p.~1.
+
+\sub{Verification and limitations}
+Run \texttt{python3 surface/verify.py} from the extracted archive. The integer enclosures and tail argument are those of [1, p.~5]. The extended first update starts at mesh index \(h+1\). The last update divides by a rounded-down power. The band integral rounds its endpoints outwards. No finite counts enter the certificate. For \(q\ge X^{1/2}\) even the first prime modulus exhausts the available distribution level. Extrapolating this integral into that range would be invalid.
+
+{\footnotesize [1] \emph{The first inert divisor of the other two shifts}. \quad
+[2] \emph{Middle primes at fixed spacing}. \quad
+[3] \emph{One remaining inert prime at fixed spacing}. All three notes are included.}
+\end{document}

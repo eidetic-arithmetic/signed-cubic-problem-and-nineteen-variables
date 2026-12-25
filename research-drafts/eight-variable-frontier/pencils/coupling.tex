@@ -1,0 +1,367 @@
+\section{Two moving ternary sums with a common parameter}\label{sec:shared}
+
+An extra coupling can be admitted if the two ternary sums are
+allowed to use the same outer coordinate. We give a case in which
+no complex linear change recovers the older matrix argument.
+
+\begin{theorem}\label{thm:shared}
+Let $x,y$ be triples and $u,v$ scalars. Take a cubic polynomial
+over $\Q$ of the form
+\[
+              F=G(x,v)+H(y,v)+R(u,v).
+\]
+Assume that the ternary cubic parts in $x$ and $y$ separately are
+geometrically integral and that the critical cone of $F_3$ has
+codimension at least five. Suppose that $R$ has degree $d=2$ or
+$3$ in $u$ with \emph{constant} nonzero leading coefficient in
+that variable. All lower coefficients are arbitrary subject to the
+total degree. Then integral solubility on any full lattice coset is
+decidable. Smooth integral points locally at all finite primes imply
+Zariski dense integral points with simultaneous approximation in any
+finite collection of smooth local patches. In the smooth local case,
+in suitable boxes and scalar progression coordinates, the weighted
+count at scale $B$ is
+\[
+              B^5\mathfrak S\mathfrak J+O(B^{5-\eta}),
+              \qquad \mathfrak S\mathfrak J>0.
+\]
+\end{theorem}
+
+We use two inputs from \texttt{research/cubic-norm-strips}.
+The first is the uniform ternary collision bound (3) in
+\texttt{affine-count.md} via the uniform counting application of
+OpenAI's Vojta theorem. The second consists of the major arc
+and singular-prime arguments in \texttt{bridged.md}. For example the new
+term $vL(x)$ is permitted simultaneously with $vQ(x)$, $v^2L'(x)$
+and independent terms of the same kinds on $y$. The restriction is
+that the distinguished variable $u$ have no further interaction
+with the triples in these coordinates.
+
+\begin{proof}
+Use the scalar progression reductions in the geometry section of
+\texttt{bridged.md}. A full coset is a finite union of products
+of scalar progressions, and one can prescribe compatible residues
+at the primes of the index by choosing local points there.
+The shape is preserved. Clear denominators. Take $u=v=0$ in the
+leading form, match opposite nonzero values on the two ternary
+forms with invertible Hessian by real scaling, and use a small
+product box around this zero. The ternary Hessian determinants
+are nonzero polynomials even for singular integral ternaries,
+as shown in that same section. The gradient is nonzero and the
+six-coordinate Hessian is invertible on a slightly enlarged box.
+Thus the major arc argument there applies verbatim. Its
+complete-sum estimates use only critical codimension at least five
+and its real main term uses the smooth patch. Take
+$\delta=1/40$, major arcs $q\le B^\delta$,
+$|\alpha-a/q|\le B^{-3+\delta}$, $(a,q)=1$ on the circle.
+
+Use smooth product weights on scale $B$ and put $e(t)=\exp(2\pi i t)$.
+Let $A_v,D_v,E_v$ be the separate weighted sums over $x,y,u$
+with phases $\alpha G,\alpha H,\alpha R$, respectively.
+The full sum is $\sum_v w(v/B) A_vD_vE_v$. For $|v|\le cB$
+with any fixed $c$, orthogonality and uniform ternary collisions give
+\[
+ \int_0^1 \sum_v (|A_v|^2+|D_v|^2)\,d\alpha
+                     \ll_\eps B^{4+\eps}.
+\]
+Crucially the same $v$ appears in both sums. Set $\xi=\delta/100$.
+Off the arcs $q\le B^\xi$, $|\alpha-a/q|\le 2B^{-d+\xi}$,
+the scalar Weyl estimate in the minor arc section of
+\texttt{bridged.md} gives $\sup_v|E_v|\ll B^{1-\lambda}$ for
+some $\lambda>0$. The leading coefficient is fixed and all
+lower coefficients disappear from the final geometric sum bound after
+$d-1$ differencings. Hence Cauchy--Schwarz on $(v,\alpha)$
+gives the upper bound $O_\eps(B^{5-\lambda+\eps})$ for the
+absolute integral of the full sum there. In particular when
+$d=3$ the entire minor arc second moment proposed in the
+strategy note satisfies
+\[
+       \int_{\mathfrak m}\sum_{|v|\le cB}|A_vE_v|^2\,d\alpha
+                       \ll_\eps B^{6-2\lambda+\eps}.
+\]
+For $d=2$ the intermediate part has $q\le B^\xi$,
+$B^\delta<|\gamma|\le2B^{1+\xi}$ with
+$\gamma=B^3(\alpha-a/q)$. Formula (3) of \texttt{bridged.md}
+uses only the six-coordinate Hessian checked above. After Poisson
+summation and integration it costs
+$O(B^{5+18\xi-2\delta})$. This proves the asserted asymptotic.
+Shrinking the real box about any point on this real open patch
+gives density by the leading-term argument there. Indeed $F_3$ is
+geometrically irreducible by critical codimension, and one can
+subtract multiples of $F$ to reduce the degree of any polynomial
+vanishing on the solutions. Interleave the integral search with
+the singular-prime decision as in the cited local reduction.
+\end{proof}
+
+\subsection{An example outside the separated matrix form}
+
+Write $T(x,y,z)=x^3+y^3+z^3+x^2y+y^2z+z^2x+xyz$ and
+$J(u,v)=u^3+u^2v+v^3$. In coordinate order $(x,y,z,X,Y,Z,u,v)$ take
+\begin{align*}
+ C={}&T(x,y,z)+2T(X,Y,Z)+4J(u,v)\\
+    &+40v\big(x^2+2y^2+3z^2+X^2+3Y^2+4Z^2+v(x+Y)\big).
+\end{align*}
+\begin{proposition}\label{prop:sharedexample}
+$C$ is smooth projectively and anisotropic over $\Q_2$. For
+each $k\in\Z$, $C+u=k$ has Zariski dense integral points.
+Even over $\mathbb C$, $C$ cannot be brought to the form
+$G_3(x',u')+H_3(y',v')+M_3(u',v')$ with two triples and two
+scalars by an invertible linear change.
+\end{proposition}
+
+\begin{proof}
+The script \texttt{check\_coupling.py} checks the residue claims and performs the exact row reduction below. Modulo five the three
+gradient charts of $T$ have unit ideal and $J$ has discriminant
+$-31$. The mixed term disappears, proving smoothness. Both $T$
+and $J$ are one on nonzero residue vectors modulo two. At a
+primitive vector the first nonzero block modulo two determines
+the valuation $0,1$ or $2$ of $C$, since the mixed term is a
+multiple of eight. At two and three vary $u$ alone:
+$4u^3+u$ is surjective on residues with unit derivative. Elsewhere
+put $z=Z=u=v=0$ so that the sum becomes $J(x,y)+2J(X,Y)$.
+Each nonzero residue is represented by $J$ for primes at least
+eleven other than 31 by the Hasse bound on its smooth plane
+level, with at most three points at infinity. Sums of two
+nonzero represented residues with coefficients $1,2$ cover the field,
+also by direct tests for $5,7,31$. Euler gives smooth lifts.
+Apply Theorem~\ref{thm:shared}.
+
+Here is a coordinate obstruction to the older form. Write $H(t)$
+for the Hessian of $C$ at $t$ and, for an endomorphism $P$, consider
+the linear map to skew matrices
+\[
+          t\longmapsto P^{\mathsf T}H(t)-H(t)P.
+\]
+A separated presentation as in the proposition would give a rank
+four projection $P$ onto the first four coordinates along the
+other four, in adapted coordinates, for which this map has rank
+at most one. Indeed the only mixed Hessian entry is the
+$u',v'$ entry. The test is invariant under conjugation of $P$
+and simultaneous congruence of the Hessians.
+
+Subtract a scalar from $P$ to set its last diagonal entry to
+zero, calling the result $A$. Number rows and columns from zero.
+Use the other 63 entries as variables. Write the eight skew
+matrices at the basis vectors as rows of an $8$ by $28$ matrix
+using the strict upper triangle. In the space of 2016 quadratic
+monomials the $2$ by $2$ minors span a space of dimension 2006.
+This space contains the squares of all entries except possibly
+those in the following three groups:
+\[
+       \{A_{ij}:i\in I,\ j\in I\cup\{7\}\},\qquad
+        I=\{0,1,2\},\ \{3,4,5\},\ \{6\}.
+\]
+These statements are checked by integer row elimination, then
+back substitution over $\Q$. Thus all entries outside the groups
+vanish. Adjoining their products with all entries raises the rank
+to 2007, and adjoining every product between distinct groups leaves
+that rank unchanged. Consequently only one group can be nonzero,
+so $A$ has rank at most three. Every scalar translate of a rank
+four projection in dimension eight has rank at least four. This
+is the contradiction.
+\end{proof}
+
+
+\subsection{A single affine coupling that cannot be removed}
+
+There is also an example changing only the quadratic part of a
+previously separated input. In the notation of
+Proposition~\ref{prop:sharedexample} put, for an integer $d\ne0$,
+\[
+ F_d=T(x,y,z)+2T(X,Y,Z)+4J(u,v)
+       +40v(X^2+3Y^2+4Z^2+vY)+d v x+u.
+\]
+The same smoothness, anisotropy, local tests and shared-parameter
+theorem show that $F_d$ has smooth projective top anisotropic at
+two and attains every integer on a Zariski dense subset of the
+corresponding hypersurface. With $d=0$ this has precisely the
+separated form from \texttt{bridged.md}. With $d\ne0$ no
+invertible complex \emph{affine} change restores that form.
+
+Indeed the span of the skew matrices in the preceding test is
+now taken over the affine Hessian family, so translating the
+origin does not change it. Append to the eight rows the constant
+Hessian contribution from $dvx$. This row is independent of $d$
+up to a nonzero scalar. For this $9$ by $28$ test the same
+calculation gives ranks $1996$ and $1997$, with all the same
+square and mixed-product inclusions, again verified in
+\texttt{check\_coupling.py}. The projection obstruction therefore
+applies unchanged.
+
+
+\subsection{A quadratic coefficient that moves with the parameter}
+
+\begin{theorem}\label{thm:sharedvariable}
+In Theorem~\ref{thm:shared} the leading coefficient in $u$ may
+also be $av+c$ with $a\ne0$ and $d=2$, provided at least one
+ternary top, say the one in $x$, is smooth. In this case, too,
+\[
+    \int_{\mathfrak m}\sum_{|v|\le CB}|A_vE_v|^2\,d\alpha
+                   \ll B^{6-\eta}
+\]
+for some $\eta>0$ and every fixed $C$.
+\end{theorem}
+
+\begin{proof}
+After the same reductions and notation put $N_v=av+c$ and
+$\rho=\delta/1000$. Let $S$ consist of $2,3$ and the finitely
+many primes of bad reduction of the smooth ternary top $D(x)$.
+Discard $v$ with $|N_v|< B^{1-\rho}$ or with the part of
+$|N_v|$ supported on $S$ larger than $B^\rho$. There are
+$O_\eps(B^{1-\rho+\eps})$ such $v$, by summing multiples of
+the $O_\eps(B^\eps)$ possible nonzero supported parts up to
+$O(B)$. Each costs $O_\eps(B^{5+\eps})$ by ternary collisions
+and the trivial bound on $E_v$.
+
+For every remaining $v$ apply the scalar quadratic estimate to
+$\alpha N_v$. We get $|E_v|\ll B^{1-\lambda}$ uniformly outside
+\[
+  |\alpha N_v-b/q|\le 2B^{-2+\rho},\qquad q\le B^\rho ,
+\]
+as in the preceding proof. This suffices on that complement by
+ternary collisions. On the exceptional arcs $\alpha$ is within
+$2B^{-3+2\rho}$ of a reduced fraction $h/m$ with
+$m\mid q|N_v|$. In particular $m\ll B^{1+\rho}$, its part
+supported on $S$ is at most $B^{2\rho}$, and on the minor arcs
+$m>B^\delta$.
+
+We detail a complete-sum bound independent of the lower terms
+and of the linear twist. For $(h,m)=1$ the normalized complete
+sum of $hG(x,v)+l\cdot x$ modulo $m$ satisfies
+\[
+    \left|m^{-3}\sum_{x\bmod m} e((hG(x,v)+l\cdot x)/m)\right|
+         \ll_\eps B^{3\rho/2} m^{-3/4+\eps}.
+\]
+Indeed, use the trivial bound at $S$. At a remaining prime
+power $p^e$ two applications of differencing on the finite group
+bound the fourth power of the normalized sum by
+\[
+ p^{-6e}\#\{s,t\bmod p^e:\operatorname{Hess}D(s)t=0\bmod p^e\}.
+\]
+We recall the short digit argument of
+\texttt{quinary-means.md} in the same repository directory.
+If $d_i$ counts elementary divisors of the Hessian of valuation
+greater than $i$, the number of $t$ for fixed $s$ is
+$p^{\sum_{i<e}d_i}$. The number of $s$ realizing a prescribed
+nonincreasing list is $O(p^{3e-\sum_{i<e}d_i})$ with an absolute
+constant. To see this, eliminate the nonsingular blocks at each
+digit. After splitting off entries of order $<i$, the next block
+modulo $p$, divided by $p^i$, is a fixed symmetric matrix plus
+the restriction of $\operatorname{Hess}D(z)$ to the remaining
+subspace, with $z$ the new digit. The correction from the
+eliminated block has order at least $2i-(i-1)$. Corank $j$
+costs codimension at least $j$: at a general smooth point of
+a component, restriction of the derivative to the kernel on
+both sides vanishes on the tangent space by the rank minors.
+Thus the gradient sends this kernel to the tangent annihilator
+by symmetry, and the gradient map is finite by smoothness of
+$D$. Bounded-degree counting now costs $O(p^{3-j})$. Except at
+the first digit and the at most three drops in corank, the
+remaining block must be zero modulo $p$, so the equations are
+linear and the implied constant is one. The number of lists
+is polynomial in $e$. This proves the displayed complete bound
+by CRT and the divisor bound.
+
+Now complete $A_v$ by Poisson summation modulo $m$. In scaled
+coordinates the smooth weight times the residual phase has
+derivatives of order $j$ bounded by $O_j(B^{2\rho j})$ since
+$|v|\ll B$. Thus the frequency sum costs
+$O((1+m B^{2\rho}/B)^3)=O(B^{9\rho})$ by integration by parts.
+It follows that
+\[
+                 |A_v|\ll_\eps B^{3+11\rho}m^{-3/4+\eps}.
+\]
+For fixed $v$ there are $O_\eps(B^{\rho+\eps})$ possible
+denominators, by summing divisors over $q$, and at most $m$
+numerators for each. Integrating $|A_v|^2$ over these exceptional
+minor arcs therefore costs
+\[
+        O_\eps(B^{3+25\rho-\delta/2+O(\eps)}),
+\]
+using $m^{-1/2}\le B^{-\delta/2}$. This saves a power. Sum
+over $v$ and use the trivial bound for $E_v$ on this part.
+This proves the second moment. Cauchy--Schwarz against $D_v$
+finishes the minor arcs and all other steps are unchanged.
+\end{proof}
+
+
+\begin{corollary}The preceding theorem holds for geometrically integral ternary tops with the same critical codimension bound, without the smoothness assumption.\end{corollary}
+\begin{proof}
+
+For completeness one can drop smoothness of $D$ even here,
+replacing the saving $m^{-3/4}$ in the complete bound by
+$m^{-7/12}$. Enlarge $S$ by fixed bad primes as needed.
+An integral singular plane cubic has a unique singular point
+(hence rational in characteristic zero) and equation
+$zq(x,y)+c(x,y)$ in suitable coordinates. For a node, over
+the algebraic closure the equation becomes $xyz+ax^3+by^3$
+with $ab\ne0$ by a shift of $z$. Thus every nonzero Hessian
+argument gives rank at least two: the principal minors involving
+the last row force $x=y=0$ for lower rank, then $z=0$.
+This holds at all sufficiently large good primes irrespective
+of splitting. At primitive arguments the kernel size is therefore
+at most $\gcd(p^e,\det\operatorname{Hess}D(s))$.
+The mean of this gcd on all arguments is $O(p^{2e/3})$.
+Indeed the determinant is a nonzero cubic, so choose a fixed
+primitive last axis with unit leading coefficient at good primes.
+With other coordinates fixed, divisibility by $p^i$ forces the
+last coordinate to have valuation of its difference from one of
+three algebraic roots at least $i/3$. Each root allows at most
+one class modulo $p^{\lceil i/3\rceil}$. Sum the resulting tail
+bound with weight $p^i$. Arguments of content valuation $j<e$
+cost a factor $p^{3j}$ on passing to modulus $p^{e-j}$ but have
+proportion at most $p^{-3j}$, and the zero argument contributes
+only one to the mean.
+
+For a cusp write $D=x^2z+by^3$ with $b\ne0$ over $\Q$,
+by first eliminating $xy^2$ by a shift of $y$ and absorbing
+multiples of $x^2$ into $z$. The one-dimensional Hessian block
+in $y$ has mean kernel size $O(e+1)$. On primitive pairs $(x,z)$
+the other block has rank at least one modulo $p$ and determinant
+$-4x^2$. The same argument in degree two, scaling out content
+in two coordinates, gives mean kernel size $O(p^{e/2})$.
+Thus in both cases the normalized fourth power at a good
+prime power is $O((e+1)p^{-7e/3})$. The same Poisson and
+denominator calculation with $m^{-7/12}$ replaces
+$\delta/2$ by $\delta/6$, still a power saving.
+
+\end{proof}
+
+\subsection{A linear variable with a moving divisor}
+
+\begin{proposition}\label{prop:sharedlinear}
+Let $F=uA(t)+D(t,y)$ be cubic, with arbitrary tuples $t,y$,
+$A\ne0$, and suppose that the cubic top in $y$ alone is
+geometrically integral. Smooth local integral points at the
+finite places give Zariski dense integral points with simultaneous
+approximation to any finite set of smooth integral local points.
+Solubility on full lattice cosets is decidable.
+\end{proposition}
+\begin{proof}
+Again pass to products of scalar progressions. The leading cubic in
+$y$ still has the same property, so $D$ is geometrically irreducible
+in $(t,y)$ and coprime to $A$. Thus $F$ is geometrically irreducible
+by primitivity in $u$. At all sufficiently large primes $p$ and
+\emph{every} integral $t$, the fixed top in $y$ implies geometric
+integrality of the reduction of $D(t,y)$ as a polynomial in $y$.
+Uniform Lang--Weil, removal of the singular locus and lifting
+give $p$-adic integral zeros in $y$.
+
+At the finite exceptional primes, including those of the requests,
+perturb the smooth local points inside the prescribed opens to
+achieve $A(t)\ne0$, by Zariski density of a smooth patch. Choose
+integral $t$ by CRT close enough there that $-D/A$ stays integral
+and in the required local patch for all sufficiently close $y$.
+We may insist that $A(t)\ne0$. At the finitely many other prime
+divisors of $A(t)$ use the preceding local zeros to impose
+$D(t,y)=0\bmod p^{v_p(A(t))}$. Choose $y$ by CRT and put
+$u=-D/A$. Both successive choices range over dense sets in their
+own coordinates, giving density on the graph. Use the same
+singular-prime exit as above for the decision.
+\end{proof}
+
+In particular under the critical codimension hypothesis for integral ternary tops the shared-coordinate
+decision covers every $R$ involving $u$. In the linear case one
+can even allow arbitrary interactions across the two triples in
+$D$, provided the stated restriction on the divisor survives.
+

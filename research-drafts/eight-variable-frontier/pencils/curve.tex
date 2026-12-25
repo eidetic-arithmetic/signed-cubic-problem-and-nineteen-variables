@@ -1,0 +1,139 @@
+\section{A first point in the presence of a singular curve}
+\label{sec:curve}
+
+\begin{theorem}\label{thm:curve}
+Let $C$ be an octonary rational cubic with zero radical and
+$k(C)\le1$. Suppose the geometric projective singular set has
+dimension one, no curve in it lies in a projective four-space,
+and the Hessian has rank at least five at every singular point.
+Smooth projective points at every finite place suffice for a
+rational point, with the arithmetic inputs of Section~\ref{sec:iso}.
+\end{theorem}
+
+\begin{proof}
+We may assume no rational singularity. Use the three geometric
+tests of Section~\ref{sec:iso}. First observe that no geometric
+vector six-space is killed by $C$. Weights $-1$ on it and
+$2$ on two complementary coordinates contradict weight descent
+as in \texttt{../radial/endpoint.tex}, first subsection.
+
+\paragraph{Lines through a moving point.}
+For general smooth $x\in X$, the tangent section has singular
+set of dimension at most one. Indeed each positive-dimensional
+component of the base meets the tangent hyperplane in finitely
+many points by zero radical and degree. Outside the base the
+singularities are the Gauss fiber. Its closure for general image
+point is linear: differentiating the tangent incidence shows
+that each contact point annihilates the affine tangent space
+of the dual at that image point. The resulting projective
+linear space has exactly the fiber dimension, by the dimension
+formula and generic smoothness. On this linear space the polar
+rows are proportional to one fixed row, so a quadric cuts out
+its intersection with the base. Hence its dimension is at most
+one. The second fundamental form at $x$ has rank at least five
+by the Gauss differential.
+
+Write the tangent section as $tQ(y)+P(y)$ with $x$ the vertex
+of projection and six $y$ variables. The section is integral
+by its singular dimension. The directions $Q=P=0$ form an
+integral threefold spanning $\PP^5$. Indeed this complete
+intersection has singular set of dimension at most one:
+away from the radical of $Q$, dependence lifts to a singular
+point of the tangent section, and the radical adds at most a
+point. It is normal by Serre's criterion and connected by the
+complete intersection resolution, which also gives the span.
+
+A general line through $x$ therefore misses the singular locus
+and lies on no plane through a singular point $a$. There are
+only finitely many candidates $a$ in the tangent hyperplane.
+For a plane we would need $T(a,x,y)=0$ on its line direction.
+This is a proper linear condition for general $x$ simultaneously
+for all candidates. To see this, for each fixed $a$ the quadric
+$T(a,x,x)=0$ cuts on $X$ a divisor smooth at its generic points
+provided the intersection is generically reduced. We give
+the dimension check directly. In the coordinates
+$C=tQ_a+P_a$ at $a$, dependence of the gradients on that
+intersection outside $\operatorname{rad}Q_a$ means that
+$dP_a$ is proportional to $dQ_a$. Such directions lift to
+singularities of $X$, so have dimension at most one. Restoring
+$t$ costs one, and the radical contributes at most a projective
+two-space. Varying $a$ adds at most one. This proves properness.
+
+The sweeping line family has dimension eight. If the general
+line had only two independent polar rows, the two coprime
+quadrics on it give every tangent motion into $D/L$, where
+$L$ is its vector space and $D$ annihilates the rows. As in
+the plane calculation of Section~\ref{sec:iso}, differentiating
+constant rank gives $T(L,D,D)=0$ (a full pencil of multiples
+of a linear factor has a base point). Thus the row space is
+constant, impossible since all these lines would lie in the
+same proper $D$. The identical constancy argument rules out
+a six-dimensional family of base-avoiding planes covering the
+general line: its planes too would all lie in one proper $D$.
+Smaller families cannot cover by dimension. This proves the
+line input and hence the first two tests.
+
+\paragraph{A fiber bound for avoidance.}
+In the last base-free rank-two case of Section~\ref{sec:iso},
+fix $N$ and its annihilator $D$ of dimension six. The lines
+with this $N$ lie in $\Sing(C|_D)$ since all polar rows
+annihilate $D$. We claim this singular set has dimension at
+most two. Otherwise take an irreducible threefold $Y$ in it.
+All secants of $Y$ lie on the nonzero cubic in $\PP D$.
+Thus $Y$ lies in a hyperplane there. Indeed if it spans,
+the affine tangent four-spaces at two general points sum to
+dimension at most five by differentiating addition on the
+cones. They consequently either all lie in one five-space
+or all contain one three-space. To see this fix two distinct
+members and use their sum and intersection: any further member
+meeting both in dimension at least three either contains the
+intersection or lies in the sum, and irreducibility chooses
+one alternative. In the common three-space case projection
+from it has zero differential on $Y$ and hence constant image,
+also contradicting span.
+
+On $Y$ the two remaining polar equations now cut out at least
+a curve in the base contained in a projective four-space,
+excluded. This proves the claim. The family of lines in a
+surface has dimension at most two, so the fiber cost in
+Section~\ref{sec:iso} remains at most two.
+
+\paragraph{Four-spaces through the base.}
+For fixed singular $a$ we need at most five parameters of
+bad $W$ in the notation of Section~\ref{sec:iso}. The null
+three-spaces for $Q_a$ have dimension at most six. We show
+that on each six-dimensional component the general restriction
+of $P_a$ is smooth. For rank seven there is only the stratum
+disjoint from the radical. For rank six the stratum meeting
+the radical costs five, and for rank five intersection in
+dimension two costs three. These counts follow from the
+displayed Grassmannian formula in Section~\ref{sec:iso}.
+On each open stratum of dimension six the incidence with a
+point outside the radical projects smoothly to the smooth
+quadric with fibers of dimension three. Indeed the connected
+isometry group, including shears into the radical, is transitive
+on the smooth quadric, and each stratum component is smooth
+by the isotropic image and lift description. The exceptional
+points of $Q_a=P_a=0$ outside the radical with dependent
+rows cost at most one dimension as above, so general $W$
+misses them. Over the remaining smooth intersection the
+incidence is smooth by base change, and generic smoothness
+over the space of $W$ gives smooth plane cuts there.
+
+In rank five a general $W$ also meets the radical in a
+general projective point. If $P_a$ vanishes on the radical,
+its differential there is nonzero at a general such point
+(otherwise there are singular lines on $X$ consisting entirely
+of singular points). It annihilates the radical and cannot
+annihilate a general lifted null two-space since the null
+vectors span the nondegenerate quotient. This proves smoothness
+also there. Thus the bad family costs at most five, and varying
+$a$ costs one. Lines meeting the base have dimension at most
+seven, harmless in the triple-contact bound. All remaining
+avoidance estimates are unchanged. Specialization and tower
+descent as in Section~\ref{sec:iso} give the first point.
+\end{proof}
+
+The final smooth hyperplane argument of Section~\ref{sec:iso}
+does not follow here. Every hyperplane still meets the curve.
+A first point alone need not meet the prescribed residue classes.

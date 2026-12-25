@@ -1,0 +1,162 @@
+\section{One elliptic curve above infinity even without Galois symmetry}
+\label{sec:boundarycover}
+
+The short relation is unnecessary for the following restriction
+on covers. Thus it applies also to lifts with balanced relations.
+Use the surface $Y$ of Section~\ref{sec:slopes}, with just the
+strict cubic $D$ as boundary. The linear system of the nodal
+model gives $D$ nef and big with $D^2=3$.
+
+\begin{theorem}\label{thm:boundarycover}
+Assume the ternary hypotheses of Theorem~\ref{thm:slopes}.
+Let a geometrically integral surface over $\Q$ map dominantly
+and generically finitely to $Y$ with degree $b$. Suppose
+infinitely many distinct integral witnesses lift rationally.
+On the normalization of $Y$ in this extension there is
+exactly one geometric prime divisor above $D$. Its smooth
+model $P$ is elliptic geometrically and maps to $D$ by
+an unramified cover of degree $f$. Write $e$ for the
+ramification index transverse to it. Then
+\[
+ b=ef,\qquad 3f\le e d,\qquad d\in\{3,6,9\}.
+\]
+More precisely the source has a smooth geometrically rational
+projective model over $\Q$ with $P$ a smooth big anticanonical
+curve of square $d$. If the image on $J_E[3]$ contains
+$\mathrm{SL}_2(\mathbb F_3)$, then $3\nmid f$.
+In particular every surviving non-Galois surface of
+Theorem~\ref{thm:covers} must ramify above infinity, and
+in prime degree it is totally ramified there.
+\end{theorem}
+
+\begin{proof}
+Resolve the normalization and inverse boundary, giving
+$\pi:X\to Y$ with reduced inverse boundary $B$ simple
+normal crossings. We may pass to any birational open
+since each fixed proper closed subset downstairs has
+only finitely many witnesses. The lifts are Zariski dense
+and integral off $B$ away from fixed primes by properness.
+The support of $B$ carries the nef big divisor $\pi^*D$
+and is connected geometrically by connectedness for nef
+big divisors on surfaces. Alternatively two disjoint parts
+of $\pi^*D$ would have nonnegative squares and one positive,
+contradicting the index theorem.
+
+Pull back a rational two-form of divisor $-D$. The only
+poles are simple along the components $P_i$ dominating
+$D$. Indeed at a contracted component over a point of
+$D$, use parameters $u,v$ downstairs with $D=(u=0)$
+and $v$ vanishing at the point. In $du/u\wedge dv$
+the potential simple pole cancels since $v$ is zero
+along the component. Write $P_*=\sum P_i$. Thus
+$K_X+P_*$ has an effective representative $R$ with
+no $P_i$ in its support. In particular $K_X+B$ is effective.
+
+Its Iitaka dimension cannot be two by Theorem A
+of \cite{vojta} with big log canonical height, integrality
+and density. Nor can it be one. By log abundance for
+projective log canonical surfaces (Fujino, \emph{Minimal
+model theory for log surfaces}), the log minimal model
+then fibers over a curve with log canonical class pulled
+back up to rational equivalence. On $X$ the general
+geometric fiber has
+\[
+                       2g-2+\#(B\cap F)=0 .
+\]
+Indeed the log exceptional correction is vertical since
+each contracted curve maps to a point of the base.
+The general fiber meets $B$ by bigness of $\pi^*D$,
+so it is rational with two boundary points. Use the
+connected-fiber fibration over $\Q$ (equivalently the
+Stein factor of the plurilogcanonical system, resolving
+base points if needed). A rational lift over the good
+open of the base therefore gives a rational cycle of
+degree two on $D$, impossible by the residual chord on
+the plane cubic. This proves Iitaka dimension zero.
+
+We detail the passage to a smooth model, since branch
+singularities need not be mild. Work geometrically.
+Contract curves negative for $K+P_*$ while carrying
+along the images of the divisors. Such a curve is in
+the effective representative $R$, has negative square,
+and by adjunction is a smooth rational $(-1)$-curve
+disjoint from $P_*$. Thus all contractions are smooth
+and preserve the $P_i$. Throughout, no effective divisor
+supported on the image of $R+B-P_*$ can move in a multiple.
+Indeed every curve contracted is itself in that original
+support, so the total pullback of such a divisor is bounded
+by some multiple of the original $R+B-P_*$. This argument
+does not require the intermediate boundary to have normal
+crossings.
+
+When $K+P_*$ becomes nef it is zero as a divisor in
+our chosen representation. Otherwise its square is zero
+by non-bigness, and it has positive intersection with
+the big pushed boundary. If it meets a component of
+$B-P_*$ positively, adding a sufficiently small positive
+multiple of that component gives positive square, hence
+bigness by Riemann--Roch. Otherwise it meets $P_*$
+positively and hence has negative intersection with $K$.
+Riemann--Roch again gives moving multiples (the second
+cohomology vanishes for large multiples by intersection
+with an ample divisor). Both are impossible.
+Adjunction now says that all $P_i$ are disjoint smooth
+curves of genus one, since each dominates an elliptic
+curve. Their maps to $D$ are unramified by Hurwitz.
+
+Next contract the remaining reduced tails $T=B-P_*$.
+Each connected block of $T$ meets $P_*$ by connectedness
+of the pushed boundary. Its intersection matrix is negative
+definite: otherwise its largest eigenvalue admits a strictly
+positive eigenvector by adding a scalar matrix and applying
+Perron--Frobenius. A positive eigenvalue gives a positive
+rational combination of positive square. For eigenvalue
+zero take a positive integral kernel vector, which meets
+$-K=P_*$ positively, and use Riemann--Roch as above.
+Any tail meeting $P_*$ therefore has negative square
+and by adjunction is a smooth rational $(-1)$-curve
+meeting $P_*$ once transversely. Blowing it down preserves
+smoothness and $K+P_*=0$. Repeat until no tails remain.
+At either contraction stage the eligible curves are
+pairwise disjoint: in the first stage two intersecting
+$(-1)$-curves disjoint from $P_*$ have sum of nonnegative
+square, and in the zero-square case their sum is nef
+and has negative canonical intersection. In the second
+stage use negative definiteness. Hence simultaneous
+contraction of each Galois orbit works over $\Q$.
+
+Connectedness leaves just one $P$, big since it supports
+the pushed $\pi^*D$. On this final smooth surface $X_0$
+the canonical class is negative against an ample class,
+so it is geometrically ruled or rational by classification.
+A ruling of positive genus would give a general rational
+fiber meeting $P$ twice by adjunction. The ruling to the
+base curve descends over $\Q$ by uniqueness (or take the
+Albanese image and its normalization). Density of rational
+points again contradicts the absence of degree-two cycles
+on $D$. Thus $X_0$ is geometrically rational and
+$0<d=P^2=K_{X_0}^2\le9$. The restriction of $P$ to itself
+has degree $d$ and pushes to a rational divisor of degree
+$d$ on $D$. The index of $D$ is three by Riemann--Roch
+and the plane embedding, giving the asserted list.
+The valuation degree formula gives $b=ef$. The pushforward
+of $\pi^*D$ is $eP$, so comparison of squares under
+blowdown gives $3ef\le e^2d$.
+
+Finally the induced isogeny $J_P\to J_E$ has degree $f$.
+If $3\mid f$, its dual kernel contains a nonzero Galois
+subspace of $J_E[3]$, hence the whole group. The dual
+therefore factors through multiplication by three, and
+the original isogeny factors through multiplication by
+three on the target. To see the torsor obstruction directly,
+the image of the class of $P$ in $H^1(\Q,J_E)$ is
+the class of $D$. The former class is killed by $d$,
+which for $d=9$ needs a little care. On a geometrically
+rational surface of degree nine a rational point makes
+the surface a split plane. Its line class has degree
+three on $P$. Thus in all cases the class of $P$ has
+three-primary part killed by three, whereas the class
+of $D$ has order three. This contradiction proves the
+claim. With $e=1$ we would have $f\le3$ and $f\ne3$,
+leaving only degrees one and two.
+\end{proof}

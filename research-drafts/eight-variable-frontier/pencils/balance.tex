@@ -1,0 +1,179 @@
+\section{A fixed system at the square-root scale}
+\label{sec:balance}
+There is a way to avoid estimating a different congruence
+problem at each prime. Write $[R,T]=rT_2-sT_1$ for
+$R=(r,s)$, and similarly for other two-vectors.
+Use $X,Y\in\Z^8$ and $a,b,r,s,h,k\in\Z$, and put
+\[
+ D=(-b,a),\quad R=(r,s),\quad K=(h,k),\quad d=ar+bs .
+\]
+Here $D$ denotes a vector, not the boundary. Consider the
+following fixed system in twenty-two variables:
+\begin{equation}\label{eq:binarymatch}
+\begin{split}
+ ah+bk&=1,\\
+ G(T_1X+T_2Y,aT_1+bT_2)
+   &= c[R,T][R+D,T][K,T]\qquad\text{identically in }T.
+\end{split}
+\end{equation}
+There are four homogeneous cubic equations and one
+inhomogeneous quadratic equation. The coefficients depend
+only on the original input and the fixed content.
+
+\begin{theorem}\label{thm:balance}
+Any integral solution of \eqref{eq:binarymatch} gives
+an integral zero $hX+kY$. At $d=p$ prime, impose
+$R\equiv jD\bmod p$ with $j\ne0,-1$ and
+$w=-bX+aY\not\equiv0\bmod p$. Then
+\[
+                        A=rX+sY,\qquad A'=A+w
+\]
+give exactly the content-adjusted pairs of
+Section~\ref{sec:exact} with that $j$.
+For every fixed $0<\delta<1/10$, outside at most
+$O(\delta^2p+\delta\sqrt p+1)$ classes $j$, each pair
+with $|A|,|A'|\le Mp$ arises with all twenty-two entries
+$O_{F,c,M,\delta}(\sqrt p)$. In that box the multiplicity
+over these classes is bounded independently of $p$.
+\end{theorem}
+
+\begin{proof}
+Evaluate at $K$ for the integral zero. Evaluation at $R,R+D$
+and $D$ gives the endpoints and $C(w)=cp^2$. Since
+$(R-jD)/p$ is integral, substitution of
+$(R-jD)/p+tD$ proves the content condition.
+
+Conversely choose a basis $(a,s),(b,-r)$ of
+\[
+                 \{(u,v)\in\Z^2:v\equiv ju\bmod p\}
+\]
+of determinant $-p$. Then $d=p$, $R\equiv jD$ and
+$\gcd(a,b)=1$ by projection. Put
+\[
+                X=(aA-sw)/p,\qquad Y=(bA+rw)/p.
+\]
+Both are integral. If the third root in
+Section~\ref{sec:exact} is denoted by $s_0$, put
+$K=(R-jD)/p+s_0D$. Its height $ah+bk$ is one.
+Substitution on the same affine line now proves the binary
+identity by homogeneity.
+
+There are at most $(2\delta\sqrt p+1)^2$ classes for which
+the lattice has a nonzero vector of sup norm below
+$\delta\sqrt p$, since the first coordinate must be a
+unit modulo $p$ and the vector determines $j$. Otherwise
+a shortest Euclidean vector has length between
+$\delta\sqrt p$ and $O(\sqrt p)$ by Minkowski. Complete
+it to a basis and subtract multiples to bound the parallel
+component of the second vector by half the first length.
+Its perpendicular component is $p$ divided by the first
+length. Thus the four basis entries, and consequently
+$X,Y$, have the asserted sizes. On the line
+$A/p+t w/p$ the restricted cubic has leading coefficient
+$c/p$ and roots $0,1,ps_0-j$. Its quadratic coefficient
+is bounded on the given boxes, so $|ps_0-j|\ll p$.
+This bounds $K$ as well. Finally a box of radius
+$O(\sqrt p)$ contains only boundedly many lattice vectors
+by separation. Once the basis is chosen the other variables
+are forced.
+\end{proof}
+
+\paragraph{What is gained by summing over heights.}
+For decision even the test that $d$ is prime can be dropped.
+There is no varying modulus in \eqref{eq:binarymatch}.
+For entries of size $H$ the dimension prediction is
+$H^{22-2-4\cdot3}=H^8$, matching a sum of $p^3$ over
+heights of size $H^2$ before prime thinning. There is a
+real issue about multiplicities on the unrestricted system.
+For $d\asymp H^2$ the two vectors $(a,s),(b,-r)$ form
+a well-conditioned basis up to scale if their entries are
+$O(H)$. At prime height the preceding proof charges bounded
+multiplicity per pair. No inference from a count near $d=0$
+is intended.
+
+\begin{proposition}\label{prop:matchsmooth}
+For the $c$ of Theorem~\ref{thm:pairlocal}, the fixed system
+has nonsingular integral local points at every finite place.
+Its real limiting equations, replacing $ah+bk=1$ by zero,
+have a rank-five point with $ar+bs>0$, nonzero $K$ and
+three distinct projective roots of the binary cubic.
+\end{proposition}
+\begin{proof}
+Fix a finite place and choose a prime $p$ in the progression
+different from that place. Use a smooth local pair from
+Theorem~\ref{thm:pairlocal}. Set $a=1,b=0,r=p,s=0$,
+$X=A/p,Y=w$, so $R=(p,0)$ and $D=(0,1)$.
+The polynomial $F(X+tY)$ has roots $0,1/p$ and
+leading coefficient $cp^2$. The content condition and
+$p$ a local unit imply that the third root is integral.
+Take $K=(1,k)$ using that root. For the rank assertion,
+with $a,b,r,s$ fixed the four coefficients can equivalently
+be read by evaluation at $0,1/p$, the leading coefficient
+and the quadratic coefficient. The first three equations
+have independent derivatives in $X,Y$ by the local pair
+test. After $h=1$, the fourth has nonzero derivative in $k$.
+
+Over the reals take the transverse limiting pair $x,y$
+from Theorem~\ref{thm:pairlocal}. Put $a=r=1,b=s=h=0$,
+$X=x,Y=y-x$. Then $F(X+tY)=\beta t(t-1)$ with
+$\beta\ne0$ if the line is not contained in the cubic.
+We check this last qualification. At the initial homogeneous
+pair of the real construction the line contains the three
+distinct projective zeros $x_0,y_0,sy_0-x_0$ of the binary
+restriction, whose two mixed coefficients are nonzero.
+The restriction on the affine line between the scaled
+endpoints therefore has simple zeros at $0,1$. Simplicity
+persists during the small deformation and rescaling.
+Take $k=-\beta/c$. The same four readings and derivative
+argument give rank five, and the third root is infinity.
+\end{proof}
+
+\begin{theorem}\label{thm:balancemass}
+Under Theorem~\ref{thm:pairlocal} the fixed system
+\eqref{eq:binarymatch} has a positive convergent product
+of restricted local densities. More precisely at all large
+primes $l$ there are smooth residue sets of size
+$l^{17}(1+O_F(l^{-3/2}))$.
+\end{theorem}
+\begin{proof}
+Over $\F_l$ choose the matrix with columns $K,D$ in
+$\mathrm{SL}_2$, giving $l^3-l$ choices. Write
+$R=dK+jD$ and use this basis on the parameter line.
+Replacing the two spatial columns by their combinations
+$u,w$ at $K,D$ is invertible. The four equations become
+\[
+              F(u+tw)=ct(dt-j)(dt-j-1).
+\]
+If $d$ is a unit, set $x=u+(j/d)w$ and $y=x+w/d$.
+Translating the variable by $j/d$ leaves two prescribed
+roots at $0,1/d$ and prescribes leading coefficient $cd^2$.
+Thus $F(x)=F(y)=0$ and $C(y-x)=c/d$. The remaining
+quadratic coefficient uniquely determines $j$, with unit
+derivative, since the translated right side is
+$c(t+j/d)dt(dt-1)$. This is an isomorphism of the
+corresponding equation schemes for fixed $d$. By
+Theorem~\ref{thm:ordinary} we retain
+$(l-1)(l^{13}+O_F(l^{23/2}))$ smooth choices over all
+such $d$.
+
+Discarding $d=0$ would lose a nonsummable fraction. At zero
+take $j\ne0,-1$ and solve
+\[
+ C(w)=0,\quad \beta(u,w)=0,\quad
+ \gamma(u,w)=cj(j+1),\quad F(u)=0
+\]
+with the coefficient convention of \eqref{eq:factorpair}.
+The first three equations have $l^{13}(1+O_F(l^{-1/2}))$
+points on the smooth rank open counted in
+Theorem~\ref{thm:pairlocal}, uniformly in $j$. Translation
+$u\mapsto u+\lambda w$ preserves that open and all three
+values, and adds $\lambda cj(j+1)$ to $F(u)$.
+Thus exactly one point per free orbit satisfies the last
+equation, which also has independent derivative. These
+choices supply $(l-2)l^{12}(1+O_F(l^{-1/2}))$.
+Adding the two counts cancels the terms of order $l^{13}$,
+before multiplication by $l^3-l$. All retained solutions
+lift smoothly. At the remaining places use
+Proposition~\ref{prop:matchsmooth} and small nonsingular
+patches, which proves the assertion.
+\end{proof}

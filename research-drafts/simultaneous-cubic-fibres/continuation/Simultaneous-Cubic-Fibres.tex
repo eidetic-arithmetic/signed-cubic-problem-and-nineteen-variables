@@ -1,0 +1,2012 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.06in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathrm N}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\thefootnote}{\arabic{footnote}}
+\title{Simultaneous local selection on integral cubic fibres}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra.}}
+\date{22 December 2026}
+\begin{document}
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\number#1}
+\makeatother
+\maketitle
+\begin{abstract}
+We study integral parameters for which a cubic has separate integral
+witnesses over every completion at a finite place and a real witness.
+For the consecutive three-fibre example of Volume II we construct
+$\gg X^{1/3}$ parameters in every progression through the regular
+input. For two degenerations we prove infinitude in every
+progression, including the midpoint triangle. A trace identity
+on cubic units handles ordinary pairs. At the midpoint we clear
+a rational denominator by separating the primary parts of unit
+orders, using Loughran--Matthiesen and Shute. For three roots we
+construct examples beyond polynomial selection and prove a sharp
+obstruction to extending the uniform cubic norm quotient.
+We classify the good-prime tests, obtain sharp truncated sieve
+bounds, and disprove the three-witness lower exponent in this
+dimension. For rational active roots the predicted lower order
+holds for almost every dilation in a fixed progression. We give
+an exact converse in terms of inert divisors and isolate the
+remaining fixed-spacing questions. For three consecutive shifts
+we obtain the predicted order with at most one exceptional prime.
+The matching bound with no exceptions remains open.
+\end{abstract}
+
+\section{The three consecutive fibres}\label{sec:three}
+In the untranslated coordinates of the example after Proposition 3.6
+of \emph{Recovery, Realization, and the Cost of Distinction}, II,
+put
+\[
+ D(t)=t(t-1)(t-2)/6,\qquad x^3-2y^3=-D(t).
+\]
+We clear the denominator in the equation. The top ternary form is
+smooth by its three partials, the binary form is irreducible by
+Eisenstein and $(3,1,1)$ is regular in the last two coordinates.
+Call $t$ accepted locally when the conditions in the abstract hold.
+The real condition is automatic.
+
+\begin{theorem}\label{th:consecutive}
+Every progression $3\bmod m$ contains $\gg_m X^{1/3}$ locally
+accepted $t$ with $|t|\le X$. More precisely, on the injective family
+$t=1+2u^3$, $u\in\Z$, acceptance is equivalent to
+\[
+ u=0\quad\text{or}\quad u\equiv\pm1,\ \pm 4\pmod9.
+\]
+The count on this family in the given progression is
+\[
+ \frac{2R_m}{L}(X/2)^{1/3}+O_m(1),
+\]
+where $L=\operatorname{lcm}(9,m)$ and $R_m$ counts those four
+allowed classes lifted to residues modulo $L$ satisfying
+$2(u^3-1)\equiv0\bmod m$.
+\end{theorem}
+
+\begin{proof}
+For any integer target $A\ne0$, the equation $x^3-2y^3=A$
+has the following exact tests. Write $e=v_p(A)$.
+At $p\ge5$ where $2$ is a cube modulo $p$, the nonzero smooth
+zero of the binary form lifts for every $p$-divisible target.
+At every $p\ge5$ a unit is represented. Indeed the smooth
+projective diagonal cubic for this unit has at least $p+1-2\sqrt p$
+points by Hasse--Weil, with at most three at infinity. For $p=5$
+cubing is bijective and for $p=7$ the differences
+$\{0,\pm1\}-2\{0,\pm1\}$ exhaust the field. Every affine solution
+for a unit is smooth. Where $2$ is a noncube the only zero modulo
+$p$ is the origin, so repeated division by $p^3$ gives the exact
+condition $3\mid e$.
+
+At $2$ the two summands have different valuations modulo three
+when nonzero, so $e\equiv0,1\bmod3$ is necessary and sufficient
+since all odd units are cubes. At $3$ a primitive pair gives
+residues $\pm1,\pm2,\pm3\bmod9$ by cubing, and every target in
+these classes occurs. A unit congruent to $\pm1\bmod9$ is a cube
+by lifting $(1+3z)^3=1+9(z+3z^2+3z^3)$ and changing sign.
+For residues $\pm2$ use $x=0$, and for $\pm3$ fix $y=\mp1$
+and take a cube root of $A+2y^3$. Thus $e=3j+1$ always works,
+$e=3j$ works precisely for unit part $\pm1,\pm2\bmod9$,
+and $e=3j+2$ fails. The target zero works everywhere.
+
+Now $D(1+2u^3)=u^3(4u^6-1)/3$. At every prime $p\ge5$
+dividing $2u^3\pm1$, the residue $2$ is itself a cube, witnessed
+by $\mp u^{-1}$. The middle factor contributes only multiples of
+three to the valuation. At $2$ the valuation is $3v_2(u)$ for
+$u\ne0$. At $3$, nonzero multiples of three give $3v_3(u)-1$,
+which fails. For units the quotient $(4u^6-1)/3$ is a unit
+determined modulo nine by $u\bmod9$, and the factor $u^3$ changes
+only its sign modulo nine. For $u=\pm1,\pm2,\pm4$ the quotient has respective residues
+$1,4,7$. Counting in residue classes gives the formula.
+Taking $u\equiv1\bmod 9m$ suffices for the asserted lower bound.
+\end{proof}
+
+\section{The simultaneous problem}\label{sec:reduction}
+Let $F(t,x,y)$ be integral of total degree three with smooth
+projective top form. Assume $G=F_3(0,x,y)$ irreducible, with root
+field $K$ (one root adjoined), and let $t_0$ have an integral
+witness regular in $(x,y)$. We recall the reduction of Volume II
+to specify exactly what needs to be selected.
+
+Normalize $G=g\prod L_i$ with the coefficients of $x$ in the
+$L_i$ equal to one. The three pair products are a basis by
+evaluation on the three directions. Thus there are unique affine
+$c_i(t)$ matching the quadratic terms in $x,y$ by
+$P=g\prod(L_i+c_i)$. Conjugation permutes the factors. Write
+\[
+ F=P+A(t)x+B(t)y+C(t),\qquad D=\gcd(A,B,C)
+\]
+over $\Q[t]$, with $D$ made primitive integral up to sign.
+The degrees are at most $2,2,3$ and the three coefficients cannot
+all vanish identically by smoothness of the top form. In particular
+three distinct roots force $F=P+C$. At a rational root of $D$
+an integral witness would be on all three lines by transitivity,
+so $D(t_0)\ne0$.
+
+Call a good prime \emph{inert} if Frobenius is a three-cycle on
+the directions. Outside a fixed finite set $S$, every failure is
+at an inert divisor of $D(t)$. Indeed the basis calculation and
+a polynomial B\'ezout identity survive reduction. Unless the fibre
+splits into three lines, there is an absolutely irreducible component
+of multiplicity one defined over the residue field (a conic if a
+conic occurs). In the split geometric case a fixed direction fixes
+its unique line. Such a component has a smooth affine point off all
+the others for large $p$ by uniform Lang--Weil and B\'ezout, and
+Hensel applies. The real place follows by fixing $y$. At $S$ use
+$t\equiv t_0\bmod M$ with $m\mid M$ and $v_p(M)>2v_p(d)$ for a
+fixed nonzero witness partial $d$ at the given point.
+We may enlarge $S$ and then $M$ whenever needed. The same
+reduction and lifting at good primes work for $t\in\Z_p$.
+
+The starting point is
+\href{https://github.com/Jason1649/Math/blob/d0bdb585667535e1436597062198442591df7a7b/research/incident-recovery/volume-ii/parts/moving.tex}{Volume II,
+Chapter 3}, especially Theorem 3.3 and Proposition 3.6.
+The essential difference from three witnesses is the absence
+of a nonzero common zero of two different leading factors.
+Consequently the parameter condition on the quadratic terms
+disappears, leaving up to three independent prime-divisor tests.
+
+\section{Two fibres by cubic units}\label{sec:units}
+\begin{theorem}\label{th:units}
+Let the distinct geometric roots of $D$ be $a,b$. Assume neither
+is the midpoint of the other and $t_0$. Then every progression
+through $t_0$ contains $\gg(\log X)^{r_K}$ locally accepted
+parameters of absolute value at most $X$, where $r_K$ is the unit
+rank of $K$. This covers every irreducible quadratic and every
+rational pair except the two indicated ratios. At $2t_0=a+b$
+one can replace the bound by $\gg X^{1/3}$. No concurrency or
+simple-root assumption on $D$ is required.
+\end{theorem}
+
+\begin{proof}
+Choose nonzero integral $\alpha\in K$ of trace zero. Write
+$A=t_0-a$, $B=t_0-b$. First suppose $A+B=0$. For
+$f(z)=\N_{K/\Q}(z+\alpha)$ we have $f(z)+f(-z)=2f(0)$.
+Set $t=a+A f(z)/f(0)$. Then $t-b=B f(-z)/f(0)$.
+For rational roots this gives the assertion by taking $z$ a
+multiple of a fixed integer. Indeed at every good inert prime
+outside a fixed finite set neither norm vanishes modulo $p$,
+because $\alpha$ generates the cubic field and its reduction
+still has degree three. For conjugate roots take $z=(a-b)n$
+with $n$ integral. The two formulas are conjugate, giving a
+rational polynomial in $n$, and only primes at which the quadratic
+splits need be considered. There the same residue argument applies.
+In both cases a fixed progression in $n$ (or $z$) about zero
+ensures integrality and all fixed local conditions.
+
+Suppose now $A+B\ne0$. Put
+\[
+ u=B/(A+B),\qquad v=A/(A+B),\qquad u+v=1.
+\]
+For $x\in K$ write $T=\Tr(x)$, $E=\sum_{i<j}x_ix_j$ in
+embedding coordinates, and $N=\N(x)$. Extend the norm polynomial
+by scalars when necessary. The entire construction follows from
+\begin{equation}\label{eq:trace}
+ \N(x-uT)=N+uT(uvT^2-E),\qquad
+ \N(x-vT)=N+vT(uvT^2-E).
+\end{equation}
+Expand the characteristic polynomial to verify both equalities.
+Since $Au=Bv$, the rational expression
+\[
+ t=t_0+\frac{AB}{A+B}\frac{T(uvT^2-E)}{N}
+\]
+has $t-a=A\N(x-uT)/N$ and $t-b=B\N(x-vT)/N$.
+Take $x=\alpha\epsilon$ for norm-one units $\epsilon$ so that
+$N=\N(\alpha)$ is fixed. The identity unit returns $t_0$.
+Clear fixed denominators, enlarge $S$ to include all primes of
+the fixed nonzero factors and determinants below, and restrict
+to units congruent to one sufficiently deeply at $S$ and the
+primes dividing $m$. This ensures integrality and $t\equiv t_0\bmod M$
+by continuity and integrality away from those primes.
+
+At any remaining inert divisor of $D(t)$ both $a,b$ reduce to
+the prime field (exclude ramification and collisions). In the
+cubic residue field a zero norm requires $x-uT=0$ or $x-vT=0$.
+The corresponding linear maps have determinants $1-3u,1-3v$,
+nonzero precisely by the midpoint exclusions. This would give
+$x=0$ modulo $p$, impossible.
+
+For distinctness use the totally positive norm-one units in the
+chosen congruence subgroup. In the totally real case their logs
+form a full lattice in $\sum_i z_i=0$ by Dirichlet's unit theorem.
+Take the box in that plane given by
+$|z_0-H|,|z_1+H/2|\le H/100$. It contains $\gg H^2$ lattice
+points for large $H$. In signature $(1,1)$ take the same region
+with $z_0$ the real log and $z_1=z_2=-z_0/2$ the complex logs
+of absolute values. This gives $\gg H$ points. Uniformly there
+\[
+ T(uvT^2-E)=uv x_0^3(1+O(e^{-1.4H})).
+\]
+Equality of parameters implies the quotient unit $\eta$ has
+$|\eta_0-1|\ll e^{-1.4H}$, while $|\eta_i-1|\le2e^{.04H}$
+at the other embeddings. Thus $|\N(\eta-1)|<1$ and $\eta=1$.
+Taking $H=(\log X)/4$ completes the proof.
+\end{proof}
+\section{Exact tests at moving primes}\label{sec:local}
+Assume from now on that $D$ has two or three distinct roots.
+At each geometric root $\lambda$ of multiplicity $e$ distinguish
+a triangle of lines from three lines through a common point.
+In the latter case translate that point to the witness origin.
+With $z=t-\lambda$ write
+\[
+ F=g\prod_i (L_i(w)+z d_i)+
+ z^e U(z)(c+L(w)+d z),\qquad U(0)\ne0.
+\]
+This is the gcd decomposition with the factor $D$ extracted,
+so $L$ may be zero, but $c,L$ cannot both vanish. If $e=2$
+then $\deg D=3$ and the residual factor is a nonzero constant.
+The common point is defined over $\Q(\lambda)$ by uniqueness.
+All distinctions are stable away from finitely many primes,
+by taking norms of nonzero coefficients, minors and differences.
+
+\begin{theorem}\label{th:test}
+At a good inert prime with $D(t)\equiv0\bmod p$, use the unique
+lift $\lambda$ of the corresponding root of the squarefree part
+to $\Z_p$. For $t\ne\lambda$ the entire local bit is as follows.
+\[
+\begin{array}{c|c}
+\text{geometry and residual value}&\text{condition for acceptance}\\\hline
+\text{triangle}&\text{never}\\
+\text{concurrent},\ c\ne0 & 3\mid v_p(t-\lambda)\\
+\text{concurrent},\ c=0 &\text{always}
+\end{array}
+\]
+At equality only concurrency is required.
+\end{theorem}
+
+\begin{proof}
+A residue point on any one line belongs to all by Frobenius.
+In the concurrent case this forces $w\equiv0\bmod p$.
+Let $n=v_p(z)>0$ be finite. If $c\ne0$ the second summand has
+valuation $en$. If the minimum coordinate valuation $j$ of $w$
+is at least $n$, the first has valuation at least $3n>en$.
+Otherwise its valuation is exactly $3j$ since $G$ is anisotropic
+modulo $p$. Hence $3\mid n$. Conversely take $j=en/3$, put
+$w=p^j W$ and divide by $p^{en}$. The reduced equation asks $G$
+to represent a nonzero residue. The smooth projective cubic
+$G(W)=a Z^3$ has affine points for large $p$ by Hasse--Weil,
+and they are smooth by Euler's identity. Lift by Hensel.
+If $c=0$ then $e=1$, $L\ne0$. Put $w=zW$ and divide by $z^2$.
+The remaining equation modulo $p$ is $U(0)(L(W)+d)=0$, which
+lifts. At equality use the common point when it exists.
+\end{proof}
+
+\begin{corollary}\label{cor:mid}
+Theorem~\ref{th:units} also holds if the exceptional midpoint
+root is concurrent. More generally the same bound holds whenever
+at most two roots impose nontrivial conditions and neither of
+these is a triangle at the midpoint of $t_0$ and the other.
+\end{corollary}
+\begin{proof}
+Use the proof with the two relevant roots. At a singular linear
+map, the valuation of its norm at an inert prime is still a
+multiple of three, including the possibility of zero norm handled
+separately. The estimate at infinity is unchanged. The relevant
+roots form a Galois-stable set. If only one remains, it is rational
+and one may use the one-shift argument of Volume II, or add a
+dummy rational root avoiding the exceptional ratios. With none,
+all multiples of $M$ added to $t_0$ work.
+\end{proof}
+
+\section{The exponent seen by the primes}\label{sec:sieve}
+Let $\Lambda$ consist of the triangle roots and the concurrent
+roots with $c\ne0$. In the joint splitting field of $G$ and the
+squarefree part of $D$ let $\Gamma$ be the Galois group. Set
+\[
+ \kappa=\frac1{|\Gamma|}\sum_{\substack{\gamma\in\Gamma\\
+                 \gamma|_G\ \text{a three-cycle}}}
+                 \#\operatorname{Fix}_{\Lambda}(\gamma).
+\]
+In particular $0\le\kappa\le2$. For each Galois orbit of roots
+the contribution equals the fraction of elements of a point
+stabilizer acting by a three-cycle, by double counting. It is
+$0,1/3$ or $2/3$ by the subgroup list of $S_3$.
+
+\begin{theorem}\label{th:sieve}
+For any fixed progression through the accepted parameter the count
+of locally accepted $|t|\le X$ is
+\[
+ \ll X(\log X)^{-\kappa}.
+\]
+For some fixed $\delta>0$ the order is exactly
+$X(\log X)^{-\kappa}$ if only the real place and primes up to
+$X^\delta$ are tested. If $\kappa=0$, the full count is $\asymp X$.
+\end{theorem}
+
+\begin{proof}
+For good primes let $b_p$ count the fixed active roots at inert
+primes, and be zero otherwise. Chebotarev with the prime number
+theorem error for a fixed extension and partial summation give
+$\sum_{p\le z} b_p/p=\kappa\log\log z+C+o(1)$.
+For a lower estimate on the truncated test forbid all $b_p$
+residues modulo $p$ and impose the deeper fixed progression at
+$S$. For an upper estimate forbid only valuation one, hence
+$b_p(p-1)$ residues modulo $p^2$, and ignore $S$. Both sifting
+densities are $g(p)=b_p/p+O(p^{-2})$. Outside $S$ the product
+of $1-g(p)$ through $z$ is $\asymp(\log z)^{-\kappa}$.
+
+For detail, use the fundamental lemma of the combinatorial sieve
+in fixed dimension (e.g.\ Friedlander and Iwaniec, \emph{Opera de
+Cribro}, fundamental lemma). The product of $(1-g(p))^{-1}$ on
+$w\le p<z$ is at most a fixed constant times
+$(\log z/\log w)^3$ by $b_p\le3$ and Mertens, with small primes
+removed. At squarefree index $d$ the count for the intersection
+of forbidden events is the interval or progression length in
+number of terms times $\prod_{p\mid d}g(p)$ with error at most
+$3^{\omega(d)}d$ by CRT, including for the square moduli.
+The sum of these errors up to level $X^{1/4}$ is
+$O(X^{1/2+o(1)})$. Take $z=X^\delta$ with $1/(4\delta)$ a
+sufficiently large fixed sieve parameter to have a positive lower
+factor and bounded upper factor. The local table sandwiches the
+truncated count between the two sieves. For $\kappa=0$ every
+$b_p$ vanishes outside $S$ by the group formula.
+\end{proof}
+
+\begin{corollary}\label{cor:sharp}
+For the consecutive example the full count is $O(X/\log X)$.
+There are examples with two and three rational degenerations
+giving full upper bounds $O(X/(\log X)^{4/3})$ and
+$O(X/(\log X)^2)$ respectively.
+\end{corollary}
+\begin{proof}
+In the first example the group is $S_3$ by the nonsquare
+discriminant, and all three roots are active. For the others take
+any cyclic cubic field with integral generator $\theta$, write
+$G=\N(x+\theta y)$, and take
+\[
+ F=G-t(t-1)(t-2)/6\quad\text{or}\quad F=G-t^2(t-1)/4.
+\]
+Clear denominators. The points $(3,1,0)$ and $(2,1,0)$ respectively
+are regular. Separability of $G$ and the nonzero pure parameter
+cube give smooth top degree. All roots are active by the table.
+\end{proof}
+
+Thus the three-witness uniform lower exponent $2/3$ of Volume II
+cannot hold with two witnesses. The matching truncated estimate
+does not resolve the contribution of large primes.
+\section{What polynomial selection can and cannot do}\label{sec:poly}
+For a finite Galois-stable set of roots let $D_*$ be its
+squarefree defining polynomial over $\Q$. A polynomial $P\in\Q[z]$
+\emph{avoids} these roots if outside finitely many primes
+no inert prime divides $D_*(P(n))$ for any integer $n$.
+Here and below a prime divides zero. This stronger condition
+is forced for triangles if the entire progression is to work.
+
+\begin{proposition}\label{prop:criterion}
+For nonconstant $P$ avoidance holds exactly when every irreducible
+factor of $D_*(P)$ has a root field containing a copy of $K$.
+Consequently the degree of a polynomial avoiding a rational root
+is a multiple of three. If $a,b$ are rational roots avoided by
+$P$, then for every $z_0\in\Q$
+\[
+             \frac{P(z_0)-a}{P(z_0)-b}\in\N_{K/\Q}K^\times .
+\]
+\end{proposition}
+\begin{proof}
+Take a common normal closure. A root stabilizer must have image
+on the three directions containing no three-cycle. Otherwise
+Chebotarev gives arbitrarily large inert primes with a linear
+factor, hence an integer argument violating avoidance. The
+converse follows by the same Frobenius criterion. A subgroup
+of $S_3$ without three-cycles fixes a letter, proving the first
+assertion by Galois correspondence. For each monic irreducible
+factor with root $\beta$, its value at $z_0$ is the norm of
+$z_0-\beta$ from the root field, hence a norm from $K$ by
+transitivity. The leading coefficients of $P-a,P-b$ cancel.
+\end{proof}
+
+\begin{corollary}\label{cor:gap}
+There are two-triangle cubics admitting $\gg(\log X)^2$ locally
+accepted parameters in every progression through the given input,
+yet no nonconstant polynomial family contained in the accepted
+parameters of one such progression. The polynomial obstruction
+also occurs with three triangles.
+\end{corollary}
+\begin{proof}
+Take $K=\Q(\zeta_7+\zeta_7^{-1})$, where $2$ is inert since
+its order modulo $7$ up to sign is three. Write
+$\theta=\zeta_7+\zeta_7^{-1}$, $B(x,y)=\N(x+\theta y+\theta^2)$.
+Use either $D=t^2(t-1)$ or $D=t(t-1)(t-3)$ and put
+\[
+          F=B(x,y)-B(l,0)D(t)/D(4)
+\]
+for an integer $l$ with $B_x(l,0)\ne0$, clearing denominators.
+The top form is smooth as before. The three embedding rows of
+$1,\theta,\theta^2$ are independent, so each indicated fibre
+is a triangle. The given input is $4$. In the two-root case
+Theorem~\ref{th:units} applies. But for $t\equiv4\bmod8$,
+$v_2(t/(t-1))=2$, impossible for a cubic norm. The proposition
+rules out a polynomial whose values are all accepted in this
+progression, even with finitely many exceptions, since a bad
+residue of the argument occurs infinitely often. It also rules
+out any nonconstant polynomial through $4$ all of whose values
+are accepted, by restriction to a progression of the argument.
+\end{proof}
+
+\subsection{Selecting three triangles, and arbitrarily many shifts}
+There is a different supply of examples where the minimum possible
+degree in Proposition~\ref{prop:criterion} is attained.
+Let $V=\ker\Tr_{K/\Q}$ and let $E$ denote the second elementary
+symmetric function as before. On $V$, $E=-\Tr(x^2)/2$ is
+nondegenerate by the trace pairing and $\Tr(1)=3$.
+Choose $e\ne0$ attained on $V(\Q)$. The conic $E=e$ has infinitely
+many rational points by lines through one point. The norm has
+finite fibres there, since fixing it fixes the characteristic
+polynomial. Choose as many distinct values $a_i=\N(\alpha_i)$ on
+this conic as desired. Then
+\[
+ P(z)=z^3+ez,\qquad P(z)-a_i=\N(z-\alpha_i).
+\]
+Every $\alpha_i$ generates $K$. Thus this one polynomial avoids
+all the shifts. Given an integral $z_0$ with $t_0=P(z_0)$ integral,
+any fixed congruences through $t_0$ are met by a progression
+through $z_0$, and the count is $\gg X^{1/3}$. In particular use
+$z_0=0$ and any three of the shifts in the triangle construction
+of Corollary~\ref{cor:gap}, replacing $4$ by $0$ and using an
+integral generator of the chosen field. This works also for cyclic
+$K$, attaining the sieve exponent $2$ for truncated tests while
+giving an unconditional power lower bound for the full test.
+Degree three is optimal for a single polynomial family in these
+examples. This does not assert optimality of the full count.
+
+\subsection{A pure cubic family}
+Let $K=\Q(\sqrt[3]{d})$, $d$ a rational noncube. Suppose the active
+roots are $a,a\pm h$ with $a,h\in\Q$, $h\ne0$, and the central
+root is concurrent. If $(t_0-a)/h=d^i q^3$ with $i=1$ or $2$
+and $q\in\Q^\times$, take $t=a+(t_0-a)n^3$.
+At a good prime dividing either outer shift, $d^i$ is a cube
+and so is $d$. At the central shift use Theorem~\ref{th:test}.
+Taking $n$ in a sufficiently deep progression through one gives
+$\gg X^{1/3}$. In fact the outer shifts need only satisfy
+$(t_0-a)/(a_j-a)\in d^{i_j}\Q^{\times3}$ with $i_j=1$ or $2$
+independently. Section~\ref{sec:three} computes the small primes
+in one instance.
+\section{Sharp counts for almost every dilation}\label{sec:average}
+Here the spacing varies. Suppose the active roots $a_1,\ldots,a_k$
+are rational, $k\ge1$. Put $\beta$ equal to the inert prime density
+($1/3$ or $2/3$), so $\kappa=k\beta$. Consider the integral cubic
+\[
+ F_d(t,w)=d^3 F(t/d,w/d).
+\]
+Its regular input is $dt_0$, and its roots of degeneration scale
+by $d$. Let $N_d(X)$ count locally accepted $t\equiv dt_0\bmod m$
+with $|t-dt_0|\le X$.
+
+\begin{theorem}\label{th:average}
+There are fixed $W$ and $c>0$ such that, for all but $o(X)$
+integers $X\le d\le 2X$ with $d\equiv1\bmod W$,
+\[
+                  N_d(X)\ge c X/(\log X)^\kappa.
+\]
+On this progression the mean of $N_d(X)^j$ is
+$\asymp_j (X/(\log X)^\kappa)^j$ for each fixed positive integer
+$j$. In particular a positive proportion of dilations attain both
+bounds with fixed constants. This includes the three-triangle
+and harmonic cases. It does not specialize to $d=1$.
+\end{theorem}
+
+\begin{proof}
+Put $A_i=t_0-a_i\ne0$. Include in $S$ all primes of the $A_i$,
+their differences, $m$, all primes $\le 2k+3$, all bad primes
+of Section~\ref{sec:local}, and all primes where the smooth top
+form has bad reduction. We may enlarge $S$ by fixed sets below.
+Write $\rho$ for the completely multiplicative indicator cutting
+out the inert primes outside $S$, setting $\rho(p)=1$ on $S$.
+Its prime mean is $1-\beta$. The primitive Dirichlet characters
+with unchanged prime mean on twisting are precisely those trivial
+on the allowed Frobenius classes (outside finitely many primes),
+by Chebotarev in the compositum with the character field.
+In particular they are trivial on completely split primes of the
+normal closure of $K$, so factor through its abelianization.
+Let $q$ be the lcm of their conductors. Include its primes in $S$.
+Take $W$ supported exactly on $S$, divisible by $q$ and the fixed
+local modulus. Choose a positive multiple $M$ of $W$ supported
+on $S$ with $B_i=M/A_i\in W\Z$ for all $i$.
+
+Use $t=dt_0+Mn$ with $1\le n\le Y=\lfloor c_0 X\rfloor$ for
+a fixed $c_0>0$ so small that $Mc_0<1$ and $|B_i|c_0<1/2$.
+The forms $L_i=d+B_i n$ are positive. Set
+\[
+ Z_d=\sum_{1\le n\le Y}\prod_i\rho(d+B_i n).
+\]
+Then $Z_d\le N_d(X)$. At $S$ this follows by scaling the local
+point since $d$ is a unit. Away from $S$ with $p\nmid d$ it
+follows from $t-da_i=A_i L_i$ and the local table, which applies
+also to $p$-integral parameters. If $p\mid d$ and $p\nmid t$,
+the reduction is the top form at nonzero parameter, a smooth
+geometrically integral projective plane cubic upon homogenizing,
+with smooth affine points for large $p$. If $p\mid d,t$,
+the detector requires that $p$ be noninert. Divide $d,t$ by
+their common $p$-power, use the preceding argument or the fixed
+simple direction, and scale the witnesses back.
+
+We give the moment argument with its constants, since positivity
+of a mean alone would not imply the assertion for almost all $d$.
+For inert $p\notin S$ put
+\[
+ h_p(d)=
+ \begin{cases}1-k/p&p\nmid d,\\1-1/p&p\mid d,\end{cases}
+ \qquad \bar h_p=(1-1/p)(1-k/p)+(1/p)(1-1/p).
+\]
+Fix $R$ and prescribe $d$ modulo all such $p\le R$, besides
+$d\equiv1\bmod W$. Denote averaging in this class in $[X,2X]$
+by $\mathbb E_R$. For $j=1,2$ the linear correlation theorem of
+Loughran and Matthiesen gives, with $U_d=Z_d(\log X)^\kappa/Y$,
+\begin{equation}\label{eq:mom}
+ \mathbb E_R U_d^j =
+ C^{kj}
+ \prod_{p\le R}\frac{h_p(d)^j}{(1-1/p)^{kj}}
+ \prod_{p>R}\frac{(1-1/p)(1-k/p)^j+p^{-1}(1-1/p)^j}
+                   {(1-1/p)^{kj}}+o_R(1).
+\end{equation}
+Both products here run only over inert primes outside $S$.
+The constant $C>0$ is the same for each form, independent of
+$R$, the residue class and $j$.
+
+We detail the specialization. Use D.~Loughran and L.~Matthiesen,
+\href{https://doi.org/10.4171/JEMS/1374}{\emph{Frobenian
+multiplicative functions and rational points in fibrations}},
+JEMS 26 (2024), Theorem 1.9 and the evaluation of (3.7)--(3.10)
+in the proof of Proposition 3.11, including Lemma 3.13.
+After writing $d=d_*+Qz$ in the prescribed class, the $kj$
+forms $d_*+Qz+B_i n_l$ in $z,n_1,\ldots,n_j$ have pairwise
+independent linear parts, including between copies because
+$B_i\ne0$. The region is a translated dilate of a fixed box
+(rescale the dilation parameter by a constant if needed).
+The volume factor cancels against the averaging length and
+$Y^j$. For clarity, in the cited small-prime formula with modulus
+$\widetilde W$ the part $w_i$ supported on its primes must be
+coprime to $W$ since the forms are $1\bmod W$. If it contributes,
+all the unchanged-mean characters are one on $w_i$, by the
+allowed Frobenius condition. They are therefore one also on the
+remaining unit residue of the form modulo $q$. The character sum
+in Lemma 3.13 is consequently its full cardinality for each
+form, with no interdependence between copies.
+
+After extracting these constants, summing the local valuation
+and unit classes in (3.9)--(3.10) just measures the fraction
+where no form vanishes modulo any forbidden prime. Indeed at
+an allowed prime all valuations have weight one, while at a
+forbidden prime only valuation zero contributes. The small-part
+cutoff can be dropped as in that evaluation. Equivalently, for
+primes up to $w=w(X)$ supporting the small-prime modulus, the
+tail $w_i>(\log X)^B$ has local measure
+$\ll(\log X)^{-B/\log w}$ by Rankin's inequality with exponent
+$1/\log w$, since each primitive local linear form has geometric
+valuation distribution and
+$\sum_{p\le w}(p^{1/\log w}-1)/p=O(1)$.
+Here $w\asymp\log\log X$ and the discarded mass is negligible
+even after multiplication by any fixed power of $\log w$.
+At $p\mid W$ the forms are units. For other primes they are
+primitive in $n_l$. The one-form factor from Lemma 3.13 after
+multiplying by $(\log X)^\beta$ is, up to $1+o(1)$,
+\[
+ C\prod_{\substack{p\le w\\p\ {\rm inert},\,p\notin S}}
+              (1-1/p)^{-1}.
+\]
+Indeed combine $\widetilde W/\phi(\widetilde W)$ with the omitted
+Euler factors $1+\rho(p)/p$, using the fixed Frobenian Mertens
+product and absorbing the convergent factors $(1-p^{-2})^{-1}$
+at allowed primes into $C$. Finally, for fixed $d\bmod p$
+the forbidden residues in each $n_l$ are distinct if $p\nmid d$
+and coalesce otherwise. Independent averaging over the $n_l$,
+and over $d$ where free, gives exactly \eqref{eq:mom}.
+The infinite products converge since each free factor is
+$1+O_k(p^{-2})$.
+
+The limiting first moment is bounded below uniformly in the
+prescribed residues and $R$ since
+$\prod_p(1-k/p)/(1-1/p)^k>0$ over the indicated primes.
+The limiting ratio of the second moment to its square is
+\[
+ \prod_{p>R}\left(1+
+ \frac{(1/p)(1-1/p)(k-1)^2}{p^2\bar h_p^2}\right)
+ =1+O_k\left(\sum_{p>R}p^{-3}\right).
+\]
+Chebyshev in each of the finitely many classes, followed by
+$X\to\infty$ and then $R\to\infty$, proves the almost-all claim.
+
+For the upper moments apply the upper sieve of
+Theorem~\ref{th:sieve} omitting primes dividing $d$. The CRT
+error and dimension bound are uniform, since away from $d$ the
+residues are simply scaled. Thus
+\[
+ N_d(X)\ll \frac{X}{(\log X)^\kappa}
+                   \prod_{p\mid d}(1+C'/p).
+\]
+Every fixed power of the last product has bounded mean, by
+expansion over squarefree divisors and convergence of
+$\prod_p(1+O_j(p^{-2}))$. This finishes the proof.
+\end{proof}
+\section{An exact converse and a cost of decision}\label{sec:decision}
+Fix a cubic field $K$, a primitive squarefree $D_*\in\Z[t]$ of
+degree two or three and $D_*(t_0)\ne0$. Consider the following
+arithmetic question in each progression through $t_0$:
+are there infinitely many $t$ for which
+\begin{equation}\label{eq:avoid}
+ p\text{ inert in }K,\quad p\nmid D_*(t_0)
+              \quad\Longrightarrow\quad p\nmid D_*(t)?
+\end{equation}
+Here inert means unramified with a single residue field of degree
+three. No further finite exceptions are necessary, since one may
+restrict $t$ at any additional primes by going deeper about $t_0$.
+
+\begin{theorem}\label{th:equivalence}
+For fixed data as above the arithmetic assertion is equivalent to
+infinitude in every such progression for \emph{every} cubic of
+Section~\ref{sec:reduction} with these root field and reduced
+degeneration locus. One explicit cubic suffices to test necessity.
+The equivalence preserves lower bounds up to constants depending
+on the progression.
+\end{theorem}
+\begin{proof}
+Sufficiency is Section~\ref{sec:reduction} after including the
+prime divisors of $D_*(t_0)$ in $S$. For necessity extend $1$
+to an integral basis $1,\theta,\phi$ of $\mathcal O_K$, possible
+since $1$ is primitive. Write $B(x,y)=\N(x+\theta y+\phi)$.
+For degree three take
+\[
+ D_*(t_0) B(x,y)-D_*(t)B(l,0),
+\]
+choosing $B_x(l,0)\ne0$. For degree two take instead
+\[
+ D_*(t_0)B(x,y)-D_*(t)\big(B(l,0)+h(x-l)\big)
+\]
+with integral $h\notin\{0,B_x(l,0)\}$. Both have regular witness $(l,0)$ at $t_0$.
+The leading binary form is proportional to $\N(x+\theta y)$.
+The quadratic-in-parameter construction has top form proportional
+to $G_0(x,y)-c t^2 x$ with $G_0=\N(x+\theta y)$ and $c\ne0$.
+At $t=0$ separability suffices. At $t=1$ a singularity forces
+$x=0$ and hence $y=0$, where the $x$ partial is nonzero.
+The degree-three construction is smooth at infinity by the
+pure parameter cube. In either case matching the quadratic part
+recovers exactly the displayed norm product with its scalar,
+and the gcd has reduced locus $D_*=0$. At every inert prime in
+\eqref{eq:avoid}, reduction when $p\mid D_*(t)$ would require
+$x+\theta y+\phi=0$ in the residue field, impossible by the
+integral basis. This also explains why the converse has no
+uncontrolled small primes.
+\end{proof}
+
+Thus, for instance, the harmonic triangle question includes
+finding arbitrarily large $n\equiv1\bmod m$ for which neither
+$n$ nor $2n-1$ has an inert divisor, for any cubic field.
+Indeed take $D_*=t(t-1)$, $t_0=2$, $t=2n$. If $2$ is inert
+impose $n$ odd as well. Conversely any such sequence in all
+progressions suffices for the harmonic pair after rational
+rescaling and clearing fixed primes.
+
+\begin{corollary}[Cost of a menu]\label{cor:menu}
+If $\kappa>0$, there is $\eta>0$ such that a list of primes
+testing full local acceptance correctly on $|t|\le X$ in the
+prescribed progression must contain at least $X^\eta$ primes
+for large $X$. The same conclusion holds for computing global
+existence using only local bits in a decision tree that includes
+the accepted point among its inputs. In the latter assertion
+count the primes on the all-positive path, and allow the
+possibility that no such tree exists.
+\end{corollary}
+\begin{proof}
+The lower sieve proof gives at least
+$cX/(\delta\log X)^\kappa$ parameters passing through $X^\delta$
+for every sufficiently small fixed $\delta>0$, with $c$ independent
+of $\delta$ by the fundamental lemma. Choose $\delta<1$ so small
+that this is at least twice the full upper bound. Each larger
+prime can reject at most $3(2X^{1-\delta}+1)$ inputs by reduction
+to $D$. The excess therefore requires
+$\gg X^\delta/(\log X)^\kappa$ distinct queries. Every input
+failing a local test also fails globally, whereas $t_0$ must
+be accepted on the all-positive path. This proves both claims
+with $\eta=\delta/2$.
+\end{proof}
+
+Wherever the fixed-family lower bounds above apply, finite integral
+support implies infinitely many locally indistinguishable false
+inputs in every progression through $t_0$. More generally subtract
+the number of globally accepted parameters from each local lower
+bound. In the consecutive example, even without any information
+about unrestricted global support, every witness must satisfy
+$3\max(|x|,|y|)^3\ge |D(t)|$. Thus the entire selected tail
+defeats the use of unrestricted local bits for a sublinear witness
+budget that accepts the base point. These observations do not
+decide the unrestricted integral equation. A procedure inspecting
+the input to select a rejecting prime still needs an actual local
+failure. The menu lower bound concerns trees whose branching
+uses only the bits. Neither argument controls algorithms keeping
+a common witness across places.
+
+\section{Clearing a denominator at the midpoint}\label{sec:clear}
+
+\begin{theorem}\label{th:harmonic}
+Let $K$ be any cubic field. In every progression through $1$
+there are $\gg_{K,m}(\log X)^{r_K}$ integers $|n|\le X$ such
+that neither $n$ nor $2n-1$ has an inert prime divisor.
+Consequently the two-root conclusion of Theorem~\ref{th:units}
+holds without the midpoint exclusion.
+\end{theorem}
+
+The singular map in the earlier proof resulted from insisting
+that the point of departure be the integer $2$. We move it to
+$2A/B$ near $2$ at prescribed places. At primes of $B$ the unit
+must now move, whereas at primes introduced by the trace identity
+it may have to stay arbitrarily close to one. We separate these
+demands by the primary decomposition of the order of one unit.
+Two distinct sieve inputs are used, each in two variables.
+
+\begin{lemma}\label{lem:move}
+Fix a nontorsion totally positive norm-one unit $\epsilon$.
+For every sufficiently large prime $\ell\equiv2\bmod3$ there
+is a positive-density Frobenian set $\mathcal B$ of primes
+$p\equiv1\bmod\ell$ splitting completely in $K$ at which the
+three residues of $\epsilon$ have pairwise distinct $\ell$-primary
+parts in $\F_p^\times$.
+\end{lemma}
+\begin{proof}
+In the normal closure $L$ the three pairwise ratios of the
+conjugates of $\epsilon$ are nontorsion. Otherwise a positive power
+would have fewer than three distinct conjugates and be rational,
+which is impossible for this unit. By finite generation of units
+none is an $\ell$th power in $L$ for large $\ell$, and this persists
+over $L(\zeta_\ell)$ by taking norms since the extension degree is
+prime to $\ell$. In the Kummer extension adjoining their $\ell$th
+roots over that field, three proper hyperplanes cannot cover the
+Galois group over $L(\zeta_\ell)$. Choose an element acting
+nontrivially on each radical. Its conjugacy class over $\Q$
+still has this property since the ratios are permuted up to
+inversion. Chebotarev gives the asserted primes, as no ratio is
+an $\ell$th power in the residue field.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:harmonic}]
+Choose a basis of the integral trace-zero lattice. Its norm in
+these two coordinates is an irreducible binary cubic $f$ since it
+has no rational projective zero. Take a finite set $S$ including
+$2,3$, the divisors of $m$, ramified primes, and the fixed
+exceptions for $f$ in A.~Shute,
+\href{https://doi.org/10.1017/S1474748025000076}{\emph{Polynomials
+represented by norm forms via the beta sieve}}, Theorem 2.3.
+Choose $\ell$ as in Lemma~\ref{lem:move} so large that
+$\ell>p^3+1$ for $p\in S$ and $6/(\ell-1)<0.32380$.
+Discard $S$ from $\mathcal B$.
+Call an odd prime $p\ne\ell$ safe if
+$p\not\equiv\pm1\bmod\ell$, and include $2$ as safe.
+For such primes outside $S$ the order of $\epsilon$ modulo
+every $p^j$ is prime to $\ell$. Indeed the residue degrees are
+at most three and $\F_\ell^\times$ has no element of order three.
+The same order conclusion holds at $S$ by the size of $\ell$.
+At $\ell$ itself it holds modulo $\ell$.
+
+\emph{Choosing the rational parameter.}
+Take $W$ divisible by $2m$, the primes of $S$ and $\ell$, with
+no further prime divisors. There are positive integers $A,B$
+with $1<A/B<3/2$, $A\equiv B\equiv1\bmod W$, satisfying
+\[
+ \begin{array}{ll}
+ B &\text{supported on }\mathcal B,\\
+ A,\ 2A-B &\text{free of inert divisors},\\
+ C=4A-B &\text{supported on safe primes}.
+ \end{array}
+\]
+Indeed use Loughran--Matthiesen, Theorem 1.9 as in
+Section~\ref{sec:average}, on these four linear forms after
+putting $A=1+Wi,B=1+Wj$. The four multiplicative support
+indicators are nonnegative Frobenian of positive prime mean.
+The linear parts are pairwise independent. The constant terms
+$1,1,1,3$ all pass, including $3$ for the safe primes. A small
+box in $1<i/j<3/2$, $j>0$, has all four homogeneous parts
+positive. These are exactly the two positivity tests of that
+theorem. Divide out the gcd and reuse $A,B,C$ for the reduced
+data. The support conditions persist and $A/B\equiv1\bmod W$
+in the sense of units, which is all that is needed.
+
+Set
+\[
+ s=2A/B,\qquad u=(2A-B)/C,\qquad v=2A/C,\qquad
+ t=s\frac{\N(x-uT)}{\N(x)},\quad T=\Tr x.
+\]
+Then $t-1=(s-1)\N(x-vT)/\N(x)$ by \eqref{eq:trace}.
+Both determinants $1-3u,1-3v$ are nonzero since $s>2$.
+We seek $x=\alpha\epsilon^e$ with integral trace-zero $\alpha$.
+An exponent condition at a finite place will mean that $e$ is
+$1$ modulo the $\ell$-part of the relevant order and $0$ modulo
+its prime-to-$\ell$ part. These conditions at any finite collection
+of orders are compatible, by using the lcm of the orders.
+The prescribed residue of $\epsilon^e$ is therefore already
+known locally, even before the full collection is chosen.
+
+\emph{At the denominator.}
+For $p^b\Vert B$ let $(r_0,r_1,r_2)$ be this prescribed residue
+modulo $p^b$ in split coordinates. We can choose trace-zero
+$\alpha$ modulo $p^b$, a unit in every coordinate, such that
+\[
+             r_0\alpha_0-u\sum_i r_i\alpha_i=0\bmod p^b .
+\]
+Indeed modulo $p$ we have $u=1/2$, so twice the coefficient
+row reduces to $(r_0,-r_1,-r_2)$. The entries are pairwise
+distinct since the $r_i$ are distinct elements of odd order
+a power of $\ell$. The cross product of the actual row with
+$(1,1,1)$ has every coordinate a unit and supplies a solution
+to both equations modulo $p^b$. The trace-zero lattice gives
+all such residues, since the split local trace is surjective.
+This makes $t$ integral at $p$, and $p$ is split.
+
+\emph{At the other fixed primes.}
+At $S$ choose any local integral trace-zero element of nonzero
+norm and fix its residue deeply enough to fix the valuation of
+the norm. At $\ell$ choose one of unit norm modulo $\ell$.
+Such elements exist in any unramified cubic algebra for a prime
+greater than three: the trace plane avoids the union of the
+three coordinate hyperplanes over the algebraic closure except
+on at most three lines. At the other primes of $C$ outside $S$
+choose trace-zero elements of unit norm as well.
+At primes of $S$ or $C$ we can force $\epsilon^e$ arbitrarily
+close to one by safety. Hence $t$ is as close to $s$ as desired
+there by continuity, uniformly for the chosen residues of $\alpha$
+by compactness. In particular arrange integrality, $t\equiv2\bmod
+2m$ at the corresponding places and preservation of the valuations
+of $s$ and $s-1$. At $\ell$ reduction modulo $\ell$ suffices
+since $s\equiv2$, $C$ is a unit and $\epsilon^e\equiv1$.
+
+Also include all inert primes outside these sets where a
+determinant vanishes modulo $p$. For the already prescribed
+$\ell$-primary residue $r$ of the unit, choose a nonzero
+trace-zero $\alpha$ modulo $p$ such that $\alpha r$ is not
+scalar. This excludes at most a line in a plane. Both transformed
+elements are then nonzero in the residue field.
+
+\emph{The primes still unknown.}
+Let $S'$ consist of all primes considered above, including those
+of $B$. Apply Shute's Theorem 2.3 to $f$ with these congruences
+in its two coordinates, combined by CRT, and with sifting set
+\[
+       \{p\notin S':p\equiv1\text{ or }-1\bmod\ell\}.
+\]
+This is Assumption 2.2 with two residue classes and cost
+$3\cdot2/(\ell-1)<0.32380$. The modulus has support in $S'$,
+and one can take a fixed box of positive area in the positive
+quadrant. Thus we obtain a nonzero integral $\alpha$ satisfying
+all the conditions for which every new prime of $\N(\alpha)$
+is safe. At each such prime make $\epsilon^e$ sufficiently close
+to one for integrality of $t$ by continuity. This final finite
+set of orders is compatible with every previous prescription.
+At a new inert prime, cancel the common local content of the
+two coordinates of $\alpha$ in the norm ratios. A primitive
+element of this saturated lattice is nonzero in the cubic residue
+field, so the two invertible maps again preserve nonvanishing.
+Equivalently, at every new prime continuity may be used to
+preserve the valuations of both $s$ and $s-1$.
+
+At all other primes the denominators are units. At inert primes
+outside $S'$ both maps are invertible on the residue field and
+$s,s-1$ are units. Thus $t$ is an integer with $t\equiv2\bmod
+2m$, and $n=t/2$, $2n-1=t-1$ have the required avoidance,
+including at $2$ since we may and do replace $m$ by $2m$ at
+the outset. At the finitely many specified places all conditions
+persist on a congruence coset of the norm-one units through
+$\epsilon^e$. Elsewhere the argument uses only that the multiplier
+is a unit. Apply the logarithmic box and distinctness argument
+of Theorem~\ref{th:units} to this coset, with $s$ in place of
+$t_0$, to obtain the stated count.
+
+Finally for midpoint root $a$, other root $b$, input $2a-b$,
+take the original parameter $b+2(a-b)n$. Enlarge the modulus
+through $1$ to clear denominators and handle fixed primes as
+in Section~\ref{sec:reduction}. The two differences are
+$(a-b)(2n-1)$ and $2(a-b)n$, proving the last assertion.
+\end{proof}
+
+\subsection{A finite certificate for an infinite midpoint family}
+Take $\theta=\zeta_7+\zeta_7^{-1}$ and $\epsilon=\theta^2$.
+For $n\equiv1\bmod8$ use the following data in the proof:
+\[
+  A=1763,\quad B=1427,\quad \ell=23,\quad
+  \alpha=41+158\theta+7\theta^2 .
+\]
+Here $A=41\cdot43$, $2A-B=2099$, and these primes and $B$
+split. Also $C=3^2 5^4$, $A-B=2^4\cdot3\cdot7$,
+$2A+B=3\cdot13\cdot127$, $\Tr\alpha=0$ and
+$\N\alpha=7\cdot219463$. At all primes dividing
+$2AC(2A-B)(A-B)(2A+B)\N\alpha$ the order of $\epsilon$
+modulo $p^{16}$ is prime to $23$, by checking $p^f\ne1\bmod23$
+for $1\le f\le3$. Take $e$ divisible by those orders and by $62$,
+and $e\equiv1\bmod23$. At $B$ the roots of the minimal polynomial
+are $810,938,1105$. The residues of $\epsilon^e$ are
+$1354,1,821$ and those of $\alpha\epsilon^e$ are $732,1240,919$,
+with $732=1240+919\bmod B$. This clears $B$.
+At the primes where the unit is fixed to precision $16$, the
+valuation of $t-s$ is at least $16-3v_p(C)-v_p(\N\alpha)$
+by \eqref{eq:trace}, sufficient also at $2$ since $s/2=A/B
+\equiv1\bmod8$. The excluded determinant primes are covered
+because the numerators of $1-3u,1-3v$ are $-2(A-B),-(2A+B)$.
+Thus this example needs no search for a sieve output. The
+companion \texttt{checks/simultaneous.py} verifies the data.
+
+\section{Pulling a third condition back to two}\label{sec:pull}
+A useful consequence of removing the midpoint restriction is
+that one can allow \emph{two} uncontrolled directions in the
+inverse image of a divisor. The following statement makes sense
+for any number of shifts.
+
+\begin{theorem}\label{th:pull}
+Let $D_*$ be a nonconstant squarefree integral polynomial,
+$P\in\Q[z]$ nonconstant, $P(z_0)=t_0\in\Z$ for $z_0\in\Q$,
+and $D_*(t_0)\ne0$. In $D_*(P(z))$ delete every irreducible
+factor whose root field contains a copy of $K$. Suppose the
+remaining factors have at most two distinct geometric roots
+in total. Then \eqref{eq:avoid} holds for
+$\gg(\log X)^{r_K}$ integers $|t|\le X$ in every progression
+through $t_0$.
+\end{theorem}
+\begin{proof}
+Replace $z$ by $z_0+n$. At inert primes outside a fixed set
+the deleted factors never vanish by the stabilizer argument of
+Proposition~\ref{prop:criterion}. For two remaining roots use
+Theorems~\ref{th:units} and \ref{th:harmonic} with base $n=0$,
+in their inert-avoidance form (or apply
+Theorem~\ref{th:equivalence} to the reduced remaining polynomial).
+For one root add a dummy rational root different from zero, and
+for none take an ordinary progression. A sufficiently deep
+progression through zero gives integrality and the required
+congruences on $P(z_0+n)$, and keeps every exceptional prime
+not dividing $D_*(t_0)$ away from $D_*(P(z_0+n))$.
+Use $|n|\le cX^{1/\deg P}$ for small fixed $c>0$, losing at
+most $\deg P$ in multiplicity.
+\end{proof}
+
+\subsection{Three triangles beyond every polynomial selector}
+In $K=\Q(\theta)$, $\theta=\zeta_7+\zeta_7^{-1}$, take
+\[
+ P(z)=z^3-3z,\qquad
+ \alpha=(13-6\theta-9\theta^2)/7,\qquad b=13/7.
+\]
+Using $\theta^3+\theta^2-2\theta-1=0$ gives
+$\Tr\alpha=0$, $E(\alpha)=-3$, $\N\alpha=b$. Consequently
+\[
+ P(z)-b=\N(z-\alpha),\quad P(z)+b=\N(z+\alpha),\quad
+ P(z)+2=(z-1)^2(z+2).
+\]
+Take $D_*=(t+2)(7t-13)(7t+13)$ and $t_0=z_0=0$.
+The last two inverse roots are $1,-2$, so the theorem applies.
+Realize this as three triangles by Theorem~\ref{th:equivalence}.
+No nonconstant polynomial family of locally accepted inputs can
+lie in $0\bmod4$: the ratio $(t+2)/(t-b)$ has valuation one
+at the inert prime $2$, contradicting Proposition~\ref{prop:criterion}.
+Thus the nonpolynomial phenomenon of Corollary~\ref{cor:gap}
+now has both halves proved also for a single three-triangle example.
+
+There are arbitrarily long such configurations. On the conic
+$\Tr\alpha=0$, $E(\alpha)=-3$, choose distinct norm values
+different from $-2$ including $13/7$, and adjoin the shift $-2$.
+The proof is unchanged. Moreover setting $z_0=-5$ makes $-2$
+the midpoint of $1$ and $z_0$, so the full midpoint theorem
+is needed for that version of the pullback argument.
+
+\subsection{A genuinely irreducible active cubic}
+For the same $K$ and $P$, take $L=\Q(\sqrt[3]{2})$. Parametrize
+the preceding conic by a rational parameter $u$, and denote its
+nonconstant rational norm function by $b(u)$. For all but finitely
+many integers $j$, $b(j+\sqrt[3]{2})$ has degree three. Indeed
+otherwise two different conjugate translates of the function
+would agree identically, giving it a nonzero period, impossible
+for a nonconstant rational function in characteristic zero.
+Take $D_*$ to be the primitive minimal polynomial of such a value
+and $t_0=0$. At every sufficiently large inert prime where $D_*$
+has a root, the corresponding residue map from $L$ sends the
+chosen conic element to an element of the cubic residue field
+with trace zero and second coefficient $-3$. This element cannot
+be scalar. Thus $P(n)$ misses this root by the norm identity
+for every integer $n$. After imposing the fixed congruences
+we obtain $\gg X^{1/3}$ inputs. These examples have positive
+sieve exponent: the normal closure of $L$ has group $S_3$
+and is disjoint from the cyclic cubic $K$, so the exponent is
+$2/3$ for the triangle realization. This supplies irreducible
+examples with a genuine moving constraint even though the
+selected subfamily avoids it.
+\section{Why a third norm cannot simply be added}\label{sec:four}
+Call a rational homogeneous cubic $H$ on the underlying vector
+space of $K$ a uniform selector for a separable cubic $D_*$
+if $H$ is not proportional to $N=\N_{K/\Q}$ and, for all
+sufficiently large inert primes $p$ and \emph{every}
+$0\ne x\in\mathcal O_K/p\mathcal O_K$,
+\[
+                     D_*(H(x)/N(x))\ne0\bmod p .
+\]
+Clearing fixed denominators is understood. This is precisely
+the uniform residue property used at the unrestricted primes in
+the two-root unit construction.
+
+\begin{theorem}\label{th:four}
+A uniform selector exists if and only if the exponent $\kappa$
+computed with all three roots active is zero. The impossibility
+for positive exponent holds even if $H$ is chosen after an
+arbitrary finite list of local conditions.
+\end{theorem}
+\begin{proof}
+If $\kappa=0$ there is no root at good inert primes. Otherwise
+there is an element $\tau$ in the joint Galois group acting by
+a three-cycle on the embeddings of $K$ and fixing at least one
+root of $D_*$. Its square $\sigma$ still acts by a three-cycle
+and fixes \emph{all} three roots, since the stabilizer of a letter
+in $S_3$ has exponent two. Choose a lift to a normal extension
+defining all components of the pencil members
+\[
+                  N,\quad H-a_i N\quad (1\le i\le3)
+\]
+and their intersection points. Distinct members have no common
+component: such a component would divide $N$ and $H$, and the
+three lines of $N$ are conjugate over $\Q$.
+
+No geometric component of any member can be fixed by the lift.
+Otherwise at arbitrarily large primes with that Frobenius
+(choosing the prime upstairs), the component has a projective
+residue point by Lang--Weil and good reduction. The denominator
+has no projective residue point at these primes. This contradicts
+the required avoidance. A geometric conic in a cubic would be
+unique and hence fixed, as would a repeated line. Thus every
+member consists of three distinct lines cyclically permuted by
+the same element.
+
+At every base point the multiplicities of the four members are
+equal. Indeed if two have different multiplicity, every third
+member has the same initial form up to scalar as the one of
+smaller multiplicity. A common tangent line for products of
+lines at this point is a common component, impossible. If a
+base point has multiplicity at least two on $N$, it is a
+vertex of its triangle. All three vertices would then be base
+points by cyclic permutation, costing at least $3\cdot4>9$
+in intersection multiplicity for two cubics. Consequently the
+nine base points are distinct and simple on each member.
+
+Label the three lines in each member by $\F_3$ so the lift adds
+one to the label. The intersections of the first two members
+are indexed by $(i,j)$. The third and fourth labels there are
+Latin squares $f(i,j),g(i,j)$ since lines in different members
+meet just once. Moreover the ordered pairs $(f,g)$ must all be
+distinct for the same reason. But every Latin square of order
+three is $c+ui+vj$ with $u,v\in\{1,-1\}$: its first row is a
+permutation, and the remaining rows are its two cyclic shifts
+in either order. Equivariance forces $u+v=1$ in $\F_3$,
+so $u=v=-1$. Thus $f-g$ is constant, a contradiction.
+\end{proof}
+
+In geometric language these four members would give a net of
+four classes of three lines with a simultaneous translation of
+every class. The contradiction uses that translation, without
+a classification of complex nets. The theorem leaves open a
+construction restricted to actual unit residues, higher-degree
+functions, and selections which permit valuation multiples of
+three. In particular it is not a counterexample to
+\eqref{eq:avoid}.
+\section{A lower bound on what survives substitution}\label{sec:cost}
+Fix $k$ distinct rational shifts $a_i$, $P\in\Q[z]$ of degree
+$d>0$ and leading coefficient $c$, and $P(z_0)=t_0$ at a rational
+$z_0$ with $t_0\ne a_i$. Write $r_i$ for the number of distinct
+geometric roots left in $P(z)-a_i$ after the deletions of
+Theorem~\ref{th:pull}. Let $M_*$ be the maximum number of the
+$t_0-a_i$ in any single coset of $\N_{K/\Q}K^\times$ in
+$\Q^\times$.
+
+\begin{theorem}\label{th:survive}
+The number $R$ of distinct residual geometric roots satisfies
+\[
+ R=\sum_i r_i\ \ge\
+ \begin{cases}
+ k & 3\nmid d,\\
+ 2(k-M_*) & 3\mid d.
+ \end{cases}
+\]
+Over all nonconstant polynomials through $t_0$, the minimum
+is exactly $k$ whenever $M_*\le k/2$.
+\end{theorem}
+\begin{proof}
+Deleted factors have degree divisible by three and their monic
+values at $z_0$ are norms by Proposition~\ref{prop:criterion}.
+If $3\nmid d$, at least one root remains in every fibre.
+If $3\mid d$ and $r_i=1$, the sole remaining root is rational
+and its multiplicity is divisible by three. Its monic factor
+with multiplicity evaluates to a cube, also a norm. Thus for
+$r_i\le1$ we have $t_0-a_i\in c\,\N_{K/\Q}K^\times$. At least
+$k-M_*$ fibres therefore have at least two surviving roots each.
+Different fibres are disjoint. The identity polynomial supplies
+the matching upper bound in the last assertion.
+\end{proof}
+
+\subsection{A fixed triple beyond both constructions}
+Use the cyclic cubic field of conductor seven, $t_0=0$, and
+\[
+                    D_*(t)=(t+1)(t+2)(t+4).
+\]
+At every $t_0'\equiv0\bmod8$ the three shifted values have
+$2$-adic valuations $0,1,2$. Since $2$ is inert they occupy
+three different norm cosets. Thus no polynomial of any degree
+through \emph{any} such seed reduces the residual count below
+three. This includes any finite composition of polynomial
+substitutions with the deletion rule, since an inverse root above
+a deleted root has a field containing that root field. Theorem
+\ref{th:four} rules out uniform cubic norm quotients as well.
+By Theorem~\ref{th:equivalence} the example occurs with smooth
+top, regular input and three triangles.
+
+For this triple the remaining question has a concrete form.
+In every progression $n\equiv0\bmod m$, are there infinitely
+many integers $n$ for which every prime divisor of
+\[
+                       (8n+1)(4n+1)(2n+1)
+\]
+is $7$ or congruent to $\pm1\bmod7$? This follows by setting
+$t=8n$ in \eqref{eq:avoid}, since the three factors are odd.
+Conversely the assertion for all $m$ implies \eqref{eq:avoid}
+in every progression through zero for this triple. The sieve
+upper exponent is two. Neither the substitution obstruction
+nor the uniform-selector obstruction proves finiteness.
+
+\paragraph{Status.}
+Two-root infinitude is unconditional. Three-root infinitude
+is proved here for the specified families and whenever at most
+two roots are active, including after the stated pullbacks.
+The general fixed cubic in \eqref{eq:avoid} and the optimal
+full lower order even for Section~\ref{sec:three} remain open.
+The exact criterion of Theorem~\ref{th:test} may be weaker
+than \eqref{eq:avoid} for individual concurrent families.
+\section{Returning to several parameters}\label{sec:many}
+Let $b\in\Z^r$ with $r\ge1$, retain two witnesses and an
+irreducible binary witness cubic, smooth total top form and a
+regular integral witness at $b_0$. Matching the quadratic part
+as in Section~\ref{sec:reduction} gives
+\[
+ F=g\prod_i(L_i+c_i(b))+A(b)x+B(b)y+C(b),
+\]
+with total degree bounds $1,2,2,3$ for $c_i,A,B,C$ respectively.
+Call an integral input regular locally if it has a witness over
+each $\Z_p$ with some witness partial nonzero in $\Q_p$, and a
+real witness. The choices can vary with $p$.
+
+\begin{theorem}\label{th:many}
+In every coordinatewise progression through $b_0$, regular
+locally accepted inputs are Zariski dense under either hypothesis:
+\begin{enumerate}
+\item At least one of $A,B$ is not identically zero.
+\item $A=B=0$ identically and the rational zeros of the cubic
+part $C_3$ of $C$ span $\Q^r$.
+\end{enumerate}
+In the first case each direction $v$ in a Zariski dense set of
+integer directions gives $\gg(\log X)^{r_K}$ such inputs
+$b_0+sv$, $0<|s|\le X$. In the second case the same line bound
+holds along each nonzero integral null direction of $C_3$ from
+\emph{every} regular locally accepted input with $C(b)\ne0$.
+In particular the density assertion holds unconditionally for
+$r\ge10$. For $r\ge4$ in the second case one nonzero rational
+zero suffices.
+\end{theorem}
+\begin{proof}
+On a parameter line it is enough that the three residual
+polynomials are not all zero at the starting point and their
+gcd has degree at most two. Indeed at the finitely many fixed
+primes use the given local witness separately and impose a deep
+enough progression to retain a nonzero partial under Hensel
+lifting. At all other primes avoid every inert divisor of the
+reduced gcd by the two-root construction, adding dummy roots
+if necessary. The good-prime argument then gives smooth points.
+The real condition is automatic. For a quadratic gcd with two
+roots the construction needs only the cubic field and the root
+pair, as formalized by Theorem~\ref{th:equivalence} applied to
+the auxiliary triangle family. Smoothness of the restricted
+ternary top form is not needed. The residual triple is not zero
+at $b_0$, by the same transitivity argument as in
+Section~\ref{sec:reduction}.
+
+In the first case take every integral direction on which one
+of the nonzero coefficients restricts to a nonzero polynomial.
+The exceptional directions lie in a proper algebraic subset by
+expansion at $b_0$. Infinitely many points on each such line
+give density by restriction of polynomials.
+
+In the second case $C(b_0)\ne0$. For $C_3(v)=0$ the restriction
+of $C$ has degree at most two. Discard the finitely many zeros
+on this line, and the argument can start again at every retained
+point. Choose a basis of integral null directions. Advance along
+these directions successively, always by a multiple of the fixed
+modulus. A polynomial vanishing on the resulting inputs vanishes
+as a polynomial of the last step for each preceding choice.
+Induct backwards on its coefficients to obtain the zero polynomial
+in all step variables. The change of coordinates is invertible.
+
+Finally $C_3$ has no nonzero geometric critical point. At such
+a point $b$, choose $x,y$ over the algebraic closure to annul
+two leading affine-in-witness factors $L_i+c_{i,1}(b)$, where
+$c_{i,1}$ denotes the linear part. The product and its full
+gradient then vanish. Euler's identity gives $C_3(b)=0$ and
+we get a singular point of the total top form. This also rules
+out $C_3=0$ identically. For $r\ge4$ the resulting smooth cubic
+hypersurface of dimension at least two is unirational if it
+has a rational point by J.~Koll\'ar,
+\href{https://doi.org/10.1017/S1474748002000117}{\emph{Unirationality
+of cubic hypersurfaces}}. Its rational points then span since
+it is geometrically integral and nondegenerate. For $r\ge10$
+use D.~R.~Heath-Brown,
+\href{https://doi.org/10.1112/plms/s3-47.2.225}{\emph{Cubic
+forms in ten variables}} for existence of a nontrivial zero
+(in more variables take a smooth rational ten-variable section
+by Bertini).
+\end{proof}
+
+\begin{corollary}
+Under either hypothesis, if integral support is contained in a
+proper algebraic subset of the parameter space then a Zariski
+dense set of false inputs in every progression has exactly the
+same vector of local existence bits as $b_0$. In particular
+no input-dependent choice of a prime can refute every false
+input by insolubility of its entire fibre.
+\end{corollary}
+\begin{proof}
+Remove that proper closed subset from the dense set above.
+\end{proof}
+\section{Six possible failures at fixed spacing}\label{sec:six}
+
+\begin{theorem}\label{th:six}
+For the fixed data of Theorem~\ref{th:equivalence}, in each
+progression through $t_0$ there are
+$\asymp X/(\log X)^\kappa$ integers $X<t\le2X$ for which
+all inert divisors of $D_*(t)$ outside the divisors of $D_*(t_0)$
+exceed $X^{1/10}$ and there are at most six of them, counted
+without multiplicity. Here every root is counted as active in
+$\kappa$. For a product of rational linear factors we can
+also require that the indicated inert divisors occur simply.
+\end{theorem}
+
+Thus for the actual cubic one can retain the expected order
+of magnitude and pass every local test with at most six exceptions
+at moving primes. Use the active part as $D_*$ and deepen the
+progression at the fixed primes. With zero or one active root
+the same assertion follows directly from the argument below.
+The upper estimate here counts the specified sifted integers.
+It need not bound a set in which the six exceptions may be small.
+
+\begin{proof}
+At a fixed finite set of primes, including the divisors of
+$D_*(t_0)$, use a deeper progression to avoid any additional
+forbidden divisors. Outside this set sieve out the $b_p$ roots
+at inert primes as in Section~\ref{sec:sieve}. Put $g(p)=b_p/p$,
+$V(z)=\prod_{p<z}(1-g(p))$, and let $Y\asymp X$ count the
+progression in the interval. Write $S(z)$ for the number
+surviving primes below $z$ and $S_p(z)$ for those survivors
+also in a forbidden class at $p\ge z$. Ignore endpoint conventions
+at a single prime, at cost $O(X/z+1)$. We have
+$V(X^{1/10})\asymp(\log X)^{-\kappa}$, $0\le\kappa\le2$.
+The upper bound follows from the ordinary upper sieve.
+We give explicit lower-bound details to keep track of the six.
+
+\emph{Upper sieve function.}
+Let $F_2$ be the distribution function of the sum of points of
+a Poisson process of intensity $2\,du/u$ on $(0,1]$.
+The sum is finite almost surely by its finite expectation.
+For $p=X^v$, $z=X^w$, $0<w\le v\le0.8$, we use
+\begin{equation}\label{eq:sel}
+ S_p(z)\le Yg(p)V(z)
+ \left(\frac{1}{F_2((0.999-v)/(2w))}+o(1)\right)+E_p,
+ \qquad \sum_{p\le X^{0.8}}|E_p|=o(YV(X^{1/10})).
+\end{equation}
+Uniformity is required only for $w$ bounded below by a fixed
+positive number. Indeed the Selberg upper sieve
+(see K.~Ford, \href{https://ford126.web.illinois.edu/sieve2023.pdf}
+{\emph{Sieve Methods}}, discussion of the $\Lambda^2$ sieve)
+at square-root cutoff $R=(X^{0.999}/p)^{1/2}$ divides the
+unsifted main term by
+\[
+ G=\sum_{\substack{d\le R,\ d\mid\prod_{q<z}q}}
+                  \prod_{q\mid d}\frac{g(q)}{1-g(q)}.
+\]
+By CRT the Selberg error is at most
+\[
+ \sum_{d\le R^2}\mu^2(d)3^{\omega(d)}3^{1+\omega(d)}.
+\]
+Here the weights have modulus at most one and we count pairs
+with lcm $d$.
+Summing over primes gives $O(X^{0.999+o(1)})$.
+
+Now $V(z)G$ is exactly the probability that a sum of independent
+variables taking $\log q/\log z$ with probability $g(q)$ and
+zero otherwise is at most $\log R/\log z$. Its Laplace transform
+tends to
+\[
+ \exp\left(\kappa\int_0^1(e^{-su}-1)\frac{du}{u}\right)
+\]
+by the Frobenian prime sum, first on $u\ge\delta$ and then using
+$\sum_{q\le z^\delta}g(q)\log q\ll\delta\log z$.
+The quadratic errors in the log expansion tend to zero by
+dominated convergence. This is the same Poisson sum with
+intensity $\kappa\,du/u$, stochastically dominated by the sum
+for $2$ by thinning. The limiting laws are continuous on
+$(0,\infty)$: conditional on any points above $\delta$, their
+sum has a density, and for positive intensity the probability
+of no such point tends to zero. For zero intensity the atom is
+at zero. This gives the asserted uniform bound on compact
+positive ranges of $\log R/\log z$.
+
+\emph{Lower sieve.} Set $Z=X^{1/10}$. Start at $X^\epsilon$
+with the fundamental lemma as in Section~\ref{sec:sieve} and
+subtract the first forbidden prime via Buchstab's identity,
+using \eqref{eq:sel} with $w=v$. The contribution of the $1$
+in $1/F_2$ telescopes since $g(p)V(p)$ is the drop of $V$
+at $p$. Dividing by $YV(Z)$ gives
+\[
+ \liminf_{X\to\infty}\frac{S(Z)}{YV(Z)}
+ \ge 1-\int_0^{1/10}\kappa (0.1/v)^\kappa
+ \left(\frac1{F_2((0.999/v-1)/2)}-1\right)\frac{dv}{v}.
+\]
+Here we used $V(X^v)/V(Z)\to(0.1/v)^\kappa$ uniformly on fixed
+compact subintervals and then sent $\epsilon$ to zero. The
+fundamental lemma error decays faster than every power of
+$\epsilon$, absorbing the initial ratio $O(\epsilon^{-2})$.
+
+For a fully explicit tail bound the Poisson sum has mean $2$
+and moment generating function with logarithm
+$2\int_0^1(e^{su}-1)\,du/u$. The second and fourth cumulants
+are $1$ and $1/2$, hence the fourth central moment is $7/2$.
+Writing $x=(0.999/v-1)/2$ and $a=4.495$, the loss is at most
+\[
+ \int_a^\infty \frac{2(x+1/2)}{(a+1/2)^2}
+          \left(\frac1{F_2(x)}-1\right)\,dx .
+\]
+Put $b=a-2$. Using $1-F_2(x)\le7/(2(x-2)^4)$ gives
+the upper bound
+\[
+ \frac{7}{(a+1/2)^2(1-7/(2b^4))}
+ \left(\frac1{2b^2}+\frac5{6b^3}\right)<0.05.
+\]
+Thus the surviving lower proportion relative to $YV(Z)$ is
+at least $0.95$.
+
+\emph{Richert weights.}
+For each survivor subtract from $13/4$ the weight
+\[
+       \sum_{\substack{Z\le p<X^{0.8}\\p\ {\rm forbidden\ at}\ t}}
+                      (1-\log p/(0.8\log X)).
+\]
+With seven or more distinct forbidden primes the weight being
+subtracted is at least
+\[
+7-\log|D_*(t)|/(0.8\log X)
+\ge13/4-O(1/\log X),
+\]
+by adding the nonpositive terms.
+By \eqref{eq:sel} and partial summation the total subtracted,
+divided by $YV(Z)$, is at most
+\[
+ 2\int_{0.1}^{0.8}
+ \frac{1-v/0.8}{vF_2((0.999-v)/0.2)}\,dv+o(1).
+\]
+
+\emph{Numerical bounds with directed rounding.}
+The distribution satisfies
+\[
+ xF_2(x)=\int_0^x F_2(t)\,dt+
+ 2\int_{\max(0,x-1)}^x F_2(t)\,dt .
+\]
+This follows by differentiating the Laplace transform, giving
+$x\,dF_2(x)=2(F_2(x)-F_2(x-1))\,dx$, and integrating.
+On $0\le x\le1$, $F_2(x)=e^{-2\gamma}x^2/2\ge0.157x^2$:
+the differential equation gives proportionality to $x^2$ and
+the Laplace transform is asymptotic to $e^{-2\gamma}/s^2$
+as $s\to\infty$ by the integral formula for Euler's constant.
+
+Set $h=10000$, $D=10^{10}$, $P_i=\sum_{j<i}a_j$ and use
+\[
+ a_i=\begin{cases}
+ \lfloor157i^2D/(1000h^2)\rfloor&i\le h,\\
+ \lfloor(3P_i-2P_{i-h})/i\rfloor&i>h.
+ \end{cases}
+\]
+Left sums give $a_i/D\le F_2(i/h)$ by induction. On each
+interval $[i,i+5]/10000$ of the Richert integral use the
+left endpoint for $(1-v/0.8)/v$ and the right for the reciprocal
+distribution. For $i=1000,1005,\ldots,7995$ the sum of
+\[
+ \left\lfloor\frac{10D^2(8000-i)}
+ {8000i\,a_{5(9990-i-5)}}\right\rfloor+1
+\]
+is $27657989248$, giving an integral below $2.77$.
+
+The net sum divided by $YV(Z)$ is therefore at least
+$0.95\cdot13/4-2.77-o(1)>0.31$ for sufficiently large $X$.
+Each desired integer contributes at most $13/4$ and the total
+positive contribution of the rest is $o(YV(Z))$ by the
+upper sieve.
+
+For rational linear factors, a repeated large prime divisor
+requires a square dividing one of the linear factors outside
+fixed primes. The union costs $O(X/Z+\sqrt X)$ by summing
+the congruence counts to $O(\sqrt X)$. This proves the refinement.
+\end{proof}
+
+\begin{corollary}[Conductor seven]\label{cor:blocks}
+In every progression through zero there are
+$\asymp X/(\log X)^2$ integers $X<n\le2X$ for which all
+inert divisors of $(8n+1)(4n+1)(2n+1)$ exceed $X^{1/10}$
+and form at most three disjoint blocks within the factors.
+Each block is either an inverse pair or three equal classes in
+$(\Z/7)^\times/\{\pm1\}$, with the primes all distinct.
+If all three factors fail, each has exactly one inverse pair.
+\end{corollary}
+\begin{proof}
+Apply the theorem directly to this polynomial with $n$ a
+multiple of $7m$. Each factor is one modulo seven, hence its
+inert primes have product the identity in the quotient of
+order three. Remove inverse pairs and group the rest in triples.
+The factors are pairwise coprime except possibly at three,
+which is excluded by the sieve. The upper bound on the
+original progression follows by sieving up to $X^{1/10}$
+without imposing the extra congruence.
+\end{proof}
+This controls the number of failures at fixed spacing. Removing
+the last blocks is still required for simultaneous acceptance.
+
+\subsection{Disjoint sets of rejecting primes}
+In the setting of Section~\ref{sec:local} put $L=X/(\log X)^\kappa$
+with the actual active roots. For each sufficiently large $X$
+at least one of the following holds in the given progression
+in $(X,2X]$:
+\begin{enumerate}
+\item $\gg L$ inputs pass everywhere.
+\item There are $\gg X^{1/10}/(\log X)^\kappa$ inputs with
+nonempty, pairwise disjoint sets of rejecting primes, each set
+of size at most six and entirely above $X^{1/10}$.
+\end{enumerate}
+Indeed apply the lower bound of Theorem~\ref{th:six}, using
+the active part and taking the deeper progression at fixed
+primes. If fewer than half of the constructed inputs pass,
+select any failing one and discard every input sharing one of
+its rejecting primes. Each such prime eliminates at most
+$3(X^{9/10}+1)$ inputs by the residue bound. Iterate.
+The alternatives need not be exclusive.
+
+In the second alternative let the packing size be $J$.
+A randomized bit-query procedure deciding local acceptance
+or integral existence with error at most $\delta<1/2$ on each
+of these inputs and on $t_0$ must make at least
+$(1-2\delta)J$ expected distinct prime queries on $t_0$.
+Couple the runs by the same random tape. For each negative
+input the answers must differ with probability at least
+$1-2\delta$, which requires the positive run to query its
+rejecting set. Sum over the disjoint sets. The restriction to
+branching on local bits is essential.
+\section{Removing every bad divisor with two shifts fixed}\label{sec:twofixed}
+Write $\beta$ for the inert density of a cubic field $K$ and
+call a nonzero integer clean when it has no inert prime divisor.
+We keep two of the original forms exactly and vary only the
+constant in the third. In particular their spacing stays fixed.
+
+\begin{theorem}\label{th:twofixed}
+For every $m\ge1$, fixed nonzero integers $b_1,\ldots,b_k$
+and $k\beta<r_K$, a positive proportion of the tuples
+$H<c_l\le2H$, $c_l\equiv1\bmod m$, admit
+$\gg(\log H)^{r_K-k\beta}$ distinct integers $n\equiv0\bmod m$,
+$0<|n|\le\sqrt H$, with
+\[
+                 8n+1,\quad 2n+1,\quad
+                 b_l n+c_l\quad(1\le l\le k)
+\]
+all clean. If $k\beta=r_K$, a positive proportion admit at least
+one such integer. Constants are independent of $H$.
+\end{theorem}
+In the conductor-seven problem we may retain either pair of
+the original three forms by the same proof with the obvious
+adjustment of the scaling (for any two slopes $a,b$ here take
+roots $-1/a,-1/b$ and input zero). Thus for a positive proportion
+of $c\equiv1\bmod m$ the triple with middle factor $4n+c$
+has $\gg(\log H)^{4/3}$ clean inputs. Even three independently
+varied extra shifts can be handled at the endpoint. This is a
+statement in growing boxes, not an infinitude theorem at $c=1$.
+
+\begin{lemma}\label{lem:spread}
+There is a set $\mathcal A$ of $\asymp(\log H)^{r_K}$ such
+inputs for the fixed pair alone, for which, for every fixed $C>0$,
+\[
+ \sum_{n\ne n'\in\mathcal A}
+        \prod_{p\mid n-n'}(1+C/p)\ll_C|\mathcal A|^2 .
+\]
+\end{lemma}
+\begin{proof}
+Use the unit construction of Sections~\ref{sec:units} and
+\ref{sec:clear} through zero with the two indicated rational
+roots. Clearing the fixed factors of the slopes by deepening
+the progression ensures the original forms are units at their
+exceptional primes. More explicitly, for a midpoint pair use
+the final affine change in Section~\ref{sec:clear} with the
+modulus enlarged at every prime of the rational constants.
+All unrestricted primes then have the required avoidance.
+Both constructions give an entire coset of a finite-index
+subgroup of the totally positive units, with the parameter a
+constant plus a nonzero multiple of $T(uvT^2-E)$ for a fixed
+nonzero initial element multiplied by the varying unit.
+Use the distinctness box of Section~\ref{sec:units} with
+height parameter $(\log H)/10$ and discard zero.
+
+Choose a basis for the unit lattice in which the first generator
+$\eta$ separates the finitely many distinct monomial characters
+occurring in this expression, including the constant, up to
+torsion. Such a primitive vector exists: in the totally real
+case avoid finitely many proper log hyperplanes (characters
+differing by a power of the norm are first combined).
+In signature $(1,1)$ equal absolute values require the difference
+of exponent vectors, modulo the norm, to be $(0,j,-j)$.
+The quotient of the two complex conjugates of a nontorsion
+unit is not torsion by the argument of Lemma~\ref{lem:move}.
+Thus along each first-coordinate line the expression is
+$\sum a_i\lambda_i^s$, with distinct bases whose ratios are
+nontorsion units in the normal closure. Some nonconstant
+coefficient is a unit at every prime outside a fixed finite
+set, uniformly in the other coordinates, since those coordinates
+only multiply each coefficient by a unit.
+
+For any fixed $D>0$ discard primes at which a ratio has
+order at most $(\log p)^D$ at some prime above $p$.
+Their reciprocal sum is finite. Indeed up to $x$ they divide
+the product of the nonzero norms of $\lambda^j-1$ for the
+finitely many ratios and $j\le(\log x)^D$, of logarithmic
+size $O((\log x)^{2D})$. On an interval of length $L<(\log p)^D$ an exponential
+sum with $s_0$ nonzero terms therefore has
+$O(L^{1-2^{1-s_0}})$ zeros. For one term there are none.
+For each positive gap subtract the translate times a scalar
+to cancel one term, leaving every other term nonzero. Summing
+the inductive bound over gaps bounds the number of unordered
+pairs of zeros and proves the estimate. Apply this to the
+expression minus any fixed residue, partitioning each line
+into intervals of length comparable to $\min(\log H,(\log p)^D/2)$
+and a possible remainder. There are $O((\log H)^{r_K-1})$
+lines, each of length $O(\log H)$ in lattice coordinates.
+For uniformly sampled distinct inputs and $p\le(\log H)^2$ outside the discarded set this
+proves
+\[
+             \Pr(p\mid n-n')\ll(\log p)^{-D\delta}
+\]
+for a fixed $\delta>0$ independent of $D$. Larger primes have total reciprocal sum on any nonzero difference $O(1)$ by size.
+
+To pass to the product, group primes by $2^j\le\log p<2^{j+1}$,
+$j\ge0$, absorbing smaller primes into the constant.
+Let $Y_j$ be the sum of $1/p$ for retained divisors in the group.
+Mertens gives $Y_j\le B$ uniformly and
+$\mathbb E Y_j\ll_D2^{-jD\delta}$. Choose positive weights
+$w_j$ proportional to $(j+1)^{-2}$ summing to one.
+If $\sum Y_j>u$, some $j\ge\lfloor u/(2B)\rfloor$ has
+$Y_j>uw_j/2$. Markov and the union bound now give a tail
+$\ll_D(1+u)^2 2^{-D\delta u/(2B)}$ for $u\ge1$.
+Choose $D$ large in terms of $C$ to bound the exponential
+moment with exponent $C$. The discarded primes cost only
+a fixed factor.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:twofixed}]
+For each $n$ and $l$ the fraction of the indicated $c_l$
+making $b_ln+c_l$ clean is $\gg(\log H)^{-\beta}$.
+Indeed count products $dq$ with $d\le H^{1/4}$ clean and
+$1\bmod m$, and $q$ a prime splitting completely in the
+normal closure composited with $\Q(\zeta_m)$. The interval
+for $q$ lies at scale $H/d$ and has length $H/d$.
+Chebotarev applies uniformly since the field is fixed.
+The reciprocal sum of the eligible $d$ is
+$\gg(\log H)^{1-\beta}$ by the one-shift estimate of Volume II
+and partial summation. The large prime is unique.
+For distinct $n,n'$ the fraction making both values clean is
+\[
+ \ll (\log H)^{-2\beta}\prod_{p\mid n-n'}(1+C_0/p).
+\]
+Indeed sieve the variable $c_l$ outside the fixed primes of
+$2mb_l$ at the inert primes. Two forbidden residues coalesce
+precisely at divisors of the difference. The upper sieve of
+Section~\ref{sec:sieve} is uniform since the CRT errors and
+dimension bound are uniform and the local factor ratio is
+$(p-1)/(p-2)$. The single-input upper bound follows likewise
+with one residue.
+
+Let $Z$ count the successful inputs in $\mathcal A$ for a
+uniform tuple. Independence between coordinates and the lemma
+give, with $U=|\mathcal A|(\log H)^{-k\beta}$,
+\[
+             \mathbb E Z\gg U,\qquad
+             \mathbb E Z^2\ll U+U^2 .
+\]
+Since $U\gg1$, the second moment inequality proves the result.
+\end{proof}
+\section{Varying only the constant coefficient}\label{sec:vertical}
+Here is a different way to remove all obstructions. It allows
+a general cubic, with no splitting condition on its polynomial
+over $\Q$. Write $P\in\Z[t]$ of degree three with $P(0)=0$.
+Fix $m$ and a cubic field $K$.
+
+\begin{theorem}\label{th:vertical}
+There is a fixed arithmetic progression of constants $h$ such
+that for every $\epsilon>0$, for all but an $\epsilon$ fraction
+of its members in $(H,2H]$ for large $H$, we have
+\[
+ \#\{1\le t\le T:m\mid t,\ h+P(t)\text{ clean}\}
+       \asymp_{\epsilon,P,K,m} T/(\log H)^\beta,
+ \qquad T=\lfloor cH^{1/3}\rfloor .
+\]
+Here $c>0$ is fixed sufficiently small in terms of $P$.
+The same holds on discarding reducible cubics since their
+constants in this interval number $O_P(H^{1/3})$ by the integral
+root test.
+\end{theorem}
+
+\begin{proof}
+Choose a fixed modulus $W$ divisible by $m$, all primes up to
+$10$, the primes of the leading coefficient, all ramified
+primes, and a conductor as follows. For cyclic $K$ take the
+conductor of $K$ and let $\chi$ be a defining cubic Dirichlet
+character. Otherwise take the quadratic character of the
+discriminant field. Thus in the cyclic case $\chi(p)=1$
+characterizes split primes away from $W$, while in the other
+case $\chi(p)=-1$ suffices for noninertia. This uses the
+abelian description of the cyclic field and the sign of a
+permutation on three letters. Require $h\equiv1\bmod W$ and
+restrict $t$ to multiples of $W$. In the noncyclic case fix
+a prime $r>10$ outside $W$ with $\chi(r)=-1$, fix $a$ with
+$P'(a)\ne0\bmod r$, and prescribe $h\equiv-P(a)\bmod r$.
+All constants hereafter lie in this progression.
+
+We give the Fourier approximation explicitly. Put $L=\log H$,
+$Q=L^{200}$, $z=L^{300}$, $D=T^{1/8}$.
+Let $d\le D$ range over squarefree clean integers coprime to
+$W$ and also to $r$ when present. Put $e=d$ in the cyclic
+case. In the other case take $e=d$ if $\chi(d)=-1$ and
+$e=rd$ otherwise. On integers $H/2<y<3H$ put
+\[
+ A(y)=\sum_{e\mid y}\mathbf1_{y/e\ {\rm prime}}\log(y/e),
+ \qquad
+ B(y)=\sum_{e\mid y} V^{-1}\mathbf1_{(y/e,\prod_{p\le z}p)=1},
+ \quad V=\prod_{p\le z}(1-1/p),
+\]
+summing only over the specified $e$, and extend by zero.
+The large prime is unique, so $A\le2L$ for large $H$.
+For $y=h+P(t)$ it necessarily has the desired character,
+hence $A(y)>0$ implies cleanliness. We claim that outside
+$o(H)$ constants
+\begin{equation}\label{eq:transfer}
+ \sum_{t\le T,\ W\mid t}(A-B)(h+P(t))=O(T/L).
+\end{equation}
+
+Indeed use Fourier series on $\mathbb R/\Z$, writing
+$\mathrm e(x)=\exp(2\pi ix)$. On the arcs
+$|\alpha-a'/q|\le Q/T^3$, $q\le Q$, $(a',q)=1$,
+we have $|P(t)|<H/3$ for the chosen $c$, and $\widehat{A-B}(\alpha)\ll_J H L^{-J}$ for every fixed $J$.
+For each $e$ compare the prime and model sums on $y/e$ separately
+in progressions modulo $q$. In reduced classes the prime sum
+has main term interval length divided by $\phi(q)$ by
+Siegel--Walfisz, and the model has the same main term by the
+fundamental lemma with sieve level $H^{1/3}$, omitting primes
+dividing $q$. Both errors are $O_{J'}((H/e)L^{-J'})$ for any
+fixed $J'$ since $z$ is polylogarithmic and $e\ll D$.
+Nonunits contribute zero. Partial summation costs $O_P(Q)$
+and summation over classes and $e$ costs at most $O(Q L)$
+relative to $H$. The arcs have total measure $O_P(Q^3/H)$.
+
+Off these arcs the sum of $\mathrm e(\alpha P(t))$ over the
+specified $t$ is $O_P(TL^{-10})$ with the constant also
+depending on $W$. For detail, approximate $\alpha$ by Dirichlet
+with denominator $Q<q\le T^3/Q$ and error at most $q^{-2}$
+(using the integer floor for the bound and the usual
+$1/(q(\lfloor T^3/Q\rfloor+1))$ error).
+Two Weyl differences and the geometric sum bound give fourth
+power at most a constant times
+\[
+ T^3+T\sum_{j\le C T^2}\tau(j)
+                \min(T,\|j\alpha\|^{-1}),
+\]
+where $C$ absorbs the nonzero fixed leading multiplier and
+$\tau$ counts divisors. Cauchy--Schwarz, the elementary
+$\sum_{j\le N}\tau(j)^2\ll N\log^3(2N)$ and spacing in blocks
+of length $\lfloor q/2\rfloor$ bound the sum after $T$ by
+\[
+ \ll T L^{3/2}\big((1+T^2/q)(T^2+qT)\big)^{1/2}.
+\]
+Indeed distinct points within a block are separated by
+$1/(2q)$, so the sum of squared minima is $O(T^2+qT)$ there.
+These estimates imply the asserted saving. Since
+$B(y)\le V^{-1}\tau(y)$, Parseval on the minor arcs and the
+major arc estimate give mean square over $h\in(H,2H]$ of the
+left side of \eqref{eq:transfer} bounded by $O(T^2L^{-10})$.
+This proves the claim.
+
+We evaluate the model from below. For $p$ outside the fixed
+modulus and $r$, write $\rho_p$ for the number of roots of
+$h+P$ modulo $p$, and $\rho'_p$ for the number of simple roots.
+Use only $d$ supported on primes at most $U=D^{1/100}$.
+At each $p\mid d$ take a simple root and avoid its unique
+lift modulo $p^2$. If $r$ is present, take the prescribed root
+and avoid its lift when $r\mid e$, and otherwise take a nonroot.
+Use CRT modulo a divisor of $Wr^2 d^2$ (omit $r$ when absent).
+On each resulting progression sieve out all roots at
+$p\le z$ outside the fixed primes and $d$. The fundamental
+lemma with level $T^{1/3}$ gives at least a fixed multiple
+of the expected product, uniformly since the progression length
+is $\gg T^{3/4}$ and the CRT errors are bounded by
+$3^{\omega(j)}$ at squarefree index $j$. Therefore
+\[
+ \sum_t B(h+P(t))\gg
+ T V^{-1}\prod_{p\le z}'(1-\rho_p/p)
+ \sum_{d\le D}\prod_{p\mid d}
+       \frac{\rho'_p(1-1/p)}{p}.
+\]
+The $t$ sum retains $W\mid t$ and the prime on the product
+omits the fixed primes. The $d$ sum retains the restrictions
+above. It is at least half the unrestricted Euler product
+over eligible primes up to $U$: under its normalized weights
+the expected $\log d$ is at most $3\log U+O(1)$ by Mertens.
+
+For a uniform constant in the progression, the sums of
+$(\rho_p-1)/p$ through $z$ and $(\rho'_p-1)/p$ over eligible
+primes through $U$ have bounded second moments. Indeed the
+complete residue means of the counts are $1$ and $1+O(1/p)$
+by counting arguments of $P$, and distinct primes are independent
+under complete CRT averaging. The total discrepancy in the
+second moments is $O((U+z)^2/H)$ by counting residues modulo
+$pq$ with the weights $1/(pq)$. The diagonal is bounded by
+convergence of $\sum p^{-2}$. Thus outside any prescribed
+small fraction both sums are bounded in absolute value by a
+fixed constant. Taking logs and using Chebotarev--Mertens
+now gives the model lower bound $\gg_\epsilon T L^{1-\beta}$.
+Transfer and division by $2L$ give the desired lower bound.
+For the upper bound average first over $h$ for each $t$:
+the ordinary upper sieve excluding one residue per inert prime
+outside the fixed modulus gives mean count $\ll T L^{-\beta}$.
+Apply Markov, allocating half the exceptional fraction to each
+bound.
+\end{proof}
+
+\section{Fixed spacing revisited: one exception and the remaining discrepancy}
+\label{sec:oneexception}
+We return to $D(t)=t(t-1)(t-2)/6$. The following refinement of
+Section~\ref{sec:six} concerns this particular three-root problem.
+The accompanying directory \texttt{Simultaneous-Cubic-Fibres/}
+contains the detailed arguments and integer certificates. Its README
+indexes the proofs by topic. The symmetric experiment below and the
+dyadic progression used for the bounds have different populations.
+
+\subsection{Exact finite counts}
+For $a=-D(t)\ne0$ write $a=p^e u$ with $u$ a unit at $p$.
+At 2 exclude $e\equiv2\bmod3$. At 3 impose the same exclusion and,
+when $3\mid e$, require $u\bmod9\in\{1,2,7,8\}$.
+Indeed, after removing common powers of the two variables, the
+2-adic valuations of the two terms are distinct, and every odd
+unit has a cube root. At 3 the primitive unit values modulo 9 are
+exactly those displayed. A primitive value divisible by 3 has
+valuation one since the two cubes must be opposite nonzero signs
+modulo 9. For $x=-1+3s$, $y=1$ the quotient
+$(x^3-2y^3)/3$ runs through $-1+3\Z_3$ by Hensel lifting
+$s-3s^2+3s^3$; changing signs covers the other unit class.
+The unit cases lift by taking a cube or $-2$ times a cube.
+Common scaling restores powers of $p^3$. Zero is accepted.
+
+For $p>3$ only inert primes in $\Q(\sqrt[3]2)$ can obstruct,
+and their valuations must be multiples of three. Such a prime hits
+at most one shift. Thus sieving the individual magnitudes up to
+$X+2$ suffices for the exact full test on $|t|\le X$.
+The two count columns include all three zeros.
+\begin{center}
+\begin{tabular}{r|rr}
+$X$&Through 31&All primes\\ \hline
+$10^2$&40&32\\
+$10^3$&319&135\\
+$10^4$&3372&1007\\
+$10^5$&33448&8011\\
+$10^6$&334518&66403\\
+$10^7$&3345322&563045\\
+$10^8$&33452660&4883289\\
+$10^9$&334526591&43120391
+\end{tabular}
+\end{center}
+For densities divide by $2X+1$. At the last endpoint the
+two densities are approximately $0.16726$ and $0.02156$.
+The experiment measures the cost of the omitted primes. It gives
+no asymptotic lower bound. See \texttt{cubic/} for the enumerator,
+the local image checks and the breakdown by number of obstructions.
+
+\subsection{Unconditional estimates and their proof dependencies}
+Fix $m\ge1$, $M=\operatorname{lcm}(108,m)$ and restrict to
+$X<t\le2X$, $t\equiv3\bmod M$. Put $n_i=t-i$ for $0\le i\le2$.
+Let $\mathcal P$ consist of inert primes outside $M$, and let
+$A(n)$ indicate that none divides $n$. Set
+\[
+ z=X^{1/5},\qquad V_j(w)=\prod_{p\le w,\ p\in\mathcal P}(1-j/p),
+ \qquad H=(X/M)V_3(z)\asymp_m X/\log X.
+\]
+Write $C$ for the count with all three $A(n_i)=1$ and $S_1$ for
+the count with exactly one inert factor from $\mathcal P$, counted
+with multiplicity, and that factor above $z$. Every triple in $C$
+passes all local tests since $D(t)\equiv1\bmod18$ and primes
+above 3 dividing $M$ divide none of the three shifts.
+
+\begin{proposition}[One remaining exception]
+For sufficiently large $X$ one has $2C+S_1\ge .23385H$.
+In particular $C+S_1\asymp_m X/\log X$.
+\end{proposition}
+\begin{proof}
+We give the deduction with references to the accompanying sieve
+calculations. On triples avoiding $\mathcal P$ through $z$ let $j_i$
+count the remaining inert factors with multiplicity. Let $W_i$
+indicate that both other positions avoid $\mathcal P$ through
+$X^{1/4}$. The weight
+\[
+ 2-\sum_i{\bf1}_{j_i\ge1}-\sum_i{\bf1}_{j_i\ge2}W_i
+\]
+is nonpositive with at least two obstructed positions. With one,
+the other two are clean, so the second deduction applies exactly
+when needed. Its sum is at most $2C+S_1$.
+
+The linear lower factor is $.997625$. Use the masses $B_j$ from \texttt{advance/fixed-spacing.tex}, equation (2)
+at parameter five. The two remaining positions exclude two
+distinct unit classes modulo each inert prime. The alternating
+upper and lower sieve of \texttt{tail/first-hit.tex}, refined in
+\texttt{surface/surface.tex}, has dimension $2/3$. Its lower
+update uses the Selberg upper estimate also at positive parameters
+below one. Its upper estimate there can be reduced by stopping
+at the available level. With level $X^{1/2-o(1)}$ in the limiting
+sense, the two penalties have upper multipliers $1.060178$
+and $1.039203$, the latter including the survival ratio
+$(4/5)^{2/3}$. The unit restriction for this deeper sieve is
+treated in \texttt{direct/direct.tex}, p.~2. Consequently
+\[
+ \liminf (2C+S_1)/H\ge
+ 2(.997625)-3\left(1.060178\sum_{j\ge1}B_j+
+ 1.039203\sum_{j\ge2}B_j\right)>.23385 .
+\]
+The upper bound follows by sieving through $z$.
+For the arithmetic see \texttt{direct/verify.py}.
+\end{proof}
+
+\subsection{Signed reduction and the open step}
+For $p\equiv1\bmod3$ let $\chi(p)$ be the number of cube roots
+of 2 modulo $p$ minus one. Put
+\[
+ L(n)=\sum_{\substack{p\mid n,\ p>z\\p\equiv1\bmod3}}\chi(p)A(n/p),
+ \qquad E_{\rm mid}=\sum_{t,i} L(n_i)
+ {\bf1}_{X^{.14}<Q_i\le X^{.9999999}},
+\]
+where $Q_i$ is the least prime of $\mathcal P$ in the other two
+positions, or infinity. For $Q_i=q\mid n_j$ the prime marks
+satisfy $ap-bq=j-i$ and the third integer is $ap+i-k$.
+The least-prime restriction includes that third integer.
+
+Let $g_i$ count distinct split primes above $z$ dividing $n_i$.
+Exactly,
+\[
+ Z_2:=\sum_{t,i:Q_i=\infty} L(n_i)
+   =2\sum_{t\ {\rm clean}}\sum_i g_i-S_1 .
+\]
+Here clean means counted by $C$. The endpoint estimates of
+\texttt{surface/surface.tex} give
+$Z_2\ge-E_{\rm mid}-.011395012H$ for sufficiently large $X$.
+Selecting $h$ split marks at a clean position replaces each
+inert density $1/3$ by $1/6$ in the mass integral. The factorial
+moment argument in \texttt{direct/direct.tex} gives, for $2\le h\le4$,
+\[
+ \limsup H^{-1}\sum_{t\ {\rm clean}}\binom{g_i}{h}
+ \le 1.039203\,2^{-h}B_h .
+\]
+Using $g\le k+\binom{g}{k+1}$ for $k=1,2,3$ with the unrounded
+one-exception bound gives the simultaneous inequalities
+\[
+ E_{\rm mid}\ge\max\{.10526H-8C,\ .21961H-14C,\ .22245H-20C\}.
+\]
+
+\paragraph{Evidence and limitations.}
+At $M=108$, $X=10^{10}$, the contributions from one, two and
+three obstructed positions are respectively $17626484$,
+$-6169037$ and $-11289545$. Their sum is $167902$, about
+$.006566H$. The determinant and divisor expansions and the
+independent grouping are recorded in \texttt{determinant/} and
+\texttt{group/}. The integer table modification in \texttt{compare/}
+preserves all pairwise label counts and the joint obstruction
+pattern but changes this sum. It makes no claim that the modified
+table comes from consecutive integers.
+
+\paragraph{Open problem at shift two.}
+The displayed inequalities bound the discrepancy from below.
+An eventual upper bound $E_{\rm mid}\le .222H$ would suffice for
+$C\gg_m H$. The stronger target $.037H$ would give
+$C\ge .01304H$. Neither upper bound is proved here.
+In particular the one-exception result does not establish the
+matching lower bound for full local acceptance at fixed spacing.
+\subsection{An upper bound by counting clean positions}
+Restrict to triples avoiding $\mathcal P$ through $z$. Let $a(t)$
+count their clean positions and put
+\[
+ F=\sum_t a(t),\qquad P=\sum_t\binom{a(t)}2 .
+\]
+Let $D_1$ count triples with $a(t)=1$, and $R$ those with $a(t)=2$
+whose remaining position has at least two inert factors counted
+with multiplicity. Put $K=\sum_{t\ {\rm clean}}\sum_i g_i$.
+The following upper bound retains nonnegative correction terms.
+
+\begin{proposition}
+For sufficiently large $X$,
+\[
+ E_{\rm mid}+2K+\tfrac32 C+R+\tfrac12 D_1\le .843897H .
+\]
+Also $3C=2P-F+D_1$. In particular a positive lower limit
+of $(2P-F)/H$ would give the matching lower bound.
+\end{proposition}
+\begin{proof}
+Counting by $a(t)$ gives
+\[
+ F=3C+2S_1+2R+D_1,\qquad P=3C+S_1+R .
+\]
+Thus with $\Delta=E_{\rm mid}+Z_2$ the left side in the
+proposition equals $F/2+\Delta$ exactly. Both endpoint estimates
+used above are absolute, giving $|\Delta|\le .011395012H$
+eventually. We show that for $c=B_0(5)$,
+\[
+ \limsup F/(3H)\le 1.060178c .
+\]
+
+Here one must justify distribution also for a clean position,
+where there is no distinguished inert prime. For fixed
+$0<\epsilon<.01$ use the weight
+\[
+ \frac{A(n)}{\log X}
+ \sum_{\substack{p\mid n\\ X^\epsilon<p\le X^{1-\epsilon}}}
+ \log p .
+\]
+Its mass at one position is at most
+$(c+o(1))(X/M)V_1(z)$ since $n\asymp X$. Write $n=pa$.
+For the allowed primes the coefficient on $a$ is $A(a)$.
+Both variables exceed fixed powers up to constant factors.
+The bilinear proof of (4) in \texttt{advance/fixed-spacing.tex}
+applies to the two allowed Frobenius classes, with the logarithm
+inserted by partial summation. All the inert sieve moduli are
+coprime to the clean position. The upper factor at parameter
+$5/2$ therefore gives the asserted bound for the weighted sum.
+
+To recover the missing logarithmic weight, expand $\log n$ over
+prime powers. Primes above $X^{1-\epsilon}$ cost
+$O_m(\epsilon^{2/3}H)$ in the limiting upper bound by the
+small-cofactor estimate on p.~5 of the same note. For an allowed
+prime power $p^k\le X^{1/4}$, fixing $p^k\mid n$ and sieving all
+three positions through $z$ costs $O_m(H/p^k)$, plus the sieve
+remainder. Indeed the progression has spacing at least $p^k$,
+and the three roots are unchanged at every inert prime. Use level
+$X^{1/2}$, giving total remainder $O_m(X^{3/4+o(1)})$ even with
+the logarithms. The sum of $(\log p)/p^k$ for $k=1$ and
+$p\le X^\epsilon$ is at most $\epsilon\log X+O(1)$, and that for
+$k\ge2$ is bounded. Higher powers $p^k>X^{1/4}$ with $k\ge2$
+cost $o(H)$ by trivial counting, since their reciprocal tail is
+$O(X^{-1/16})$ by convergence of $\sum_{p,k\ge2}p^{-3k/4}$.
+Divide by $\log X$ and let $\epsilon$ decrease to zero.
+Finally $c<.523498$, so $F/2\le .832502H$ eventually.
+\end{proof}
+
+\paragraph{Sharpness for single-position data.}
+The full list of single-position masses does not force a clean
+triple in an abstract model. Give the sample total mass
+$\sum_j B_j(5)$, without normalizing that sum to one.
+Write $b=B_1(5)$. The mass integral gives
+$b\ge c(\log 5)/3>c/2$. On a portion of mass $3c/2$ choose
+two clean positions uniformly and give the third exactly one
+obstruction. On the remaining portion give every position
+the same positive label $j$, using mass $b-c/2$ for $j=1$
+and $B_j(5)$ for each $j\ge2$. Each coordinate now has exactly
+the prescribed masses, yet $C=0$ and $S_1=F/2$ in this model.
+This tests only the separate position counts. It makes no
+assertion about arithmetic realizability.
+
+\paragraph{Finite check.}
+For $M=108$ and $X=10^{10}$ the counts in
+\texttt{incidence/} give $F=38326633$, $P=19111459$,
+$D_1=9616232$ and $R=1831098$. Thus $2P-F=-103715$,
+while $2P-F+D_1=9512517=3C$. Dropping $D_1$ loses the
+positive lower bound on this sample. The accompanying checker
+tests all seven intervals against the trace and middle-prime
+tables. The upper estimate above leaves the target $.222H$ open.
+\end{document}

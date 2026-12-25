@@ -1,0 +1,201 @@
+\section{Moving the coefficients on one fixed tangent section}
+\label{sec:frame}
+
+\begin{theorem}\label{thm:frame}
+On a seven-space $V$ in characteristic zero let $\rank B\ge5$,
+let $H$ have at most isolated projective singularities and suppose
+the quadratic and cubic have no common radical vector other than zero.
+If $\rank B=5$ require also $H|_{\operatorname{rad} B}\ne0$.
+For a general frame $A$ of three columns the map
+\[
+              A\longmapsto(B\circ A,H\circ A)
+\]
+has differential of rank sixteen. For any fixed nonzero scalars
+$p_i$, impose the three marks of Theorem~\ref{thm:tern}, with
+nonzero diagonal. The resulting map to the thirteen free coefficients
+is smooth at a general marked frame. In particular with the quadratic
+also fixed at its value there, all seven mixed coefficients vary
+independently in an open neighborhood over any local field of
+characteristic zero at such a frame defined over that field.
+\end{theorem}
+
+\begin{proof}
+Work geometrically and let $W$ be the column space. The quadratic
+is nondegenerate on general $W$, so internal basis changes supply
+its full differential. Normal motions into $W^\perp$ for $B$
+preserve it to first order. Their cubic image consists of products
+of linear forms with the system
+\[
+           \mathcal L=\{dH_x(z):z\in W^\perp\},\qquad x\in W.
+\]
+We show that this system is base-point-free of dimension four.
+
+A base point would have $dH_x=B(u,-)$ for the associated bilinear
+form and some $u\in W$. If $x,u$ are independent, the choices
+cost at most six for $[x]$, two for the ambiguity in $u$ and four
+for $W$ through both, potentially twelve. But $dH_x$ must
+annihilate the radical of $B$. If the radical has dimension two,
+at least one of these polar equations is nonzero by hypothesis,
+so the total is strictly below $\dim\operatorname{Gr}(3,7)=12$.
+For dependent vectors, outside $\PP\operatorname{rad} B$ the
+multiplier in $dH_x=\lambda B(x,-)$ is a regular section of
+$\mathcal O(1)$ on that locus. A component of dimension at least
+three in its closure admits a projective curve avoiding the radical
+and the finite singular set by general slicing. The multiplier
+would be nowhere zero there, impossible by positive degree.
+Thus the dependent locus has dimension at most two, and in fact
+at most one if the radical has dimension at most one.
+In the remaining case of a two-dimensional component, its
+intersection with the radical must contain the entire radical
+line by the same curve argument. The polar equations
+$dH_x(\operatorname{rad} B)=0$ then hold on that line.
+Euler's identity contradicts the extra hypothesis. Through a
+point there are ten parameters of $W$, proving avoidance
+(the radical itself has projective dimension at most one).
+
+For independence a failure requires a nonzero $z$ with
+$W\subset z^\perp$ totally null for the Hessian of $H$ at $z$,
+by symmetry of polarization. The rank $j$ stratum of $[z]$
+has dimension at most $j$ by the polar fiber argument of
+Section~\ref{sec:iso}, also at the finite base. Outside the
+radical of $B$ the restricted Hessian on the six-space has
+rank $i\ge j-2$. For $i=0,\ldots,6$ the dimensions of null
+three-space choices are
+\[
+                   9,6,6,4,4,3,3 .
+\]
+Indeed maximize $3(6-i-b)+(3-b)(i-3+b)-(3-b)(4-b)/2$
+over intersection dimensions $b$ with the kernel, with
+$3-b\le\lfloor i/2\rfloor$. Adding $\min(j,6)$ gives at
+most eleven in every case. On the radical of $B$ the Hessian
+is nonzero, so the null three-spaces have dimension at most
+nine by the same formula with ambient dimension seven, and
+$[z]$ costs at most one. Thus $\dim\mathcal L=4$.
+The contraction argument of Section~\ref{sec:iso} now fills
+all cubics. Explicitly the first contractions of an annihilating
+cubic tensor would span at most two dimensions, hence the tensor
+uses at most two variables. In two essential variables the
+pencil of contractions meets the conic of squares, and in one
+the square is automatic. Either contradicts base-point-freeness.
+
+Independent column scalings preserve the rank calculation and
+uniquely impose the marks on the open where both evaluations
+are nonzero, by multiplying column $a_i$ by
+$-p_i B(a_i)/H(a_i)$. This also parametrizes the marked locus
+by an open of three projective directions. Base change of the
+smooth map to the marked linear space and then to the fixed
+quadratic fiber proves the result by the implicit function theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:normalized}
+In the construction of Theorem~\ref{thm:tern} suppose the fixed
+center satisfies Theorem~\ref{thm:frame}. Normalize the columns
+to $w_i=v_i/p_i$, so the marks all have scalar one. In every
+finite product of finite completions the closure of the normalized
+coefficient pairs from actual prime constructions with group $S_6$
+contains a product of open balls in the thirteen coordinates.
+The same holds with any finite set of output primes forbidden.
+\end{corollary}
+\begin{proof}
+At the specified places choose admissible local direction patches
+as in Theorem~\ref{thm:tern}, requiring integral radial outputs.
+Shrink inside the smooth locus of the frame map, possible by
+Zariski density of open direction patches. At three auxiliary
+places retain the cycle tests. The local images contain balls.
+Lift any targets therein locally and approximate the directions
+arbitrarily closely by the three binary prime constructions.
+The normalized columns are precisely the continuous radial
+displacements $-B(a_i)a_i/H(a_i)$. This proves the assertion.
+\end{proof}
+
+There is a further arithmetic constraint on using these balls.
+In normalized variables $z_i=p_i y_i$ the witness must lie in
+$\prod_i p_i\Z$ and satisfy $\sum z_i=1\bmod p_0$.
+Approximation at a preassigned finite list neither fixes these
+new divisibilities nor gives equality of rational coefficients.
+Thus the local realization does not yet transfer
+Theorem~\ref{thm:lift} to integral witnesses.
+
+\begin{theorem}[Global rigidity at fixed marks]\label{thm:rigid}
+There are active eight-variable noncones with no rational
+projective line on the closure, smooth integral local points
+everywhere and a fixed center and three prime marks as above
+for which the following hold simultaneously.
+\begin{enumerate}
+\item The six points have group $S_6$, both ternary forms
+are smooth, and the marked coefficient map is smooth at the frame.
+\item Among actual prime columns, even fixing just the three
+diagonal quadratic values and the primes leaves exactly one
+ordered frame. In particular no nonzero mixed perturbation
+of Theorem~\ref{thm:lift} is possible with these data fixed.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Take any four distinct primes. In the first seven coordinates
+put $P_0=e_7/p_0$, $P_i=e_i/p_i$ and
+$v_i=p_i(P_i-P_0)$, and give all four points last coordinate
+zero. Write $w$ for the first seven coordinates translated
+by $P_0$, and $t$ for the eighth. Use the rational equation
+\[
+          t+B(w)+C(w,t)=0,\qquad H(w)=C(w,0),
+\]
+where $C$ is cubic homogeneous and the only coefficient constraints
+are $B(v_i)=-H(v_i)/p_i$. Clear denominators at the end.
+This is an affine parameter space with $C$ unrestricted since
+the $v_i$ are independent. The four points are smooth provided
+the diagonal values are nonzero, by the radial test at the
+three marks. At each prime some of these points are integral.
+
+Over the reals choose $B$ positive definite with
+$B(u)=B(v_i)$ for $u\in p_0^{-1}\Z^7$ only when
+$u=\pm v_i$. This holds on a nonempty open: in a small
+bounded neighborhood of the identity with eigenvalues bounded
+below only finitely many vectors need checking, and each
+unwanted equality cuts a proper hyperplane by the rank-one
+matrix identity. Every actual column lies in that lattice.
+The negative choice fails the cubic mark by oddness.
+
+At a separate finite prime require $C$ anisotropic. This is
+a nonempty open by compactness and the model
+$N_3+\pi N'_3+\pi^2 N_2$ on disjoint blocks, where the
+first two reduce to cubic field norms and the last to a
+restriction of such a norm to a two-space over the residue
+field. The valuations of nonzero summands are distinct
+modulo three. Thus no projective rational line can exist
+on the closure since it would meet infinity. This also
+excludes dead directions. A translated cone would contain the
+line from its rational vertex to a different marked point.
+
+For the Galois condition first take any smooth rational
+ternary $Q$ with nonzero diagonal. The seven mixed monomials
+restrict isomorphically onto the sections of $\mathcal O(3)$
+on the conic. The kernel is zero since a multiple of $Q$
+by a linear form cannot have zero pure coefficients unless
+it vanishes. Both dimensions are seven. Thus with the pure
+cubic coefficients prescribed, the six points form the
+general sextic divisor on a conic. Geometrically its ordered
+distinct-root cover is irreducible by the ordered configuration
+space on $\PP^1$ with a scalar parameter, giving $S_6$.
+Hilbert irreducibility and the three auxiliary prime tests
+of Theorem~\ref{thm:tern} give nonempty open conditions at
+three more primes. They pull back since every marked ternary
+pair extends in our parameter space.
+
+Finally smoothness of the two restrictions and the full
+differential are nonempty Zariski open conditions. For the
+latter use a general marked frame from Theorem~\ref{thm:frame}
+for a nonsingular quadratic and smooth cubic, and transport
+its columns to the prescribed ones by a linear isomorphism.
+For smoothness one can also take diagonal forms. Ordinary
+weak approximation on the parameter space meets all conditions
+simultaneously.
+\end{proof}
+
+The example obstructs universal fixed-prime realization, even
+at a locally smooth frame. It makes no assertion of failure
+for other frames or of integral insolubility. In particular
+one can still change the center. Any coefficient argument
+that keeps the center in this definite region must allow
+the quadratic values or denominators to move if it needs
+infinitely many different frames.

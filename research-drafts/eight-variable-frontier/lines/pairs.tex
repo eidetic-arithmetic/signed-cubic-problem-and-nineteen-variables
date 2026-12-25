@@ -1,0 +1,87 @@
+\section{Pairs of normal spaces at the third conductor}
+We can reach the desired side length if we average over the
+location of the box. Here assume smooth projective top.
+Require also that $A$ is invertible somewhere on the line.
+This remains a dense open since the finite gradient map is
+generically separable. Keep the notation $V$ for this open.
+For $z\in V(\mathbb F_p)$ put $N_z=\operatorname{row}(dP_z)$.
+For independent uniform $z,z'$ in this set write
+$d_*=\dim(N_z\cap N_{z'})$.
+
+\begin{theorem}\label{pairmoment}
+Uniformly in the frame and even conditionally on the first point,
+\[
+                \mathbb E(p^{2d_*}-1)\ll_G p^{-1}.
+\]
+\end{theorem}
+\begin{proof}
+Here $a\ge4$. A common normal is of cube type at both ends
+or neither, by the split injection in Theorem~\ref{depth}.
+For $d_*=1$ union bound over the $O(p)$ projective cube
+directions of $N_z$ and $O(p^3)$ others. Theorem~\ref{shortnormal}
+gives probability $O(p\,p^{-4}+p^3p^{-8})=O(p^{-3})$.
+For $d_*=i\ge2$ there are $\gg p^{i-1}$ common projective
+noncubes: no projective line lies in the twisted cubic, as
+is also immediate from the quadratic minors, and at least
+one minor is nonzero on the subspace. Counting noncubes gives
+\[
+                     \Pr(d_*=i)\ll p^{4-i-8}.
+\]
+This suffices for $i=2,3$.
+
+For equality of the spaces, at each binary parameter the
+corresponding cube normal is recovered projectively from the
+space by its spatial row direction. Hence the two gradient
+quadratics are pointwise proportional, also geometrically.
+In fact they differ by one scalar: the three coefficient vectors
+are independent, so the entries have no common factor and both
+degrees are two. The scalar belongs to $\mathbb F_p^\times$.
+Take two independent parameters at which $A$ for the first
+point is invertible. For each scalar the spatial values for
+the second point have boundedly many choices at each parameter,
+since every fixed-height gradient map has finite fibers of
+bounded degree by smooth top, including height zero. The two
+values determine both spatial columns, leaving bounded auxiliary
+multiplicity. Thus $\Pr(d_*=4)\ll p^{-13}$. Multiplication by
+$p^{2i}$ and summation finish the proof.
+\end{proof}
+
+\begin{theorem}\label{translate}
+For $n=2,3$ set $q=p^n$. Fix the frame and let $\mathcal A$
+be any multiset of residues in eighteen variables modulo $q$
+equidistributed modulo $p$. Translate it by uniform $t$ modulo
+$q$ and count with multiplicities the solutions reducing into
+$V$, writing this count as $Z(t)$. Then
+\[
+ \mathbb E Z=|\mathcal A|q^{-4}|V(\mathbb F_p)|p^{-14},
+ \qquad
+ \mathbb E\left|Z/\mathbb E Z-1\right|^2\ll_G p^{-1}.
+\]
+Here the multiset is nonempty. In particular for the integer
+box of side exactly $p$ the mean is asymptotic to $p^6$
+at the third conductor. The proportion of translates missing
+the target is $O_G(1/p)$.
+\end{theorem}
+\begin{proof}
+Fix the low digit of $t$ and choose two independent entries
+of $\mathcal A$ with replacement. Their translated reductions
+are independent uniform points of the ambient space. Condition
+on both belonging to $V$. Each further common translation digit
+must solve a stacked system of eight linear equations of rank
+$8-d_*$. The conditional chance is at most $p^{-8+d_*}$,
+regardless of the earlier choices or the carries. A single
+entry has exactly four independent conditions per digit.
+Divide the second moment by the square of the mean and use
+Theorem~\ref{pairmoment} to bound the ratio by
+$\mathbb E p^{(n-1)d_*}=1+O_G(p^{-1})$.
+The same proof gives both assertions for each fixed low digit.
+\end{proof}
+
+In particular one can translate by multiples of $p$ alone.
+The higher digits of that translation are shared across all
+$p^{18}$ points in the box. Replacing this common translation
+by independent randomness at each point would miss the
+intersection term. The exceptional set in the theorem could
+still contain the zero translation at every prime. Also a
+large translated representative destroys the archimedean
+bound that turns congruence into equality.

@@ -1,0 +1,58 @@
+\section{A residue class of impossible transverse indices}
+\label{sec:residue}
+\begin{theorem}
+In the finite range of Theorem~\ref{thm:separate}, a
+geometrically non-Galois cover carrying infinitely many
+lifted witnesses with $3\nmid e$ satisfies
+\[
+ d\in\{3,9\},\qquad e\equiv f\equiv1\pmod3 .
+\]
+For $d=9$ one has $9\mid e-f$ and $e-f\ge9$.
+For $d=3$ both $e$ and $f$ are squares, $27\mid e-f$
+and $e\ge196$. In particular index thirteen requires
+$d=9,f=4,b=52$, and indices $14,17,20,23,26$ are
+excluded whenever included in the range.
+\end{theorem}
+\begin{proof}
+The symmetric contribution is a positive multiple of
+81. Indeed $9\mid t_p$ and a contact of order prime to
+three (meaning the order of $3q-L_D$) has orbit size
+divisible by nine via the flex map. Otherwise every
+$k_j$ in the fiber is divisible by nine, whence
+$81\mid t_p$ by the fiber identity.
+The nonsymmetric contribution is either zero or $6f$
+by the equality argument of Section~\ref{sec:nine}:
+even at $d=3$ a single nonsymmetric constituent forces
+equality in the upper trace bound. At $d\ge6$ the
+contribution is necessarily $6f$, giving
+$81\mid ed-9f$, impossible for $d=6$ and giving the
+claimed conditions for nine since $f$ is a square
+prime to three.
+
+For $d=3$ the contribution $6f$ would force
+$81\mid3e-9f$, impossible. Thus $81\mid3(e-f)$.
+The pullback of the integral difference lattice
+$\Lambda=\{\sum c_i A_i:\sum c_i=0,\ c_i\in\Z\}$
+is entirely in the pullback from $X_0$, since all
+exceptional coefficients pair to zero with $\Lambda$.
+We obtain a Galois-equivariant integral map
+$T:\Lambda\to\operatorname{Pic}(\overline X_0)$
+multiplying the intersection pairing by $b=ef$.
+The target is unimodular of rank seven by geometric
+rationality.
+
+For each prime $\ell\mid b$ the reduction of $T$ has
+totally isotropic image of dimension at most three,
+by nondegeneracy even in characteristic two. Its kernel
+has dimension at least two in the five-dimensional
+sum-zero permutation module. It therefore contains a
+nonconstant vector. Subtracting a transposition and
+permuting the result shows the kernel is the whole
+module. Thus $T/\ell$ is integral and has multiplier
+$b/\ell^2$, necessarily integral by pairing two roots
+with intersection one. Repeating proves $b$ square.
+Write $e=s^2,f=n^2$ with $s>n>0$. Since three cannot
+divide both $s-n$ and $s+n$, one is divisible by 27.
+Hence $2s-1\ge27$. At index thirteen the only remaining
+choice is $d=9$ and $f=4$ by positivity and congruence.
+\end{proof}

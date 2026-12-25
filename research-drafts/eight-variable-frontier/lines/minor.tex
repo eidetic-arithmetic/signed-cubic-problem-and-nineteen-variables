@@ -1,0 +1,76 @@
+\section{Which rational lines actually pay the denominator?}
+Consider the cubic in $\mathbb P^{10}$
+\[
+              G(x,t)=cL(L-t)M .
+\]
+A rational line on it defines a saturated rank-two lattice by
+intersecting its vector plane with $\mathbb Z^{11}$. Use an
+integral basis to read each coordinate as a binary row. Denote
+row determinants by $\Delta$ and positive row content by $h$.
+The relevant open chart has $\Delta(t,M)\ne0$.
+
+\begin{proposition}\label{minor}
+Solutions of the fixed system correspond bijectively to lines
+on this chart with $|\Delta(t,M)|=1$, equipped with a lattice
+basis oriented by $\Delta(t,M)=1$. For arbitrary index,
+the primitive point of the lattice on any nonzero row
+$B=0$, $B\in\{M,L,L-t\}$, has absolute height coordinate
+\[
+                      |\Delta(t,B)|/h(B).
+\]
+Thus unit value of any one of these three ratios suffices.
+If $h(t)=1$, take coordinates with
+$t=U$, $L=aU+dV$, $M=bU+eV$. For $de\ne0$ this test is
+\[
+                 e\mid b\quad\text{or}\quad
+                 a\equiv 0,1\bmod |d|.
+\]
+In particular $|d|\le2$ suffices independently of $e$.
+\end{proposition}
+\begin{proof}
+Take $t=[T,D]$, $M=[K,T]$, $L=[R,T]$. The determinant is
+$[K,D]$ and a unit minor makes the columns saturated by projection.
+Conversely these rows recover the parameters. The primitive
+kernel vector of a row is its quarter-turn divided by content.
+Evaluate $t$ on it and then substitute the three rows.
+\end{proof}
+
+There is a further saving. Even the saturated lattice above can
+miss points because $L,M$ need not be integral at a spatial
+integral point. Project to $(x,t)$ and saturate again.
+
+\begin{theorem}\label{cheap}
+Let a rational projective line in $(x,t)$ have primitive height
+row on its saturated lattice. Write it as $(uU+wV,U)$ there.
+Suppose $G$ restricts to a split binary cubic with $C(w)\ne0$.
+Let $m$ be the positive coefficient content of this restriction.
+If the input fails, then
+\[
+            |C(w)|/m=q_1q_2q_3,\qquad q_i\ge2,
+\]
+where the $q_i$ are precisely the reduced denominators of the
+three affine parameters. In particular a prime power of exponent
+at most two, or any semiprime, suffices for success. If the three
+roots are distinct and $D_0$ denotes the absolute discriminant
+of the primitive restriction, then also
+\[
+             \prod_{i<j}\gcd(q_i,q_j)^2\mid D_0 .
+\]
+Hence squarefree $D_0$ and $|C(w)|/m$ supported on at most two
+primes suffice regardless of exponents.
+\end{theorem}
+\begin{proof}
+Write the primitive polynomial up to sign as
+$\prod_i(q_iV-b_i U)$ by Gauss's lemma. Saturation makes
+$w$ primitive, so the spatial denominators are exactly $q_i$.
+The discriminant is $\prod_{i<j}(q_i b_j-q_j b_i)^2$.
+\end{proof}
+
+For an actual loss under projection take
+\[
+ G=(3x_1+3t)(3x_1+2t)(5x_1+2t),\qquad
+ L=3x_1+3t,\quad M=(5x_1+2t)/2,\quad c=2.
+\]
+At $t=1$ the extended lattice requires even $x_1$. None of
+the three roots qualifies, but spatial saturation recovers $-1$.
+The primitive leading coefficient is $15$.

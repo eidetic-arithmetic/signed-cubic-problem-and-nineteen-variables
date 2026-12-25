@@ -1,0 +1,231 @@
+\section{Counting witnesses on one fixed section}
+\label{sec:sparse}
+
+Here is a use of the truncated height inequality different
+from the one-point estimates of \texttt{The-Last-Denominator.md},
+Sections VI--VIII. Throughout this section use OpenAI,
+\emph{Vojta's conjecture and strong Bombieri--Lang},
+Theorem A (effective truncated Vojta inequality, including
+bounded point degrees), version \texttt{d8a83e95}. We need
+the inequality, not effectivity of the final constants.
+
+\begin{theorem}\label{thm:sparse}
+Let $Q,E$ be rational ternary forms of degrees two and three
+defining smooth transverse plane curves. Suppose the plane
+cubic has no rational point. Then for every $\eps>0$
+\[
+ \#\{y\in\Z^3: Q(y)+E(y)=0,\ |y|_\infty\le B\}
+                           \ll_{Q,E,\eps} B^\eps \quad(B\ge2).
+\]
+The same assertion holds on a fixed rational lattice coset.
+It counts distinct points, with no multiplicity from choices
+of prime generators. It applies in particular to the
+locally excluded boundaries of \cite[\S19]{radial}.
+\end{theorem}
+
+\paragraph{The surface and its curves.}
+Write $Y$ for the blowup of the direction plane at the six
+intersections and $D$ for the strict transform of $E=0$.
+Then $K_Y+D=0$ by the blowup formula. The graph description
+in \cite[\S16]{radial} gives a morphism to the projective
+nodal cubic, isomorphic off the node, with inverse image
+of infinity exactly $D$. Include the exceptional conic over
+the node in the open. Omit the node from the count.
+The lifts are integral off $D$ outside a fixed set of primes
+by properness and spreading out. They have ample logarithmic
+height $O(\log B)$ on $Y$, since the inverse on the smooth
+open is a fixed rational map. All these assertions work for
+fixed bounded denominators as well.
+
+Every fixed proper closed subset contributes finitely many
+points. Indeed on the normalization of any geometrically
+integral curve defined over $\Q$, of arbitrary genus, other than a contracted curve,
+there are at least three geometric points above infinity.
+There is at least one by affineness, and a point of degree
+one or two on $D$ would give a rational point on the plane
+cubic, using the residual point of a chord for degree two.
+Apply Siegel's theorem on the normalization, omitting its
+finitely many exceptional images. Non-invariant components
+contribute only intersections with conjugates. We will use
+this finiteness only for fixed sets.
+
+\paragraph{First collision.}
+On $Y^2$ blow up the diagonal and resolve the boundary, keeping
+the ordinary blowup over $(Y\setminus D)^2$. Use as boundary
+the reduced inverse image of the two copies of $D$.
+The log canonical divisor equals an effective divisor
+containing the strict diagonal exceptional divisor with
+coefficient one. Indeed the product log canonical bundle
+is trivial, the generic diagonal has codimension two away
+from the boundary and the original pair is normal crossings.
+Above the boundary use nonnegative log discrepancies, since
+every divisor above it is included in the reduced boundary.
+
+Fix $\eta>0$. For all large $B$ choose a good rational prime
+$B^\eta<q<2B^\eta$. Two distinct counted points with the
+same reduction in the open at $q$ give height at least
+$\log q-O(1)$ for this log canonical divisor, unless on its
+support. This follows from the diagonal ideal on the blowup
+and the lower bound for heights of effective remainders
+off their support. The truncated counting term is zero away
+from fixed primes, since the boundary lies over the old one.
+An ample height upstairs is $O(\log B)$ by the rational
+inverse off the diagonal. Thus Theorem A with sufficiently
+small error puts all such pairs in one fixed proper closed
+subset $Z\subset Y^2$, including the diagonal and any excluded
+supports by taking their images. All model exclusions here
+are independent of $q$. There are $O(q^2)$ residue classes.
+
+\paragraph{What a large class must contain.}
+We give the algebraic detail needed to avoid mistaking a
+moving exceptional curve for a fixed one. Embed $Y$ projectively.
+After removing a fixed proper subset of first points, each
+fiber $Z_x$ has dimension at most one and bounded degree.
+A class of size $M$ is contained in $Z_x$ for each member
+$x$. Thus for $M$ large it has $\gg M$ points on one
+geometrically integral curve $C$ of bounded degree. The
+curve is defined over $\Q$ by B\'ezout with any distinct
+conjugate. Moreover $C\times C\subset Z$: restrict each
+fixed bihomogeneous equation of $Z$ first in one argument
+and then in the other, using more points than the two
+B\'ezout bounds. The Chow height of $C$ is $O(\log B)$. Indeed the incidence
+of an integral curve of the bounded degrees contained in
+$Z_x$ with such an $x$ is constructible and quasi-finite
+over $x$, since the curves must be components. On finitely
+many affine strata the Chow coordinate ratios are algebraic
+over the coordinates of $x$, satisfying fixed polynomial
+equations with leading coefficient nonzero there. This follows
+by clearing denominators on each generic image and Noetherian
+induction. The elementary polynomial root height bound gives
+the assertion.
+
+The family of these integral curves satisfying $C^2\subset Z$
+has dimension at most one. Use the constructible locus in
+the bounded degree Chow spaces, with the reduced universal
+incidences, stratifying as necessary. An irreducible family
+of dimension at least two must cover $Y$ since its curves
+are distinct. Through a general point of $Y$ there would
+then pass infinitely many of them, all contained in the
+proper fiber $Z_x$, impossible. We may discard finitely
+many fixed curves and work over finitely many smooth base
+curves $T$, with parameter height $O(\log B)$. Passing to
+normalizations and removing finitely many parameters costs
+only fixed exceptional curves. For parameters defined over
+$\Q$ the corresponding normalization lifts are rational
+on the isomorphism open. Components over number fields may
+be treated after one fixed ground field extension.
+
+\paragraph{Uniform estimate on a moving curve.}
+Fix one base curve. Normalize the generic member and mark
+the reduced inverse image of $D$. After shrinking the base,
+normalizations, maps to $Y$ and the distinct markings spread
+out, with the markings split after a finite cover. Singular
+points omitted in lifting to normalizations cost $O(1)$ per
+curve by bounded degree. The generic number of marks is
+at least three for any family with infinitely many relevant
+rational parameters, by the preceding infinity argument
+on its good fibers. After a further finite base change and
+compactification use stable reduction of pointed curves to
+obtain a stable family $\pi:\mathcal C\to T'$ with disjoint
+sections $\Sigma$ over a smooth projective base. Write $J$
+for the finite reduced complement of the good base open,
+including all failures of the original description. The bundle
+\[
+                       L=\omega_\pi(\Sigma)
+\]
+is nef by Keel, \emph{Basepoint freeness for nef and big line
+bundles in positive characteristic}, Proposition 4.7
+(the nef assertion holds also in characteristic zero).
+The finite cover and all models here are fixed independently
+of the number of points used below.
+
+Choose one lift $t$ of the parameter to $T'$ and lift every
+point of the class on this curve using that same $t$.
+Over a fixed number field $K$ of definition their common
+field $K(t)$ has degree over $K$ bounded by a fixed $d$.
+The base height and the individual ample heights on
+$\mathcal C$ are $O(\log B)$ by finite pullback and rational
+inversion on the good open. Its normalized field discriminant
+is $O(\log B)$ as well: a primitive element can be chosen
+among bounded linear combinations of affine coordinates
+of $t$ by separating at most $d$ conjugates over $K$,
+and the polynomial discriminant bound applies after
+clearing denominators (or include generators of $K$).
+Outside fixed model primes and primes where $t$ meets $J$,
+each point avoids the markings in reduction because its
+image avoids $D$. The total normalized logarithmic cost of
+the base exceptions is $O(\log B)$ by the height of $J$.
+In particular these costs do not grow with the number of
+points in a tuple.
+
+Take the $n$-fold fiber product over $T'$, $n\ge3$, with
+boundary the marked divisors in each factor and the reduced
+fibers over $J$. Before resolution its log canonical bundle is
+\[
+              \pi_n^*(K_{T'}+J)+\sum_{i=1}^n \mathrm{pr}_i^*L .
+\]
+This follows by relative adjunction for the nodal family.
+The pair is log canonical: locally at simultaneous nodes
+the equations are $x_i y_i=t_0^{a_i}$ with $t_0$ a base
+uniformizer, times smooth coordinates, with the reduced
+vertical boundary and coordinate markings. These are normal
+toroidal charts (the complete intersections are regular in
+codimension one), and the logarithmic volume form is given
+by $dt_0/t_0$ and $dx_i/x_i$ at the nodes. Blow up the small
+diagonal over the unmarked good open and take a smooth
+projective resolution extending this blowup, with reduced
+inverse image of the old boundary. As before the log canonical
+divisor upstairs dominates the pullback of the displayed
+class plus $(n-2)$ times the strict diagonal exceptional
+divisor, by codimension $n-1$ over the open and log canonicity
+over the boundary.
+
+Now choose a rational prime $B^\eta<l<2B^\eta$ avoiding the
+fixed exclusions and the bad reductions of $t$ at every
+place over $l$. The latter exclude $O(\log B)$ primes by
+bounded field degree, so such a prime exists for large $B$.
+At one place over $l$ partition the points by reduction on
+the good fiber. There are $O(l^{[K:\Q]d})$ classes by
+bounded genus. For an ordered tuple of distinct points of
+one class the exceptional height is at least
+$\log l/([K:\Q]d)-O_n(1)$, by the local diagonal ideal.
+The field of the tuple includes $t$ via the base projection.
+The base canonical term is bounded below by $-c\log B-O(1)$
+independently of $n$. For each fixed $n$ the sum of nef
+terms is bounded below by $-\log B-O_n(1)$: add a sufficiently
+small positive rational multiple of a fixed ample class on
+each factor and use the height bounds. All exceptional
+supports outside the open may be ignored on these tuples.
+
+Apply Theorem A upstairs. The truncated term costs at most
+the base exceptions and fixed primes, counted once even if
+many coordinates meet markings. The discriminant bound too
+is independent of $n$. First choose $n$ so large that
+$(n-2)\eta/([K:\Q]d)$ exceeds the sum of these coefficients
+and the lower-bound losses by two. Then choose the error
+parameter so small that its ample height term is at most
+$\log B+O_n(1)$, using rational inversion off the diagonal
+for this fixed $n$. Consequently every such tuple lies in
+a fixed proper closed subset of the fiber product after
+projection. Include the pairwise diagonals to allow repeats.
+
+Only finitely many fibers are contained in that closed
+subset, by irreducibility of the generic product and the
+base dimension. On every other good fiber a full Cartesian
+power of a set of more than a fixed number of points cannot
+lie in it: use defining multihomogeneous equations in a
+relative projective embedding and the successive B\'ezout
+argument in each coordinate. Thus each reduction class on
+the moving curve has bounded size, except for finitely many
+fixed curves already treated. We obtain
+$M\ll B^{\eta[K:\Q]d}$ for the original large class.
+
+\paragraph{Choice of exponents.}
+There is a dependence to respect here. The curve families
+and their covering degrees depend on the first collision
+exponent. Choose that exponent first with $2\eta<\eps/2$.
+In the moving-curve argument use a \emph{fresh} exponent
+$\eta'>0$ in place of $\eta$, with
+$\eta'[K:\Q]d<\eps/2$ for all the resulting finitely many
+families. Multiplying the two class bounds proves
+Theorem~\ref{thm:sparse}.

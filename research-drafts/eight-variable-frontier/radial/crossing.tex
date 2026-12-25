@@ -1,0 +1,89 @@
+\section{Two flex tangents need disjoint sheets}
+\label{sec:crossing}
+\begin{theorem}
+Retain the data of Theorem~\ref{thm:separate} with
+$N\ge12$. The transverse index of a geometrically
+non-Galois cover carrying infinitely many lifted
+witnesses is at least thirteen.
+\end{theorem}
+\begin{proof}
+For indices ten and eleven the symmetric contribution
+is at least 81. Thus $d=9$, and $e\equiv f\bmod3$
+by Section~\ref{sec:nine}. Since $f$ is a square prime
+to three, only ten remains, with $90-9f\ge81$ forcing
+$f=1$. For twelve the congruence excludes both six and
+nine as values of $d$. At $d=3$ we have $36-3f\ge27$,
+hence $f=1$. The symmetric contribution is divisible by
+27 by the same orbit calculation as before, so is 27,
+leaving six for marked fibers. The trace inequality
+of Section~\ref{sec:separate} then saturates even though
+the Picard number is seven. Thus the marked-fiber proof
+of Section~\ref{sec:nine} applies unchanged, including
+the cyclic intermediate surface at index twelve.
+In both cases the square calculation for the $A_i$
+there uses $6e$ positive marked terms exhausting $6e$.
+Every positive symmetric image therefore avoids the marks.
+
+At twelve each of nine fibers again has $t_p=3$, and
+the three conjugate lines argument works for an
+intermediate extension of degree four as well: branching
+at each line needs at least one ramified component
+above it. This excludes twelve.
+
+At ten each positive symmetric fiber has $9\mid t_p$.
+Thus there are exactly nine with $t_p=9$. Fix one.
+Write $k_j=3b_j$ in this fiber, so $\sum b_j^2=10$
+and the sum on the strict boundary is three. For a
+final exceptional component $F$ let $m_F$ be its
+multiplicity in $\rho^*P$. If $F$ has positive image
+degree then its coefficient in
+\[
+            \pi^*D=10\rho^*P-3\sum_j b_j U_j
+\]
+is zero (the sum here is local to the fiber). Thus
+$3\mid m_F$. The sum of $m_F$ times the image degrees
+divided by three is exactly three, since the exceptional
+part of $\rho^*P$ is the sum of the total transforms
+created on the successive strict boundary. Each positive
+image degree is a multiple of three. Consequently there
+is just one positive component $F$, with $m_F=3$ and
+degree three. It maps birationally to a flex tangent,
+and $b_j$ is its multiplicity in $U_j$.
+
+The positive $b_j$ along the successive centers creating
+$F$ are nonincreasing, ending in one. Indeed each earlier
+total transform contains the next along the path, and
+all other centers contribute zero. The centers on the
+strict boundary form an initial segment. The partitions
+of ten into positive squares give lists
+\[
+       (3,1),\quad(2,2,1,1),\quad(2,1^6),\quad(1^{10}),
+\]
+where exponents denote repetition. The first is impossible
+since the second blowup gives coefficient one in the
+first total transform. The second has no initial sum
+three. The ordinary canonical blowup formula gives
+ramification index $1+\sum b_j-m_F$ at $F$, by pulling
+back the form with simple pole on $P$. Indeed its divisor
+on $X_0$ is $-P$, and on $Y$ the image line is not
+a pole. Hence the index is six or eight.
+
+Take two distinct such tangents. They meet away from
+$D$ and the marks. In the finite normalization over
+$Y$ the two ramified components have distinct points
+over the crossing. Otherwise the connected fiber of
+the resolution over their common point would join
+their strict transforms. Every curve in that fiber
+is contracted by $\pi$ away from $D$, hence is
+$\rho$-exceptional, whereas the two transforms lie in
+different $\rho$-fibers. The finite normalization is
+flat over the smooth surface by normality in dimension
+two and miracle flatness. At either point the local
+fiber length is at least the generic ramification index
+on the corresponding component: over the complex numbers
+take a small neighborhood of the crossing separating
+the finite preimages into disjoint neighborhoods, each
+of constant finite flat degree, and specialize from a
+general point of the line. Thus degree ten is at least
+twelve, a contradiction.
+\end{proof}

@@ -1,0 +1,232 @@
+\section{The four-dimensional singular cone in eight variables}
+\label{sec:endpoint}
+
+We can dispense with singular closures altogether in the
+sufficient problem of Section~\ref{sec:parallel}.
+The reason is a rigidity calculation on the original form,
+before choosing any four-space.
+
+\begin{theorem}\label{thm:endpoint}
+Let $C$ be a rational cubic form on eight coordinates with
+zero translation radical, $k(C)\le1$ and
+$\dim\{\nabla C=0\}=4$. Then either there is a rational
+projective singular point or $C$ has no projective zero
+over some $\Q_p$. In particular integral existence on
+every full lattice coset for every translate of $C=0$
+is decidable.
+\end{theorem}
+
+\subsection{One relation between the border coordinates}
+
+Assume there is no rational singular point. In any geometric
+basis, weights giving nonnegative weight to all occurring
+monomials have nonnegative total. Indeed by weight descent
+as in \cite{eight}, Section 2, a negative total gives
+rational coordinates with the same property and total.
+At most one entry is negative by $k(C)\le1$. Writing it
+as $-u$, all positive weights together have sum less than
+$u$. The corresponding coordinate occurs at most linearly,
+giving a rational singular point.
+
+Follow the singular flag argument of \cite{nonary},
+Proposition 2.1. At a general point of a four-dimensional
+component the Hessian rank $i$ is at most four by the
+tangent space. On the radial line, remaining tangent
+directions, remaining kernel and complement the weights
+$-4,-1,0,2$ are admissible. Indeed the Hessian kills the
+kernel and its variation along the component vanishes on
+two kernel arguments by differentiating a local kernel
+frame. Thus $2i-7\ge0$, forcing $i=4$. In block sizes
+$1,3,4$ the equation is
+\[
+ C=xQ(w)+w^t R(q)+B(q,w)+D(w)
+\]
+with $Q$ nonsingular, $R$ quadratic, $B$ of bidegree
+$(1,2)$ and $D$ cubic. At $x=1$ the critical equations in
+$w$ give a smooth graph over $q$ which coincides locally
+with the singular component by dimension. Its degree-two
+term is $w_0=-(\nabla^2Q)^{-1}R(q)$. Since $Q(w)=0$ on
+the graph, $R$ lies on the dual quadric.
+
+Identify the dual quadric with the two by two determinant.
+As in \cite{nonary} a rank-one polynomial matrix factors
+into homogeneous polynomial columns by unique factorization.
+Here the flag has positive total, so a small perturbation
+of the weights alone would give no contradiction.
+If $R$ takes values in a fixed ruling space (including
+$R=0$), write $Q=w_1w_3+w_2w_4$ with the pairing using
+only $w_1,w_2$. Weights
+\[
+        -4\text{ on }x,\qquad -3/2\text{ on }q,\qquad
+                      (3,3,1,1)\text{ on }w
+\]
+are admissible of negative total. Hence both factors are
+linear with independent entries in each pair. Together
+the entries span all three linear coordinates, since
+otherwise an unused $q$ coordinate could receive weight
+$-4$ instead of $-1$ in the flag. Choosing bases in the
+two pairs with the common linear form first, we have
+\[
+ C=x\det W+U^t W V+B(q,W)+D(W),\qquad
+ q=(r,s,t),\quad U=(r,s)^t,\quad V=(r,t)^t .
+\]
+Here $W$ is the matrix of pairing coordinates, absorbing
+a scalar into $x$.
+
+\begin{lemma}\label{lem:border}
+Independent linear translations of the two border pairs
+by columns in $W$ turn the equation into a hyperplane
+section of the three by three determinant. The normal
+matrix of the hyperplane has rank at least two.
+\end{lemma}
+\begin{proof}
+Write $B=U^tP(W)+P'(W)^t V$ with quadratic columns.
+The graph begins at $\operatorname{adj}(W_0)=-VU^t$.
+The degree-five term on the graph is $B(q,W_0)=0$,
+since the first two terms of $C$ are stationary in $W$
+at $W_0$ and the correction starts in degree three.
+
+For this identity alone free the common coordinate,
+writing $U=(a,s)^t$, $V=(b,t)^t$. The two summands at
+$W_0$ have bidegrees $(3,2)$ and $(2,3)$ and their sum
+vanishes at $a=b$. Consequently they are $aH$ and $-bH$
+for a common form $H$ of bidegree $(2,2)$. Indeed separate
+homogeneity extends the identity to
+$bU^tP(W_0)+aP'(W_0)^t V=0$ by scaling the first pair
+by $b$ and the second by $a$. Use coprimality of $a,b$.
+Every such $H$ is a quadratic in the entries of $W_0$,
+by pairing the factors of each monomial. Subtract this
+quadratic in $W$ from $P_1$ and add it to $P'_1$. This
+does not alter $B$ on the original space. Both summands
+now vanish separately for the free pairs at $W_0$.
+
+The free pairs fill the rank-one cone. Thus
+$\operatorname{adj}(W)P(W)$ vanishes on $\det W=0$,
+giving $P(W)=WA(W)$ with $A$ linear by division.
+Similarly $P'(W)=W^t A'(W)$. For $U'=U+A'(W)$ and
+$V'=V+A(W)$ we obtain
+\[
+           C=x\det W+(U')^t W V'+D_1(W).
+\]
+One must still remove $D_1$ despite the relation on the
+new pairs. At $x=1$ solve formally
+\[
+               \operatorname{adj}(W_*)=-V'(W_*)U'(W_*)^t.
+\]
+The linear part in $W$ at the origin is invertible, and
+$W_*$ begins with $W_0$. At $W_*$ the first two terms
+of the new expression vanish in sum and are stationary
+in $W$, even accounting for both translations, since
+$W_*V'=0$ and $(U')^tW_*=0$. The true critical graph
+differs from $W_*$ only in degree at least four, since
+$\nabla D_1(W_*)$ starts there and the normal Hessian
+is invertible. Thus degree six of the critical value is
+$D_1(W_0)=0$. The original pairs still fill a dense subset
+of the rank-one cone, since a general factorization can
+be rescaled inversely to equalize the first entries.
+Hence $D_1$ is a linear multiple of $\det W$, absorbed
+by translating $x$ to $x'$.
+
+Finally use the matrix
+\[
+              \begin{pmatrix} x' & -(U')^t\\
+                                V' & \operatorname{adj}(W)
+               \end{pmatrix}.
+\]
+Its determinant is $C$. The only linear relation equates
+the first entries of the border pairs up to a linear form
+in $W$. In its normal matrix the corner entry is zero
+and both adjacent entries are nonzero.
+\end{proof}
+
+\subsection{Rational descent}
+\begin{proof}[Proof of Theorem~\ref{thm:endpoint}]
+In the absence of a rational singular point apply
+Lemma~\ref{lem:border}. Write the hyperplane as
+$\operatorname{tr}(LM)=0$. The geometric projective
+singular set of the section is exactly the rank-one
+locus, since a rank-two matrix has a rank-one adjugate
+and $\rank L\ge2$. On the Segre variety $M=uv^t$
+this is $v^tLu=0$. For rank two this reduced incidence
+hypersurface has a unique singular point given by the
+two kernels. Indeed the bilinear equation is irreducible
+and the two differentials give precisely those conditions.
+The point descends to $\Q$, a contradiction.
+
+For rank three change coordinates to $\operatorname{tr}M=0$.
+We spell out why the descent in \cite{nonary},
+Proposition 2.1, still works after this cut. The singular
+variety is now the point-line incidence variety of the
+projective plane. Its embedded lines are exactly the fibers
+of its two projections, since the two projected degrees
+are nonnegative and add to one. Thus every projective
+linear symmetry preserves or exchanges the two families.
+After possible transposition it acts on their parameter
+planes by projective linear automorphisms, dual to each
+other by incidence. Indeed the two families identify
+with the planes by the fiber construction, with inverse
+given by the common image under the constant projection.
+The action is therefore conjugation on the incidence
+variety. This determines the ambient projective action
+since the variety is irreducible and spans the trace-zero
+space (a bilinear equation vanishing on it is proportional
+to the trace equation). A projectivity fixing it pointwise
+would have it in one eigenspace.
+
+Consequently projective descent extends to the full matrix
+space by conjugations and conjugations composed with
+transpose. These lift uniquely in this group of linear
+maps fixing the identity, so the cocycle holds there too.
+There is no scalar ambiguity for the resulting projective
+zero locus, and its linear spaces descend with it.
+As in \cite{nonary} the model is the trace-zero part of
+a degree-three central simple algebra over $\Q$, or the
+trace-zero part of the fixed space of a unitary involution
+over a quadratic extension. In a split algebra the ordinary
+model has a six-dimensional zero space before taking trace
+(set the last row to zero). In the unitary model multiply
+by the invertible Hermitian matrix defining the involution
+to identify the fixed space with Hermitian matrices.
+Vanishing of the bottom two by two block gives a
+five-dimensional rational zero space. In either case
+imposing trace costs at most one dimension, contrary to
+$k(C)\le1$. In the nonsplit cases Brauer--Hasse--Noether
+gives a finite place of division. In the unitary case it
+lies over a split prime since the involution negates the
+invariant of order three. Projection onto one local factor
+then identifies the fixed space with the division algebra.
+Already before the cut there is no nonzero local zero.
+
+For the decision, in the rational singular case projection
+is birational. In coordinates the equation is
+$xQ(y)+D(y)=0$ with $Q\ne0$ by zero radical. The form is
+geometrically integral by the singular dimension bound.
+Thus smooth local points can be perturbed into $Q\ne0$
+and approximated simultaneously by rational zeros by
+ordinary weak approximation in the $y$ coordinates.
+For a full coset translated back to the origin, impose
+its conditions at the finite set where it differs from
+$\Z_p^8$. Clear any new denominators by multiplying the
+rational vector by an integer sufficiently close to one
+at the old primes, using CRT. This keeps a zero in the
+coset. In the local division case smooth local solubility
+everywhere is impossible. In both cases interleave search
+for a point with the singular-prime decision of \cite{tools}.
+\end{proof}
+
+\begin{corollary}\label{cor:smoothonly}
+If every integral affine cubic in four variables with
+\emph{both} smooth projective closure and smooth section
+at infinity has an integer zero whenever it has a
+$\Z_p$-zero at every prime, then $I_\infty\equiv_T I_7$
+with at most one forward query.
+\end{corollary}
+\begin{proof}
+Only a translated cone with four-dimensional singular
+locus remains in Theorem~\ref{thm:parallel}. Its top $C$
+has zero radical by activity, and $k(C)\le1$ since the
+homogenization adds a free coordinate and $k(G)\le2$.
+Apply Theorem~\ref{thm:endpoint}. Thus the interleaved
+search in Theorem~\ref{thm:parallel} works with just the
+stated hypothesis.
+\end{proof}

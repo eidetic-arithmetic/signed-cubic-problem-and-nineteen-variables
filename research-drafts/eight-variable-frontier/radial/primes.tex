@@ -1,0 +1,190 @@
+\section{Four prime cubes}\label{sec:primes}
+
+The four integers in Theorem~\ref{thm:cubes} can be made
+prime if we allow the coefficients inside the congruence
+cube to vary. We first give a version of the denominator
+argument which also applies on a fixed quaternary input.
+
+\begin{lemma}\label{lem:onepole}
+Let $P$ be a rational zero of a rational cubic polynomial
+and let a rational space of directions of dimension $r\ge2$
+give the expansion
+\[
+              F(P+W)=B(W)+C(W)
+\]
+with $B$ a nonzero quadratic form and $C$ a cubic form
+irreducible over $\Q$. Coordinates on that space are
+understood to come with an injective linear map into the
+original space. At every finite place require a local open
+set in the ambient coordinates, equal to the integral box
+almost everywhere. Suppose each contains a value of
+\[
+                R(W)=P-B(W)W/C(W),\qquad B(W)C(W)\ne0 .
+\]
+Then there are rational zeros satisfying all requirements
+except at one arbitrarily large prime $p$, where the
+denominator is exactly $p$ locally. Moreover the pairs
+$(p,pR(W))$ so obtained are Zariski dense in the closure
+of
+\[
+                     (\lambda,\lambda R(W)).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose integral coordinates and clear a common denominator
+of $B,C$. Include in $S$ all exceptions of the boxes,
+$P$, the embedding and its rank in reduction, the content
+of $C$, and all primes through three. At $S$ choose local
+directions as in the hypothesis and scale to be integral.
+Choose an integral $u$ close enough to them with
+$B(u)C(u)\ne0$. Such $u$ are Zariski dense by CRT.
+Set
+\[
+        h=\prod_{q\in S}q^{v_q(C(u))}.
+\]
+Choose $m$ supported on $S$ sufficiently divisible so that
+for any integral $v$ the binary form
+\[
+                 f(X,Y)=C(Xu+mYv)/h
+\]
+is integral and reduces to a nonzero multiple of $X^3$
+at each $q\in S$. Also require that whenever $X$ is a
+unit there, the projective direction still gives the
+required local output. This uses homogeneity of degree
+zero of $R$.
+
+For $q\notin S$ dividing $C(u)$ require $C(v)$ a unit.
+This is possible since $q>3$ and $C$ is nonzero in
+reduction. Hence $f$ has no fixed prime divisor by testing
+$(1,0)$ and $(0,1)$. We may impose irreducibility over
+$\Q$ and coprimality with $B(Xu+mYv)$ on this same
+progression of $v$. Indeed $C(Xu+mv)$ is irreducible
+jointly in $X,v$ by a linear change of variables, with
+constant nonzero leading coefficient in $X$. The analogous
+quadratic is coprime to it. Apply Hilbert irreducibility
+in integral parameters after the progression substitution,
+avoiding the resultant zero set. The leading cubic
+coefficient also excludes a root at infinity.
+
+By Heath-Brown--Moroz \cite[Theorem 1]{hbm} the form
+$f$ takes arbitrarily large prime values $p$. The pairs
+$(X,Y)$ giving these primes are Zariski dense in the
+binary plane even after a finite exclusion. Indeed to
+avoid any nonzero integral polynomial choose a large
+auxiliary prime and a residue pair there at which both
+it and $f$ are units. Restrict to this pair modulo the
+prime. There is still no fixed divisor, so the progression
+version of the same theorem applies.
+
+For $W=Xu+mYv$ the denominator $C(W)=hp$ has only one
+prime off $S$. At $S$ the variable $X$ is a unit. Take
+$p$ outside the fixed resultant and all exceptions.
+The pair is primitive modulo $p$ and $B(W)$ is a unit
+there by the resultant. Hence $W$ is nonzero in reduction
+also in the ambient coordinates, and $R(W)$ has a simple
+pole at $p$. Finally any polynomial relation on our
+pairs pulls back identically along
+$(f(X,Y),f(X,Y)R(W))$ by binary density. Setting $Y=0$
+gives the whole scaling line over $R(u)$ in the closure.
+Vary $u$ to finish.
+\end{proof}
+
+\begin{corollary}\label{cor:primeeight}
+In the noncone case of Theorem~\ref{thm:eight}, smooth
+local points in a full coset give rational zeros meeting
+all the local requests except for one arbitrarily large
+simple prime denominator. One may avoid any prescribed
+proper closed subset of the hypersurface.
+\end{corollary}
+\begin{proof}
+Use coset coordinates. The center construction there gives
+precisely the hypotheses of Lemma~\ref{lem:onepole} on the
+septenary tangent space. On the tangent section a point
+with nonzero cubic displacement is its own radial output.
+At the good primes where the center has a pole we can
+enforce this by perturbing a smooth local point, since
+the section has irreducible top and $B_P\ne0$.
+To avoid a closed subset shrink one smooth local box
+off it before choosing the center.
+\end{proof}
+
+\subsection{A prime in each column}
+
+\begin{proposition}\label{prop:sevenprime}
+Let $H$ be a smooth rational septenary cubic form.
+Suppose $H=1$ has local points in prescribed open boxes
+at all finite places, with the integral box used almost
+everywhere. Then pairs $(p,A)$ with
+\[
+              H(A)=p^3,\qquad A/p\text{ in the boxes off }p,
+       \qquad A\in\Z_p^7\setminus p\Z_p^7
+\]
+are Zariski dense on $H(A)=z^3$ with $z=p$ arbitrarily
+large prime.
+\end{proposition}
+\begin{proof}
+Repeat the center argument of Section~\ref{sec:eight} on
+$H=1$. Here the closure itself is the smooth cubic in
+eight coordinates, so use \cite{smooth} directly without
+the preliminary hyperplane. For clarity, every hyperplane
+restriction of $H$ is geometrically integral also in good
+reduction by the two-factor dimension argument there.
+Thus at all sufficiently large good primes each affine
+hyperplane with unit spatial row has a smooth integral
+point on the level, uniformly in the row and constant.
+Choose a rational center $P$ in the boxes at the remaining
+primes, including all box exceptions, with smooth tangent
+top and nonzero quadratic term. These are nonempty open
+conditions by the same tangency argument for smooth
+closure and boundary. Such centers are Zariski dense by
+finite approximation.
+
+At primes where $P$ has a pole its primitive projective
+reduction lies on the smooth boundary. Thus the tangent
+row has a unit spatial entry and the uniform assertion
+applies. Perturb as in Corollary~\ref{cor:primeeight}.
+At the other primes the tangent space now has dimension
+six, still greater than four. The isotropic or kernel
+argument of Section~\ref{sec:eight} supplies radial
+outputs arbitrarily near $P$. Lemma~\ref{lem:onepole}
+applies. The closure of the outputs for each center
+contains the center, for example by taking a local limit
+at one integral place as just proved. Thus the closure
+of the pairs contains every scaling line through the
+dense set of centers at height one, proving the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:primemarks}
+For every failure in Theorem~\ref{thm:cubes} and every
+$N\ge1$ there is a Zariski dense set of smooth integral
+quaternary forms $D$ with
+\[
+ D(e_i)=p_i^3,\qquad
+ D(X)\equiv\left(\sum_i p_i X_i\right)^3\bmod N,\qquad
+                         1\notin D(\Z^4),
+\]
+where the $p_i$ are distinct primes greater than any
+specified bound and prime to $N$.
+\end{theorem}
+\begin{proof}
+Use the level $H$ and boxes about $w_q$ at $S$ of
+Section~\ref{sec:cubes}. Apply Proposition~\ref{prop:sevenprime}
+four times successively, excluding all previous primes and
+$S$. This gives $A_i$ integral off $S$, including at $p_i$,
+with $A_i/p_i$ as close to $w_q$ as needed throughout $S$.
+Thus $D=H(A\,\cdot)$ is integral everywhere. At $S$ it is
+coefficientwise close to the indicated cube, including
+modulo $q$ even when $q\nmid N$. For a level-one point the
+weighted sum $\sum p_i X_i$ is a unit there, so division
+by this sum gives exactly the same control of the output
+as in Theorem~\ref{thm:cubes}. This rules out representation
+of one. Projection of the cone $H(A_i)=z^3$ to $A_i$ is
+dominant. Successive choices are therefore dense in the
+matrix space, and Lemma~\ref{lem:dominant} finishes.
+\end{proof}
+
+This conclusion preserves local anisotropy at infinity
+whenever present in the source. We have not prescribed
+$p_i\equiv1\bmod N$. Nor does a simple pole tend to
+integrality as its prime tends to infinity.

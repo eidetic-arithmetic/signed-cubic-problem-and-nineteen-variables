@@ -1,0 +1,198 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.89in,top=.96in,bottom=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ink}{HTML}{142D45}
+\definecolor{grey}{HTML}{405769}
+\definecolor{wash}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The balanced divisor ranges}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}NUMBER THEORY\quad / \quad RESEARCH SUPPLEMENT}
+\fancyhead[R]{\footnotesize\sffamily\color{grey}22 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Simultaneous local selection \quad / \quad Fixed spacing}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\pagehead}[2]{\pdfbookmark[1]{#2}{ch#1}{\sffamily\bfseries\color{teal}#1\quad}\textcolor{ink}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\slabel}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\td}{\mathrm d}
+
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Pn}{\mathcal P}
+\newcommand{\Sift}{\mathcal S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Err}{\mathcal R}
+\newcommand{\ep}[1]{e_{#1}}
+\pdfbookmark[1]{Balanced ranges}{start}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont The balanced divisor ranges\par}
+{\large A fixed-shift estimate for the signed cubic-fibre discrepancy\par}
+\sub{Result}
+Use the notation of \emph{Signed dispersion for the third shift} [1], equations (8)--(10). Set \(L=\log X\), fix \(0<\theta<1/3\), and put \(E=\exp(L^\theta)\). In each dyadic box write \(K=AD_0,\ T=RSK\). Write \(\Err_{\le H}\) for the portion of the remainder in [1] with \(T\le H\).
+\panel{\slabel{Proposition.} At the specified shift \(2\), unconditionally,
+\[
+ |\Err_{\le XE}|\ll_{\theta,m,\delta,\eta,\lambda} X L^{-2+3\theta}=o(B_2).
+ \tag{1}
+\]
+This includes \emph{all} the boxes with \(R,S,K\) each within any fixed power of \(\log X\) of \(X^{1/3}\). At \(\theta=1/4\) the error is \(O(X/L^{5/4})\).}
+The earlier comparison with \(B_2\asymp_m X/L\) gives
+\[
+ C_2\ \ge\ .012 B_2+\Err_{>XE}+O(X L^{-2+3\theta}).
+\]
+Here \(C_2\) counts \(X<t\le2X,\ t\equiv3\bmod M\) with no inert divisor in any of \(t,t-1,t-2\) outside \(M=\operatorname{lcm}(108,m)\). This is a sufficient subfamily for local acceptance. The displayed estimate leaves a large-product term of unknown sign. It does not prove the matching lower bound.
+
+\sub{The sum being estimated}
+Let \(\Pn\) consist of inert primes of \(\Q(\sqrt[3]2)\) outside \(M\). The boxes in [1] contribute
+\[
+ \sum_{r,s,a,d}\mu(r)\mu(s)u_a\lambda_d
+ \left(\Delta(r,s,ad)-\frac{\Delta(r,s,a)}d\right). \tag{2}
+\]
+All indices are squarefree products of primes in \(\Pn\), in intervals \([R,2R),[S,2S),[A,2A),[D_0,2D_0)\) respectively. The error \(\Delta(r,s,k)\) counts \(X<t\le2X\) in the classes \(0,1,2,3\) modulo \(r,s,k,M\), minus \(X/(Mrsk)\) on compatible tuples. It is zero on incompatible tuples. Compatibility is pairwise coprimality here.
+
+The two moduli \(r,s\) come from the exact M\"obius expansions of the fully sifted pair. Their prime support, as well as that of \(ad\), is used on p.~5. The estimates on pp.~2--4 also work with arbitrary separated bounded coefficients on the stated squarefree support.
+\newpage
+\pagehead{02}{Reducing to an inverse sum}
+The supports of \(a,d\) are separated at \(X^\delta\), with \(d>1\), \(ad\le X^{1-\sigma}\), \(\sigma=\eta/2-\lambda>0\). Thus \(d>X^\delta\), and \(k=ad\) determines \(a,d\) uniquely. Since \(|u_a|\le1\), \(|\lambda_d|\le3^{\omega(d)}\le 3^{1/\delta}\), the grouped coefficient is bounded, including for fixed dyadic restrictions. All constants may depend on the fixed parameters.
+
+The subtracted term in (2) costs \(O(T X^{-\delta})\) per box. Boxes with \(T<X/E\) cost \(O(T)\) in total per box. There are \(O(L^4)\) boxes, so it remains to handle the first term for \(X/E\le T\le XE\). Sort the lengths \(R,S,K\) as \(J\ge N\ge W\). Then \(N\ge X^{c_*}\) for some fixed \(c_*>0\). Indeed if \(K\) is largest use \(RS\ge X^\sigma/E\), and otherwise use \(K>X^\delta/4\).
+
+\sub{Two choices of factorization}
+Use letters \(x,y,\ell u\) for a permutation of \(r,s,k\), with lengths \(J_x,F,C U\) respectively, up to absolute constant factors. The corresponding residues are \(b_0,b_1,b_2\) in some order of \(0,1,2\). The following choices will be used.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \slabel{Unequal sizes.} If \(J/W\ge E^{400}\) and \(W\ge E^{400}\), use \(J_x=J,F=N,\ell=1,U=W\). If \(W<E^{400}\) and \(J/N\ge E^{400}\), take \(J_x=J,F=W,\ell=1,U=N\). Otherwise for \(W<E^{400}\) and \(J/N<E^{400}\), we have \(J,N=X^{1/2+o(1)}\). These boxes were already removed in [1, p.~8].
+\item \slabel{Nearly equal sizes.} If \(J/W<E^{400}\), every length is within \(E^{500}\) of \(X^{1/3}\) multiplicatively. When one variable has a divisor \(E^{1200}\le u\le X^{1/20}\), use that variable as \(\ell u\). Choose the first such variable, then its least eligible divisor, and split \(u\) dyadically. These choices are separate restrictions on the three variables. Freeze \(\ell\), so the remaining coefficient on \(u\) is arbitrary and bounded. The case with no such divisor is on p.~5.
+\end{itemize}
+For fixed \(y,\ell\) put \(v_u=My\ell u\), and let \(A_u\) have residues \(b_1-b_0,b_2-b_0,3-b_0\) modulo \(y,\ell u,M\). The normalized CRT root is
+\[
+ \frac{t_0}{xv_u}\equiv\frac{b_0}{xv_u}+\frac{A_u\overline x}{v_u}\pmod1 .
+\]
+Only compatible \(y,\ell,u\) are used. The inverse is modulo \(v_u\).
+
+\newpage
+\pagehead{03}{Cauchy and a periodic shift}
+Write \(e_q(t)=\exp(2\pi i t/q)\). For \(1\le |j|\le E^4\) consider
+\[
+ S_{y,\ell}=\sum_{x\asymp J_x}\alpha_x
+ \sum_{\substack{u\asymp U\\(x,v_u)=1}}\beta_u e_{v_u}(j A_u\overline x),
+ \qquad |\alpha_x|,|\beta_u|\ll1 .
+\]
+Cauchy in \(x\) removes its weight and extends the outer sum of squares to the full interval. For a pair \(u_1,u_2\) the resulting sum over \(x\) is a single reciprocal phase modulo \(My\ell[u_1,u_2]\), vanishing on nonunits. Its coefficient modulo \(y\), in local additive-character coordinates, is
+\[
+ j(b_1-b_0)\overline{M\ell}\,(\overline{u_1}-\overline{u_2})\pmod y .
+\]
+At primes dividing just one of \(u_1,u_2\), the coefficient is a unit times \(j\), since all support primes exceed 3. Let \(g=(u_1,u_2)\). Pairs with \(g>E^{100}\) cost \(O(U^2/E^{100})\) pairs by summing \(O((U/g)^2)\). This includes the diagonal for large \(X\).
+
+\sub{Remove one period}
+For the other pairs factor the modulus into coprime parts \(P,Q\), as follows.
+\[
+\begin{array}{c|cc}
+ &P&Q\\\hline
+ \text{unequal sizes}&M u_1& y u_2/g\\
+ \text{nearly equal with a divisor}&M\ell&y[u_1,u_2]
+\end{array}
+\]
+The phase on units factors as \(f_P(x)e_Q(B\overline x)\), where \(f_P\) is periodic of modulus \(P\), extended by zero off units. The local formulas imply
+\[
+ (B,Q)\le |j|\,g\,(y,u_1-u_2).
+\]
+In both rows \(P\le J_x E^{-300}\) for large \(X\), and
+\[
+ \sqrt Q/J_x+1/\sqrt Q\ll E^{-149}. \tag{3}
+\]
+In the first row use \(F\le J_x,\ U\le J_x E^{-400},\ U\gg E^{400}\), and \(g\le E^{100}\). In the second row \(P\ll X^{1/3}E^{500-1200}\), \(Q\gg X^{1/3}E^{-500}\) and \(Q\ll X^{1/3+1/10}E^{500}\).
+
+Let \(Z_{12}\) denote the \(x\)-sum and \(H=\lfloor E^{80}\rfloor\). Average its interval-supported summand over shifts \(hP,\ 1\le h\le H\), then apply Cauchy on the enlarged interval of length \(O(J_x)\). The diagonal and off-diagonal terms give
+\[
+ |Z_{12}|^2/J_x^2\ll H^{-1}+\frac1H\sum_{h=1}^H |D_h|/J_x ,
+\]
+where \(D_h\) is the correlation on the overlap at displacement \(hP\).
+\newpage
+\pagehead{04}{Completion and the sharp interval}
+The factor from \(P\) in \(D_h\) is just \(\mathbf1_{(x,P)=1}\). Expand it by inclusion-exclusion over divisors of \(P\), all coprime to \(Q\). For each divisor, completion of the remaining interval gives
+\[
+ \frac{|D_h|}{J_x}\ll
+ \tau(P) 8^{\omega(Q)} L
+ \left(\frac1{\sqrt Q}+\frac{\sqrt Q}{J_x}\right)
+ (B,Q)^{1/2}(h,Q)^{1/2}. \tag{4}
+\]
+Indeed at \(p\mid Q\) the complete sum, after an invertible change of variable, has phase \(B((x+hP)^{-1}-x^{-1})+a x\), omitting the poles. If \(p\nmid Bh\) the two distinct simple poles give the Weil bound \(8\sqrt p\), uniformly in the completion frequency \(a\). Otherwise use \(p\). Multiply by CRT since \(Q\) is squarefree. A completed interval of length at most \(O(J_x)\) costs \(O(J_x/Q+\log(2Q))\) times the maximal complete sum. This proves (4).
+
+\sub{Averaging the exceptional factors}
+We have \(H^{-1}\sum_{h\le H}(h,Q)^{1/2}\le\tau(Q)\). The average over \(y,\ell,u_1,u_2\) of all the divisor losses in (4), including \(\tau(Q)\) and \((y,u_1-u_2)^{1/2}\), is \(L^{O(1)}\) when normalized by \(FCU^2\). For the latter factor, fix a nonzero difference \(d'\). The average of \((y,d')\) over \(y\asymp F\) is \(O(\tau(|d'|))\) by counting multiples. Average over differences, then use Cauchy with the other factors. Their squared product is bounded by fixed divisor powers in each variable, with polylogarithmic means. In the first row \(\ell=1,C=1\).
+
+Thus (3)--(4) cost \(\ll E^{-149+52}L^{O(1)}\) on average, since \((|j|g)^{1/2}\le E^{52}\). The diagonal of the shift average costs \(O(E^{-80})\). Taking square roots, adding the discarded pairs, and taking the Cauchy square root from p.~3 gives
+\[
+ \sum_{y,\ell}|S_{y,\ell}|\ll FCJ_x U E^{-20}.
+\]
+All averages here use the full lengths, so restricting any coefficient support is harmless.
+
+\sub{Back to the CRT error}
+Use the Vaaler sawtooth approximation at both endpoints with degree \(\lfloor E^4\rfloor\), as in [1, p.~9]. The constant error costs \(O(T/E^4)\). For each nonzero mode restore the smooth phase \(j(x_0-b_0)/(xv_u)\), \(x_0=X,2X\), by Fourier inversion in \(\log(xu/(J_xU))\). A smooth compact cutoff and one derivative bound the transform's integral norm by \(O(1+|j|X/T)=O(E^5)\) uniformly in \(y,\ell\). The twists separate and preserve the coefficient bounds. The error polynomial uses absolute coefficients with the same separation. Summing mode weights \(O(1/|j|+E^{-4})\) and all dyadic choices costs at most \(L^{O(1)}\). The resulting total is \(O(X E^{-3} L^{O(1)})\).
+
+\newpage
+\pagehead{05}{When none of the three divisors splits}
+Suppose all three of \(r,s,k\) lie in
+\[
+ I=[X^{1/3}E^{-501},X^{1/3}E^{501}]
+\]
+and none has a divisor in \([E^{1200},X^{1/20}]\). Each such integer \(n\) has a unique decomposition \(n=bv\), where \(b<E^{1200}\) is its part supported on primes below \(E^{1200}\), and every prime of \(v\) exceeds \(X^{1/20}\). Indeed a first partial product of small primes reaching \(E^{1200}\) is at most \(E^{2400}<X^{1/20}\). Also \(v>1\) by size.
+
+\sub{Two harmonic estimates}
+Write \(\mathcal B\) for all integers below \(E^{1200}\) supported on \(\Pn\). Mertens for the inert set of density \(1/3\) gives
+\[
+ \sum_{b\in\mathcal B}1/b\ll (\log E)^{1/3}=L^{\theta/3}.
+\]
+Write \(\D\) for the indicated nonsplitting integers in \(I\) supported on \(\Pn\). Then
+\[
+ \sum_{n\in\D}1/n\ll L^{-1+4\theta/3}. \tag{5}
+\]
+For fixed \(b\), in each of \(O(\log E)\) dyadic intervals for \(v\) there are \(O(V/L)\) such integers of size \(V\). To check this, mark one prime \(p>X^{1/20}\) and sum the prime upper bound \(O(V/(wL))\) for \(v=wp\). The reciprocal sum over \(w\) is bounded by the Euler product on \(X^{1/20}<p\le 2X\), which is \(O(1)\). This proves (5).
+
+\sub{Count the actual solutions before summing the errors}
+The absolute CRT main terms cost \(O(X L^{-3+4\theta})\) by (5) cubed. For the actual counts fix \(r,s\in\D\) and the small part \(b\) of \(k\). Count the simultaneous classes modulo \(M,r,s,b\), omitting incompatible choices. Since \(rsb\le X^{2/3}E^{2202}=o(X)\), the count is \(O(X/(rsb))\). For each resulting \(t\), there are only \(O(1)\) choices of \(v\mid t-2\) supported on primes above \(X^{1/20}\), since \(t-2\le2X\) has at most 21 such factors. The coefficient bound and uniqueness of \(a,d\) give a total
+\[
+ \ll X\left(\sum_{r\in\D}1/r\right)^2\sum_{b\in\mathcal B}1/b
+ \ll X L^{-2+3\theta}.
+\]
+No dyadic multiplicity is needed here. Each tuple belongs to one original box. This proves (1). The gain comes from counting only two large divisors in progressions while keeping the small part of the third.
+\newpage
+\pagehead{06}{The remaining large products}
+There is also a refinement when \(T>XE\). For each box set \(D_*=T/X\), and fix
+\[
+ 0<\epsilon<\min(10^{-7},\delta/10000,\sigma/10000).
+\]
+For \(XE<T\le X^{1+\epsilon}\), repeat pp.~2--4 with \(D_*\) in place of \(E\). The second largest length is at least \(\min(X^\delta/4,X^{(\sigma-\epsilon)/2})\), hence exceeds \(D_*^{400}\). If the smallest length is below \(D_*^{400}\) and \(J/N<D_*^{400}\), the old exclusions still apply since the largest length is at most \(X^{(1+401\epsilon)/2}\). All comparisons in (3) persist by the choice of \(\epsilon\). The subtracted term in (2) costs \(O(X^{1+\epsilon-\delta})\) per box.
+
+Consequently, up to \(o(B_2)\), in this extended range it suffices to retain only the term containing \(\Delta(r,s,ad)\) in (2), with its original signed coefficients, subject to
+\[
+ J/W<D_*^{400},\qquad
+ \text{none of }r,s,k\text{ has a divisor in }[D_*^{1200},X^{1/20}].
+\]
+The estimate on p.~5 for this part would now cost \(O(X(\log D_*)^3/L^2)\) on a common scale. At \(D_*=X^\epsilon\) this estimate is insufficient even for fixed small \(\epsilon\).
+
+\panel{\slabel{What is still needed.} Let \(\Err^*\) consist of this restricted sum and all the original remainder boxes with \(T>X^{1+\epsilon}\). Then
+\[
+ \Err=\Err^*+O(XL^{-2+3\theta}).
+\]
+For instance \(\Err^*\ge-.008 B_2\) would imply the requested \(\Err\ge-.009 B_2\) for all sufficiently large \(X\). No such estimate follows from the bounds above.}
+When \(r,s,k\) have lengths near \(X^{.4}\), the number of potential tuples is of order \(X^{1.2}\) before arithmetic restrictions. A small relative saving on that scale does not control the error at scale \(X/L\). Extending (1) by summing the same bound over unrestricted larger products would lose precisely this distinction.
+
+\sub{References}
+{\small
+[1] \emph{Signed dispersion for the third shift}, accompanying supplement, pp.~6--10. The present proof of (1) uses the definitions and support bounds there. Its application to \(C_2\) uses the earlier lower sieve as well.\par
+[2] J. D. Vaaler, \emph{Some extremal functions in Fourier analysis}, Bull. AMS 12 (1985), 183--216. For the rational-function Weil bound see H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, ch.~11.\par
+[3] For background on the periodic differencing method see A. J. Irving, \href{https://arxiv.org/abs/1503.07156}{\emph{Estimates for character sums and Dirichlet L-functions to smooth moduli}}. The local phase and differencing estimates used here are given on pp.~3--4.}
+\end{document}

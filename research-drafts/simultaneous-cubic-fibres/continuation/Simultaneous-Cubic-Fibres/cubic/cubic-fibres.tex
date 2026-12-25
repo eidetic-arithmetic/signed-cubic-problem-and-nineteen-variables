@@ -1,0 +1,267 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.89in,top=.96in,bottom=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ink}{HTML}{142D45}
+\definecolor{grey}{HTML}{405769}
+\definecolor{wash}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Local acceptance on three consecutive cubic fibres}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}NUMBER THEORY\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\footnotesize\sffamily\color{grey}22 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Simultaneous local selection \quad / \quad Three consecutive fibres}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\pagehead}[2]{\pdfbookmark[1]{#2}{ch#1}{\sffamily\bfseries\color{teal}#1\quad}\textcolor{ink}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\slabel}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\td}{\mathrm d}
+
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\begin{document}\color{ink}
+\pdfbookmark[1]{Counts and densities}{ch1}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont Local acceptance on three\\consecutive cubic fibres\par}
+\vspace{2pt}
+{\large A fixed-spacing experiment and two partial sieve results\par}
+\vspace{5pt}
+For \(D(t)=t(t-1)(t-2)/6\), let \(N(X)\) count integers \(|t|\le X\) for which
+\[
+                       x^3-2y^3=-D(t)
+\]
+has a solution over \(\Z_p\) for every prime \(p\), and over \(\R\). Witnesses may vary with the place. Let \(T(X,z)\) impose only the primes \(p\le z\) and the real condition. Both counts include the three zero targets. Write \(L=2X+1\) for integer \(X\).
+\panel{\slabel{Exact count.} At \(X=10^9\), all tests accept \textbf{43,120,391} of the \(2,000,000,001\) parameters. Of the \(334,526,591\) passing through 31, only \(12.8900\%\) survive. The difference is \(291,406,200\) parameters.}
+\sub{Full and fixed-cutoff counts}
+\begin{center}\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+\(X\)&\(T(X,31)\)&\(N(X)\)&\(100T/L\)&\(100N/L\)&\(N\log X/L\)\\
+\midrule
+\(10^2\)&40&32&19.9005&15.9204&0.73316\\
+\(10^3\)&319&135&15.9420&6.7466&0.46604\\
+\(10^4\)&3,372&1,007&16.8592&5.0347&0.46372\\
+\midrule
+\(10^5\)&33,448&8,011&16.7239&4.0055&0.46115\\
+\(10^6\)&334,518&66,403&16.7259&3.3201&0.45870\\
+\(10^7\)&3,345,322&563,045&16.7266&2.8152&0.45376\\
+\(10^8\)&33,452,660&4,883,289&16.7263&2.4416&0.44977\\
+\(10^9\)&334,526,591&43,120,391&16.7263&2.1560&0.44680\\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\color{grey}The first three rows reproduce the six independent benchmarks. Densities are percentages. The last column uses the natural logarithm and the full interval length.}
+\sub{What the bounds establish}
+The fixed-cutoff density tends to \(0.16726335\ldots\). The full density tends to zero by the manuscript's sieve upper bound [1]. The slow decline of the last column is compatible with order \(X/\log X\). It cannot establish a positive limiting constant.
+ 
+A second cubic family raises the explicit unrestricted lower bound to
+\(N(X)\ge 1.26547\ldots\,X^{1/3}-O(1)\) (p.~3). At least \(\gg X/\log X\) parameters have at most two remaining obstructions after a power cutoff (pp.~4--5). A separate estimate controls the largest primes (p.~6). \textbf{The optimal full lower exponent remains open.}
+\newpage
+\pagehead{02}{Local tests and their densities}
+Take \(A=-D(t)\). Zero is represented by \((0,0)\), and \(y=0\) settles the real place. For \(A\ne0\) put \(e=v_p(A)\), \(U=A/p^e\), and let \(\I\) be the primes \(p\ge5\) for which \(2\) is a noncube modulo \(p\). Equivalently \(p\equiv1\bmod3\) and \(2^{(p-1)/3}\not\equiv1\bmod p\).
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Prime & Necessary and sufficient condition\\
+\midrule
+\(2\)& \(e\equiv0,1\pmod3\)\\
+\(3\)& \(e\equiv1\pmod3\), or \(3\mid e\) and \(U\equiv\pm1,\pm2\pmod9\)\\
+\(p\in\I\)& \(3\mid e\)\\
+Other \(p\ge5\)& Always\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{At 2.} The nonzero summands have valuations \(3v_2(x)\) and \(1+3v_2(y)\), so no cancellation is possible. Every odd unit has a cube root by Hensel. After removing a cube power of 2, take \(y=0\) for valuation zero or \(x=0\) for valuation one.
+
+\textbf{At 3.} Remove common factors of 3 from the pair. A primitive pair gives precisely \(\pm1,\pm2,\pm3\bmod9\) since cubes are \(0,\pm1\). Every unit in \(\pm1\bmod9\) is a cube, by lifting \(z+3z^2+3z^3=(U-1)/9\) after adjusting sign. For \(\pm2\) take \(x=0\). For a reduced target \(B\equiv\pm3\bmod9\) take \(y=\mp1\), so \(B+2y^3\equiv\pm1\bmod9\). This proves both directions, including rejection at \(e\equiv2\bmod3\).
+
+\textbf{At larger primes.} Units lift from smooth affine points. For \(p\ge11\) the projective diagonal cubic has at least \(p+1-2\sqrt p>3\) points by Hasse, with at most three at infinity. Cubing is bijective at 5, and \(\{0,\pm1\}-2\{0,\pm1\}\) covers the field at 7. For a divisible target a cube root of 2 gives a smooth zero. Without one both coordinates must be divisible by \(p\), giving descent by \(p^3\).
+\textbf{Examples.} \(D(6)=20\) fails at 2 alone. At 3, \(D(10)=120\) passes despite its unit part \(4\bmod9\), since \(e=1\). Both \(D(17)=680\) and \(D(27)=2925\) fail at 3, respectively by the unit and valuation tests. Finally \(D(688)=2^4\cdot7^3\cdot43\cdot229\) passes everywhere despite the inert factor 7.
+\sub{Haar probabilities for a uniform parameter}
+For \(n=t-1\) even, failure at 2 means \(v_2(n)=3,6,\ldots\), of total mass \(1/14\). For \(n\) odd, one neighbour has valuation 1. The other has valuation \(k\ge2\) with unconditional mass \(2^{-k}\). Failure at \(k=2,5,\ldots\) contributes \(2/7\). Thus \(\mu_2=9/14\).
+
+Exactly one factor has 3-adic valuation \(k\ge1\), of mass \(2/3^k\), giving \(e=k-1\). Write that factor \(3^k u\). After dividing by \(3^{k-1}\), the target is a unit polynomial in \(u\) reducing to a nonzero multiple of \(u\bmod3\), with unit derivative. It permutes the units modulo 9. Hence \(\mu_3=(4/9+2/9)/(1-3^{-3})=9/13\).
+
+For \(p\in\I\) the three roots are distinct. Each has exact valuation \(j\ge1\) with mass \((1-1/p)p^{-j}\). Summing the forbidden exponents gives \(\mu_p=1-3(p+1)/(p^2+p+1)\).
+\newpage
+\pagehead{03}{A second family and a density model}
+\sub{Proved lower bound for the unrestricted count}
+Consider \(t=1+a u^3\) with \(a=2\) or 4, \(u\in\Z\). The first row below is Theorem 1.1 of [1]. The second is an additional disjoint contribution away from \(u=0\).
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}crcc@{}}
+\toprule
+\(a\)&\(v_2(D)\) for \(u\ne0\)&\(D(1+a u^3)\bmod9\) for \(u=1,2,4\)&Allowed classes of \(u\bmod 9\)\\
+\midrule
+2&\(3v_2(u)\)&\(1,5,7\)&\(\pm1,\pm4\)\\
+4&\(1+3v_2(u)\)&\(1,2,4\)&\(\pm1,\pm2\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+An inert prime can divide neither \(au^3-1\) nor \(au^3+1\), since then \(2\) or \(2^2\) would be a cube, and either implies that \(2\) is a cube. Its valuation in \(au^3\) is a multiple of three. The 2-adic test always passes. At 3 use
+\[
+ D(1+a u^3)=\frac a2\,u^3\,\frac{a^2u^6-1}{3}.
+\]
+For nonzero \(u\) divisible by 3 the valuation is \(3v_3(u)-1\), which fails. For units, \(u\bmod9\) fixes \(u^3\bmod27\), so the three entries and their negatives settle all cases. Both families include \(t=1\). Their other values are distinct by \(v_2(t-1)\bmod3\). Counting residue classes proves
+\panel{\centering \(\ds N(X)\ \ge\ \frac89\big(2^{-1/3}+4^{-1/3}\big)X^{1/3}-O(1).\)}
+For a progression \(3\bmod m\), retain the allowed classes modulo \(\operatorname{lcm}(9,m)\) with \(au^3\equiv2\bmod m\). The extra family may disappear, for example when \(4\mid m\).
+\sub{Exact fixed-cutoff limit}
+By CRT, for each fixed \(z\ge3\),
+\[
+ \lim_{X\to\infty}\frac{T(X,z)}L=P(z)=
+ \frac{81}{182}\prod_{\substack{p\in\I\\p\le z}}\left(1-\frac{3(p+1)}{p^2+p+1}\right).
+\]
+Indeed, truncate each valuation at depth \(k\) with enough extra digits for the unit test. The omitted neighbourhoods of the three roots have vanishing mass. At 31 the contributing primes above 3 are \(7,13,19\), giving \(P(31)=4\,480\,839/26\,789\,126\).
+\sub{Heuristic for the moving product}
+Chebotarev gives inert density \(1/3\), hence \(P(z)\sim C/\log z\) for \(C>0\). For one shift the inert-exponent indicator has prime mean \(2/3\). Selberg--Delange [4] and Mertens give a ratio \(\e^{\gamma/3}/\Gamma(2/3)\) of its mean to its single-shift local product through \(X\). Keeping the joint local factors and multiplying three such corrections suggests
+\(N(X)/(L P(X+2))\to \e^\gamma/\Gamma(2/3)^3=0.71732\ldots\).
+The measured ratios at \(10^5,10^7,10^9\) are \(0.77624,0.76304,0.75130\). Independence of these corrections is unproved. The three linear parts in one variable are proportional, outside the finite-complexity hypothesis of [4].
+\newpage
+\pagehead{04}{A weighted sieve at fixed spacing}
+\panel{\slabel{Proposition 1.} Fix \(m\ge1\). There are \(\gg_m X/\log X\) integers \(3\le t\le X\), \(t\equiv3\bmod m\), passing at 2 and 3, for which \(B(t)=t(t-1)(t-2)\) has no inert prime divisor up to \(X^{1/8}\) and at most two distinct inert prime divisors in total.}
+\textbf{Proof.} Work on \(t\equiv3\bmod M\), \(M=\operatorname{lcm}(m,108)\). Then \(D(t)\equiv1\bmod18\), and no inert divisor of \(M\) divides \(B(t)\). Write \(Y=X/M\). Let \(S(z)\) be this progression in \([3,X]\) with all inert divisors \(\le z\) excluded, even those of exponent three. Put
+\[
+ V(z)=\prod_{\substack{p\le z,\ p\in\I\\p\nmid M}}(1-3/p).
+\]
+The group of \(x^3-2\) is \(S_3\) by Eisenstein and the nonsquare discriminant. The three-cycles are inert. The fixed-field Chebotarev prime number theorem and partial summation give \(V(z)\sim C_M/\log z\) and \(V(w)/V(z)=(\log z/\log w)(1+O_M(1/\log w))\) for \(3\le w\le z\). This is the dimension-one sieve condition.
+
+\textbf{Distribution.} For squarefree \(d\) supported on these sieving primes the count with \(d\mid B(t)\) before sifting is \(Y3^{\omega(d)}/d+O(3^{\omega(d)})\), by CRT. With \(q\mid B(t)\) additionally required for a prime \(q\ge5\), \(q\nmid Md\), replace \(Y\) by \(3Y/q\) and triple the error. We only use \(q\) outside the sieving set. Since \(3^{\omega(d)}\le\tau_3(d)\), the total error up to level \(D_q=X/(q\log^{10} X)\) is \(O(D_q\log^2 X)\). Even summed over \(q\le X^{1-\epsilon}\) this is \(o(YV(z))\) for fixed \(M,\epsilon>0\) and \(z=X^{1/8}\).
+
+Thus for \(u_q=\log q/\log X\le1-\epsilon\) the linear sieve [2,3] gives
+\[
+ \frac{3YV(z)}{q}\big(f(8(1-u_q))+o(1)\big)
+ \ \le\ \#\{t\in S(z):q\mid B(t)\}\
+ \le\ \frac{3YV(z)}{q}\big(F(8(1-u_q))+o(1)\big),
+\]
+with the stated remainder errors understood. The sieve parameter is \(\log D_q/\log z=8(1-u_q)+o(1)\) uniformly. For \(s<2\) the lower bound is trivial and the upper bound follows by sifting only to \(D_q^{1/2}\), using \(V(D_q^{1/2})/V(z)\sim2/s\). Without a marked prime the same argument gives \(\#S(z)\asymp_m X/\log X\).
+\sub{The weight}
+For \(t\in S(z)\) put \(r(t)=\#\{p\in\I:p\mid B(t)\}\). Define
+\[
+ W(t)=\sum_{\substack{q\mid B(t),\ q\ge5\\ q\notin\I,\ q\nmid M}}u_q
+       -\sum_{\substack{p\mid B(t)\\p\in\I}}(1-u_p),
+\]
+where both sums are over distinct primes. Since the product of all distinct prime divisors is at most \(B(t)\le X^3\), we have \(W(t)\le3-r(t)\). Positive total weight will therefore force the claimed result.
+\newpage
+\pagehead{05}{Certifying the positive weight}
+The linear sieve functions satisfy \(f(s)=0\) for \(0<s\le2\), \(F(s)=2\e^\gamma/s\) for \(0<s\le3\), and
+\[
+ (sf(s))'=F(s-1)\quad(s>2),\qquad
+ (sF(s))'=f(s-1)\quad(s>3).
+\]
+Use the lower estimate on non-inert primes and the upper estimate on inert primes. Chebotarev gives respective weights \(3\cdot(2/3)=2\) and \(3\cdot(1/3)=1\). Thus
+\[
+ \liminf_{X\to\infty}\frac{\sum_{t\in S(z)}W(t)}{YV(z)}
+ \ \ge\ 2\int_0^1 f(8(1-u))\,\td u
+ -\int_{1/8}^1(1-u)F(8(1-u))\frac{\td u}{u}. \tag{1}
+\]
+In detail, first take \(\epsilon\le u\le1-\epsilon\). For a continuous weight \(g\), a prime sum of \(g(u_q)/q\) there converges to its class density times \(\int g(u)\,\td u/u\). The positive term's factor \(u_q\) cancels \(1/u\). Discard the positive terms outside the interval. For \(u_p>1-\epsilon\) there are at most \(3/(1-\epsilon)\) divisors per parameter, each costing at most \(\epsilon\). Their normalized cost is \(O(\epsilon)\). Now let \(\epsilon\downarrow0\). This avoids a level estimate at \(q\) close to \(X\).
+\sub{An integer certificate for (1)}
+Write \(h(s)=sf(s)/(2\e^\gamma)\), \(H(s)=sF(s)/(2\e^\gamma)\). Divide the right side of (1) by \(2\e^\gamma\) and substitute \(s=8(1-u)\). The resulting difference is
+\[
+ A_0-B_0=\frac14\int_2^8\frac{h(s)}s\,\td s
+                 -\frac18\int_0^7\frac{H(s)}{8-s}\,\td s.
+\]
+Both functions are nondecreasing, starting at \(h=0\) through 2 and \(H=1\) through 3. On a mesh \(1/J\), the increment of \(h\) ending at \(i/J>2\) is the integral of \(H(v)/v\) from \((j-1)/J\) to \(j/J\), with \(j=i-J\). It lies between
+\[
+ \frac{H((j-1)/J)}{j}\quad\text{and}\quad\frac{H(j/J)}{j-1}.
+\]
+Interchange \(h,H\) for the increment of \(H\) above 3. The program \texttt{certificate.py} propagates these inequalities with floors for lower endpoints and ceilings for upper endpoints, in units of \(10^{-12}\). It uses the same endpoint bounds in the last two integrals. With \(J=10^4\) it gives
+\panel{\centering \( A_0\ge0.381617325615,\qquad B_0\le0.372573104103,\qquad A_0-B_0>1/125.\)}
+Consequently \(3\,\#\{t\in S(z):r(t)\le2\}\ge\sum W(t)\gg YV(z)\). This proves Proposition 1. The certificate is a finite inequality for sieve functions, independent of all parameter counts. The weight can be positive with one or two inert divisors, so it does not force full acceptance. \(\square\)
+\newpage
+\pagehead{06}{Isolating the unresolved prime range}
+\textbf{Power cutoffs.} For each fixed \(0<\alpha<1/2\), \(T(X,X^\alpha)\asymp_\alpha X/\log X\). Indeed the progression sieve on p.~4 with \(z=X^\alpha\) has limiting parameter \(1/\alpha>2\), so \(f(1/\alpha)>0\). For the upper bound one can apply [1, \S5] at a sufficiently small fixed power and use monotonicity. This makes the range of power cutoffs explicit for these three linear factors.
+\sub{An upper bound at the far end}
+\textbf{Proposition 2.} Fix \(0<\alpha<1/2\) and \(0<\eta<\min(\alpha/2,1/4)\). Among the nonzero targets passing through \(X^\alpha\), the number having an inert divisor \(p>X^{1-\eta}\) is
+\[
+                 \ll_\alpha (\eta+1/\log X)^{2/3}\,\frac X{\log X}.
+                 \tag{2}
+\]
+The same bound holds with multiplicity over such primes, since each shift has at most one.
+
+\textbf{Proof.} Write \(t=i\pm mp\), \(i\in\{0,1,2\}\), where \(1\le m\le2X^\eta\). All inert primes dividing \(m\) must occur to exponents divisible by three, since \(m<X^\alpha\) for large \(X\), and a prime above 3 divides only one shift. Denote the indicator of this condition by \(\rho(m)\).
+
+Fix \(i\), sign and \(m\). Sieve the variable \(b\le (X+2)/m\) intended for \(p\). At every prime \(\ell\ge5\) through \(w=X^c\) discard \(b\equiv0\bmod\ell\), where \(c<\alpha\) is sufficiently small. For \(\ell\in\I\), \(\ell\nmid m\), also discard valuation exactly one in each of the two other shifts \(i-j\pm mb\), \(j\ne i\). The two nonzero roots are distinct modulo \(\ell\). Thus the forbidden fraction is
+\[
+ g_m(\ell)=\frac1\ell+
+ \mathbf{1}_{\ell\in\I,\,\ell\nmid m}\frac{2(\ell-1)}{\ell^2}.
+\]
+Using moduli \(\ell^2\), CRT errors sum to \(\ll\sum_{d\le X^{1/4}}3^{\omega(d)}d=X^{1/2+o(1)}\) per \(m\). The upper fundamental lemma applies uniformly since \(g_m(\ell)\le3/\ell\), with \(1/(4c)\) sufficiently large. The product for \(m=1\) is \(\asymp_\alpha(\log X)^{-5/3}\) by Chebotarev. Omitting the extra exclusions at primes of \(m\) costs at most \(K(m)=\prod_{\ell\mid m,\,\ell\ge5}(1+5/\ell)\). This gives the upper bound
+\[
+ \ll_\alpha \frac{XK(m)}{m(\log X)^{5/3}}+X^{1/2+o(1)}.
+\]
+Finally \(\sum_{m\le U}\rho(m)K(m)/m\ll(\log(2U))^{2/3}\) by the positive Euler product. Only non-inert primes supply a \(1/\ell\) term. Sum with \(U=2X^\eta\), absorbing the errors \(O(X^{3/4+o(1)})\), to obtain (2). \(\square\)
+
+In particular Proposition 1 still leaves \(\gg_m X/\log X\) parameters if all its remaining inert divisors must lie in \((X^{1/8},X^{1-\eta}]\) for sufficiently small fixed \(\eta>0\).
+\newpage
+\pagehead{07}{A measurable target for a lower bound}
+For \(t\) counted by \(T=T(X,z)\), let \(k_z(t)\) count distinct inert primes \(p>z\) with \(3\nmid v_p(D(t))\), taking zero for the three zero targets. Write \(E(X,z)=\sum k_z(t)\) over these survivors. The following identity and inequality hold at every finite bound:
+\[
+ N(X)=T-E(X,z)+\sum_{t:\, k_z(t)\ge2}^{\text{survivors}}(k_z(t)-1)
+       \ \ge\ T-E(X,z).
+\]
+\sub{A cutoff inside the proved range}
+Take \(z=\lfloor X^{4/9}\rfloor\). This gives \(s\to9/4>2\) with a positive lower sieve factor. Every prime above this cutoff dividing a nonzero shift is an obstruction for large \(X\), since \(p^3>X+2\).
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+\(X\)& \(z\)&\(T\)&\(E\)&\(T-E\)&\(E/T\)\\
+\midrule
+\(10^4\)&59&3,106&2,913&193&0.93786\\
+\(10^5\)&166&22,890&20,254&2,636&0.88484\\
+\(10^6\)&464&193,386&175,379&18,007&0.90689\\
+\(10^7\)&1,291&1,647,864&1,497,631&150,233&0.90883\\
+\(10^8\)&3,593&14,546,765&13,414,144&1,132,621&0.92214\\
+\(10^9\)&10,000&129,138,577&119,522,326&9,616,251&0.92554\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\panel{\slabel{Sufficient condition, unproved.} Let \(E_\eta\) count only the occurrences in \(X^{4/9}<p\le X^{1-\eta}\). It would suffice to prove
+\[
+ \limsup_{\eta\downarrow0}\ \limsup_{X\to\infty}\ E_\eta(X,z)/T(X,z)<1.
+\]
+Indeed (2) bounds the omitted ratio by \(O(\eta^{2/3})\) in the inner limit. Then \(N(X)\gg X/\log X\).}
+\sub{How much does double counting cost?}
+At \(X=10^9\), the surviving parameters that later fail break down as follows. The last column is the mean number of offending primes among all cutoff survivors.
+\begin{center}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\(z\)&\(k_z=1\)&\(k_z=2\)&\(k_z\ge3\)&\(E/T\)\\
+\midrule
+31&103,643,240&104,928,652&82,834,308&1.7690\\
+1,000&71,450,652&43,774,092&13,569,196&1.1711\\
+10,000&56,677,238&25,260,844&4,080,104&0.9255\\
+31,622&50,342,392&19,606,128&2,548,342&0.8407\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At 10,000 the overlap correction is \(33,504,140\). Thus the sufficient condition loses much of the signal. A weaker target would add a lower estimate for this correction. For example it is at least the number with obstructions in two specified shifts. A prime in one such shift cannot divide the other. The data do not show that \(E/T\) stays below one. Taking the square-root cutoff would also lose the positive lower sieve factor.
+\newpage
+\pagehead{08}{Reproduction and checks}
+\sub{What the program enumerates}
+The sign of the target is immaterial by \((x,y)\mapsto(-x,-y)\). Put \(n=|t-1|\). For \(X\ge3\), add three zero targets, count \(2\le n\le X-1\) twice and \(n=X,X+1\) once. The latter two are the negative-end contributions. Every candidate prime divides one of \(n-1,n,n+1\), each at most \(X+2\). This bound makes the full computation finite.
+
+\texttt{enumerate.cpp} uses Eratosthenes and the cubic-residue criterion on p.~2. For each inert prime, visit all multiples \(m\le X+2\) in its row. Mark \(m\) exactly when \(3\nmid v_p(m)\). Only for \(p^3\le X+2\) can a multiple escape marking. A separate bit records any inert divisor, including one of exponent three. The marking pass runs in descending prime order, recording the first cutoff that detects a failure and the number of distinct failures. A prime cannot be counted in two of three consecutive factors.
+
+Compute \(v_2,v_3\) on the three factors before multiplication and subtract one from each for division by 6. Multiply the 3-free parts modulo 9 and multiply by \(5=2^{-1}\bmod9\). All count decisions use integer arithmetic. Only the displayed Haar reference product uses floating point. Storage is \(O(X)\), about 2.2 GB at the largest bound.
+\sub{Independent validation}
+A second C++ implementation, \texttt{audit.cpp}, uses the smallest prime factor of each integer to compute the two acceptance flags recursively. It forms the binomial coefficient directly using 128-bit arithmetic and uses \(D(-t)=-D(t+2)\) for the endpoints. All sixteen counts on p.~1 agree with this separate computation.
+
+The Python checks compare the full residue image \(\{a^3-2b^3\bmod p^k\}\) with the predicted image for every \(k\le12\) at 2 and \(k\le8\) at 3. If the 3-adic unit part is visible only modulo 3, either unit has an admissible lift. The largest images contain 3,511 and 4,543 residues, respectively. These checks supplement the lifting proof.
+
+The verifier independently trial-divides each factor, tests cubeness by direct search, and forms the signed target with arbitrary-precision integers. It matches the C++ flags, first detecting cutoffs and failure multiplicities on \(2\le n\le100004\). Direct signed loops also reproduce the checkpoints through \(10^4\). Of the \(43,120,391\) full survivors at \(10^9\), \(42,376,602\) have nonzero target and no inert divisor. The other \(743,786\) nonzero cases require the exponent rule. The archive includes the data, commands, source and certificate.
+\sub{Sources}
+{\small
+[1] J. Gray, \href{https://github.com/Jason1649/Math/blob/main/research/incident-recovery/volume-ii/Simultaneous-Cubic-Fibres.tex}{\emph{Simultaneous local selection on integral cubic fibres}}, 22 December 2026, \S\S1, 5--8. Source blob \texttt{b462d54b7e1f4b3a2b0bfe7af939dd1b75ff97ce}.\par
+[2] J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, AMS, 2010, chs.~11--12. See also K. Ford, \href{https://ford126.web.illinois.edu/Sieve_methods_notes_part6.pdf}{\emph{The linear sieve}}, \S VII, (7.3) and Theorem LS.\par
+[3] K. Matom\"aki and S. Zuniga--Alterman, \href{https://doi.org/10.1017/S0305004125000258}{\emph{Weighted sieves with switching}}, Math. Proc. Cambridge Philos. Soc. 179 (2025), 351--372, Lemma 2.5.\par
+[4] D. Loughran and L. Matthiesen, \href{https://arxiv.org/abs/1904.12845}{\emph{Frobenian multiplicative functions and rational points in fibrations}}, Lemma 2.8 and Definition 3.9.\par}
+
+\end{document}

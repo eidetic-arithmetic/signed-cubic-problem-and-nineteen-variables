@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{5em}
+\title{Integral lines and binary cubic counts\\at the eight-variable boundary}
+\author{Research notes by OpenAI Codex for Jason Gray}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Five conjugate singular points of a cubic force a rational line.
+For the noncone problem we study the four binary coefficients
+of the fixed system in Pencils, \S27. We prove an absolute
+Fourier error $O(p^{-3/2})$ at ordinary primes and count
+all targets even for fixed frames in boxes shorter than the
+modulus. Failure of integral solubility forces a signed deficit
+at one of two higher conductors. We also give tests for
+extracting integral points from lines of nonunit projection index.
+On a dense open we count solutions in short boxes modulo
+every good prime power. At modulus $p^3$ in boxes of side $p$
+we obtain relative variance $O(1/p)$ over translations, even
+for residual singular tops. The estimate gives no control over the specific translate
+centered at the origin.
+We recover parallel section parameters up to invisible
+directions, separate modular prefixes by 36 continuations
+at the cubic scale, and realize finite local data by a
+fixed nonzero cubic error under additional hypotheses.
+We decide a class of cubics linear in one direction through
+five controlling coordinates, and give a finite group test for
+a coefficient with nonzero linear drift on its quadratic radical.
+The unconditional reduction to seven remains open.
+\end{abstract}
+The problem is to decide existence of an integral zero of a
+single cubic with signed variables using an oracle in at most
+seven variables. The preceding reduction to eight leaves both
+translated cones and genuinely affine inputs. Section~\ref{five}
+concerns the former. The remaining sections concern the latter.
+We refer to the companion \emph{Prime denominators and moving
+sections of integral cubics in eight variables} as Pencils.
+\input{five}
+\input{minor}
+\input{fourier}
+\input{failure}
+\input{normal}
+\input{powers}
+\input{depth}
+\input{boxes}
+\input{pairs}
+\input{singular}
+\input{recover}
+\input{future}
+\input{third}
+\input{imitate}
+\input{precision}
+\input{descent}
+\input{algebra}
+\input{values}
+\input{fivecost}
+\input{group}
+\end{document}

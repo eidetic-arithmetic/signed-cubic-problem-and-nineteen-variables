@@ -1,0 +1,135 @@
+\subsection{A larger arc range without any block hypothesis}
+\label{sec:window}
+
+\begin{theorem}\label{thm:window}
+Let $F$ be an integral cubic in eight variables with smooth
+projective top $C$ and smooth integral local zeros at all
+finite primes on a full lattice coset. On a suitable scalar
+subprogression (parametrized first, retaining the notation
+$F,C$) and a suitable smooth nonnegative weight $w$, put
+\[
+ T(\alpha)=\sum_{x\in\Z^8}w(x/B)\e(\alpha F(x)).
+\]
+For $1\le \tau<16/11$ let $\mathcal A_\tau$ be the union
+on the circle over reduced $a/q$ of the arcs
+\[
+ \alpha=a/q+\beta,\qquad q(1+B^3|\beta|)\le B^\tau .
+\]
+Then for some $\eta=\eta(\tau)>0$,
+\[
+ \int_{\mathcal A_\tau}T(\alpha)\,d\alpha
+ = B^5\mathfrak S\mathfrak J+O(B^{5-\eta}),
+ \qquad \mathfrak S\mathfrak J>0.
+\]
+Finite smooth approximation requests can be imposed first.
+\end{theorem}
+
+\begin{proof}
+The Gauss map of the smooth projective cubic is finite
+by ampleness and generically separable. Thus the full
+Hessian is invertible at a general zero: a kernel vector
+is tangent by Euler's identity and is zero modulo the
+radial direction by injectivity of the projective
+differential, while the radial vector is not in the kernel.
+Smooth local patches are dense in the Zariski topology,
+and a real zero exists by oddness. Choose a small real
+patch around such a zero with invertible Hessian and fix
+the affine Hessian valuations at the exceptional primes
+as in Section~\ref{sec:slice}. The affine hypersurface is
+geometrically integral by its top and the affine Hessian
+determinant does not vanish identically there by taking
+leading parts. This justifies the finite choices as well.
+
+The arcs are disjoint since overlap between different
+fractions would imply $1\le 2B^{2\tau-3}$. They contain
+the major arcs of \cite{bridge}, which give the stated
+main term by smoothness and local solubility. Outside
+these major arcs take dyads $q\asymp X$,
+$1+B^3|\beta|\asymp V$ and put $R=XV$, so
+$B^{1/40}\ll R\ll B^\tau$. For given $q,\beta$ the
+restrictions are independent of the reduced numerator.
+Thus the Poisson calculation of
+Section~\ref{sec:privatecount} applies directly, without
+positivity, to the signed integral.
+
+\paragraph{A short-box estimate with the dual separated.}
+For the numerator-summed complete sums of $F$ we claim
+for polynomially bounded $W\ge1$ that
+\[
+ \sum_{q\asymp X}\sum_{|z|\le W}|S_q(z)|
+ \ll_\epsilon B^\epsilon
+ \left(X^{11/2}W^8+X^6 W^6+X^{6+23/12}\right).
+\]
+Use the same decomposition $q=bc$, $c=s^2r^3d$ and
+the same expansion at exact cubes as in the proof of
+Theorem~\ref{thm:privatecount}. For a choice $m\mid r$
+of singular factors let $A(z)$ denote the resulting
+nonnegative majorant after bounding the other exact
+cube factors by constants. Suppress divisor losses.
+It is independent of $b$ by unit invariance. If
+$W<m d^{1/3}$, use the enlargement term there with
+the trivial gcd estimate, giving the last term above
+after summation. Otherwise $\sum_{|z|\le W} A(z)
+\ll_\epsilon B^\epsilon W^8$.
+
+Off the dual $\Delta(z)=0$, summing
+$((b,\Delta(z))/b)^{1/2}$ over $b\asymp X/c$
+costs $O_\epsilon(B^\epsilon (X/c)^{1/2})$ by the
+divisor bound. Since $\sum_{c\ll X} c^{-1/2}
+\ll_\epsilon X^\epsilon$ over squarefull numbers,
+this gives the first term.
+
+On the dual use the period $M$ from (5) of \cite{qmean}
+for the full majorant, also a period of $A$.
+Its mean on a period is $O_\epsilon(B^\epsilon)$.
+If $W\ge M$, each class contains $O((W/M)^6)$
+dual points. Indeed substitute $z=z_0+M h$ with
+bounded representatives modulo $M$ and apply
+\cite[Theorem 1.5]{affinegrowth} in eight variables.
+The projective dual is geometrically integral of degree
+$3\cdot 2^6$ by the classical dual degree formula for
+a smooth hypersurface in characteristic zero. Thus the
+translated polynomial and its top are absolutely
+irreducible, and it cannot be a cylinder over a curve:
+otherwise its top would depend on only two linear forms
+and split geometrically. The bound is uniform in the
+class and modulus. Summing the classes costs
+$O_\epsilon(B^\epsilon M^2 W^6)$. If $W<M$ the same
+bound follows from $W^8\le M^2 W^6$ and the box estimate
+above. Finally
+\[
+ \sum_{c\ll X} M(c)^2/c\ll_\epsilon X^\epsilon.
+\]
+Indeed an exponent $e=3a+j\ge3$, $|j|\le1$, contributes
+$p^{2a-e}$ with $2a\le e-1$, and exponent two contributes
+$p^{-2}$. Inserting $c^{-\epsilon}$ makes the Euler product
+converge, since $e-2a$ grows linearly for large $e$.
+This proves the second term and the claim.
+
+\paragraph{The remaining scale.}
+Poisson summation with $L=\max(1,R/B)$ gives, after
+division by $B^5$, the bound
+\[
+ \ll_\epsilon B^\epsilon V^{-3}
+ \left(X^{-5/2}L^8+X^{-2}L^6+X^{-1/12}\right).
+\]
+Indeed the factor before the complete sum estimate is
+$X^{-8}V^{-3}$ from the eight-dimensional integral and
+the width in $\beta$, with rapid decay on successive
+shells beyond $L$. For $R\le B$ all terms save powers
+by the lower bound on $R$. Otherwise the first two
+terms inside the bound including $V^{-3}$ become
+\[
+ R^{11/2} B^{-8} V^{-1/2},\qquad R^4 B^{-6} V^{-1}.
+\]
+Both save for the stated $\tau$. Summing dyads concludes.
+\end{proof}
+
+This leaves a signed integral on the complement. Dirichlet
+approximation with limit $\lceil B^{3/2}\rceil$ places it
+in $B^\tau<q(1+B^3|\beta|)\ll B^{3/2}$. At the top
+scale with $V$ bounded the first expression above costs
+$B^{1/4}$ and the second costs one, even before epsilon
+losses. Moreover disjointness and unrestricted numerator
+summation need no longer hold there. The positive main
+term on $\mathcal A_\tau$ alone does not imply existence.

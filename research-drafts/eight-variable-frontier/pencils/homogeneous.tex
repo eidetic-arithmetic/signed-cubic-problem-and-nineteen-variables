@@ -1,0 +1,95 @@
+\section{Homogeneous sections of the remaining cones}\label{sec:hom}
+We give a different failure test for the translated case. It uses
+only rational points on smooth sections. The distinction between
+existence and weak approximation matters already in this test.
+
+\begin{theorem}\label{thm:hom}
+In the remaining translated case write the equation after translation
+as $C(x)=0$ on a full rational lattice coset, with $C$ an octonary
+form of zero radical and maximum rational zero space of vector
+dimension at most one. Suppose the projective singular locus
+has dimension $s\in\{0,1,2\}$. Put $d=7-s$.
+Assume smooth integral local points everywhere on the coset
+but no global point there.
+\begin{enumerate}
+\item For a positive lower density of integral $8$ by $d$ matrices
+$A$ in centered boxes, $C(Ay)$ is smooth projectively and
+locally soluble projectively everywhere, yet no rational point
+meets certain nonempty opens at a fixed finite set of places.
+The opens in the $y$ coordinates can be held fixed, relative
+to the varying equation.
+\item If $C$ has a rational projective point, this is possible
+also with the first column fixed at a primitive representative
+of a smooth rational point, with density measured in the
+remaining columns. Thus in this case there are failures of
+finite-place weak approximation on smooth cubics with a
+rational point.
+\item For $s=0$ the original form must be anisotropic over
+$\Q$. Every smooth section in part 1 then fails the projective
+Hasse principle in seven variables.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The singular dimension implies geometric integrality.
+A rational singular point gives rational projection as in
+Lemma~\ref{lem:space}, hence approximation and a solution by
+clearing new denominators with a multiplier close to one at
+the exceptional primes. We may exclude it. Fix a smooth point
+in the second case. A general $d$-space cuts smoothly by
+Bertini and avoidance, since $(d-1)+s=6<7$. The same holds
+through the fixed point by Bertini off it and transversality
+there. For avoidance through the point, project the singular
+locus from it and apply the dimension inequality in $\PP^6$.
+
+For part 1 we need a single exceptional set independent of
+the frame. The locus of matrices with identically zero or
+geometrically reducible restriction has codimension at least
+two. Indeed require a fixed vector hyperplane in the source to
+be killed by the cubic. If its first basis image $u$ is smooth
+on the cone, that costs one condition, and each of the other
+$d-2$ images must satisfy both $C=0$ and $dC_u=0$ (the latter
+as a linear equation), costing two each. If $u$ is singular
+it costs at least five conditions and each remaining image
+still costs one. Varying the hyperplane costs $d-1$ parameters,
+so the net cost is at least $\min(d-2,4)$. This covers the
+bad locus by degree three. Off this closed locus modulo a
+sufficiently large prime there is a smooth projective point
+by uniform Lang--Weil and lifting.
+
+Add all small primes, coset exceptions and model exceptions
+to a fixed nonempty $S$. At each of them take a smooth local
+vector in the coset. Choose the first column (the second in
+part 2) near a fixed integral multiple of it, then another
+free column transverse to its gradient. In the chart with
+the chosen coordinate one, a small ball about the corresponding
+coordinate point maps after dividing by the fixed multiple
+into the prescribed coset. The implicit function theorem
+ensures a zero in this ball for every nearby matrix. This
+takes only a fixed progression of integral matrices. A rational
+projective point in these opens can be scaled rationally to
+meet the original local boxes by weak approximation of the
+scalar. Multiplying once more by an integer close to one at
+$S$ and clearing denominators outside $S$ would solve the
+original input. In part 2 the first column guarantees a rational
+point, so no sieve outside $S$ is necessary.
+
+For part 1 the sieve on the bad locus has positive density
+within the progression. For completeness its reduction at $p$
+costs $O(p^{-2})$ by dimension for large $p$. Through a fixed
+cutoff use CRT. Between that cutoff and the box size $L$ sum
+these costs with bounded box losses. For larger primes take
+two coprime integral equations vanishing on the locus,
+choosing the second to avoid each factor of the first.
+Change integral basis to give the first constant nonzero
+leading coefficient in the last coordinate. Off the zero grid
+of the nonzero resultant, each prefix has only boundedly many
+candidate primes above $L$ by polynomial size, each costing
+boundedly many final entries in the transformed box of size
+$O(L)$. The zero grid itself costs $O(1/L)$ in proportion.
+Thus the tail tends to zero. Removing the proper closed
+nonsmooth or rank-deficient locus over $\Q$ costs density
+zero as well. Real solubility is automatic by oddness.
+Finally the finite-place theorem of
+\texttt{research/cubic-norm-strips/finite-seven.md}
+rules out part 2 when $d=7$, proving part 3.
+\end{proof}

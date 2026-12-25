@@ -1,0 +1,347 @@
+\section{The squarefree levels and a thin set of dual frequencies}
+\label{sec:radial-annulus}
+
+We use the finite-center reduction in Sections 1 and 4 of
+\emph{One prime on a tangent section}, in particular the arithmetic
+inputs there for producing a center. The argument after fixing a
+center is independent of those inputs. A difficulty with averaging
+over prime levels is that one must retain a second congruence at the
+varying prime. We impose it before summation. For a geometrically integral septenary
+top the only possible obstruction in the resulting identity comes
+from a thin neighborhood of the real normal directions, even for
+a quadratic of low rank.
+
+Write \(C,B\) for a geometrically integral cubic form in seven variables
+and a nonzero quadratic form, respectively, with integral coefficients
+after clearing a common denominator. In tangent coordinates the
+output is
+\[
+                 P-\frac{B(w)}{C(w)}w
+\]
+with the fixed rational linear embedding of the displacement
+understood. Take a nonempty finite set \(S\) containing the denominator,
+lattice and integrality exceptions, the small primes and all places
+where conditions are prescribed. Assume there is an open of allowed
+local directions with \(BC\ne0\) at every place of \(S\). Include the
+reductions where geometric integrality fails. The uniform local arguments of the sequel
+in the smooth case
+allow enlargement by any further good primes. For the general
+identity below use the stated local directions at the fixed set
+\(S\). We work in coset
+coordinates, so that off \(S\) integral displacements suffice.
+
+By homogeneity, at each old prime choose an integral representative
+\(w_p\) of an allowed direction. Put
+\(a=\prod_{p\in S} p^{v_p(C(w_p))}\).
+Take a fixed modulus \(D\) supported on \(S\), of valuation
+strictly greater than that of \(a\) at each prime, and a class
+\(w_0\bmod D\) sufficiently close to these directions.
+Choose a fixed multiple \(M\) of \(D\), supported on \(S\),
+so deep that every unit congruent to one modulo \(M\)
+locally has a cube root congruent to one modulo \(D\)
+at the respective prime in \(S\), by openness of the cube map.
+Set \(b=C(w_0)/a\bmod M\), a unit class.
+Use positive squarefree \(q\equiv b\bmod M\). Put
+\[
+ V_q=\{u\in(\Z/q)^7:C(u)=B(u)=0\bmod q\},\qquad
+ \rho_q=|V_q|/q^7 .
+\]
+One can omit the origin at every prime divisor in this definition
+throughout. In either convention \(\rho_q>0\) by Chevalley--Warning
+and CRT. When \(C\) has smooth projective reduction, at each
+prime divisor the nonzero residue points lift to \(C=aq\),
+retaining \(B=0\) modulo the prime. When its singular locus
+is finite, at each sufficiently large prime we can ensure
+at least one such lift by restricting to a fixed rational
+six-space with smooth top by Bertini and avoidance of the
+singularities, then applying Chevalley--Warning there. In the
+general identity no such lift is needed.
+At each old place scale \(w_0\)
+by a cube root of \(aq/C(w_0)\) congruent to one modulo \(D\).
+Choose a nonnegative smooth compactly supported weight \(W\) on
+a small real patch about a smooth nonzero zero of \(C\) with
+\(B\ne0\) where the projective second form has its generic
+rank \(k\). Require \(W>0\) at this point and \(B\ne0\)
+throughout the support. Such a patch exists. A general real
+vector two-space gives a separable binary restriction by
+Bertini and avoidance of the singular set, hence gives a smooth
+real zero by oddness. Smooth real points are Zariski dense by
+local parameters. The Gauss map has differential rank \(k\) and
+cannot be constant, since the tangent hyperplanes contain the
+points of tangency. Thus \(1\le k\le5\). For smooth projective
+\(C\) its Gauss map is finite by the ample pullback of the
+hyperplane bundle, so \(k=5\) by separability.
+Take \(\phi\ge0\) smooth, compactly supported in \((1/2,3/2)\),
+with \(\phi(1)=1\). Define
+\[
+ I_t(\xi)=\int_{\R^7} W(y)\phi(C(y)/t)e^{-2\pi i \xi\cdot y}\,dy,
+ \qquad t=aq/H^3 .
+\]
+For \(u\in V_q\), let \(r_u\bmod Dq\) be the vector with residues
+\(w_0,u\) respectively. Write
+\[
+ K_q(c)=\frac{1}{|V_q|}\sum_{u\in V_q}
+              e^{2\pi i c\cdot r_u/(Dq)},\qquad
+ J_q(c)=I_t(Hc/(Dq))/I_t(0).
+\]
+
+\begin{theorem}[A necessary cancellation on the normal cone]
+\label{thm:normal-annulus}
+Let \(H\) tend to infinity, \(H^{1/10}\le q\le 2H^{1/10}\)
+as above. There is a closed cone \(\mathcal N\) of dimension \(k+1\)
+consisting of real multiples of normals to \(C=0\) in a slightly
+enlarged patch, for which the following formula holds uniformly:
+\[
+ \frac{\displaystyle
+   \sum_{\substack{w\in\Z^7,\ w\equiv w_0\bmod D\\
+                 C(w)=aq,\ w\bmod q\in V_q}} W(w/H)}
+      {M_q}
+ =
+ 1+\sum_{c\in\mathcal E_H} K_q(c)J_q(c)+O(H^{-1/10}),
+ \qquad
+ M_q=\frac{H^7\rho_q}{D^7}I_t(0)\asymp H^4 q\rho_q ,
+\]
+where the integral frequencies in \(\mathcal E_H\) satisfy
+\[
+ H^{\beta}< |c|\le H^{2+1/100},\quad \beta=\frac{9k-3}{10(k+2)},\quad
+          {\rm dist}(c,\mathcal N)\le H^{-17/20}.
+\]
+Thus \(\beta=3/5\) for smooth top and \(\beta\ge1/5\) always.
+In particular, if the required integral zero does not exist, the
+sum over this same set of frequencies must be
+\(-1+O(H^{-1/10})\) for \emph{every} such \(q\).
+\end{theorem}
+
+\begin{proof}
+For the residue conditions in the sum, \(aq\mid C(w)\) since
+\(a\mid D\) and \((a,q)=1\). Hence \(\phi(C(w)/(aq))\) is exactly
+the level indicator. Every counted vector supplies an allowed
+global output. At a prime dividing \(q\) the quadratic cancels
+the denominator since \(q\) is squarefree. Off \(S\) there
+are no other denominators. This is why discarding the quadratic
+part of the residue condition would give a different problem.
+
+Poisson summation in each class modulo \(Dq\) gives the displayed
+formula with all \(c\ne0\) and no error. By coarea, \(I_t(0)/t\)
+tends to a positive constant, since the gradient is nonzero on
+the small patch. It remains to bound the omitted terms, using
+only \(|K_q|\le1\).
+
+Here are the Fourier estimates in detail. In a real linear frame
+parametrize \(C(y)=tz\) on the patch by
+\[
+         y=r(1,v,h(v,tz/r^3)),\qquad v\in\R^5,\quad r\asymp1.
+\]
+This uses the implicit function theorem in the last coordinate.
+The Hessian in \(v\) at parameter zero has constant rank
+\(k\) on the small patch, so we can arrange a nonsingular
+\(k\)-square principal block by a fixed linear change. After
+division by \(t\) the new amplitude is smooth in \(r,v,z\)
+with uniformly bounded derivatives and fixed compact support.
+For \(\lambda=|\xi|\ge1\) the normalized transform satisfies
+\[
+ \frac{|I_t(\xi)|}{t}\ll_N
+ \lambda^{-k/2}
+ \left(1+\frac{{\rm dist}(\xi,\mathcal N)}{1+\lambda t}\right)^{-N}
+ \quad\text{for each fixed }N .
+\]
+Indeed write \(\omega=\xi/\lambda\), using dual coordinates in the
+chosen frame. Away from a fixed neighborhood of the normal
+directions integrate repeatedly in \(r,v\) using the nonzero
+gradient of the phase divided by \(\lambda\). Near them the last
+component of \(\omega\) is bounded away from zero. At \(t=0\)
+the phase divided by \(\lambda\) is
+\(r f(v)\) with \(f(v)=\omega_1+\omega'\cdot v+\omega_7 h(v,0)\).
+Write \(v=(s,u)\), with the Hessian block in \(s\) nonsingular.
+On slightly enlarged patches solve \(f_s=0\) for
+\(s=s_*(\omega,u)\). Shrinking initially ensures these solutions
+exist for the relevant angles and \(u\)'s, by the implicit
+function theorem. The Hessian of \(f(s_*,u)\) in \(u\) vanishes
+because it is the Schur complement of a rank-\(k\) block in
+a rank-\(k\) matrix. Consequently \(f(s_*,u)=g+j\cdot u\)
+for constants depending on \(\omega\), with
+\({\rm dist}(\omega,\mathcal N)\ll |g|+|j|\):
+subtract \(g\) and \(j\) from the first and \(u\)-dual
+coordinates to obtain a normal. The cone is taken over the
+closure of this enlarged patch.
+
+Stationary phase in \(s\) at the perturbed critical point gives
+the factor \(\lambda^{-k/2}\), a finite expansion with smooth
+uniformly bounded coefficients, and the phase
+\(\lambda(rg+rj\cdot u+O(t))\), including the \(O(t)\) bound for
+all fixed derivatives of the perturbation. Absorb the perturbation
+into the amplitude and integrate by parts in \((r,ru)\) against
+the linear phase. Each differentiation costs \(O(1+\lambda t)\).
+Taking the stationary phase remainder to order exceeding \(N+3\)
+proves the estimate.
+Independently, ordinary integration by
+parts in the original variables gives
+\(|I_t(\xi)|/t\ll_N(1+\lambda t)^{-N}\), since derivatives of
+order \(j\) cost \(O_j(t^{-j})\) on a set of volume \(O(t)\).
+
+Here \(\lambda t\asymp |c|/H^2\). The latter estimate discards
+\(|c|>H^{2+1/100}\) to any power by choosing \(N\) large.
+In the remaining ball the first estimate discards the complement
+of the stated tube to any power, since its distance ratio there
+is \(\gg H^{9/10-17/20-1/100}\).
+In a dyadic shell \(|c|\asymp U\ge1\) the tube contains
+\(O(U^{k+1})\) lattice points. Indeed the angular image has
+a smooth local parametrization by \(k\) variables by the constant
+rank theorem. Cover it by \(O(U^k)\) balls of radius \(1/U\),
+then cover the radial interval by \(O(U)\) unit intervals. For
+\(U\le H^\beta\) the shell costs at most
+\[
+      O\big((q/H)^{k/2}U^{1+k/2}\big).
+\]
+Summing costs \(O(H^{-3/20})\), as required.
+\end{proof}
+
+For example it suffices that the real part of the mean of the
+displayed annular sums be greater than \(-1+\delta\) for a fixed
+\(\delta>0\) along an unbounded sequence of scales. There are
+\(\gg H^{1/10}\) admissible squarefree moduli in these intervals:
+expand the squarefree indicator as \(\sum_{d^2\mid q}\mu(d)\)
+in the fixed reduced class, obtaining a positive Euler product
+and error \(O(H^{1/20})\). No such lower bound on the annular
+mean is proved here. In particular positivity of every \(M_q\)
+alone provides no answer.
+
+
+\subsection{Using both curvatures and the finite residue variety}
+
+\begin{proposition}\label{prop:sharper}
+For the levels of Corollary~\ref{cor:alllevels}, after shrinking
+the real patch and enlarging the fixed exceptions, one may replace
+the lower cutoff exponent in Theorem~\ref{thm:normal-annulus} by
+\[
+       \beta_*=\frac{45k-1}{100(1+k/2-k/(k+2))}.
+\]
+In particular for a smooth septenary top one may remove the whole
+range $|c|\le H^{4/5}$, still with error $O(H^{-1/10})$.
+\end{proposition}
+\begin{proof}
+Write $\theta=k/(k+2)$. First, uniformly in the residue direction,
+\[
+                 |K_q(c)|\ll_\eps q^{-1+\eps}(q,c_1,\ldots,c_7).
+\]
+Indeed the projective residue variety of Lemma~\ref{lem:joint}
+has dimension four, is geometrically integral and spans its space
+(the ideal is generated in degrees two and three). Its reduction
+has the same properties at good primes. A nonzero linear form
+cuts out $O(p^3)$ points over $\F_p$, whereas the whole variety
+has $\asymp p^4$ points. Summing over scalar multiples gives
+$p-1$ on that hyperplane and $-1$ off it. Thus the normalized
+bound is $O(1/p)$ at every prime not dividing all coordinates.
+CRT gives the claim since the extra fixed residues only introduce
+a phase and unit scalings.
+
+We give the real counting argument also for deficient Gauss rank.
+In a shell $|c|\asymp U\le H^{\beta_*}$ and for $d\mid q$ with
+$d\ll U$, the number of tube vectors divisible by $d$ is
+\[
+                         O((1+U/d)^{k+1-\theta}).             \tag{1}
+\]
+To see the curvature needed here, let $n(s)$ be a smooth local
+lift of the projective normal image with $k$ parameters, obtained
+on a transverse $k$-slice $y(s)$ of the original projective
+hypersurface. Take $n=\nabla C(y)$. Pairing is between vectors
+and covectors. Differentiating $n_i\cdot y=0$ gives
+$n_{ij}\cdot y=-n_i\cdot y_j$, with indices denoting derivatives.
+This matrix is nonsingular because the projective second form
+has radical precisely the kernel of the Gauss differential, and
+the slice is complementary. The row given by pairing with $y$
+also annihilates $n$ and every $n_i$.
+
+Thus after a fixed linear projection onto $k+2$ coordinates
+the cone is locally a graph
+\[
+                   (r,z,r f(z/r)),\qquad z\in\R^k,
+\]
+with nonsingular Hessian of $f$. Indeed take the first $k+1$
+rows independent on $n,n_i$, the first nonzero on $n$, and
+the final row pairing with the central $y$. The last coordinate
+has zero value and first derivatives there, so the nonsingular
+second form survives passage to the graph. Approximate these
+rows by rational ones and clear denominators, preserving the
+open conditions. We may shrink and use finitely many charts,
+reversing signs if necessary. On dividing by $d$, the projected
+coordinates of lattice vectors are integral. Each projected
+tuple has bounded multiplicity in this tube, since the first
+$k+1$ rows have a Lipschitz inverse on the chosen cone patch
+at unit scale and the tube radius after division is $O(1)$.
+
+Put $R=U/d$, assuming $R$ large. For $r\asymp R$ integer we
+must count $z$ with $r f(z/r)$ within $O(H^{-17/20}/d)$ of
+an integer. This is $O(R^{-\theta})$ in distance since
+$\theta\beta_*<17/20$. Majorize the indicator by a constant
+times the Fej\'er kernel of order $L$ divided by $L$, choosing
+$L\asymp R^\theta$ with sufficiently small constant. Use a
+fixed smooth majorant $w$ supported on a slightly enlarged
+patch. For $1\le h<L$,
+\[
+ \left|\sum_{z\in\Z^k} w(z/r)e^{2\pi i h r f(z/r)}\right|
+                                  \ll R^{k/2}h^{k/2}.
+\]
+In fact Poisson yields $r^k$ times integrals of phase
+$r(h f(t)-m\cdot t)$ in the exponential convention above.
+There are $O(h^k)$ relevant $m$, each integral
+$O((rh)^{-k/2})$ by stationary phase uniformly in $m/h$
+on the small chart. The rest are summably negligible by
+integration by parts. Thus the bound for each $r$ is
+$O(R^k/L+R^{k/2}L^{k/2})=O(R^{k-\theta})$, proving (1).
+
+Majorize the gcd by the sum of its divisors. The shell contributes
+at most
+\[
+ \ll_\eps (H/q)^{-k/2} U^{-k/2} q^{-1+\eps}
+         \sum_{\substack{d\mid q\\d\ll U}} d (1+U/d)^{k+1-\theta}
+ \ll_\eps H^{-9k/20-1/10+\eps}U^{1+k/2-\theta}.
+\]
+Here $k-\theta>0$. The dyadic sum to the new cutoff is
+$O_\eps(H^{-11/100+\eps})$, as claimed.
+\end{proof}
+
+\subsection{Two points with a common pole}
+The one-prime denominator theorem of the sequel gives a second
+way to formulate the missing arithmetic. The following identity
+removes three powers of a common denominator. It does not require
+the denominator to be prime.
+
+\begin{proposition}\label{prop:chord-pole}
+Let \(G\) homogenize an integral affine cubic with top \(C_0\).
+Let \(P=(A,d), Q=(A',d)\) be integral zeros of \(G\), \(d>0\),
+with \(Q=\ell P+dZ\) for an integer \(\ell\) coprime to \(d\).
+If \(C_0(A'-A)\ne0\), the third affine point of the chord,
+counting multiplicity, has denominator dividing
+\[
+                 |C_0(A'-A)|/d^2.
+\]
+Thus \(0<|C_0(A'-A)|<2d^2\) forces an integral point.
+\end{proposition}
+\begin{proof}
+Write \(G(P+T)=L_P(T)+B_P(T)+G(T)\).
+Set \(u=L_P(Q)\), \(v=L_Q(P)\). The binary restriction is
+\(st(su+tv)\) and \(v-u=C_0(A'-A)\). Now
+\[
+ \ell^2 L_P(Z)+\ell d B_P(Z)+d^2 G(Z)=0,\qquad
+ u=d L_P(Z),\qquad v=2\ell dL_P(Z)+d^2 B_P(Z).
+\]
+Consequently \(d^2\mid u\) and
+\(\ell(v-\ell u)=-d^3G(Z)\). Hence
+\(vP-uQ=(v-\ell u)P-duZ\) is divisible by \(d^3\),
+and its last coordinate is \(d(v-u)\).
+\end{proof}
+
+For a top without rational projective zeros, failure therefore
+forces a separation \(\gg_{C_0} d^{2/3}\) between distinct
+numerators with the same unit-proportional reduction. This applies
+after parametrizing the original coset. A single fixed binary
+construction in the one-pole lemma cannot provide the desired
+collision in boxes of radius \(o(\sqrt p)\) in the binary
+variables. Indeed, outside fixed primes, the numerator modulo
+\(p\) is a nonzero scalar times the embedded binary direction.
+For an injective binary frame in reduction, projective coincidence
+forces the determinant of the two binary inputs to vanish modulo
+\(p\), hence over the integers in these boxes. Proportional
+directions give the same radial output. This leaves the
+possibility of collisions between different centers or frames.

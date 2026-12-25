@@ -1,0 +1,220 @@
+\subsection{Arbitrary lower terms at a singular direction}
+\label{sec:privatecount}
+
+\begin{theorem}\label{thm:privatecount}
+In Theorem~\ref{thm:slice} replace smoothness of $H_3(y,v)$
+by the two conditions that $H_3(y,0)$ is squarefree and
+$H_3(y,v)$ is not a cone (its three first partials are
+linearly independent). All conclusions persist, with
+arbitrary terms of degree at most two in $H$.
+\end{theorem}
+In particular this removes the condition on $H_2$ at an
+ordinary node and includes cusps. Indeed a cone with
+squarefree binary restriction is three concurrent lines
+over the algebraic closure, with a triple point.
+We use two different estimates for the same moving fourth
+moment. The transition occurs just above $B^{4/3}$.
+
+\begin{proof}
+Keep the notation of Section~\ref{sec:slice}, with
+$D_v$ the private sum at $v$ including its weight and
+$D_*=\sum_v|D_v|^2=\int|D|^2\,d\theta$.
+The private gradients give critical codimension at least
+six and the same real patch and dominance as there.
+Require in addition that the private two by two Hessian
+of $H_3$ be invertible on the small real patch, and that
+the corresponding affine determinant have fixed finite
+valuation at the fixed exceptional primes below.
+These determinants are nonzero polynomials by restriction
+of the leading part to the smooth binary at $v=0$.
+Use dominance and scalar progressions as in that section.
+We have $\int D_*\ll B^3$ by the binary collision in
+Section~\ref{sec:mixed}.
+
+Use reduced approximations $\alpha=a/q+\beta$ with
+$q\le 2B^{3/2}$ and $|q\beta|\le 2B^{-3/2}$, writing
+$R=q(1+B^3|\beta|)$. Put $\rho=4/3+1/10000$.
+
+\paragraph{Large $R$.}
+Uniformly in the linear twist and all lower coefficients,
+\[
+ |D|\ll_\epsilon B^{3+\epsilon}R^{-3/8}.
+\]
+Indeed repeat the symmetric shrinking argument of
+Section~\ref{sec:carry} with three variables, side $B$
+and $Z^2=cR/B^2$ (the sum and maximum definitions of
+$R$ differ by at most two). Partial summation allows the
+smooth weights. The normalized fourth power is bounded by
+$O_\epsilon(B^\epsilon(BZ)^{-6})$ times the number of
+pairs of size $O(BZ)$ with
+$\operatorname{Hess} H_3(h)k=0$.
+This incidence has dimension three. The Hessian determinant
+is not identically zero by the classical Hesse theorem
+for ternary forms, and rank zero occurs only at zero by
+independence of the partials. Rank one occurs on at most
+finitely many projective directions: if three independent
+vectors $l$ have $ll^t$ in the Hessian plane, their
+squares span it and the only rank-one points are these
+three, by change of basis. Otherwise all such vectors lie
+in a two-space, and infinitely many squares would span
+its symmetric square, giving a common kernel, impossible
+by symmetry of the cubic tensor. Counting by rank now
+gives $O((BZ)^3)$ pairs by the bounded-degree grid bound.
+This proves the estimate. Hence on $R>B^\rho$ the fourth
+moment costs at most
+$O_\epsilon(B^{9+2\epsilon-3\rho/4})$ by $\int D_*$,
+saving a power.
+
+\paragraph{Small $R$.}
+Use $\int |D|^4\,d\theta\ll B D_*^2$ by Cauchy.
+At fixed parameters $v,v'$ the nonnegative product
+$|D_v|^2|D_{v'}|^2$ has phase polynomial
+\[
+ F=H(y_1,v)-H(y_2,v)+H(y_3,v')-H(y_4,v')
+\]
+in eight private variables with fixed smooth top.
+For $q\asymp X$, $1+B^3|\beta|\asymp V$,
+$XV\ll B^\rho$, set $L=(XV)^{2501/10000}$, so
+$L\gg XV/B$. We prove for the complete sums of
+\cite{qmean}, summed over reduced numerators, that
+for $W\ge L$ of polynomial size
+\begin{equation}\label{eq:privatebox}
+ \sum_{q\asymp X}\sum_{|w|\le W}|S_q(w)|
+ \ll_\epsilon B^\epsilon
+ \left(X^{6-1/200} W^8+X^{6+1/30} W^7+
+ X^{6+23/12}\right).
+\end{equation}
+Here and below constants are uniform in the two parameters.
+
+First see why this suffices. At fixed $q,\beta$ extend
+to all reduced numerators by positivity before Poisson
+summation. The scaled integral costs
+$O_A(V^{-4}(1+B|w|/(qV))^{-A})$ by the four invertible
+private Hessians on sufficiently small patches, as in
+Section~\ref{sec:slice}. Sum shells starting at $L$ by
+decay (the trivial bound suffices beyond polynomial size).
+Including the $O(B^2)$ parameter pairs, the Cauchy factor
+$B$, the Poisson factor $B^8q^{-8}$ and the length
+$O(V/B^3)$, the cost divided by $B^8$ is bounded by
+\[
+ B^\epsilon X^{-8}V^{-3}
+ \left(X^{6-1/200}L^8+X^{6+1/30}L^7+X^{6+23/12}\right)
+\]
+up to a constant. Both exponents of $X,V$ in each term
+are strictly negative, and $XV\gg B^{1/40}$ on the
+minor arcs. Summing dyads and applying the three Fourier
+factors of Section~\ref{sec:slice} proves the theorem
+once we establish \eqref{eq:privatebox}.
+
+\paragraph{Eight-variable complete sums.}
+Use (3)--(6) of \cite{qmean} in dimension eight.
+The transfer is as in Section~\ref{sec:slice}: the
+prime estimate uses only smoothness and transversality
+at infinity with the fixed dual equation $\Delta$,
+the fixed primes use the prescribed Hessian valuations,
+and the digit counts use the finite leading gradient.
+In particular the prime estimate is now
+$p^{9/2}(p,\Delta(w))^{1/2}$ up to constants, and the
+prime-power baseline including the numerator is $p^{5e}$.
+Write $q=bc$ with $b$ the good primes of exponent one
+multiplied together. Ignore bounded factors from fixed
+primes of exponent one. CRT gives
+\[
+ |S_q(w)|\ll_\epsilon B^\epsilon q^5 B_c(w)
+                ((b,\Delta(w))/b)^{1/2}.
+\]
+The majorant $B_c$ of (4) there is invariant under unit
+scaling. Its sum on any box of radius at least $c^{1/3}$
+is bounded by volume times $O_\epsilon(B^\epsilon)$.
+
+For $c\le X^{1/100}$ this gives even the pointwise
+bound $B_c(w)\ll_\epsilon B^\epsilon X^{8/300}$ by
+enlargement. At $\Delta(w)=0$ there are $O(W^7)$
+frequencies by polynomial zero counting, giving the
+second term of \eqref{eq:privatebox}. Elsewhere summing
+$(b,\Delta(w))^{1/2}$ over $b\asymp X/c$ costs
+$O_\epsilon(B^\epsilon X/c)$ by the divisor bound.
+The remaining factor $b^{-1/2}$ saves more than needed
+for the first term.
+
+\paragraph{Saving at exact cubes.}
+For larger $c$ discard the gcd factor together with
+$b^{-1/2}$. Write $c=s^2 r^3 d$ according to exponents
+two, three and at least four. Fixed primes of higher
+exponent may be treated with majorant one.
+At each good exact cube split (4) into invertible and
+singular Hessians modulo $p$. The former part is bounded
+pointwise by a constant by finiteness of the gradient
+for each scalar. The latter has average $O(p^{-1/2})$
+over the frequency residues: at corank $i\ge1$ the
+weight is $p^{i/2}$ and the proportion of input points
+is $O(p^{-i})$ by the first digit estimate there.
+Expand the product, writing $m\mid r$ for the primes
+taking the singular part. The resulting box sum is
+\[
+ \ll_\epsilon B^\epsilon m^{-1/2}
+                  \big(W^8+m^8 d^{8/3}\big).
+\]
+Indeed enlarge the radius to at least $m d^{1/3}$,
+fix the frequencies modulo $m$ and use (6) for $d$
+in each progression. To spell out this last use, the
+proof of (6) fixes classes modulo its shortened modulus
+$M_0$ and imposes affine digit conditions at the remaining
+primes. Substitution $w=w_0+m z$ preserves each class
+condition and the pivot codimensions since $m$ is a unit
+at every prime of $d$. The box in $z$ has radius at
+least $d^{1/3}$, so the same count applies. Summing the
+classes modulo $m$ gives the displayed saving by CRT.
+
+In dyadic ranges for $s,r,d$ the number of moduli is
+$O_\epsilon(B^\epsilon X s^{-1}r^{-2}d^{-3/4})$:
+there are $O_\epsilon(B^\epsilon d^{1/4})$ fourth-full
+integers of size $d$ by convergence of their Dirichlet
+series to the right of $1/4$. The $W^8$ term therefore
+saves at least $c^{1/2}>X^{1/200}$ as a divisor of
+the trivial bound. For the enlargement term the excess
+over $X^6$ apart from epsilon powers is at most
+\[
+ s^{-1} r^{11/2}d^{23/12}\ll X^{23/12}
+\]
+since $m\le r$ and $r^3d\ll X$. This proves
+\eqref{eq:privatebox} and completes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:conelink}
+Retain the smooth private ternary, squarefree private
+binary and noncube last binary with nonzero scalar cube.
+If the middle ternary is a cone, shear its vertex to the
+$v$ axis and write
+\[
+ H=P(y)+vL(y)+cv^2+ev
+\]
+with $L$ linear homogeneous. All conclusions of
+Theorem~\ref{thm:slice} hold if $c\ne0$, or if $L\ne0$
+and either $P_3|_{\ker L}\ne0$ or $J_3$ is squarefree.
+\end{corollary}
+\begin{proof}
+The vertex is rational by linear algebra and off $v=0$
+by binary smoothness. Set $t=u+v$. In the four variables
+$(y,z,t)$ distinguish the parameter $w=L(y)+2ct$.
+The only cross term with $(x,u)$ is $-uw$.
+The full polynomial is active: a translation direction
+of the top has zero $(y,z,t)$ component by the disjoint
+blocks $P_3,J_3$ and their zero radicals. The link then
+forces its $u$ component to vanish for an affine symmetry,
+and private smoothness kills the rest.
+
+On $w=0$ the remaining ternary top for $c\ne0$ is
+$P_3(y)+J_3(z,-L(y)/(2c))$. A repeated factor would
+divide the $z$ derivative, hence would be linear of the
+form $z-aL(y)$ over the algebraic closure by the nonzero
+cube coefficient. Substitution would make $P_3$ a
+multiple of $L^3$, impossible. For $c=0$ the restriction
+is a scalar cube in the free coordinate of $\ker L$
+plus $J_3(z,t)$. If the scalar coefficient is nonzero,
+a repeated factor would divide the free coordinate and
+hence cannot divide the sum. Otherwise use squarefreeness
+of $J_3$. The original private gradients give critical
+codimension at least six. Apply the second shape of
+Theorem~\ref{thm:sf} in rational coordinates.
+\end{proof}

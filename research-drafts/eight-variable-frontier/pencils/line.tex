@@ -1,0 +1,292 @@
+\section{A singular line on the boundary and two successive primes}
+\label{sec:boundary-line}
+
+A line in the singular set of the boundary need not be a line
+in the singular set of the projective closure.
+A moving tangent selects one point on this line. The first
+prime creates a homogeneous level on the tangent space, and
+a second one handles the coefficient of the selected direction.
+
+\begin{theorem}\label{thm:second-prime}
+Let $H=hQ(y)+P(y)$ be a rational cubic form in seven variables,
+where $Q$ is a nonzero quadratic form in six variables and
+$P$ is cubic. Assume that $H$ contains no rational vector three-space of zeros. If $Q$ has rank at most two or is indefinite,
+then every nonzero level $H=m$ satisfies integral approximation
+in every full lattice coset. Precisely, nonempty open local
+conditions on that level at finite places, equal to integral
+coordinates almost everywhere, can be met simultaneously by
+a rational point.
+\end{theorem}
+\begin{proof}
+Split $y=(x,z)$ into the nondegenerate variables of $Q$ and
+its radical. At a fixed finite set $S$ containing the coordinate,
+coefficient and lattice exceptions, primes dividing $m$, two,
+three and the bad primes of the nondegenerate block, perturb
+the prescribed points so $Q(x)\ne0$. Indeed $H=m$ is smooth
+by Euler and geometrically integral by primitivity of the
+linear equation in $h$, since $Q$ and $P-m$ are coprime.
+Retain small open boxes for $x,z$ there. It suffices to
+achieve these and integrality elsewhere, with
+\[
+                       h=(m-P(x,z))/Q(x)
+\]
+integral outside $S$. Enlarge $S$ before the construction
+whenever fixed denominators or models require it.
+
+\subsection*{Indefinite rank at least three}
+Choose $d$ supported on $S$, with valuations those of the
+local $Q$-values, and take a large prime $p$ in a reduced
+progression making $dp$ sufficiently close to these values
+by CRT and Dirichlet. When the rank is three choose the sign
+of $d$ to make $Q=dp$ a two-sheeted hyperboloid. This sign
+choice is free before imposing the progression. Local
+representations persist at $S$ by smoothness.
+
+At $p$ we need a smooth point of $Q=0$ with $P=m$ in the
+residue field. Over the algebraic closure the affine quadric
+cone $Q=0$, including the free coordinates, is normal, since
+it is a hypersurface regular in codimension one. The residue
+of $P$ cannot be a cube in its function field. Otherwise a
+cube root is integral, hence regular, and homogeneous of
+degree one by comparing extreme graded pieces (allow zero).
+Writing $P=L^3+Q L'$ would give $H=(h+L')Q+L^3$ with
+a rational zero space of dimension at least five. Indeed the cube root modulo $Q$ is unique up to cube roots of unity, so its line descends to a rational linear form, allowing a scalar on the cube. The zero residue is even easier. Kill this form and the rational shifted $h$. Consequently $P-m t^3$ defines an integral
+hypersurface on the cone times the affine $t$-line by the
+cubic field test and its constant leading coefficient in $t$.
+On $t\ne0$ this identifies the geometrically integral variety
+$Q=0,\ P=m$ times a multiplicative factor. It meets
+$dQ\ne0$ by dimension. Spreading out and Lang--Weil now
+give the asserted residue point at every sufficiently large
+$p$. Lift its $x$ coordinates to $Q=dp$ and preserve the
+residue of $z$. At the remaining primes the required unit
+has a smooth representation by the good nondegenerate
+quadratic block of rank at least three over the residue
+field, and hence integrally.
+
+Apply Colliot-Th\'el\`ene and Xu, \emph{Brauer--Manin obstruction
+for integral points of homogeneous spaces and representation
+by integral quadratic forms}, doi:10.1112/S0010437X0800376X,
+on representing a scalar by an indefinite form (Theorems
+6.1 and 6.3 in the version with the representation theorems
+in Section 6). Clear the finitely many allowed denominators
+by a fixed homothety and clear both sides of the equation.
+The rank difference is at least three in rank at least four,
+and the distinguished isotropic place is real. In rank three
+the real component can make either contribution to the
+order-two test. Indeed the orthogonal complement of a real
+representing vector is definite, so the stabilizing spin torus
+is the norm-one torus for $\mathbb C/\R$. The two sheets
+lie in different real spin orbits, since the real spin group
+maps to the identity component of the special orthogonal
+group, transitive on each sheet. The torsor classes therefore
+give both elements of $\R^\times/N\mathbb C^\times$.
+Thus arbitrary prescribed finite components extend to an
+orthogonal adelic point. The approximation conclusion gives
+$x$ as required. Use CRT for the free coordinates, including
+their residue at $p$. This makes the numerator divisible by
+$p$ and the denominator has valuation one there.
+
+\subsection*{Ranks one and two}
+The cubic $P(0,z)$ is not a cube over the algebraic closure,
+including zero. Otherwise write it as $L(z)^3$. The line of $L$ descends if nonzero. Set $x=L=0$ with $h$ free to get a rational zero space of dimension at least four.
+
+In rank one write $Q=b x^2$ and take $x=a p$ with $a$
+supported on $S$ and $p$ a new large prime, matching the
+local boxes by valuations and Dirichlet. The equation
+$P(0,z)=m$ is geometrically integral by the same homogenized
+cubic test and smooth by Euler. At $p$ lift a smooth residue
+solution to $P(x,z)=m\bmod p^2$ and use CRT. This handles
+the square in the denominator.
+
+In rank two split $Q$ over its quadratic algebra as
+$b x_1x_2$. On either axis, say $x_1=0$, all but finitely
+many parameters $t=x_2$ give geometrically integral
+$P(0,t,z)=m$ with a nonempty smooth open. Indeed at $t=0$
+this holds by the preceding argument, the degree in $z$
+stays three, and reducibility of the homogenization is
+closed. Thus away from a fixed finite list of residue
+characteristics it suffices to avoid the roots of a fixed
+nonzero integral polynomial $J(t)$ to get a smooth residue
+point, by uniform Lang--Weil. Take a common polynomial for
+both axes and field conjugates by products.
+
+In the split case choose $x_1=a p$ meeting the boxes with
+$p$ large and $J(a p)\ne0$, then $x_2=a' p'$ with a new
+large prime $p'$ in the required progression and with
+$J(a' p')\ne0\bmod p$. The latter is an additional reduced
+class modulo $p$. Take $p'$ outside the support of $J(a p)$.
+This gives the desired residues of $z$ at both new primes,
+and CRT finishes.
+
+In the field case identify the pair with an element $\xi$
+of a quadratic field $K$, the two coordinates being its
+conjugates. By a fixed common rescaling assume the local
+requests on $\xi$ are integral, with nonzero components.
+Choose a nonzero $\xi_0\in\mathcal O_K$ meeting them.
+Let $I$ be the part of $(\xi_0)$ above $S$ and put
+$J_0=(\xi_0)/I$. In a ray class modulo sufficiently high
+powers of the primes above $S$, take primes $\mathfrak p$
+in the class of $J_0$ of degree one over split rational
+primes $p\notin S$. Then $\mathfrak p/J_0=(\gamma)$
+with $\gamma$ sufficiently close to one above $S$.
+Thus $\xi=\gamma\xi_0$ has ideal $I\mathfrak p$ and the
+required approximations. Multiplying by units congruent to
+one at this modulus gives $|\operatorname{Tr}\xi|\ll\sqrt p$,
+by balancing the two embeddings in the real quadratic case.
+All constants are fixed before $p$ varies.
+
+Modulo $p$ one coordinate vanishes and the other is the
+trace $t$. We may ensure $J(t)\ne0\bmod p$. For
+$X<p\le2X$ the ray class prime ideal theorem gives
+$\gg X/\log X$ choices, since degree-two primes cost
+$O(\sqrt X)$. For each of the $O(\sqrt X)$ possible
+traces with $J(t)\ne0$ as an integer, only boundedly many
+such rational primes divide $J(t)$, by its polynomial size.
+For each of the finitely many exceptional traces where
+$J(t)=0$, both embeddings are $O(\sqrt X)$, so the trace
+fiber in the integer lattice contains $O(\sqrt X)$ possible
+elements. This still leaves suitable primes. Now CRT on $z$
+handles the one new prime to the first power. In all cases
+the resulting $h$ has the asserted local behavior.
+\end{proof}
+
+
+\begin{theorem}[A boundary line with nonzero pencil]\label{thm:line}
+Integral existence is decidable for active eight-variable inputs
+whose boundary contains a rational singular line $\PP U$ with
+$U$ not contained in the translation radical of the top.
+No signature, rank or isolation condition is needed.
+More precisely, in the absence of a rational plane in the projective
+closure, smooth integral local solubility everywhere suffices,
+with finite approximation.
+\end{theorem}
+
+\begin{proof}
+A rational projective plane in the closure gives the plane
+decisions cited in \cite[\S7]{radial}. A translated cone has such
+a plane by adjoining the vertex to the line. Thus in the remaining
+case the hypotheses of Section~\ref{sec:move} apply. In a splitting
+with $u$ the two coordinates of $U$ we have
+\[
+                    C=u_1Q_1(y)+u_2Q_2(y)+P_0(y).
+\]
+Indeed all terms of degree at least two in $u$ vanish by singularity.
+At a general center $P$ the spatial tangent space cuts $U$ in
+a line $\langle v\rangle$. Otherwise both directions would be
+dead by degree. Projection of that tangent to the six $y$
+coordinates is onto. Thus on it the top has shape
+\[
+             H=hQ_v(y)+P(y),\qquad Q_v=v_1Q_1+v_2Q_2,
+\]
+where $P-P_0$ is a sum of linear multiples of the two quadratics.
+The direction $[v]$ is nonconstant since a constant choice would
+again be dead. In particular we may avoid $Q_v=0$ identically.
+
+\paragraph{Independent quadratics.}
+We can force $Q_v$ to be indefinite. Take real $y$ with
+$(Q_1,Q_2)(y)\ne0$ and
+$Q_2(y)dQ_1(y)-Q_1(y)dQ_2(y)\ne0$, possible by nonconstancy
+of the ratio. Choose $u$ to give $C=0$. At this smooth point of
+the boundary the direction $v=(Q_2(y),-Q_1(y))$ gives a smooth
+real null vector $y$ of $Q_v$. Moreover the second fundamental
+form of $X$ is indefinite there. The tangent vector $(v,0,0)$
+has square zero and pairs nontrivially with a tangent vector:
+the $y$ increment is arbitrary since the $u$ increment can
+correct the tangent equation. Both indefiniteness conditions
+persist on a real open, which meets the affine chart and
+the Hessian rank open.
+
+In Lemma~\ref{lem:space} we can require this real patch as well.
+For rational projection use ordinary approximation also at infinity.
+In the other case use the actual weighted asymptotic at the end
+of \texttt{../eight/limit.tex}, with $G$ homogeneous, on the
+subcoset chosen for the finite places. Its real box can be centered
+at any smooth zero of Hessian rank at least seven, as in the
+subsection on the ends of the real integral there. Scaling the
+box about the origin preserves the projective request.
+In the subsequent change of center from $a$ to $P$, indefiniteness
+of the second form supplies real proximity by the same smooth
+isotropic argument. Include this real open in choosing $s_0$
+and the final line parameter. Use ordinary rational approximation for $s_0$, with any
+denominator primes treated as part of its finite exceptional list.
+Choose the line to miss the bad set in \emph{projective} parameter
+space, including at its point at infinity. This is possible by
+the same dimension count. Clearing the unit ideals on both charts
+of that projective line leaves only finitely many bad primes
+for all rational parameters, using primitive pairs. Ordinary
+weak approximation on the line now works with the real condition.
+With this choice, Theorem~\ref{thm:second-prime} solves the
+level demanded by Corollary~\ref{cor:alllevels} since $k(H)\le2$.
+
+\paragraph{Proportional quadratics.}
+Change the $u$ basis so $Q_2=0$ and write $Q=Q_1$.
+The scalar multiple in $Q_v$ can be absorbed into $h$, and
+$P-P_0$ removed by a shear. Write $y=(x,z)$ with $Q=q(x)$
+nondegenerate of rank $r$. Only definite ranks at least three
+remain. Change sign if necessary. The form $P_0(0,z)$ is
+anisotropic over $\Q$ since any rational nonzero null vector
+would adjoin to $U$.
+
+For $r=3,4$ it follows that $P_0(0,z)$ cannot be a geometric
+cube up to scalar: its sole linear factor would descend and
+there are at least two variables. As in the proof above,
+$P_0(0,z)=m$ is geometrically integral and smooth. Hence
+$P_0(x,z)=m$ is geometrically integral in $z$ with nonempty
+smooth open for $J(x)\ne0$, for a polynomial $J$ with
+$J(0)\ne0$, by homogenizing in $z$. This holds uniformly in
+large characteristics. We can choose $x$ in the old local
+boxes, integral away from the old primes, with no new prime
+dividing both $q(x)$ and $J(x)$. Indeed their common locus
+has codimension at least two. Start at a rational $x_0$
+integral off the old places with $q(x_0)\ne0$, and take a
+line from there to a second such vector congruent to zero
+at the new prime divisors of $q(x_0)$. Include the fixed
+exceptions of $J(0)$ among the old places initially.
+Choose the line missing the common locus by the same projection
+argument as before. Clear the unit ideal on it and use CRT on
+its integral parameter, preserving the old boxes and avoiding
+$q=0$. For every new prime dividing $q(x)$, uniform Lang--Weil
+and smooth lifting now solve $P_0(x,z)=m$ modulo the full prime
+power. Choose $z$ by CRT and solve for $h$.
+
+For $r=5,6$ consider $P_0(x,0)$ modulo $q(x)$. It cannot
+be zero or have a rational linear factor modulo $q$, since
+after a shear this would give a rational zero space in $C$
+of dimension at least $r-1$ by setting $z=0$ and killing
+the shifted coefficient variable and that factor. Nor can it
+be a product of three conjugate linear factors: after the
+shear kill their rational span and the shifted variable,
+keeping the second $u$ variable free. This gives dimension
+at least $r-3+1\ge3$. Factoriality as in Lemma~\ref{lem:joint}
+therefore makes the residue geometrically prime. The same
+holds on homogenizing $P_0(x,z)-m$ in $x$ for any fixed $z$,
+since a factorization would specialize to one at height zero.
+For rank five apply the rank-five approximation theorem of
+\texttt{secants.md}, and for rank six the prime case in
+\texttt{definite.md} after its preliminary reductions
+(both in \texttt{research/cubic-norm-strips}). These give
+approximation from smooth local points in this branch.
+In rank five fix $z$ first in the old boxes on the open graph
+$q\ne0$, integral elsewhere. At any other prime take $q$ a
+unit and solve for $h$. Thus the specialized local hypotheses
+hold. This again solves the required level.
+
+Finally, interleave searches for the line, a plane, a point,
+and a prime lacking smooth integral points with the singular-prime
+procedure of \cite[\S7]{radial}. No negative test for absence
+of a plane is needed.
+\end{proof}
+
+\begin{corollary}\label{cor:all-lines}
+A rational line in the singular locus of the top suffices for
+an integral decision in active dimension eight on any full coset.
+\end{corollary}
+\begin{proof}
+If the pencil vanishes identically the top misses both
+coordinates, so apply the decision in
+\texttt{research/cubic-norm-strips/missing-two.md}.
+Otherwise use Theorem~\ref{thm:line}. Recall that the lower
+quadratic is arbitrary. In particular a line singular on the
+boundary need not be singular on the closure, which would
+already give two jointly linear variables.
+\end{proof}

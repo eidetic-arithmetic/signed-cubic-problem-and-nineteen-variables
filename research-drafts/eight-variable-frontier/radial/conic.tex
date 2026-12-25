@@ -1,0 +1,153 @@
+\section{A reciprocity obstruction with full symmetric group}
+\label{sec:conic}
+
+\begin{theorem}\label{thm:obstruct}
+The unrestricted sufficient assertion for \eqref{eq:single}
+is false. For every sufficiently large prime $p_0$ there are
+examples satisfying all the ternary hypotheses of
+Theorem~\ref{thm:six}, with $p_1,p_2,p_3$ distinct primes as
+large as desired, and no integral solution. They occur on
+$T=1$ in smooth integral quaternary forms with all four prime
+cube marks.
+\end{theorem}
+
+The obstruction uses a varying conic. It is invisible if
+one records only which primes have a fixed point on the six
+directions. We give the local calculations including at two.
+
+\subsection{A net of quadratic forms}
+In coordinates $w=(x,y,z)$ put
+\[
+\begin{gathered}
+ f=2x+y-z,\qquad g=x-2y-z,\qquad
+ M(w)=\begin{pmatrix}2x&z&f\\z&2y&g\\ f&g&-2x-2y\end{pmatrix},\\
+ e=\tfrac12\det M,\qquad q=xy+z(x+y)+(x+y)^2,\qquad
+             d=z^2-4xy,\qquad d+4q=(z+2x+2y)^2 .
+\end{gathered}
+\]
+Use the conic with equation $h^t M(w)h/2=0$ in $\mathbb P^2_h$.
+The form $e$ is integral. Both $e$ and $q$ are projectively
+smooth. For $e$ the three gradient charts reduce to the unit
+ideal modulo five. On $q=0$ put $x=1$, $y=t$ and
+$z=-(t+(1+t)^2)/(1+t)$. Then $-(1+t)^3 e$ becomes
+\[
+       t^6+17t^5+66t^4+125t^3+118t^2+53t+9 .
+\]
+Its squarefree factor degrees at $5,7,79$ are respectively
+$(6),(1,5),(1,1,1,1,2)$. There is no root at $-1$.
+By B\'ezout and the permutation argument in
+Section~\ref{sec:six} this gives all six points with group
+$S_6$. In particular no rational direction kills both forms.
+
+\begin{lemma}\label{lem:split}
+Let $w$ be a primitive integral triple with $e(w)\ne0$.
+At every prime $r$ with $r\nmid e(w)$ or $r\mid q(w)$
+the conic has a $\Q_r$-point. It always has a real point.
+\end{lemma}
+\begin{proof}
+Over the reals use zero trace and nonsingularity.
+At an odd prime with unit determinant use a smooth residue
+point of the conic and lift. If $e=q=0$ in reduction,
+$d$ is a square. It cannot be zero. Otherwise $xy=z^2/4$
+and $z+2x+2y=0$, forcing $x\ne0$ by primitivity.
+After scaling write $(x,y,z)=(1,t^2,2t)$. Then
+$t^2+t+1=0$ and $e=-(g-tf)^2$. The resultant of
+$t^2+t+1$ and $g-tf=1-4t-t^3$ is $16$. This excludes
+every odd prime. The upper binary form therefore splits
+with simple roots and gives a lift.
+
+At two, odd $e$ gives a smooth conic in reduction.
+Indeed the polar matrix modulo two has kernel generated
+by $(g,f,z)$ if nonzero, and evaluation of the quadratic
+there equals $e$ modulo two by expansion. If the matrix
+is zero then $e$ is even. A smooth conic over the finite
+field has a point and it lifts. If $q$ is even, even $z$
+would give $x^2+xy+y^2=0$ modulo two, impossible by
+primitivity. Thus $z$ is odd and $q\equiv xy\bmod2$.
+One coordinate axis of the upper binary form gives a
+smooth residue zero.
+\end{proof}
+
+\subsection{Prescribing the one nonsplit place}
+For every sufficiently large prime $l$ there is an integral
+$u$ with
+\[
+        v_l(e(u))=1,\qquad d(u)\text{ a nonsquare unit modulo }l,
+                      \qquad q(u)\in\Z_l^\times .
+\]
+Indeed on the smooth plane cubic $e=0$ the double cover
+obtained by extracting $\sqrt{d}$ (divide by a linear
+coordinate squared in the function field) is geometrically
+connected. If the square root existed geometrically it
+would be a regular section of $\mathcal O(1)$, by the
+orders at all points on the smooth curve. Such a section
+is a linear form. Its square could agree with $d$ on the
+cubic only by a polynomial identity, contrary to rank
+three. The same argument works in every good odd
+characteristic. Apply the curve Weil bound to the smooth
+projective model of the nonsquare twist. Its genus is
+bounded by Riemann--Hurwitz since branching is confined
+to at most six points. Avoid the bounded fibers above
+$dq=0$ and lift the residue vector to exact valuation one
+by smoothness of $e$. The assertion on $q$ follows also
+from the displayed square identity.
+
+Fix $p_0=l$ and $R(w)=-lq(w)w/e(w)$. The vector
+$b=R(u)$ is primitive at $l$. Every integral vector
+$W\equiv b\bmod l^2$ has $v_l(e(W))=1$ and nonsquare
+unit $d(W)$. Its conic has no $\Q_l$-point. Indeed split
+off the unimodular anisotropic binary block over $\Z_l$.
+Its nonzero values have even valuation, whereas the
+remaining coefficient has valuation one by the determinant.
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstruct}]
+Apply Lemma~\ref{lem:onepole} at zero to $lq+e$, with
+the box $b+l^2\Z_l^3$ at $l$ and integral boxes elsewhere.
+The first coordinate vector has $e=-1$ and $q=1$, so
+supplies all other local outputs. Choose three points
+$A_i/p_i$ on this surface with distinct arbitrarily large
+prime denominators away from $l$, integral columns $A_i$,
+and $q(A_i)\ne0$. We can require the columns independent
+since the radial directions are dense. Write $A$ for
+their matrix. Take
+\[
+              Q(y)=lq(Ay),\qquad E(y)=e(Ay).
+\]
+All the axis identities follow by homogeneity. The six
+points and their group are unchanged by this rational
+coordinate change.
+
+Suppose $y$ solves \eqref{eq:single}. Then $W=Ay$ is
+congruent to $b\sum p_i y_i$ modulo $l^2$, hence to a
+unit multiple of $b$ there. Thus its conic is anisotropic
+at $l$. Write $W=kw$ with $w$ primitive. We have
+$ke(w)=-lq(w)$ and $e(w)\ne0$. Every prime other than
+$l$ dividing $e(w)$ divides $q(w)$. By Lemma~\ref{lem:split}
+the same conic is soluble at every other place. This
+contradicts Hilbert reciprocity, since for a nonsingular
+rational ternary quadratic form the number of anisotropic
+places is even (diagonalize and use the product formula
+for the associated quaternion symbol).
+
+Finally put $T=lX_0+\sum p_i y_i$ and
+$D=T^3+c(TQ+E)$ for a nonzero integer $c$. The marks
+give $D(e_i)=p_i^3$ including $i=0$. At $T=0$ smoothness
+follows from $E$. In the chart $T=1$ the critical locus
+of $Q+E$ is finite, since its homogenized derivative
+equations have no common point at infinity. Avoid its
+finitely many critical values when choosing $-1/c$.
+This gives smooth $D$, even with $c$ a multiple of any
+prescribed modulus. We have excluded only $T=1$.
+\end{proof}
+
+\paragraph{An explicit instance.}
+One can bypass prime selection in a small example. Use
+$l=3$, $b=(7,7,3)^t$ and
+\[
+ (p_1,p_2,p_3)=(17,71,73),\qquad
+ A=\begin{pmatrix}-124&20&16\\155&-160&16\\-372&60&-24\end{pmatrix}.
+\]
+Direct substitution gives $A_i\equiv p_i b\bmod9$,
+$e(A_i)=-3p_i q(A_i)\ne0$, $\det A\ne0$,
+$3\parallel e(b)$ and $d(b)\equiv2\bmod3$.
+These are all the checks needed for the same contradiction.

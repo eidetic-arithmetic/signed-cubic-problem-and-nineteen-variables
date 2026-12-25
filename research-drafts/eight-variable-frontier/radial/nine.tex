@@ -1,0 +1,120 @@
+\section{The six exceptional curves force a cyclic intermediate surface}
+\label{sec:nine}
+
+\begin{theorem}\label{thm:nine}
+With the finite data of Theorem~\ref{thm:separate}, a
+geometrically non-Galois cover carrying infinitely many
+lifted witnesses has transverse index at least ten.
+More generally for $e\le N$ and $d\ge6$ one has
+\[
+                 27\mid ed-9f .
+\]
+If also $3\mid e$, the map to the plane factors over
+$\Q$ through a twist of the cyclic cubic surface of
+Section~\ref{sec:cover}.
+\end{theorem}
+\begin{proof}
+The contact and orbit arguments of Sections~\ref{sec:trees}
+and~\ref{sec:separate} apply to \emph{every} irreducible
+curve of positive $D$-degree dominated by a
+$\rho$-exceptional curve. Indeed ramification was used
+only to ensure exceptionality. More explicitly, take
+the exceptional fiber containing that curve upstairs.
+Its image meets $D$, so the fiber lies over $p\in P$,
+and the first total transform gives $t_p\ge k$.
+The proof with translations and the five differences
+therefore applies verbatim to its orbit.
+
+Suppose $d\ge6$. The trace is exactly $5ef$ by the
+Picard number argument of Section~\ref{sec:trace}.
+A fiber with nonzero projection to $V$ must consequently
+occur, and every positive-degree constituent in such a
+fiber maps onto a single $A_i$ by the projection identity
+and the orbit inequality. That inequality is an equality:
+there are exactly $6f$ such centers, one at every point
+above each $a_i$, with $t_p=1$. Each remaining positive
+fiber has constant multiplicities and $3\mid t_p$.
+Its contact $q$ has orbit divisible by nine if
+$3q-L_D$ has order prime to three, by the flex map
+in Section~\ref{sec:separate}. In the other case we
+need a little more than the lower bound there.
+If the three-primary order is $3^a$, $a\ge1$, then
+$3^{a+1}$ divides every positive $k_j$ there, by the
+contact equation. The orbit is divisible by three
+by index. In both cases the orbit contributes a multiple
+of 27 to the sum of the $t_p$. This proves the congruence
+since the sum remaining is $ed-3f-6f$.
+
+\paragraph{Ramification over the marks.}
+Over each of the $6f$ centers the first total transform
+has degree one against $\pi^*D$. Thus there is a unique
+component $F$ of positive degree, of multiplicity one,
+mapping birationally to $A_i$. The centers with $k_j>0$
+are precisely the successive centers creating $F$ and
+its ancestors, and each has $k_j=1$. Indeed its coefficient
+in each such total transform is positive and at most
+its coefficient in the first. There are $e$ of them
+by the fiber identity. Along this path every blowup
+after the first is at a smooth point of the exceptional
+configuration: blowing up a crossing would give coefficient
+at least two in the first total transform, persisting to
+$F$. None after the first is on the strict boundary
+since $t_p=1$. Thus the pulled back two-form of
+Section~\ref{sec:boundarycover} has order zero at the
+first exceptional and increases by one at each subsequent
+step, giving order $e-1$ at $F$. At the generic point
+above $A_i$ this says the ramification index is $e$.
+These $f$ components exhaust degree $ef$.
+
+Every curve contracted by $\pi$ away from $D$ is also
+$\rho$-exceptional, since the form vanishes there.
+Over $D$ the corresponding assertion follows from the
+boundary contraction. Consequently
+$\rho_*\pi^*A_i=0$ for every $i$. The plane cubic pulls
+back on $Y$ to $D+\sum A_i$, so on $X_0$ its divisorial
+pullback is $eP$. For $3\mid e$ divide its equation by
+the cube of a plane linear form. The resulting function
+upstairs has divisor divisible by three. Since the geometric
+Picard group is torsion free, the third of the divisor is
+principal, also over $\Q$ by Hilbert 90. This gives the
+claimed cubic intermediate field up to a constant twist.
+
+\paragraph{The last small index.}
+For $e=6,9$, degree $d=3$ is excluded by $ed-3f\ge27$.
+For $e=9$ the congruence would force $3\mid f$.
+For $e=6$ it forces $d=6$ and $f\equiv1\bmod3$;
+the inequality $36-9f\ge27$ follows from the necessary
+extra plane branch curve and its orbit, so $f=1$.
+
+Here the entire symmetric contribution is 27, hence
+there are nine centers with $t_p=3$, one per flex.
+Indeed the contact orbit has at least nine points and
+all positive degrees there are divisible by three.
+An extra plane branch has strict transform $B$ of degree
+three against $D$. We show it avoids the marks.
+Since $\rho_*\pi^*A_i=0$,
+\[
+                    \sum_j(C_j\cdot A_i)^2=6
+\]
+for each $i$, where $C_j=\pi_*U_j$ as before.
+Sum over $i$. In the six marked fibers the 36 positive
+terms $C_j$ have the form $A_l+cL$ with $c\ge0$
+integral. Each costs $(c-1)^2+5c^2\ge1$, exhausting
+the sum. Thus $B$ has zero intersection with every
+$A_i$, since it occurs in a symmetric image cycle
+with no exceptional constituent. It is a plane line,
+necessarily the flex tangent.
+
+Over that tangent the intermediate cubic surface has
+three lines, permuted transitively by the stabilizer
+of the tangent by the deck rotation calculation in
+Section~\ref{sec:cover}. Since the cyclic stage is
+unramified at the generic point of the tangent, all
+three lines must be branched in the remaining quadratic
+extension if one is. This would give at least three
+ramified components over the tangent on $X$, all
+$\rho$-exceptional. All lie in the same fiber since
+$f=1$, costing at least nine against $D$ in its first
+total transform, whereas $t_p=3$. This contradiction
+finishes the proof.
+\end{proof}

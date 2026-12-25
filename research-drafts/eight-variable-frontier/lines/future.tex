@@ -1,0 +1,90 @@
+\section{Finite errors and the cost of predicting completion}
+A finite list of observed errors need not be a finite state
+space. We use the distinction between records and predictions
+in Incident Recovery I, \texttt{memory.tex}, Proposition 3.3.
+In this setting even a finite continuation test detects exact
+arithmetic symmetry.
+
+\begin{lemma}\label{jet}
+At a smooth affine point on a geometrically integral cubic over
+a field of characteristic greater than six, a polynomial of
+degree at most two that vanishes to order greater than six on
+the hypersurface is zero. If the tangent section is geometrically integral of degree three
+and its quadratic term is nonzero, order greater than three
+forces a scalar multiple of the squared tangent equation, and
+order greater than four forces zero.
+\end{lemma}
+\begin{proof}
+Work over the algebraic closure. For a nonzero polynomial the
+intersection has codimension two or is empty. Cut by a general
+two-plane through the point, transverse to the smooth cubic
+there and meeting the intersection properly near the point
+(by cutting the local dimension successively). The local
+intersection number is at most six by plane B\'ezout after
+discarding any common components away from the point.
+
+For the sharper version write the local equation as
+$z+Q(x,z)+C(x,z)$ in tangent coordinates. Subtract a constant
+multiple of this equation from the test polynomial to remove
+its normal linear term. Vanishing to order four forces the
+constant, linear and pure tangent quadratic terms to vanish.
+The degree-three restriction after substituting
+$z=-Q(x,0)+O(x^3)$ therefore reads
+$-Q(x,0)B(x)-\lambda C(x,0)=0$, with $B$ linear and
+$\lambda$ the multiple subtracted. The hypotheses rule out $Q(x,0)=0$ and divisibility of
+$C(x,0)$ by that quadratic by homogenizing the tangent section. Thus $\lambda=B=0$. A remaining multiple of $z^2$
+does have order four, which proves both assertions.
+\end{proof}
+
+\begin{theorem}\label{future}
+Let $F$ be a geometrically integral cubic in eight variables,
+and $D=\{v:\partial_v F=0\}$ its dead space. At every sufficiently
+large prime, take two integral representatives $a,b$ of smooth
+zeros modulo $p^n$, $n\ge1$. Write
+\[
+ S_m(a)=\{y\bmod p^{m-n}: F(a+p^ny)=0\bmod p^m\}.
+\]
+If $m=7n$ and $S_m(a)\subseteq S_m(b)$ then
+$b-a\in D(\mathbb Z_p)+p^n\mathbb Z_p^8$, where the integral
+lattice of the dead space is used. One may take $m=5n$ when
+the sharper hypotheses of Lemma~\ref{jet} hold at the reduction
+of $a$. In particular, for active inputs the continuation sets
+of distinct prefixes are an antichain.
+\end{theorem}
+\begin{proof}
+Split off the saturated dead lattice by an integral basis.
+At good primes the remaining derivative matrix (rows indexed
+by monomials) retains full column rank. Suppose the active
+part of $h=b-a$ has content valuation $k<n$. Then
+\[
+                  P(x)=p^{-k}(F(x+h)-F(x))
+\]
+is integral of degree at most two and nonzero modulo $p$.
+For positive $k$ reduce the directional derivative, and for
+$k=0$ note that invariance under a nonzero shift implies
+invariance under every scalar multiple by interpolation of
+the cubic at the successive integer shifts.
+
+Lift $a$ to a $p$-adic zero and use seven free coordinates
+there, solving the eighth by the unit derivative. Substitution
+into $P$ gives an integral formal series $\sum c_I t^I$
+whose reduction has some nonzero coefficient of degree at most
+$e=6$ (or four in the sharper case), by the lemma.
+For every integral $u$ the continuation inclusion forces the
+series at $t=p^nu$ to vanish modulo $p^{m-k}$. But the least
+valuation of $c_I p^{n|I|}$ is at most $en<m-k$. Divide by
+that least power and reduce. The resulting nonzero polynomial
+has degree at most $e<p$ and cannot vanish at every residue.
+This is a contradiction.
+\end{proof}
+
+Thus even one collision of distinct canonical prefixes at this
+precision forces a dead direction and allows direct elimination.
+Conversely under activity, for a fixed large prime with a smooth
+residue point there are exactly
+$\#X_{\rm sm}(\mathbb F_p)p^{7(n-1)}$ distinct completion
+records for smooth prefixes, where $X_{\rm sm}$ denotes the
+smooth affine zero locus. A deterministic reader of low digits
+answering arbitrary suffix tests needs at least this many states
+at the cut. The bound concerns modular completions. A reader
+asked only whether an integral point exists can behave differently.

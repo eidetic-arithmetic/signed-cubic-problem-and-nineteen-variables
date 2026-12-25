@@ -1,0 +1,147 @@
+\section{Polynomial solutions and escaping a bad tangent}
+\label{sec:escape}
+
+\begin{proposition}\label{prop:flex}
+In the ternary configuration of Theorem~\ref{thm:six}
+suppose $J_E(\Q)$ has no nontrivial torsion. There is
+a nonconstant triple of rational polynomials satisfying
+$Q(y)+E(y)=0$ identically if and only if the plane cubic
+$E=0$ has a rational flex.
+In Theorem~\ref{thm:clean} one can further require both
+trivial rational torsion and absence of a rational flex.
+\end{proposition}
+\begin{proof}
+Use the blowup $Y$ of Section~\ref{sec:torsion}. The
+map from the projective line given by the polynomial
+triple lifts to $Y$ by properness, since at the generic
+point it misses the node. Let $R$ be the reduced image
+curve there. The strict boundary cubic $D$ is the inverse
+image of the hyperplane at infinity on the projective
+nodal surface (the node is affine). Its intersection
+with $R$ is nonempty and supported at a single rational
+point $v$, by the polynomial parametrization.
+
+By transitivity the class of $R$ over $\ol\Q$ is
+$dh-m\sum b_i$ for integers $d,m$, in the notation
+of the Brauer calculation. Put $H=\mathcal O_D(1)$ for
+the original plane embedding. The six points cut
+$2H$ on $D$ since they lie on the conic. Restricting
+the class of $R$ to $D$ gives
+\[
+           3(d-2m)[v]\sim(d-2m)H,\qquad d-2m>0 .
+\]
+Thus $3[v]\sim H$ by the torsion hypothesis. This says
+precisely that $v$ is a flex. Conversely in the flex
+tangent plane of vector directions take a basis $v,w$.
+Then $E(w+sv)=E(w)\ne0$, so
+\[
+                y(s)=-\frac{Q(w+sv)}{E(w)}(w+sv)
+\]
+works. Here $Q(v)\ne0$ by the six-point orbit.
+For an integral basis and integral forms one gets actual
+integer solutions of \eqref{eq:single} for every integer
+$s$ in any successful residue class modulo $p_0|E(w)|$
+in this formula. The full binary test of
+Section~\ref{sec:planes} also allows the second coordinate
+to vary.
+
+For the extra choices in Theorem~\ref{thm:clean} include
+the nine flexes in the joint specialization. Their
+geometric permutation action has no common fixed point.
+Indeed in the subfamily through $a$ of
+Lemma~\ref{lem:generic}, the generic plane class comes
+from the pullback of the hyperplane class of $S$ in
+$\operatorname{Pic} S'$. This class is indivisible by
+three since it has intersection one with a line off $a$.
+The generic Picard isomorphism in that lemma therefore
+excludes a rational flex over $\C(B)$. A geometric fixed
+flex for the full family would restrict to one there.
+The same finite image argument preserves this exclusion
+and the absence of fixed vectors in the four prime
+torsion representations. Mazur's theorem now also
+excludes nontrivial rational torsion.
+\end{proof}
+
+\subsection{A four-variable family where the last prime can be removed}
+
+\begin{theorem}\label{thm:escape}
+Take \emph{any} ternary data of Section~\ref{sec:conic}
+with its proved obstruction, including the explicit
+instance. Write $L(y)=\sum p_i y_i$, $l=p_0$.
+There are Zariski densely many integral choices of a
+scalar $a$, a linear form $B$ and a quadratic form $R$
+in three variables such that the following four-variable
+problem has Zariski dense integer solutions.
+\begin{equation}\label{eq:escape}
+ Q(y)+E(y)+t(a+B(y)+R(y))+t^2(L(y)-1)=0,\qquad
+            t\equiv L(y)-1\pmod l .
+\end{equation}
+Both projective closure and boundary are smooth. The
+tangent at the rational point $(0,0)$ has no integral
+solution in this coset. Nevertheless one can approximate
+the three other marks $(e_i/p_i,0)$ integrally at arbitrary
+finite sets of primes, independently choosing any mark
+integral at each such prime.
+\end{theorem}
+
+\begin{proof}
+In ordinary integral coordinates put $t=lX_0+L(y)-1$.
+The center and the three marks have respective prime
+denominators $l,p_1,p_2,p_3$ in these coordinates.
+Require $a\ne0$ and
+$a+B(e_i/p_i)+R(e_i/p_i)\ne0$ for all three $i$.
+The center has tangent $t=0$, giving the excluded
+ternary problem.
+
+Here are sufficient further conditions. Require the two
+smoothness conditions and require $R|_{\ker L}$ real
+indefinite. The latter is an open condition with nonempty
+interior. Smoothness holds on a nonempty Zariski open.
+Indeed with homogenizing coordinate $s$, the variable
+part is $t(as^2+sB+R)$. Off $t=0$ and the point
+$v=[y:t:s]=[0:1:0]$ this system has no base points, so
+use Bertini there and likewise on $s=0$. Equivalently
+include the fixed summand in the linear system and normalize
+its coefficient to one on the general member. On $t=0$
+the section $sQ+E=0$ is smooth except at its node,
+where the $t$ derivative is $a$ in the affine chart.
+The boundary section $E=0$ is smooth. At $v$ the
+linear term is $L-s$, also nonzero on the boundary
+chart $s=0$. This proves the open assertions. Integral
+choices in the stated real cone avoiding the finitely
+many algebraic exclusions are Zariski dense, by dilation
+of rational interior points.
+
+Use the affine four-variable moving tangent theorem
+\cite{affinefour} with the point at infinity $v$.
+Its second form on the boundary is $R|_{\ker L}$ up
+to scalar. Its affine tangent hyperplane is $L(y)=1$.
+Every listed mark on this hyperplane belongs to the
+prescribed local coset whenever its denominator is a unit.
+Its nonzero $t$ derivative ensures transversality. At each
+prime at least two marks work, so the theorem gives the
+asserted integral points with approximation. This use of
+\cite{affinefour} includes the shifted decision and the
+Dedekind-zeta inputs specified there.
+\end{proof}
+
+Thus a genuine obstruction to the entire finite tangent
+can coexist with integral approximation on the same
+smooth affine cubic. This construction uses an indefinite
+rational direction at infinity and cannot address a
+boundary with no rational point.
+
+\paragraph{An exact witness escaping the obstruction.}
+For the explicit matrix at the end of Section~\ref{sec:conic}
+take
+\[
+       a=-1429985,\qquad B=0,\qquad R=y_1^2-y_2^2 .
+\]
+The form on $\ker L$ is indefinite since $y_1,y_2$ are
+free there. Both projective gradient tests give the unit
+ideal on each chart modulo seven, in the coordinates
+$(y,t,s)$ and $(y,t)$ respectively. The three transverse
+derivatives are $a+1/17^2,a-1/71^2,a$.
+Here $a=16Q(e_1)-17$, so $(y,t)=(e_1,1)$ gives
+an integral zero, with $X_0=-5$ in ordinary coordinates.
+The whole tangent $t=0$ still fails by reciprocity.

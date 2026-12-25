@@ -1,0 +1,78 @@
+\section{Nine accepting continuations suffice}
+\label{sec:nineprobes}
+The construction at the end of \emph{Integral lines},
+\S15 (\texttt{lines/third.tex}), tests all quadratics
+in seven variables using 36 continuations. We can charge
+instead for the number of variables specifying the rival.
+Normalization at a varying power of the prime is essential.
+
+\begin{lemma}\label{lem:primitiveimages}
+Let $f$ be an $s$-vector of polynomials of degree at most
+$D$ in $r$ parameters over $\Q_p$. For each nonzero
+value divide by a scalar to make the vector integral
+and primitive. The resulting projective reductions
+number $O_{r,s,D}(p^r)$, uniformly in the coefficients,
+even on an arbitrary subset of the parameter space.
+\end{lemma}
+\begin{proof}
+Use $s$ charts, normalizing a unit coordinate to one.
+Take one representative per distinct reduction in a
+chart. In the other $s-1$ coordinates degree
+$L=(s-1)(p-1)$ polynomials interpolate arbitrary
+functions on these reductions: multiply indicators
+$1-(X_i-a_i)^{p-1}$. Homogenize using the unit coordinate.
+The degree-$L$ monomial evaluation matrix on normalized
+representatives thus has full row rank modulo $p$,
+hence over $\Q_p$. Undoing each row's normalization
+preserves that rank. But now each column evaluates a
+polynomial in the original parameters of degree at
+most $DL$, giving rank at most $\binom{r+DL}{r}$.
+\end{proof}
+
+\begin{theorem}
+Fix an integral polynomial $F$ in $r$ variables of
+degree at most $D$, and $n<m\le kn$ for fixed integer
+$k$. Let $a$ be a zero modulo $p^n$ smooth modulo $p$.
+Write
+\[
+ S_m(a)=\{y\bmod p^{m-n}:F(a+p^ny)=0\bmod p^m\}.
+\]
+For all sufficiently large $p$ depending only on
+$r,D,k$, a list of $r+1$ members of $S_m(a)$ detects
+simultaneously every failure $S_m(a)\not\subseteq S_m(b)$
+for integral rivals $b$. Independent uniform members
+work with probability $1-O_{r,D,k}(1/p)$.
+\end{theorem}
+\begin{proof}
+Lift $a$ to a smooth $p$-adic zero $x$. The implicit
+function in the last coordinate after permutation has
+integral Taylor coefficients by the unit derivative.
+All lifts of the prefix are parametrized by $x(u)$
+with free coordinates $x_i+p^nu_i$, $i<r$. Uniform
+$u$ modulo $p^{m-n}$ gives uniform accepting
+$y=(x(u)-a)/p^n$ by uniqueness of lifting.
+For $h=b-a$ truncate
+\[
+                  F(x(u)+h)-F(x(u))
+\]
+in $u$ through degree $k-1$. Higher terms vanish modulo
+$p^m$ by their factors $p^{nk}$. Its coefficient
+vector is polynomial in $h$ of degree at most $D$.
+Whenever inclusion fails its minimum coefficient
+valuation is less than $m$. Divide by this content
+power and reduce. Acceptance by the rival requires
+vanishing of this nonzero polynomial modulo $p$.
+Lemma~\ref{lem:primitiveimages} gives $O(p^r)$ possible
+projective tests, each vanishing with probability at
+most $(k-1)/p$ by the polynomial zero bound.
+The union bound for $r+1$ samples proves the assertion.
+\end{proof}
+
+For the active eight-variable inputs and dense open
+of \emph{Integral lines}, \S15, take $m=3n$. There every
+distinct canonical rival on the open fails inclusion.
+Thus nine continuations per prefix suffice uniformly in
+$n$. One can find a list deterministically by finite
+search. The statement does not provide a single list
+shared across prefixes, or convert a continuation into
+a zero with vanishing high digits.

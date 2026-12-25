@@ -1,0 +1,203 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.89in,top=.96in,bottom=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ink}{HTML}{142D45}
+\definecolor{grey}{HTML}{405769}
+\definecolor{wash}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The first inert divisor}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}NUMBER THEORY\quad / \quad RESEARCH SUPPLEMENT}
+\fancyhead[R]{\footnotesize\sffamily\color{grey}22 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Simultaneous local selection \quad / \quad Fixed spacing}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\pagehead}[2]{\pdfbookmark[1]{#2}{ch#1}{\sffamily\bfseries\color{teal}#1\quad}\textcolor{ink}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\slabel}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\td}{\mathrm d}
+
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Pn}{\mathcal P}
+\newcommand{\Sift}{\mathcal S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathcal M}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Zs}{Z^{[s]}}
+\pdfbookmark[1]{Results}{start}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont The first inert divisor of the other two shifts\par}
+{\large Signed cancellation at spacing two and an improved one-exception bound\par}
+\sub{Problem}
+Use \(X<t\le2X,\ t\equiv3\bmod M\), where \(M=\operatorname{lcm}(108,m)\) and \(m\ge1\) is fixed. Write \(n_i=t-i\), \(0\le i\le2\), and let \(\Pn\) be the inert primes of \(\Q(\sqrt[3]2)\) outside \(M\). Put
+\[
+ z=X^{1/5},\quad y=X^{1/16},\quad V_j(w)=\prod_{\substack{p\le w\\p\in\Pn}}(1-j/p),\qquad
+ \HH=(X/M)V_3(z)\asymp_m X/\log X .
+\]
+Let \(A(n)\) indicate absence of all primes of \(\Pn\). With \(j,k\) the other two indices set
+\[
+ L(n)=\sum_{\substack{p\mid n,\ p>z\\p\equiv1\bmod3}}
+ \big(\#\{x\bmod p:x^3\equiv2\bmod p\}-1\big) A(n/p),\qquad
+ Q_i=\min\{q\in\Pn:q\mid n_jn_k\},
+\]
+where \(p\) is prime and \(\min\emptyset=\infty\). The requested signed tail is exactly
+\[
+ E=Z^{[16]}-Z_2=\sum_{t,i}L(n_i)\mathbf1_{y<Q_i<\infty}.
+\]
+Let \(C\) count triples with all three \(A(n_i)=1\). Let \(S_1\) count triples with precisely one prime of \(\Pn\) in the product, simple and above \(z\). The local criterion in [1] makes \(C\) a lower bound for the accepted count on this progression.
+
+\panel{\slabel{Partial theorem.} For all sufficiently large \(X\),
+\[
+ 2C+S_1\ge .0619\,\HH,\qquad |Z^{[16]}|\le .000000012\,\HH .
+\]
+Let \(E_{\rm mid}\) be the part of \(E\) with \(X^{.14}<Q_i\le X^{.9999999}\). Then
+\[
+ \left|E-E_{\rm mid}\right|\le .024008\,\HH,\qquad
+ 32C\ge .03789\,\HH-E_{\rm mid}.
+\]}
+In particular \(E_{\rm mid}\le .00099\,\HH\) would prove the requested inequality, whereas \(E_{\rm mid}\le .037\,\HH\) would already give the matching lower bound. Neither middle-range estimate is proved below. Pages 2--4 give the arithmetic argument. Pages 5--6 describe verification and the finite counts.
+\newpage
+\pagehead{02}{Sort by the first obstruction}
+For \(q\in\Pn\), \(i\ne j\), define
+\[
+ D_{ij}(q)=\sum_{\substack{t:\ q\mid n_j\\Q_i=q}} L(n_i).
+\]
+There is no ambiguity in \(j\), since \(q>3\) cannot divide the difference of two shifts. For \(1/16<b\le.14\) let
+\[
+ R(b)=\sum_{i\ne j}\ \sum_{y<q\le X^b,\ q\in\Pn}|D_{ij}(q)|.
+\]
+We will bound this stronger quantity. The sign of the sum may change with either position or with the prime.
+
+\sub{The three congruences}
+Write \(n_i=ap\) inside the trace, so \(A(a)=1\). For \(Q_i=q\) assigned to position \(j\), one has
+\[
+ ap\equiv j-i\bmod q,\qquad
+ ap\not\equiv j-i,\ k-i\bmod r\quad(r\in\Pn,\ r<q).
+\]
+The two forbidden classes are distinct units and the marked class at \(q\) is a unit. Also \(p>z>q\). Consequently on the two nonnegative prime sequences (split with weight two, inert with weight one), the cost of the mark is \(1/(q-1)\), followed by a sieve of dimension \(\kappa=2/3\) with densities \(2/(r-1)\). This step uses the exact differences \(i-j,i-k,j-k\) at a single \(t\), with both remaining tests made simultaneously.
+
+We use the one-factor distribution and bilinear estimates proved in [2, (2), (4)] and applied to the signed trace in [3--4]. Specifically, before these conditions each nonnegative sequence at one position has mass \((B+o(1))(X/M)V_1(z)\), where \(B=B_1(5)<.397656\). The factor two compensates for the ratio of the two Frobenius class sizes, also in the compatible fixed cyclotomic classes. For \(p\le X^{1-\eta}\), fixed \(0<\eta<1/5\), there is level \(X^{1/2-\xi}\) for each \(\xi>0\) with arbitrary logarithmic savings and fixed divisor weights. On this restricted interval the two masses still agree to lower-order error. Their common leading coefficient is at most \(B\).
+
+For clarity, the progression estimate follows by separating \(p,a\) in dyadic intervals of lengths comparable to \(P,N\), \(PN\asymp X\). At primitive conductor of size \(T\) and complementary modulus \(l\), Cauchy and the multiplicative large sieve give
+\[
+ \ll \frac{(\log X)^{O(1)}}{\varphi(l)}
+ \left(X/T+X/\sqrt P+X/\sqrt N+\sqrt X\,T\right).
+\]
+For small nonprincipal conductors use the Chebotarev progression estimate on the prime as in [2]. The fixed conductor primes lie outside our variable moduli. The principal term has no cofactor coprimality loss on these inert moduli. The factor \(q\) consumes part of the level, leaving \(X^{1/2-\xi}/q\) for the smaller primes.
+
+\newpage
+\pagehead{03}{Alternating upper and lower sieve bounds}
+Use the normalization by the unsifted mass times the sieve product. Write the upper factor as \(1+u(s)\), the lower factor as \(1-l(s)\), with \(s\) the logarithm of the available level divided by the logarithm of the sieve limit. Initialize \(l=1\) and, for \(s\ge1\),
+\[
+ u(s)=F_\kappa(s/2)^{-1}-1,\qquad \kappa=2/3 ,
+\]
+where \(F_\kappa\) is the distribution function of the Poisson sum with intensity \(\kappa\,dv/v\) on \((0,1]\). This is the Selberg upper estimate of [2, p.~2]. For nonnegative \(g\) define
+\[
+ (\mathcal T g)(s)=s^{-\kappa}\int_s^\infty g(v-1)\,d(v^\kappa).
+\]
+Six times in succession perform the two updates in the displayed order,
+\[
+ l(s)\gets\min(l(s),\mathcal T u(s))\quad(s\ge2),\qquad
+ u(s)\gets\min(u(s),\mathcal T l(s))\quad(s\ge1).
+\]
+Keep \(l=1\) below 2. All the bounds are nonincreasing as functions of \(s\), as seen by substituting \(v=sw\).
+
+\sub{Justification of the recursion}
+Start at a small fixed power of \(X\), using the fundamental lemma. To move to the desired limit subtract each excluded integer at its least forbidden prime \(r\). Bound the subtracted sequence from above for a lower estimate and from below for an upper estimate. Its sieve parameter is \(v-1\) for \(v=\log(\text{level})/\log r\). The terms of factor one telescope exactly by the Euler product. Mertens and partial summation give the ratio \((v/s)^\kappa\) and the differential \(\kappa\,dv/v\) on every compact interval. The starting error after normalization tends to zero as the initial power decreases, since the fundamental lemma saves more than any power of the parameter. The improper integrals converge by the tails on p.~5.
+
+Each recursion has fixed depth. At a combined squarefree modulus, there are at most a fixed divisor power of choices of the marked primes, assignment to positions, and Selberg coefficient pairs. Products never exceed the original level. Thus the progression errors remain negligible even summed absolutely over the outer \(q\)'s. Equivalently one can choose upper or lower bounds separately at each \(q\) and use the same error estimate. Cutoffs at transition points of the bounds affect no limiting prime integral.
+
+For \(p>X^{1-\eta}\) the terms in \(R(b)\) have both other positions sifted through \(y\). Each mark enters once. The endpoint argument of [3, p.~5] costs \(O_m((\eta+1/\log X)^{2/3}\HH)\) after summing over clean \(a\le2X^\eta\). The same estimate holds for \(Z^{[16]}\). Take \(X\) large before sending \(\eta,\xi\) to zero.
+\newpage
+\pagehead{04}{Bounds at both ends and a larger margin}
+Put \(g=u+l\). At each \(q\), bracket each nonnegative sequence by the factors on p.~3, then subtract. The common main term cancels. Thus the absolute difference costs only \(g\) times the common main term, plus the errors. Since the product over \(r<q\) is asymptotic to \(V_3(q)/V_1(q)\), on writing \(v=\log q/\log X\) the relative product is \((5v)^{-2/3}\). There are six ordered positions and the density of \(q\) is \(1/3\). With \(s=1/(2v)\) we obtain
+\[
+ \limsup R(b)/\HH\le
+ 2B\int_{1/16}^b (5v)^{-2/3}g(1/(2v)-1)\frac{dv}{v}
+ =\frac{3B}{(5/2)^{2/3}}\int_{1/(2b)}^8 g(s-1)\,d(s^{2/3}).
+\]
+Without the mark \(q\), the corresponding bound for \(|Z^{[16]}|/\HH\) is \(3B(16/5)^{2/3}g(8)\). The certificate gives eventual bounds for \(R(.10),R(.125),R(.14)\) of \(.000340,.006786,.023608\), respectively, in units of \(\HH\).
+
+\sub{Reverse the mark at the upper endpoint}
+Write \(\epsilon=10^{-7}\). When \(Q_i=q>X^{1-\epsilon}\) is finite, \(n_j=dq\) has clean cofactor \(d\le2X^\epsilon<q\). Both other positions avoid inert primes through \(z\) whenever \(L(n_i)\ne0\). Now mark \(q\) instead of \(p\). By [2, (2)] the mass relative to \((X/M)V_1(z)\) at one position is
+\[
+ c\int_{1-\epsilon}^1\frac{dv}{3v(1-v)^{1/3}}
+ \le \frac{.524\,\epsilon^{2/3}}{2(1-\epsilon)},\qquad
+ c=\frac{e^{\gamma/3}}{5^{1/3}\Gamma(2/3)} .
+\]
+Here and below the mass formula is in the limit. Apply the upper sieve at \(s=5/2\) to both other positions as in [2, (5)], first omitting \(q>X^{1-\eta}\) for \(\eta<\epsilon\) and then restoring that endpoint by the same small-cofactor bound. Since \(|L|\le10\), the six choices cost at most \(60(1.161)(.524)\epsilon^{2/3}/(2(1-\epsilon))<.0004\) in the limit.
+
+\sub{A consequence for the original lower bound}
+Reuse [2, (6)] with the new upper factor \(1+u(5/2)<1.160384\). The weight \(2-\sum_i\min(j_i,2)\) on triples sifted through \(z\), with \(j_i\) the remaining inert count with multiplicity, is bounded above by twice the clean indicator plus the single-exception indicator. Hence
+\[
+ \liminf(2C+S_1)/\HH\ge 2(.997625)-3(.555366)(1.160384)>.0619 .
+\]
+By [3], \(2C+S_1+Z_2\le32C\) pointwise after summation, since a clean triple has at most fifteen split marks. Substitution proves the assertions on p.~1.
+
+\newpage
+\pagehead{05}{Verification by integer bounds}
+Our \texttt{tail/verify.py} imports \texttt{advance/certificate.py} for the single-shift integrals and CDF bounds of [2, p.~8]. It works at fixed-point scale \(D=10^{15}\) with \(h=5000\) cells per unit, maintaining upper bounds for the excess \(u\) and deficit \(l\). All comparisons used for the results are rational. Decimal output is for inspection.
+
+\sub{Controlling the infinite integrals}
+For the Poisson sum \(W\) with distribution \(F_\kappa\),
+\[
+ \mathbb E e^{3W}
+ =\exp\left(\frac23\sum_{j\ge1}\frac{3^j}{j\,j!}\right)<300 .
+\]
+Sum through \(j=30\), bound the remaining sum by twice the first omitted term, then bound the exponential by Taylor expansion with a geometric tail. It follows that \(1-F_\kappa(s/2)\le300e^{-3s/2}\). Use this bound as well as the numerical CDF when \(s\ge10\), replacing \(e^{3s/2}\) by the lower bound \(2.71^{\lfloor3s/2\rfloor}\).
+
+For \(s\ge30\) the initial excess is at most \(600e^{-3s/2}\). Thus every updated excess has this bound, and each updated deficit at \(s\ge31\) is at most \(600e^{-3(s-1)/2}\), by integration using \(\kappa s^{-\kappa}v^{\kappa-1}\le1\) for \(v\ge s\ge1\). The upper update always uses an already updated deficit. For \(s\ge1\) and \(v\ge32\) the same kernel is at most one. The omitted integral from 32 to infinity in either update is therefore at most \(400e^{-45}<10^{-10}\). The script adds \(10^{-10}\) per update. The final deficit at the last grid point is deliberately left at its trivial bound and is never needed by the shifted integrals.
+
+\sub{Directed sums}
+Put \(p_i=\lfloor D(i/h)^{2/3}\rfloor\), evaluated by an integer cube root. An upper bound for a cell's Stieltjes mass is \((p_{i+1}+1-p_i)/D\). Use the left value for the decreasing integrand and \(p_i/D\) for the denominator \(s^{2/3}\) at a grid point. For the final integral round the lower endpoint down. The recursion has no numerical differentiation.
+\begin{center}\small
+\begin{tabular}{lr}\toprule
+Quantity & Upper enclosure\\\midrule
+\(1+u(5/2)\)&1.160383802645196\\
+\(3B(16/5)^{2/3}g(8)\)&0.000000011053177\\
+Integral bound for \(R(.14)/\HH\) in the limit&0.023607308221366\\
+Upper endpoint cost in the limit&0.000395\\\bottomrule
+\end{tabular}
+\end{center}
+This certifies the numerical comparisons conditional on the analytic derivation. It is not a formal verification of the sieve.
+\newpage
+\pagehead{06}{Direct counts and the outstanding sign}
+For \(M=108\), the program records the positive mass \(P\) and the absolute negative mass \(N\) in \(E\). Each split mark has weight two. For \(t=108u+3\), divide the three values by \(3,2,1\) to sieve \(36u+1,54u+1,108u+1\). At each position record the least inert divisor, the obstruction count capped for the single-exception test, and the number of distinct large split divisors. The signed sum is over the actual triples.
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+\(X\)&\(P\)&\(N\)&\(E=P-N\)& \(E/\HH\)\\\midrule
+\(10^4\)&64&105&$-41$&$-.442800$\\
+\(10^5\)&732&834&$-102$&$-.192780$\\
+\(10^6\)&7,486&7,741&$-255$&$-.062654$\\
+\(10^7\)&76,024&74,594&1,430& .041723\\
+\(10^8\)&714,306&731,091&$-16,785$&$-.053295$\\
+\(10^9\)&6,830,450&7,269,851&$-439,401$&$-.146732$\\
+\(10^{10}\)&69,347,452&68,992,265&355,187& .013890\\\bottomrule
+\end{tabular}
+\end{center}
+The bound as an all-scale statement fails at \(10^7\), where \(\HH=(10^7/108)(4/7)(10/13)(16/19)\approx34273.72\). Only the eventual inequality is required for the asymptotic theorem.
+
+\sub{Separating one and two failing neighbors}
+At \(10^{10}\) the signed contributions with exactly one and with both other positions containing an inert divisor are respectively \(34846524-34695649=150875\) and \(34500928-34296616=204312\). The latter accounts for more than half of the observed net tail. The two cases are disjoint and the first-divisor rule counts each trace only once. These proportions are finite observations.
+
+\panel{\slabel{Unresolved.} For most of the middle range the available level after marking \(q\) is too small for the two simultaneous tests through \(q\). In particular at \(q>X^{1/2}\) the level \(X^{1/2-\xi}/q\) is below one. The endpoint switch gives a small bound only when the cofactor is sufficiently short. Neither argument controls the signed difference across the intervening primes.}
+{\small
+[1] J. Gray, \href{https://github.com/Jason1649/Math/blob/main/research/incident-recovery/volume-ii/Simultaneous-Cubic-Fibres.tex}{\emph{Simultaneous local selection on integral cubic fibres}}, 22 December 2026.\par
+[2] \emph{One remaining inert prime at fixed spacing}, especially (2), (4)--(6) and p.~8.\par
+[3] \emph{A prime switch at fixed spacing}, pp.~2--5.\par
+[4] \emph{The distinguished cubic line 2}, pp.~1--2. Supporting notes are in the archive.}
+\end{document}

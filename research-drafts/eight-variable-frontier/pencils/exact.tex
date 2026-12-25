@@ -1,0 +1,83 @@
+\section{An obstruction at the exact chord level}
+\label{sec:exact}
+In the two-point experiment of \texttt{After-the-Height-Lattice.md}
+one asks for integral zeros $(A,p),(A',p)$ of $G$ with the same
+projective reduction at the prime $p$ and
+\[
+                         C(A'-A)=\pm p^2 .
+\]
+Proposition~\ref{prop:chord-pole} makes this sufficient.
+Even dropping the projective condition, the count can vanish
+identically in the intended dimension.
+
+\begin{theorem}\label{thm:zerochord}
+There are primitive integral cubics $F$ in eight active variables
+with primitive smooth top, smooth projective closure,
+$k(G)=1$, and a smooth integral zero, for which the count
+at both signs is zero at every prime, without height bounds.
+\end{theorem}
+\begin{proof}
+For each $l=2,3$ take a ternary integral lift $N_l$ of the
+norm from $\F_{l^3}$ in a basis starting with one, with
+first pure coefficient one. Let $M_l$ be its restriction
+to the first two variables. On blocks of dimensions $3,3,2$
+impose coefficientwise
+\[
+ C(x,y,z)\equiv N_l(x)+lN_l(y)+l^2M_l(z)\pmod {l^3}.
+\]
+Fix the coefficient of $x_1^3$ to be exactly one.
+These conditions leave a Zariski dense grid in that affine
+coefficient hyperplane, so we may take $C$ smooth (the
+diagonal sum of cubes witnesses the nonempty open).
+For a primitive local vector the first block nonzero in
+reduction determines valuation zero, one or two, respectively.
+Thus $C$ is anisotropic over both completions.
+
+Take $F=C+6L$ for a general integral linear form $L$.
+The origin is smooth. Away from the origin the system of
+linear combinations of $C$ and the coordinates has no base
+point in affine space, so Bertini gives smoothness there
+for a general choice after normalizing the coefficient of
+$C$. Smoothness at infinity follows from $C$. In particular
+there is no dead direction and no translated vertex.
+A rational line on the closure would meet the boundary
+in a rational point, so $k(G)=1$.
+
+For $l\ne p$ among the two chosen primes, reduction of
+$G(A,p)=0$ forces the first block of $A$ to vanish modulo
+$l$. The same holds for $A'$, forcing $l\mid C(A'-A)$,
+which excludes both signs.
+\end{proof}
+
+\paragraph{Retaining the content.}
+For an integer $c\ne0$ with $p\nmid c$ put $w=A'-A$ and
+require $C(w)=cp^2$. At equal nonzero projective reduction,
+$w$ cannot vanish modulo $p$ by the valuation of $C(w)$.
+Thus $A=jw+pz$ for a unique $1\le j\le p-2$ and integral
+$z$. Require in addition
+\[
+            c\mid\operatorname{cont}_T F(z+Tw).
+\]
+This is a fixed congruence for fixed $c$, independent of
+changing $j$ by a multiple of $p$ and translating $z$ accordingly.
+Write $F(z+Tw)=F(z)+\gamma T+\beta T^2+C(w)T^3$.
+By Gauss's lemma these conditions and the two endpoint
+equations are equivalent to the coefficient system
+\begin{equation}\label{eq:factorpair}
+\begin{aligned}
+ C(w)&=cp^2,&
+ \beta&=-cp(2j+1+ps),\\
+ \gamma&=c(j(j+1)+ps(2j+1)),&
+ F(z)&=-csj(j+1)
+\end{aligned}
+\end{equation}
+with $s\in\Z$, $w\not\equiv0\bmod p$ and $j$ in the
+indicated range. Indeed the quotient by $c$ must factor as
+\[
+                  (pT-j)(pT-j-1)(T-s).
+\]
+In particular the content has absolute value exactly $|c|$,
+and $z+sw$ is integral on $F=0$. This keeps the exact
+level one after removing line content. Merely replacing
+$p^2$ by $cp^2$ without the content condition would lose
+the conclusion.

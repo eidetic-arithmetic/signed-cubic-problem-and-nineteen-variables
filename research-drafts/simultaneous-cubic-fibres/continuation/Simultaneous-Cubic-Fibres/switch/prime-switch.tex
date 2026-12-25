@@ -1,0 +1,191 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.89in,top=.96in,bottom=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ink}{HTML}{142D45}
+\definecolor{grey}{HTML}{405769}
+\definecolor{wash}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={A prime switch at fixed spacing}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}NUMBER THEORY\quad / \quad RESEARCH SUPPLEMENT}
+\fancyhead[R]{\footnotesize\sffamily\color{grey}22 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Simultaneous local selection \quad / \quad Fixed spacing}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\pagehead}[2]{\pdfbookmark[1]{#2}{ch#1}{\sffamily\bfseries\color{teal}#1\quad}\textcolor{ink}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\slabel}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\td}{\mathrm d}
+
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Pn}{\mathcal P}
+\newcommand{\Sift}{\mathcal S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathcal M}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Tr}{\operatorname{Tr}}
+\pdfbookmark[1]{Prime switch}{start}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont A prime switch at fixed spacing\par}
+{\large A nonnegative minorant and a cubic character test for the last prime\par}
+\sub{Setup and conclusions}
+Take \(M=\operatorname{lcm}(108,m)\) for fixed \(m\ge1\), \(X<t\le2X\), \(t\equiv3\bmod M\), and \(n_i=t-i\) for \(i=0,1,2\). Let \(\Pn\) be the inert primes of \(\Q(\sqrt[3]2)\) outside \(M\). Write \(\rho(n)\) for avoidance of all primes of \(\Pn\) and put
+\[
+ C=\sum_t\prod_{i=0}^2\rho(n_i),\quad z=X^{1/5},\quad
+ V_j(z)=\prod_{\substack{p\in\Pn\\p\le z}}(1-j/p),\qquad
+ \HH=(X/M)V_3(z)\asymp_m X/\log X .
+\]
+Every term counted by \(C\) passes the local tests of [1]. In particular \(\binom t3\equiv1\bmod18\), and inert primes dividing \(M\) miss the three factors. Requiring complete avoidance is stronger than allowing valuations divisible by three.
+
+\panel{\slabel{Fixed shift.} For the explicit prime sum \(Z_2\) defined on p.~2, the earlier one-exception estimate gives
+\[
+ 32C\ \ge\ .028\,\HH+Z_2
+\]
+for all sufficiently large \(X\). Thus \(Z_2\ge-.027\HH\) suffices. The switched coefficient cancels against every divisor weight of the form on p.~3 up to level \(X^{1/2-\xi}\). The exact two clean indicators lie outside the proved estimate.}
+
+The construction keeps the clean pair intact. The signed prime sum has a single nonabelian character of mean zero, with no expansion of either clean indicator. It would be enough to rule out almost complete concentration on inert primes on the selected set.
+
+\sub{An unconditional restriction on concentration}
+Keep the original field for the cofactor and both other shifts. Test only the marked prime using the cubic residue of an auxiliary rational \(b\). If \(C<.0005\HH\), then in any fixed finite list of distinct nontrivial cubic lines, at most 155 lines can have switched root sum below \(.0001\HH\) for all sufficiently large scales under consideration. More precisely, the bound holds at each sufficiently large \(X\) satisfying the hypothesis. Those lines span dimension at most ten. Pages 4--5 prove this statement and define the lines.
+
+This does not identify which lines can fail. In particular the distinguished line of \(2\) can be among them. Page 6 gives an explicit obstruction to concluding otherwise from the moment bounds.
+\newpage
+\pagehead{02}{Switch the cofactor before sieving}
+Call \((t,i,p)\) a mark if \(p>z\) is prime, \(p\equiv1\bmod3\), \(p\mid n_i\), and
+\[
+ \rho(n_i/p)\prod_{j\ne i}\rho(n_j)=1.
+\]
+Denote the set by \(\M\). It is specified independently of any cubic test on \(p\). For fixed nonzero rational \(b\) put
+\[
+ \chi_b(p)=\#\{x\bmod p:x^3=b\bmod p\}-1,\quad
+ T=|\M|,\quad Z_b=\sum_{\M}\chi_b(p),\qquad R_b=T+Z_b.
+\]
+All marked primes eventually avoid the numerator and denominator of \(b\). On these primes \(\chi_b=2\) for a cube and \(-1\) otherwise. For \(b=2\) this is the standard character of \(S_3\), the permutation character minus one. At unramified primes \(p\equiv2\bmod3\) it is zero.
+
+\sub{An exact nonnegative minorant}
+Let \(S_1\) count inputs with a single simple inert divisor above \(z\) and no other inert divisibility anywhere. Each has exactly one mark and that mark is inert. Every other input with a mark is clean, since all factors except \(p\) are already clean. Write \(k(t)\) for the number of marks of a clean input. Since \(n_i\le2X\), \(k(t)\le15\) for large \(X\). Consequently
+\[
+ T=S_1+\sum_{t\ {\rm clean}} k(t),\quad
+ Z_2=-S_1+2\sum_{t\ {\rm clean}} k(t),\quad
+ R_2=3\sum_{t\ {\rm clean}}k(t).
+\]
+In particular the root sum divided by 45 minorizes the clean count, including pointwise. To cover clean inputs with no marks, add the signed trace to the weight \(2\mathbf1_{\rm clean}+\mathbf1_{S_1}\). It becomes exactly
+\[
+ (2+2k(t))\mathbf1_{\rm clean}.
+\]
+The two indicators in the starting weight need only be bounded in aggregate.
+
+\sub{The numerical margin}
+The fixed-spacing supplement [2, pp.~5--6] gives \(2C+S_1\ge .028\HH\) eventually. Indeed on the set avoiding inert primes through \(z\), \(2-\sum_i\min(j_i,2)\) is bounded above by that starting weight, with \(j_i\) counting inert factors with multiplicity. Its certified lower ratio is \(.0289911\ldots\) or greater. Repeated large factors cost \(o(\HH)\). This proves the displayed bound on p.~1. If \(C<.0005\HH\), then \(T\ge S_1\ge.027\HH\).
+
+\newpage
+\pagehead{03}{Cancellation with a clean cofactor}
+Fix \(0<\eta<1/5\), and restrict to \(z<p\le X^{1-\eta}\). For one index \(i\) put \(n_i=ap\). Retain the interval and progression on \(t=ap+i\), but temporarily leave the other two shifts unrestricted. For a noncube rational \(b\), any \(|\alpha_a|\le1\), any fixed \(A,D>0,\ 0<\xi<1/2\), one has
+\[
+ \sum_{d\le X^{1/2-\xi}}^{*} D^{\omega(d)}
+ \max_{(c,d)=1}
+ \left|\sum_{\substack{a,p\ {\rm as\ above}\\p\equiv1\bmod3\\ap\equiv c\bmod d}}
+ \alpha_a\chi_b(p)\right|\ll_{A,D,b,\eta,\xi,M} X(\log X)^{-A}. \tag{1}
+\]
+The star restricts to squarefree products of \(\Pn\) through \(z\). In particular \(\alpha_a=\rho(a)\) is allowed. Any assignment of each prime of \(d\) to one of the other shifts gives a unit class \(c\), and the \(2^{\omega(d)}\) choices can be absorbed in \(D\). This proves cancellation for divisor weights on their product, with coefficients bounded by fixed divisor powers.
+
+\sub{Proof of (1)}
+Put \(L=\log X\). Split the variables into dyadic intervals of sizes \(P,N\), \(PN\asymp X\), and into classes modulo \(M\). Expand the unit class modulo \(d\) in characters. For a primitive conductor \(q\mid d\) put \(l=d/q\). The imprimitive restriction is \((a,l)=1\) since \(p>z\).
+
+For \(q\le L^B\), including the principal character, the twisted prime sum saves arbitrary logarithmic powers uniformly in the interval endpoints. Indeed \(\Q(\zeta_3,\sqrt[3]b)\) has maximal abelian subfield \(\Q(\zeta_3)\), and over \(p\equiv1\bmod3\) the mean trace in any compatible cyclotomic class is \((2-1-1)/3=0\). Absorb primes of \(q\) ramified in the fixed compositum with \(\Q(\zeta_M)\) into a fixed cyclotomic modulus. Apply [3, (1.8)] to the remaining coprime part, with arbitrarily large log saving, and sum the logarithmically many classes and conductors. Summing over \(l\) costs only log powers via \(1/\varphi(l)\).
+
+For \(q\asymp Q>L^B\), first omit \(D^{\omega(d)}\). Separate the product interval by Perron at half-integers as in [2, pp.~4--5]. Cauchy and the multiplicative large sieve on the two variables bound each block for fixed \(l\) by
+\[
+ \frac{L^{O(1)}}{\varphi(l)}
+ \left(X/Q+X/\sqrt P+X/\sqrt N+\sqrt X\,Q\right).
+\]
+Here \(P\gg X^{1/5},\ N\gg X^\eta\). Choose \(B\) large. Restore divisor weights by Cauchy using the trivial \(O(X/d)\) bound, since each \(ap\) has at most five marked prime divisors. This proves (1).
+\newpage
+\pagehead{04}{A bound for any fixed cubic test}
+A cubic line means a one-dimensional subspace of \(\Q^\times/(\Q^\times)^3\) over \(\mathbb F_3\). Its two nonzero elements have identical cube tests. Choose a fixed finite family of lines, a basis for their span of rank \(r\), and adjoin the cube roots of the basis to \(\Q(\zeta_3)\). By Kummer theory the relative Galois group \(G\) is \(\mathbb F_3^r\). Indeed a rational cube class cannot become trivial in a quadratic extension by the norm map. Complex conjugation acts by inversion. Thus the maximal abelian subfield over \(\Q\) is \(\Q(\zeta_3)\).
+
+For \(p\equiv1\bmod3\) the Frobenius vector \(v_p\) is specified up to sign, and a line represented by \(b\) has
+\[
+ \chi_b(v)=3\mathbf1_{b(v)=0}-1
+\]
+where \(b(v)\) is the natural pairing. Use uniform probability on \(G\), denoted by \(\mathbb E\). For any fixed nonnegative even function \(f\) on \(G\) we have
+\panel{\[
+ \limsup_{X\to\infty}\frac{1}{\HH}\sum_{(t,i,p)\in\M} f(v_p)
+ \ \le\ 2.112\,\mathbb E f . \tag{2}
+\]}
+\sub{Proof}
+For an interior prime as on p.~3, start with \(\rho(a)\) only. The unconditioned prime density of this mark with weight \(f\) is \(\mathbb E f/2\). In each compatible cyclotomic class with \(p\equiv1\bmod3\), \(v_p\) is uniform up to sign by the abelian intersection just computed. Relative to marking an inert prime, the mean is multiplied by \(3\mathbb E f/2\). The same factor holds after fixing the progression and summing over clean \(a\). Indeed inert primes also lie exclusively in \(p\equiv1\bmod3\), and have conditional density \(2/3\) there. Apply the fixed-field prime estimate after fixing \(a\), with negligible total error since \(p>z\).
+
+Before the other two tests, the inert mark has normalized mass at most \(B_1(5)+o(1)\) relative to \((X/M)V_1(z)\) by [2, (2)]. It corresponds to exactly one simple inert prime. For the new mark apply the same progression estimate as on p.~3, subtracting the principal term and retaining only nonprincipal characters. For small conductors the conditional prime mean is constant over the variable unit classes. This uses the same cyclotomic intersection, including when a prime of \(d\) ramifies in the auxiliary field.
+
+Sieve the two remaining shifts through \(z\). Their roots exclude \(2/(q-1)\) of the unit classes at \(q\in\Pn\) through \(z\). The principal term restricts to \((a,d)=1\), automatic here. The survival product is \(V_3(z)/V_1(z)\). At level \(X^{1/2-\xi}\), the Selberg upper ratio tends to \(U_{2/3}(5/2)\) as \(\xi\downarrow0\), exactly as in [2, (5)].
+
+\newpage
+\pagehead{05}{How many lines can have almost no roots?}
+For the endpoint \(p>X^{1-\eta}\), fix \(a\le2X^\eta\). Sieve the prime variable for primality together with the other two shifts through \(X^c\), for sufficiently small fixed \(c\). At inert primes outside \(M\), \(a\) is a unit and the two additional roots are distinct and nonzero. The upper sieve costs \(O_m((X/a)L^{-5/3})\) at level \(X^{1/3}\), including its CRT error. Since \(\sum_{a\le2X^\eta}\rho(a)/a\ll_m(\log(2X^\eta))^{2/3}\), the endpoint costs \(O_m(\|f\|_\infty(\eta+1/L)^{2/3}\HH)\). Send \(\eta\downarrow0\). The three marks together have upper constant at most
+\[
+ 3\cdot(3/2)\cdot .397656\cdot1.180161
+ =2.111841461772<2.112
+\]
+by the numerical certificate in [2]. This proves (2).
+
+\sub{Dimension bound}
+Put \(t_*=T/\HH\). At scales where \(C<.0005\HH\), we have \(t_*\ge.027\). Call a line exceptional if \(R_b<.0001\HH\). For eleven independent exceptional lines the union bound gives at least \((.027-11\cdot.0001/3)\HH\) marks with no root for any of them. The corresponding fraction in \(G\) is \((2/3)^{11}\). By (2) their upper normalized mass is at most
+\[
+ 2.112(2/3)^{11}+o(1)<.02442+o(1),
+\]
+a contradiction. The family is fixed and finite, so one threshold in \(X\) works for every choice of lines in it.
+
+\sub{Cardinality bound}
+Split each mark equally between \(v_p\) and \(-v_p\), normalizing by \(\HH\). Write \(w\) for its resulting density relative to uniform probability. Applying (2) to each orbit gives \(0\le w\le2.112+o(1)\) uniformly for this fixed group. Also \(\mathbb E w=t_*\). The functions \(\chi_b/\sqrt2\) on distinct lines are orthonormal and mean zero by independence of two nonproportional linear forms. Thus
+\[
+ \sum_b (Z_b/\HH)^2\le2\mathbb E(w-t_*)^2
+ \le2t_*(2.112+o(1)-t_*).
+\]
+For each exceptional line \(-Z_b/\HH>t_*-.0001\). Divide by \((t_*-.0001)^2\). The resulting bound decreases for \(t_*\ge.027\) and is at most \(155.595+o(1)\), so there are at most 155 such lines.
+
+These are tests of the marked prime only. Changing the field throughout the definition of \(\rho\) would change the underlying sample and invalidate this argument.
+\newpage
+\pagehead{06}{The remaining fixed-shift correlation}
+Let \(H_i(n)=\prod_{j\ne i}\rho(n+i-j)\). For coefficients \(|\lambda_{i,d}|\le D^{\omega(d)}\) on the support in (1), put
+\[
+ U_i(n)=\sum_{d\mid\prod_{j\ne i}(n+i-j)}\lambda_{i,d}.
+\]
+For fixed \(\eta,\xi\), the prime sum at \(b=2\) on the interior range satisfies
+\[
+ Z_2^{\rm int}=
+ \sum_i\sum_{\substack{n=ap,\ n+i\ {\rm in\ the\ progression\ and\ interval}\\
+             z<p\le X^{1-\eta},\ p\equiv1\bmod3}}
+ \chi_2(p)\rho(a)\big(H_i(ap)-U_i(ap)\big)+O_A(XL^{-A}). \tag{3}
+\]
+This follows directly from (1). One may in particular use a nonnegative Selberg upper sieve through \(z\) at this level. The contribution of \(U_i\) cancels with arbitrary log saving. By p.~5 choose fixed \(\eta\) making the absolute endpoint below \(.0004\HH\) eventually. A lower bound of \(-.0265\HH\) for the double sum in (3) would then suffice.
+
+\sub{Why a sign estimate is still needed}
+With an upper sieve \(U_i\), the difference \(H_i-U_i\) is nonpositive. At an inert \(p\) it contributes nonnegatively in (3), whereas at a completely split \(p\) it contributes negatively with multiplier two. Dropping the favorable terms loses the cancellation needed to compare with \(.028\HH\). Neither the cofactor switch nor the prime estimate with \(U_i\) proves that comparison.
+
+Here is a test of the information in (2) alone. On any \(G\) including the line of \(2\), take a hypothetical density
+\[
+ w(v)=.045\,\mathbf1_{2(v)\ne0},
+\]
+where \(2(v)\) means evaluation of the line representative \(2\) on \(v\). It has mean \(.030\), obeys (2) with room to spare, and has zero root mass on the distinguished line. Its trace there is \(-.030\), while every other line has mean trace zero against \(w\). This is an example for the moment inequalities only, not a construction of integers obeying the original conditions.
+
+\panel{\slabel{Conclusion.} The switch isolates a specific signed correlation with the exact clean pair. The estimate (1) and the concentration bounds do not rule out the adverse sign at \(b=2\). The unconditional fixed-shift lower bound remains unproved here.}
+
+{\footnotesize
+[1] J. Gray, \href{https://github.com/Jason1649/Math/blob/main/research/incident-recovery/volume-ii/Simultaneous-Cubic-Fibres.tex}{\emph{Simultaneous local selection on integral cubic fibres}}, 22 December 2026.\par
+[2] \emph{One remaining inert prime at fixed spacing}, accompanying supplement and integer certificate. Its one-exception bound and one-factor distribution are inputs here.\par
+[3] J. Thorner, \href{https://arxiv.org/abs/1405.5486}{\emph{A variant of the Bombieri--Vinogradov theorem in short intervals with applications}}, (1.8), recalling Murty--Petersen. Only logarithmic variable moduli are used for primes here.}
+\end{document}

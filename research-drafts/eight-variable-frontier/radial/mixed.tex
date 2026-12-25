@@ -1,0 +1,299 @@
+\section{A binary correlation test for the arbitrary mixed term}
+\label{sec:mixed}
+
+Add $M(u,v)$ to Theorem~\ref{thm:slice}, with mixed
+cubic terms $au^2v+buv^2$, $a\ne b$. Assume also that
+$H_3(y,0)$ is squarefree. We give a sufficient estimate
+independent of both larger blocks, and prove it up to the
+power saving. Use the parametrized polynomials on scalar
+progressions as before, absorbing pure parameter terms
+as necessary. Define $g_h,r_h$ by
+\[
+ M(t-v,v+h)-M(t-v,v)=g_h(t)+r_h(v)+c htv,
+ \qquad c=2(b-a).
+\]
+All terms can be taken integral after clearing denominators.
+Let $K_t$ be the private weighted sum in $z$ with phase
+$\alpha J(z,t)$, including a smooth cutoff on $t/B$
+equal to one throughout the required ranges.
+
+\begin{proposition}
+For fixed sufficiently large $C$, put
+\[
+ U(\alpha)=\sum_{0<|h|\le CB,\ |v|\le CB}
+  \left|\sum_t K_{t+h}\overline{K_t}
+       \e(\alpha(g_h(t)+chtv))\right|^2 .
+\]
+Then $\int_0^1 U\ll_\epsilon B^{5+\epsilon}$.
+A bound $\int_{\mathfrak m}U\ll B^{5-\eta}$ for some
+$\eta>0$ on the required patches would imply all the
+conclusions of Theorem~\ref{thm:slice} with this $M$.
+\end{proposition}
+\begin{proof}
+Expand and integrate. There are four private $z$ variables
+and four parameters $h,v,t,t'$; the only term containing
+$v$ is $ch(t-t')v$. The four private leading derivatives
+give critical codimension at least four since each is
+quadratic with constant nonzero leading coefficient
+in its own variable. There is no affine six-plane of
+zeros. Indeed its projection to the parameters would
+have kernel of dimension at most two by the smooth
+diagonal cubic in the four private variables. Thus it
+would project onto all parameters with a fixed two-plane
+as kernel. The lines of a smooth diagonal cubic surface
+are the 27 pairings with cube-root ratios (these give
+27 distinct lines, exhausting the classical list).
+Depress each private cubic separately by an affine
+shift. On a translated kernel plane the coefficients
+quadratic in the two free coordinates force the offsets
+in each pair to obey the same ratio, by expanding the
+two cubes. Hence setting all four depressed variables
+to zero lies on the plane for every parameter tuple.
+This contradicts the displayed dependence on $v$.
+Apply \cite{fourcount} in eight variables.
+
+Let $A_u,D_v$ denote the private sums on $x,y$ with
+parameter weights. Cauchy in $u$ and on the minor arcs
+bounds the squared integral of the absolute full sum by
+\[
+ \left(\int\sum_u|A_u|^2\right)
+ \int_{\mathfrak m}\sum_u
+ \left|\sum_v D_v K_{u+v}\e(\alpha M(u,v))\right|^2 ,
+\]
+where the second sum extends over all integers. The first
+factor costs $O_\epsilon(B^{4+\epsilon})$ as before.
+Expand the second with shift $h$ in $v$. At zero shift
+the bound is $O_\epsilon(B^{5+\epsilon})$: fix $v,t$
+and apply the six-variable collision bound to the
+smooth private ternary top $H_3(y,0)+J_3(z,0)$.
+For the other shifts change $u$ to $t=u+v$ and use
+Cauchy in $h,v,\alpha$. The cost is at most
+\[
+ \left(\int_{\mathfrak m} U\right)^{1/2}
+ \left(\int_0^1(\sum_v |D_v|^2)^2\right)^{1/2}.
+\]
+The last integral is $O_\epsilon(B^{7+\epsilon})$:
+fix both parameters and apply \cite{fourcount} to the
+eight private variables with smooth top (a six-space
+would force singularities by the two normal partials).
+The asserted saving therefore suffices. Major arcs
+and local decisions are unchanged.
+\end{proof}
+
+The circle-wide estimate alone reaches exactly $B^5$
+for the original minor integral. A formal application would need
+a saving after removing the major arcs. Its linear
+variable has coefficient $ch(t-t')$, so absolute
+estimates which ignore the two increments can lose
+precisely the arithmetic dependence needed here.
+
+\subsection{The full minor-arc test is too strong}
+\label{sec:background}
+\begin{theorem}
+For nonnegative product weights positive on a fixed
+open box and sufficiently large fixed $C$, one has
+$U(\alpha)\gg B^5$ on a subset of the minor arcs of
+measure bounded below independently of $B$. Nevertheless
+it suffices to save a power in the integral of $U$ on
+\[
+ \mathcal E_\delta=\{\alpha\in\mathfrak m:
+             \sum_v|D_v|^2>B^{4-\delta}\}
+\]
+for any fixed $0<\delta<1$. This set has measure
+$O_\epsilon(B^{-1+\delta+\epsilon})$.
+\end{theorem}
+\begin{proof}
+Put $S=\sum_t|K_t|^2$, $R=\sum_t|K_t|^4$.
+The diagonal gives $\int S\gg B^2$. Uniformly at fixed
+$t$ the fourth moment costs $O(B^2)$: apply
+\cite{fourcount} to four scalar copies with smooth
+diagonal top. The boundedly many exceptional planes
+each cost $O(B^2)$ by coordinate projection and the
+remainder costs $O_\epsilon(B^{1+\epsilon})$.
+Thus $\int R\ll B^3$ and $\int S^2\ll B^4$.
+By the second moment inequality and Markov, on a set
+of measure at least $\kappa>0$ we have simultaneously
+$S\ge aB^2$ and $R\le bB^3$ for fixed positive $a,b$.
+
+Take $L$ so that the $t$ support has diameter at most
+$LB$. Call a nonzero shift $|h|\le LB$ bad if
+$\|\alpha chj\|_{\R/\Z}<A/(CB)$ for some integer
+$1\le j\le LB$, with $A$ a large absolute constant.
+By the union bound the expected number of bad shifts
+is $O_L(AB/C)$. Thus for $C$ sufficiently large, on
+a subset of measure at least $\kappa/2$ of the preceding
+set there are at most $a^2B/(4b)$ bad shifts.
+The major arcs have vanishing measure. Each shift,
+including zero, contributes at most $R$ to
+$\sum_{h,t}|K_{t+h}K_t|^2=S^2$. Thus good shifts
+retain at least $a^2B^4/2$ for large $B$.
+
+For each good shift the frequencies $\alpha cht$ are
+separated by at least $A/(CB)$. The sum of squares over
+$v$ in the definition of $U$ is therefore at least
+a constant times $CB\sum_t|K_{t+h}K_t|^2$.
+Indeed insert triangular weights $(1-|v|/N)_+$ with
+$N=\lfloor CB\rfloor$. The Fej\'er kernel has diagonal
+$N$ and each absolute off-diagonal row sum is
+$O((CB/A)^2/N)$ by separation and summing inverse
+squares. This proves the lower bound.
+
+Finally put $D_*=\sum_v|D_v|^2$. We have
+$\int D_*\ll B^3$ by the same four-variable estimate
+on the binary collision at fixed $v$, with smooth top.
+This proves the measure estimate. Off $\mathcal E_\delta$
+on the minor arcs we have $\int D_*^2\ll B^{7-\delta}$.
+Using the preceding Cauchy argument separately on the
+two sets proves sufficiency. In particular the large
+background just proved can be discarded from the test.
+\end{proof}
+
+\subsection{Saving on the exceptional set}
+\begin{theorem}\label{thm:mixedwin}
+For a triple $x$, a pair $y$ and scalars $z,u,v$, all
+conclusions of Theorem~\ref{thm:triangle} hold for
+\[
+ G(x,u)+H(y,v)+J(z,u+v)+M(u,v)
+\]
+if the private tops in $x,y,z$ are respectively smooth
+ternary, squarefree binary and nonzero scalar, and the
+coefficients of $u^2v,uv^2$ in $M$ differ. No splitting
+of the binary is required.
+\end{theorem}
+\begin{proof}
+The reduction above uses only these hypotheses. Indeed
+the six private derivatives have finite common fibers
+at fixed parameters, and matching private values at
+$u=v=0$ gives a smooth real patch as in
+Section~\ref{sec:triangle}. The collision bounds use
+only private tops. In particular neither smoothness of
+the larger ternary in $(y,v)$ nor a noncube condition
+on $J_3$ enters. Take $\delta=1/2$ in the exceptional
+set (independently of the major arc exponent).
+
+For $R=\sum_t|K_t|^4$ the absolute Gram row sum in
+Section~\ref{sec:triangle} gives
+\[
+ U\ll_\epsilon R B^\epsilon
+ \left(B^2+\sum_{1\le l\ll B^2}
+       \min(B,\|\alpha l\|_{\R/\Z}^{-1})\right).
+\]
+Indeed for each $h$ the input vector has squared norm
+$\sum_t|K_t K_{t+h}|^2\le R$, and the nonzero products
+$|ch(t-t')|$ have divisor-bounded multiplicity in
+$(h,t-t')$. The phase $g_h$ is harmless.
+
+Choose a reduced Dirichlet approximation
+$\alpha=d/q+\beta$ with $q\le B^2$ and
+$q|\beta|\le 2B^{-2}$. Set $X=q(1+B^3|\beta|)$.
+Then
+\[
+ U\ll_\epsilon R B^\epsilon(B^2+B^3/X).
+\]
+Indeed for $q\ge B$ the spacing bound above suffices.
+For $q<B$, group $l$ by the centered residue of $dl$
+modulo $q$. Since $|\beta l|\ll 1/q$, residues outside
+a fixed bounded range cost in total
+$O(B^2\log(2B))$ by harmonic summation. Each remaining
+progression costs trivially $O(B^3/q)$, and for nonzero
+$\beta$ also
+$O(B+\log(2B)/(q|\beta|))$ by spacing on a real interval
+of bounded length with step $q|\beta|$. This proves the
+claim after adjusting epsilon.
+
+On $X\ge B$ use
+$\int R^{3/2}\ll_\epsilon B^{9/2+\epsilon}$ by
+H\"older in $t$ and the scalar sixth moment in
+Section~\ref{sec:triangle}. Thus the integral of $U$
+here on $\mathcal E_{1/2}$ costs at most
+\[
+ B^{2+\epsilon} B^{3+\epsilon}
+ |\mathcal E_{1/2}|^{1/3}\ll_\epsilon B^{5-1/6+O(\epsilon)}.
+\]
+
+On $X<B$ use instead the uniform bound
+$|K_t|\ll_\epsilon B^{1+\epsilon} X^{-1/3}$.
+To see it, complete the scalar sum modulo $q$ by Poisson.
+Hua's complete polynomial sum bound (degree three,
+primitive nonconstant coefficients modulo the modulus)
+gives $O_\epsilon(q^{-1/3+\epsilon})$ after normalization
+for every linear twist. The common divisor with $q$
+is bounded by the absolute fixed leading coefficient
+since $(d,q)=1$, so reduction to primitive coefficients
+costs a constant. In the scaled integral at dual index
+$m$ the phase is $\beta J(Bs,t)-mBs/q$.
+For bounded $m$ the third derivative test gives
+$O((1+B^3|\beta|)^{-1/3})$ after removing the factor
+$B$. For $|m|$ beyond a fixed constant repeated integration
+by parts gives $O_N((|m|B/q)^{-N})$, since
+$1+B^3|\beta|\le B/q$. These tails are acceptable too.
+
+Consequently on $Y\le X<2Y$ in this range,
+$U\ll_\epsilon B^{8+O(\epsilon)}Y^{-7/3}$.
+The arcs have measure $O(Y^2/B^3)$ by summing lengths
+$O(Y/(qB^3))$ over numerators and $q\le 2Y$.
+On the minor arcs $Y\gg B^{1/40}$ by the major arc
+definition. Hence each dyad costs
+$O_\epsilon(B^{5+O(\epsilon)}Y^{-1/3})$, saving a power
+even before the exceptional set restriction. This
+completes the required estimate.
+\end{proof}
+
+\subsection{The repeated binary factor}
+\begin{theorem}\label{thm:repeatmixed}
+In Theorem~\ref{thm:mixedwin} the private binary need
+only have at least two distinct geometric factors.
+\end{theorem}
+\begin{proof}
+The remaining top is a multiple of $s^2w$ in rational
+coordinates since multiplicities distinguish the factors.
+Choose these coordinates before the scalar progression
+reduction. Critical codimension is at least five as in
+Section~\ref{sec:slice}. We check the three uses of
+binary smoothness in the minor arc argument.
+
+For $\int D_*^2$ the eight-variable private collision
+top is a sum of four nonzero multiples of $s_i^2w_i$.
+For zero shift the six-variable collision has two such
+terms and two nonzero scalar cubes. In either case the
+critical set is precisely the space of the $w_i$, of
+codimension four. A linear space of codimension two on
+the cubic would contain this critical space, since the
+two normal quadrics on it cut out a subset of the critical
+space of dimension at least $n-4$ in affine coordinates.
+Varying each $w_i$ freely now forces all $s_i=0$.
+In eight variables this leaves only four dimensions,
+and in six the two scalar cubes leave at most three
+dimensions including the $w_i$. Both contradict the
+required dimension. Taking directions excludes affine
+planes of the forbidden size. Thus \cite{fourcount}
+gives exactly the same two moment bounds.
+
+It remains to shrink the exceptional set. At fixed $v$
+the private polynomial has shape
+\[
+      Lw^2+A(s)w+D(s)
+\]
+with $A$ genuinely quadratic and $\deg D\le3$.
+If $L\ne0$, completing squares in a collision gives a
+difference of squares equal to the difference of two
+values of $A^2-4LD$, a quartic. Equal values cost
+$O(B)$ pairs of arguments with $O(B)$ choices of the
+two remaining variables per pair. Otherwise the divisor
+bound costs $O_\epsilon(B^\epsilon)$ per pair since
+all quantities are polynomially bounded in $B$.
+
+For $L=0$ pairs with either coefficient zero cost
+$O(B^2)$ solutions in total, separating the case where
+both vanish. For nonzero coefficients write $T$ for
+the maximum absolute entry of their primitive ratio.
+The linear equation costs $O(1+B/T)$ solutions by the
+primitive step. Fix the first argument with nonzero coefficient $a$.
+For a primitive ratio $(i,j)$ with $T\le N$, the
+first entry divides $a$, so there are only
+$O_\epsilon(B^\epsilon N)$ ratios, each allowing at most two second arguments since $A$ is quadratic. Dyadic
+summation now costs $O_\epsilon(B^{2+\epsilon})$
+per parameter, including $T>B$ by the trivial pair
+count. Thus in fact $\int D_*\ll_\epsilon B^{3+\epsilon}$
+and the preceding proof applies unchanged.
+\end{proof}

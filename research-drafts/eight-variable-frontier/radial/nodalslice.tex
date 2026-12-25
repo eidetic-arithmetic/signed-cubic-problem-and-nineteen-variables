@@ -1,0 +1,94 @@
+\subsection{A singular ternary linear in the parameter}
+\label{sec:nodalslice}
+\begin{theorem}\label{thm:nodalslice}
+All conclusions of Theorem~\ref{thm:slice} hold for
+\[
+ G(x,u)+P(y)+vQ(y)+J(z,u+v)
+\]
+when the private ternary top in $x$ is smooth, $P_3$ is a
+squarefree binary cubic, $Q$ is quadratic with nonsingular
+binary quadratic part, and $J_3$ has nonzero $z^3$ coefficient
+and is not a scalar times a cube.
+\end{theorem}
+The condition applies after rational shears $y\mapsto y+av$.
+Thus an ordinary rational node of $H_3$ off $v=0$ suffices
+if $H_2$ vanishes on its direction. Indeed move the node to
+$(0,0,1)$; singularity kills the cubic terms divisible by
+$v^2$ and ordinariness gives the nonsingular quadratic.
+The four-copy critical cone in Section~\ref{sec:slice} now
+has dimension exactly three. At multiplier zero the four
+copies lie on finitely many singular lines (squarefreeness
+on $v=0$ implies reducedness), all transverse to $v=0$,
+with one relation. For nonzero multiplier the two private
+partials have finitely many common projective zeros since
+none lies on $v=0$, and the multiplier fixes each scale
+up to sign. Every ten-space in $W$ therefore meets the
+singular cone away from zero.
+
+\begin{proof}
+Use the progressions and product weights of
+Theorem~\ref{thm:slice}. After the shear one can clear
+denominators in the coordinate lattice and subdivide into
+scalar progressions; translation and common dilation preserve
+linearity in the parameter. Use the resulting integral
+polynomials below. The private gradients still give critical
+codimension at least six and the same smooth real patch.
+Only the minor fourth moment of $D$ needs replacement.
+
+Write $X=q(1+B^3|\beta|)$ with the approximation of
+Theorem~\ref{thm:mixedwin}. Uniformly in $\theta$ we have
+\[
+ |D(\alpha,\theta)|\ll_\epsilon B^\epsilon(B^2+B^3/X).
+\]
+Indeed sum first in $v$, at cost
+$\min(B,\|\theta+\alpha Q(y)\|_{\R/\Z}^{-1})$
+up to a constant by partial summation. Each value
+$n=Q(y)\ll B^2$ occurs $O_\epsilon(B^\epsilon)$ times
+except possibly the value at the stationary point, which
+costs $O(B)$ representations by slicing along a nonisotropic
+direction. To see this, complete the square and diagonalize
+over $\Q$, clearing fixed denominators to obtain
+$r^2-ds^2=N$ with fixed nonzero integer $d$, $r,s=O(B)$
+and $0<|N|\ll B^2$ off that value. For square $d$ factor
+directly; otherwise the principal ideal of $r+s\sqrt d$
+divides $(N)$ in the quadratic integer ring, giving
+$O_\epsilon(B^\epsilon)$ ideals by prime ideal factorization.
+For each ideal there are at most logarithmically many
+generators in the box by the unit theorem (both absolute
+embeddings lie between constant multiples of $B^{-1}$ and
+$B$). The exceptional value costs $O(B^2)$ in total.
+
+For clarity the spacing estimate works with any shift.
+For $q\ge B$ split the $O(B^2)$ consecutive integers into
+blocks of length $\max(1,\lfloor q/8\rfloor)$; within each,
+spacing is at least $1/(2q)$ by $q|\beta|\le2B^{-2}$
+and $q\le B^2$. Each costs $O(B+q\log(2q))$.
+For $q<B$ group by numerator residue modulo $q$ as in
+Theorem~\ref{thm:mixedwin}, measuring distance from
+$-\theta$. Since $|\beta n|\ll1/q$, all but boundedly
+many residues together cost $O(B^2\log(2B))$.
+Each remaining progression costs $O(B^3/q)$ and, for
+$\beta\ne0$, also $O(B+\log(2B)/(q|\beta|))$ by real
+spacing. This proves the uniform bound.
+
+Put $D_*=\int_0^1|D|^2\,d\theta$. On $X\ge B$ the
+fourth moment costs $O_\epsilon(B^{7+\epsilon})$ by
+the uniform bound and $\int D_*\ll B^3$ from the binary
+collision in Section~\ref{sec:mixed}. On $Y\le X<2Y$
+with $X<B$, Parseval gives
+$D_*\ll_\epsilon B^{5+\epsilon}Y^{-2/3}$:
+at fixed $v$ sum trivially in one private coordinate
+and use the scalar completion bound of
+Theorem~\ref{thm:mixedwin} in the other, choosing a
+fixed primitive direction with nonzero cube coefficient.
+Smooth weights in these coordinates have uniform scaled
+derivatives. Thus the integrated fourth moment on this
+dyad is at most
+\[
+ \ll_\epsilon (Y^2/B^3)(B^{6+\epsilon}/Y^2)
+                    B^{5+\epsilon}Y^{-2/3}.
+\]
+Since $Y\gg B^{1/40}$ on the minor arcs this saves a
+power. The three Fourier factors of Section~\ref{sec:slice}
+finish the proof.
+\end{proof}

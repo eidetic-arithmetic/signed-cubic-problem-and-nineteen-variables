@@ -1,0 +1,76 @@
+\section{An arithmetic lower bound and the remaining counting problem}
+\label{sec:pairtest}
+
+\begin{proposition}\label{prop:pairtest}
+There exists a primitive eight-variable cubic with smooth
+projective closure and smooth top admitting $\gg p^3$ distinct
+pairs at $C(w)=p^2$ for every sufficiently large prime $p$.
+The third integral points alone number $\gg p^3$. These
+bounds hold in bounded rescaled boxes even if the unbalanced
+classes of Theorem~\ref{thm:balance} are discarded for a
+sufficiently small fixed $\delta$.
+\end{proposition}
+\begin{proof}
+In coordinates $(x,y,t,z,u,r,v,s)$ take
+\[
+ F=xy(y-1)+x^2t+y^2z+t^3+z^3+z+u^2r+r^3+v^2s+s^3 .
+\]
+The last two disjoint binary cubics have gradients vanishing
+only at zero in characteristic 101. For the first block the
+exact check \texttt{check\_chords.py} gives the following
+certificate. Multiply each first partial of the homogeneous
+block in $n$ variables by all monomials of degree $n-1$.
+The ranks modulo 101 in degree $n+1$ are 56 for the top
+($n=4$) and 210 after homogenization ($n=5$), the entire
+dimensions. Thus no common nonzero gradient zero exists,
+also over characteristic zero by lifting the nonzero minors.
+
+For $p/4\le j\le p/2$ and $0\le U,V<p$ integral, use least
+nonnegative remainders and set
+\[
+ w=(1,p,0,0,U,0,V,0),\qquad
+ A=(j,0,0,0,jU\bmod p,0,jV\bmod p,0).
+\]
+The endpoints have $y=0,1$, respectively, and $C(w)=p^2$.
+The third integral point $(A-jw)/p$ has $x=0$, $y=-j$
+and $u,v$ equal to $-\lfloor jU/p\rfloor,-\lfloor jV/p\rfloor$.
+Each floor takes every value from zero to $j-1$.
+Thus there are $j^2$ distinct third points per class, with
+disjoint sets for distinct $j$. The excluded classes cost
+at most $O(\delta^2p+\delta\sqrt p+1)$ values of $j$.
+All the indicated boxes are bounded after dividing the
+numerators by $p$.
+\end{proof}
+
+The example has rational planes. Indeed the third points
+lie in a single affine three-space of zeros. Smoothness and
+even many different third points do not establish a lower
+bound in the remaining $k(G)\le2$ regime.
+
+\paragraph{A line problem with one prescribed minor.}
+There is a geometric description of the exact global step.
+In eleven homogeneous variables $(x,t,L,M)$ consider
+\[
+                 G(x,t)-cL(L-t)M=0 .
+\]
+A solution of \eqref{eq:binarymatch} gives a vector two-space
+on this cubic by taking
+$x=T_1X+T_2Y$, $t=aT_1+bT_2$, $L=[R,T]$, $M=[K,T]$,
+since $[D,T]=-t$. The minor of $(t,M)$ equals one.
+Conversely an integral basis of a projective line with
+this minor equal to one gives those data by reading the
+rows. Equivalently the projection of the integral lattice
+on the line to $(t,M)$ must be onto $\Z^2$. Rational
+independence of those rows would give only a nonzero minor
+and does not suffice. This is why a theorem on first points
+of the eleven-variable cubic does not finish the count.
+
+A sufficient remaining estimate is positivity, on one large
+scale, for the fixed four cubics and the quadratic in
+\eqref{eq:binarymatch} with integral arguments. For example
+a lower bound $\gg H^8$ in a fixed small scaled neighborhood
+of the real point of Proposition~\ref{prop:matchsmooth}
+would suffice. At prime heights the stronger demand is a
+lower bound on the original pairs. Neither follows from
+the local factors. The exact-level obstruction of
+Theorem~\ref{thm:zerochord} concerns only the unadjusted count.

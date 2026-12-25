@@ -1,0 +1,8 @@
+Verified all images for 2 through modulus 4096 (last image size 3511 )
+Verified all images for 3 through modulus 6561 (last image size 4543 )
+Pointwise comparison passed for 100003 nonzero magnitudes
+Direct signed counts and tail bins passed
+Cubic families passed
+Fixed cutoff 31 density 4480839/26789126 0.16726335155540348
+Saved counts, six reference totals and consistency checks passed
+common denominator 1000000000000 A lower 381617325615 B upper 372573104103 gap lower 9044221512

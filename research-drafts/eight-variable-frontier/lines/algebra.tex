@@ -1,0 +1,106 @@
+\section{When splitting supplies the missing choice}
+\begin{theorem}\label{fourcost}
+The conclusions of Theorem~\ref{threecost} hold through
+$r+\delta=4$.
+\end{theorem}
+\begin{proof}
+Use the same notation. The free top $D$ is ternary with
+$k(D)\le1$. If geometrically integral we are done. Otherwise
+it has three conjugate factors as before. If they are dependent
+use the common kernel argument of Theorem~\ref{threecost}.
+If independent, the same partition argument leaves only
+the case of three affine factors over the geometric generic
+point of $A=0$. Here is the extra consequence of independence.
+
+Over a splitting field write $D=\kappa l_1 l_2 l_3$. The
+quadratic part of $B$ in $z$ on the generic fiber is
+\[
+ \kappa\big(b_1 l_2l_3+b_2 l_1l_3+b_3 l_1l_2\big)
+\]
+for the offsets of the affine factors. These three coefficients
+are recovered by linear operations from the quadratic part
+before restriction. They are therefore affine in $t$. Equivalently
+there is a rational affine vector $u(t)$ obtained by projecting
+the quadratic part onto the image of $u\mapsto\partial_u D$
+with a rational left inverse. Indeed the derivative map is
+injective by independence, and on the generic fiber its
+inverse satisfies $l_i(u)=b_i$. It follows that
+\[
+            B(t,z)=D(z+u(t))+A(t)J(t,z)
+\]
+over $\mathbb Q$, with $J$ affine, by divisibility and degree.
+This is the quadratic absorption step of the recession-rank-three
+field argument, now performed over a moving quadric.
+The multiplication is explicit: normalize the three rows to
+take value one on a common rational vector. They are then the
+embeddings of one row over a cubic field, and $D$ is a scalar
+times its norm in a rational basis.
+
+Include all denominator primes in the initial local list.
+At every new prime dividing $A(t)$ set $z=-u(t)$ modulo the
+full dividing power. The displayed identity gives the required
+congruence without smoothness at that prime. At the original
+places retain the initial approximation. The same CRT and
+division prove the assertion. The singular-prime decision in
+Theorem~\ref{threecost} did not use the rank bound.
+\end{proof}
+
+\section{The algebra that survives failure}
+For an active cubic with $k(C)\le2$ define the rational algebra
+$\mathcal A$ by the linear tests
+\[
+ T(Hx,y,z)=T(x,Hy,z)=T(x,y,Hz),\qquad
+ Q(Hx,y)=Q(x,Hy)
+\]
+where here $Q(-,-)$ denotes the symmetric bilinear form.
+Assume first that $R_C\cap\operatorname{rad}Q=0$; otherwise
+Section 13 gives a decision. For a clean commutative statement
+assume $R_C=0$. This last condition can also be tested directly.
+\begin{theorem}\label{centroid}
+When $R_C=0$, $\mathcal A$ is a computable finite-dimensional
+commutative algebra with identity. Any nonzero nilpotent gives
+the unconditional decision of Theorem~\ref{fourcost}. Thus
+persistent failure with smooth integral local points forces
+a product of number fields. More precisely, with those local
+points the input either has an integral zero or is a sum of
+rational traces of cubics over those fields, in independent
+blocks, with the sum of the field degrees times the respective
+block dimensions equal to eight.
+\end{theorem}
+\begin{proof}
+Moving $H$ and $J$ from the first slot into separate slots
+shows $T(HJx,y,z)=T(JHx,y,z)$ (move the outer operator to
+the second slot and the inner one to the third, or reverse
+the moves). Thus they commute by zero radical. Products
+preserve both tests. From a nilpotent take a last nonzero
+power $N$ with $N^2=0$. For $v=Nx$,
+\[
+ T(v,v,-)=0,\qquad Q(v,v)=0,\qquad
+ T(v,y,z)=T(x,Ny,z).
+\]
+The image is a rational zero space, so $\operatorname{rank}N\le2$.
+Moreover the polar row space and $dQ_v$ both annihilate
+$\ker N$. Hence $r+\delta\le2$ for any nonzero such direction,
+after clearing denominators and taking a primitive vector.
+
+In the remaining reduced case the finite algebra decomposes
+by CRT into number fields. This is effective, for example
+by computing the radical of the regular trace pairing (over
+an algebraic closure each local factor contributes the
+residue pairing times its length), then factoring the minimal
+polynomial of a separating element in the reduced case.
+The idempotents separate the blocks by the moving identities.
+In a field block $K$, recover the $K$-valued trilinear form
+$\tau$ by $\operatorname{Tr}_{K/\mathbb Q}(a\tau(x,y,z))
+=T(ax,y,z)$ for all $a\in K$. Nondegeneracy of trace and
+mobility give $K$-linearity in all slots. Apply the same
+construction to the quadratic and linear terms, retaining
+the rational constant separately. This is a rational change
+of coordinates; any lattice restrictions must still be imposed.
+\end{proof}
+
+The scalar field $\mathbb Q$ itself is allowed. Thus this
+necessary structure alone does not prove that a failed input
+has a nontrivial field operation. It gives a genuine descent
+on the nilpotent branch, with a direct test on the original
+polar independent of the existence of such operators.

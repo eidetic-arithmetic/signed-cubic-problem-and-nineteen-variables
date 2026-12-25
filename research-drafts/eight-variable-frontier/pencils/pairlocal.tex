@@ -1,0 +1,145 @@
+\section{The local lower bound at the content-adjusted level}
+\label{sec:pairlocal}
+For $A,w\in\Z^8$ put
+\[
+       \mathcal F_p(A,w)=(G(A,p),G(A+w,p),C(w)-cp^2).
+\]
+At $p$ require $A\equiv jw$ with $j\ne0,-1$ and
+$w\ne0$ in reduction. At $l\mid c$ impose divisibility
+of every coefficient of $F(A/p+Tw)$ by $c$ in $\Z_l$.
+This is exactly the old content requirement, since translation
+by $j/p$ is integral there. At each $l$ define
+$\sigma_l(p,k)$ as $l^{-13k}$ times the number of residue
+solutions modulo $l^k$ with these local requirements, taking
+$k$ sufficiently large to read them.
+
+\begin{theorem}\label{thm:pairlocal}
+Under the hypotheses of Section~\ref{sec:pairgeometry} assume
+smooth integral local points everywhere. There is a fixed
+positive integer $c$ and a reduced progression of primes $p$
+such that for all sufficiently large $p$ therein
+\[
+              \prod_l \liminf_{k\to\infty}\sigma_l(p,k)
+                    \ \gg_F\ p^{-4}
+\]
+in the sense that one may retain just nonsingular local
+patches with a convergent product satisfying this bound.
+There are fixed disjoint bounded real patches for $A/p$ and
+$(A+w)/p$ with a positive lower bound on the rescaled
+singular integral. Thus the local and real contributions
+together give a candidate main term $\gg_F p^3$.
+\end{theorem}
+\begin{proof}
+At ordinary primes $l\nmid cp$ outside a fixed finite set
+$S$, the change to $(x,y)=(A/p,(A+w)/p)$ is invertible.
+The level is $C(y-x)=c/p$. Theorem~\ref{thm:ordinary} and
+smooth lifting give factors $1+O_F(l^{-3/2})$ from the smooth
+residues alone. Enlarge $S$ so these have positive product.
+
+\paragraph{The fixed places.}
+At each $l\in S$ take a smooth integral zero $x$ with
+tangent quadratic of rank at least five as in
+Lemma~\ref{lem:space}, by density of smooth local patches.
+Write $F(x+h)=L(h)+B(h)+C(h)$ locally.
+Choose a smooth null vector $v$ of $B|_{\ker L}$ with
+$C(v)\ne0$. This uses local isotropy in rank at least five
+and irreducibility of the tangent section, which excludes
+divisibility by the quadratic. The rows $L,dB_v,dC_v$
+are independent by smoothness on the quadric and evaluation
+on $v$. Scale $v$ integral. For $t=l^N$ sufficiently small
+and $\lambda$ sufficiently close to $C(v)$ solve near $v$
+\[
+           L(v')=0,\qquad B(v')+tC(v')=0,\qquad
+           C(v')=\lambda
+\]
+by the implicit function theorem. Set $y=x+tv'$.
+Then $F(y)=0$ and
+\[
+             F(x+T(y-x))=t^3\lambda(T^3-T^2).
+\]
+In particular both endpoints give the required content when
+$t^3\lambda=c/p$. Choose $c$ supported on $S$ with
+$v_l(c)=3N+v_l(C(v))$ for each of the independently chosen
+local data. Enforce $c/(pt^3)$ close to $C(v)$ by a reduced
+progression for $p$ using CRT. Dirichlet supplies the primes.
+The three equations in $(x,y)$ have full rank at this pair:
+$dF_y=L+t\,dB_{v'}+t^2dC_{v'}$ is independent of
+$dC_{y-x}$ by the same three-row test, and $dF_x\ne0$.
+Thus after shrinking the progression the patches contribute
+a fixed positive lower bound. Explicitly, freeze a nonsingular
+three-column minor and vary the other thirteen coordinates
+over a fixed small ball. The implicit solutions remain in
+the content condition by openness, giving $\gg_l l^{13k}$
+different reductions. This argument works also at two.
+
+\paragraph{The place moving with the height.}
+Fix $1\le j\le p-2$ and set $A=jw+pz$. Use $\beta,\gamma$
+as in \eqref{eq:factorpair}. Write $U=C(w)-cp^2$. Subtracting
+$i^3 U$ from $G(iw+pz,p)$ for $i=j,j+1$ gives $pi^2 R_i$,
+where
+\[
+ R_i=\beta+cpi+p\gamma/i+p^2 F(z)/i^2.
+\]
+Consequently the equations after division are
+\[
+             U=0,\quad R_j=0,\quad (R_{j+1}-R_j)/p=0.
+\]
+Modulo $p$ they say
+\[
+           C(w)=0,\quad \beta=0,\quad \gamma=cj(j+1).
+\]
+For a smooth boundary vector $w$, $\beta$ is affine linear
+in $z$ with row $dC_w$. On this hyperplane the quadratic
+part of $\gamma$ is the second Taylor form of $C$ at $w$
+restricted to its tangent space.
+
+This rank is generically at least three. Indeed the general
+Gauss fiber of $D$ has linear closure by the contact argument
+of Section~\ref{sec:curve}. The common tangent hyperplane
+does not contain any three-dimensional component of $\Sing D$:
+otherwise, by irreducibility of the dual and finiteness of
+components, one such component would be in every tangent
+hyperplane. All its vectors would be radical by degree.
+The singular set therefore meets a general tangent hyperplane
+in dimension at most two. A positive-dimensional linear
+contact space meets the base in a quadric, giving fiber
+dimension at most three. Separability proves the rank
+assertion. The open rank condition spreads to all large primes.
+
+There are $p^7+O_F(p^{13/2})$ such $w$ by Lang--Weil.
+For each, the last equation on the affine seven-space is
+geometrically integral by rank and has $p^6+O_F(p^{11/2})$
+smooth points uniformly in $j$. Thus the divided system
+has a smooth residue set of size $p^{13}(1+O_F(p^{-1/2}))$.
+On each such residue ball the three divided values are
+independent local coordinates together with thirteen free
+ones, by the unit Jacobian minor. To impose the original
+equations modulo $p^k$ one needs the divided values zero
+to precisions $k,k-1,k-2$, respectively. Indeed the last
+two $R_i$ must vanish modulo $p^{k-1}$. This gains $p^3$
+relative to equal precisions. The map from $(z,w)$ to
+$(A,w)$ costs $p^{-8}$ in Haar measure. Summing the disjoint
+$j$ classes therefore gives the restricted factor
+\[
+                (p-2)p^{-8}p^3(1+O_F(p^{-1/2}))
+                          =p^{-4}(1+O_F(p^{-1/2})).
+\]
+
+\paragraph{Real patches.}
+Choose real smooth nonzero zeros $x_0,y_0$ of $C$ with
+$dC_{x_0}(y_0)dC_{y_0}(x_0)\ne0$. Such choices exist by
+real smooth density (a transverse real line has a real
+root) and degree. The polynomial $C(sy_0-x_0)$ has a
+simple nonzero real root, being a quadratic with nonzero
+linear and quadratic coefficients and zero constant term.
+At that root the three equations $C(x)=C(y)=C(y-x)=0$
+have independent rows, using variation of the scale of $y$.
+Replace the first two equations by $G(x,h)=G(y,h)=0$
+for small fixed real $h\ne0$ by the implicit function theorem,
+then divide $x,y$ by $h$. This gives a transverse pair for
+$F(x)=F(y)=C(y-x)=0$, still distinct. Fixed small disjoint
+patches thus give uniformly positive coarea integral also
+for $C(y-x)=c/p$ as $p$ grows. Scaling sixteen variables
+by $p$ and three cubic values by $p^3$ contributes $p^7$,
+giving the claimed scale after the moving factor.
+\end{proof}

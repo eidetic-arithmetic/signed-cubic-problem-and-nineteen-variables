@@ -1,0 +1,108 @@
+\section{All minima of a linear equation at a witness}
+\label{sec:slopes}
+
+Paper 28 gives a different restriction, without passing
+to any cover. Whereas the flag concerns the two-dimensional
+annihilator of $w$, the lattice below has rank three.
+It keeps the derivative of the divisibility equation,
+including the variation of the integer quotient.
+
+\begin{theorem}\label{thm:slopes}
+Use the ternary hypotheses of Theorem~\ref{thm:six}
+with $E(\Q)=\varnothing$. Clear denominators together.
+At any integral witness $tw$ to \eqref{eq:single} with
+primitive $w$ put $W=|w|_\infty$, $T=|t|$. In the lattice
+\[
+ \mathcal L=\{(v,s)\in\Z^3\times\Z:
+       (dQ_w+t\,dE_w)v+E(w)s=0\}
+\]
+use the norm $\max(|v|_\infty/W,|s|/T)$. For each
+$\epsilon>0$ its three successive minima satisfy
+\[
+ W^{-\epsilon}\ll_\epsilon\lambda_1\le\lambda_2
+ \le\lambda_3\ll_\epsilon W^\epsilon .
+\]
+The implicit constants depend also on the fixed section.
+In particular the quotient direction $(w,-t)$ can be
+completed to a lattice basis within the upper bound.
+\end{theorem}
+
+\begin{proof}
+Use the blowup $Y$ of Section~\ref{sec:torsion}, this
+time with boundary only the strict cubic $D_E$. Thus
+$K_Y+D_E=0$. On a direction chart with one coordinate
+normalized to one the blowup has the equation
+\[
+                    Q(x)+\tau E(x)=0
+\]
+in the finite chart of the ratio $\tau=-Q/E$.
+The omitted section $\tau=\infty$ is $D_E$, including
+above the six points by transversality. Under rescaling
+$x\mapsto a x$ the coordinate $\tau$ becomes $\tau/a$.
+At every finite prime choose $w_i$ a unit. Then
+$x=w/w_i$, $\tau=tw_i$ are integral. Differentiating gives
+\[
+          \dot x=(v-xv_i)/w_i,\qquad
+          \dot\tau=w_i s+t v_i .
+\]
+Consequently $\mathcal L/\Z(w,-t)$ is the tangent lattice
+in these charts: locally take $v_i=0$ to invert the
+formulas. Euler gives the indicated kernel. At good
+primes this is exactly the logarithmic tangent lattice
+with no enlargement for boundary contacts, even when
+$E(w)$ is highly divisible. At the finitely many remaining
+primes comparison with a fixed continuous metric is
+uniform by compactness of the integral chart patches
+and smoothness in characteristic zero.
+
+At infinity take $|w_i|=W$. Then $|\tau|=TW\ge1$.
+In the inverse chart $\rho=1/\tau$ the equation is
+$E(x)+\rho Q(x)=0$. The logarithmic tangent norm is
+uniformly comparable to
+$\max(|\dot x|_\infty,|\dot\rho/\rho|)$ on this compact
+patch: the inclusion into the ambient logarithmic tangent
+bundle is a subbundle, by smoothness and transversality
+to $\rho=0$. Since
+$\dot\rho/\rho=-s/t-v_i/w_i$, this is precisely comparable
+to the real quotient norm modulo $\R(w,-t)$, again using
+the representative $v_i=0$.
+
+Apply the theorem on Vojta's inequality in all tangent
+directions of \cite[section on tangent slopes]{bm} over
+$\Q$, degree bound one, to $(Y,D_E)$. Its ample error
+height is $O(1+\log W)$ by the rational formula for
+the lift (also $T\ll W^2$). The exceptional locus
+contributes only finitely many witnesses by the curve
+argument of Theorem~\ref{thm:inert}. Every line quotient
+of the adelic tangent space has degree at least
+$-\epsilon\log W-O_\epsilon(1)$. The determinant degree
+is bounded since the log canonical bundle is trivial
+and all good finite contacts vanish. Thus every rational
+subline has degree at most $\epsilon\log W+O_\epsilon(1)$.
+Equivalently each nonzero vector of the quotient lattice
+has norm $\gg_\epsilon W^{-\epsilon}$, by using its
+primitive generator and the metric comparisons above.
+The rank-two covolume is bounded above and below by
+the determinant calculation. Minkowski's second theorem
+and planar lattice reduction give a basis with norms
+$\ll_\epsilon W^\epsilon$. Lift the two basis vectors
+and round their real corrections along $(w,-t)$ to
+integers, costing at most one in norm. This proves the
+claim since $(w,-t)$ is primitive of norm one.
+\end{proof}
+
+In particular for every integral $v$ independent of $w$
+satisfying
+\[
+           E(w)\mid (dQ_w+t\,dE_w)v,\qquad
+           |v|_\infty\le W^{1-\eta}
+\]
+with fixed $\eta>0$, one has for large witnesses
+\[
+           |(dQ_w+t\,dE_w)v|\gg_{\epsilon,\eta}
+                       |Q(w)| W^{-\epsilon}.
+\]
+Indeed take $s$ from the equation and use a smaller
+exponent than $\eta$ in the theorem. The congruence alone
+does not bound this derivative from above. In particular
+the result supplies no bound on $W$ itself.

@@ -1,0 +1,190 @@
+\section{Keeping both scalar pairs in motion}
+\label{sec:sparsepair}
+
+\begin{theorem}
+Let $x$ be a pair and $y_1,y_2,z_1,z_2,u,v$ scalars.
+Take
+\[
+ A(x,u)+U(y_1,v)+V(y_2,v)+S(z_1,u+v)+T(z_2,u+v)+M(u,v)
+\]
+of degree at most three over $\Q$. Suppose $A_3(x,0)$
+has at least two distinct geometric factors, the four
+private scalar cubes have nonzero coefficients, and the
+coefficients of $u^2v$ and $uv^2$ in $M$ differ.
+Then all conclusions of Theorem~\ref{thm:triangle} hold.
+No scalar need separate from its parameter.
+\end{theorem}
+
+\begin{proof}
+The private gradient conditions alone give critical
+codimension at least five: the binary gradient has
+critical dimension at most one and each scalar derivative
+has nonzero quadratic leading coefficient at fixed
+parameters. Use the progressions and major arcs of
+Section~\ref{sec:triangle}, matching opposite private
+scalar values at zero parameters for a smooth real patch.
+
+Use the same letters for weighted private sums, putting
+the $u,v$ weights on $A,V$ and cutting off both $S,T$
+on the required range. Norms with no frequency variable
+are counting norms on intervals of length $O(B)$.
+Write $t=u+v$. We use
+\[
+ \int \|A\|_2^2\|U\|_2^2\ll_\epsilon B^{5+\epsilon},
+ \qquad
+ \int\sum_v |V_v|^6\ll_\epsilon B^{4+\epsilon},
+\]
+and the latter also for $S,T$. For the first sum fix
+$u,v$ and use the ternary collision bound on $A_uU_v$
+as in Section~\ref{sec:twopairs}. For the second use
+the six-variable scalar moment in Section~\ref{sec:triangle}.
+In particular
+\[
+ \int\|V\|_2^2\|ST\|_2^2\ll_\epsilon B^{5+\epsilon}
+\]
+by summing the three-factor H\"older bound over $v,t$.
+
+Let $\lambda>0$ be the saving in the all-$\ell^2$
+estimate of Section~\ref{sec:triangle}, and fix
+$0<\rho<\min(\lambda,1/2)$. At each minor frequency
+call $v$ small if
+$|U_v|\le B^{-1/2+\rho}\|U\|_2$.
+The trilinear bound on this part gives
+\[
+ B^{1/2-\lambda}\|A\|_2
+       \|{\bf1}_{\rm small}UV\|_2\|ST\|_2
+ \le B^{-\lambda+\rho}
+       \|A\|_2\|U\|_2\|V\|_2\|ST\|_2
+\]
+up to a constant. Cauchy in frequency gives the saving.
+
+On the remaining set $I=I(\alpha)$ we have
+$|I|\le B^{1-2\rho}$. Drop all phases between the
+blocks. Cauchy on $(\alpha,u,v)$ with $v\in I$ pairs
+$A_uU_v$ against $V_vS_{u+v}T_{u+v}$. The first squared
+cost is at most $O_\epsilon(B^{5+\epsilon})$. For the
+second change $u$ to $t$ and enlarge the domain:
+\[
+ \int\left(\sum_{v\in I}|V_v|^2\right)
+           \left(\sum_t|S_tT_t|^2\right)
+ \ll B^{1-4\rho/3}
+ \int \left(\sum_v |V_v|^6
+          \sum_t |S_t|^6\sum_t |T_t|^6\right)^{1/3}
+ \ll_\epsilon B^{5-4\rho/3+\epsilon}.
+\]
+Here H\"older was applied separately in $v$, in $t$,
+and finally in frequency. The support may depend on
+frequency throughout. Thus the two parts save respectively
+$\lambda-\rho$ and $2\rho/3$ before epsilon losses.
+The local and decision conclusions follow as in
+Theorem~\ref{thm:triangle}.
+\end{proof}
+
+\section{Change the allowed translations between digits}
+\label{sec:digitturn}
+The same bad pair need not lose rank at successive
+digits. This reduces the number of free digits in
+Section~\ref{sec:frozen} from 20 to 18 at the third
+power and from 33 to 27 at the fourth power.
+
+\begin{theorem}
+Under the hypotheses of Section~\ref{sec:frozen}, for
+$n=3,4$ there are fixed integral matrices $B_j$ of
+size $18$ by $9$, $1\le j<n$, such that for every
+sufficiently large prime and any initial side-$p$ box
+the translations
+\[
+                 \sum_{j=1}^{n-1}p^j B_j t_j,\qquad
+           t_j\in\{0,\ldots,p-1\}^9
+\]
+give a count with mean asymptotic to $p^{18-4n}$ and
+relative variance $O(p^{-1})$ after a fixed open
+restriction. In particular only an $O(p^{-1})$
+fraction can miss the target. The matrices may be
+chosen in a common fixed ten-dimensional rational
+space at $n=3$, or eleven-dimensional space at $n=4$.
+\end{theorem}
+\begin{proof}
+First take the matrix $B$ from Section~\ref{sec:frozen}
+with $m=n+7$ columns. Write $B_j=BL_j$ with $L_j$
+independent generic integral $m$ by nine matrices
+(chosen in a simultaneous Zariski open).
+As there, the pairs of original deficiency $i$ and
+additional deficiency $a$ after $B$ have dimension at
+most
+\[
+                28-c_i-a(m-8+i+a).
+\]
+At a fixed such pair the rank is $r=8-i-a$.
+The locus of tuples for which the further rank drops
+are at least $b_j$ has codimension
+$\sum_j b_j(9-r+b_j)$ by independence of the matrix
+variables. Thus for general choices the pair dimension
+bound decreases by this same sum, by fiber dimension.
+Remove the proper loci of single points losing rank
+for any $B_j$ and spread out as before. Require all
+$B_j$ to have rank nine. The translations are distinct
+modulo $p^n$ by consideration of the first differing
+digit.
+
+A single point survives with probability $p^{-4(n-1)}$.
+At step $j$ the earlier digits contribute a known
+inhomogeneous term, so pair survival at that step
+costs at most $p^{-r+b_j}$. Dividing the second moment
+by the squared mean, each exceptional stratum contributes
+at most a constant times
+\[
+ p^{-c_i+(n-1)i-a(i+a)-\sum_j b_j(i+a+b_j)} .
+\]
+The exponent is negative whenever any deficiency is
+positive. Pairs with all deficiencies zero contribute
+at most one in total. This proves the claim.
+\end{proof}
+
+The nine directions at one digit generally differ from
+those at the next. This is a smaller set of translations,
+not a claim that nine common linear forms vanish on all
+of them. The exact zero translation remains unproved.
+
+\begin{corollary}
+At each digit the ninth coordinate may independently
+be restricted to any set of at least $L$ allowed digits,
+$1\le L\le p$, retaining the mean and relative variance
+$O(1/L)$. In particular $L$ may tend to infinity
+arbitrarily slowly.
+\end{corollary}
+\begin{proof}
+Use generic flags of eight columns inside the nine.
+Delete the additional single-point rank losses.
+On each pair stratum above, losing one more rank upon
+discarding the ninth column costs further codimension
+$9-(r-b_j)$: an eight-plane in nine-space must contain
+the kernel of the rank $r-b_j$ map. This follows also
+by counting hyperplanes in the quotient by that kernel.
+These costs add over affected digits, by varying the
+flags independently before specialization.
+
+If the rank stays unchanged, condition on the ninth
+digit and use the same probability bound. Otherwise
+the quotient by the first eight images determines the
+ninth digit uniquely if consistent. This costs an extra
+factor at most $p/L$ relative to the old probability
+bound, offset by at least one further codimension.
+Each affected digit therefore gains at least $1/L$
+as a multiplicative saving in the moment estimate.
+The unaffected full-rank pairs contribute at most one,
+as before. The same proof allows the digit sets to
+depend on earlier chosen digits, using conditional
+uniform sampling at each step.
+\end{proof}
+
+In particular take the ninth digits from $0,\ldots,L-1$
+with $L$ a sufficiently large constant independent of
+$p$ and of the starting box. Chebyshev then guarantees
+a hit among $O(p^{8(n-1)})$ shifts. More strongly,
+when the first eight digits are sampled independently
+at each step, at most a bounded number of choices of
+the ninth digit at the first step can preclude every
+continuation: otherwise use precisely those choices
+as the first allowed set and leave subsequent digits
+free. This still permits zero to be one of them.

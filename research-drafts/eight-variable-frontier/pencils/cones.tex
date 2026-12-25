@@ -1,0 +1,243 @@
+\section{A rational point at the wrong residue and a second section}
+\label{sec:wrong-residue}
+
+The reduction to four prime cubes in \texttt{radial/primes.tex}
+does not need the hypothesis on the singularities at infinity
+when the singular locus of the closure is finite.  The difficulty
+is that the tangent top can now be singular, so the smooth
+eight-variable theorem need not apply to its nonzero levels.
+We arrange a rational point on the level \emph{before} disposing
+of the singularities. The point need not solve the crucial local
+condition at the auxiliary prime.
+
+\begin{lemma}\label{lem:five-dominance}
+Let a cubic form over a field of characteristic zero admit a
+smooth restriction to a vector five-space over the algebraic
+closure. Restriction by four ordered columns is dominant onto
+the space of quaternary cubics.
+\end{lemma}
+\begin{proof}
+Apply A.~Beauville, \emph{Hyperplane sections of cubic threefolds},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{153} (2025), 5167--5170,
+doi:10.1090/proc/17413, to the smooth cubic threefold on that
+five-space. A general smooth cubic surface occurs as a hyperplane
+section up to isomorphism. The embeddings are anticanonical, so
+an isomorphism is projective linear. Changing the four columns
+effects this linear change, and a common scalar absorbs a scalar
+on the equation over the algebraic closure. The complex version
+suffices by descending the coefficients to a finitely generated
+subfield and testing dominance after extension of scalars.
+\end{proof}
+
+\begin{lemma}[A second section through a supplied point]
+\label{lem:shrink-six}
+Let $C$ be a rational septenary cubic with at most isolated
+projective singularities, and let $m\ne0$. Suppose $C(w)=m$
+has a rational solution $w_*$, and prescribe nonempty relatively
+open local subsets on this level at all finite places, the
+integral points at almost all of them. There is a rational
+six-space $E$ containing $w_*$ on which the cubic top is
+projectively smooth and the level meets every prescribed subset.
+On this section rational points satisfy weak approximation
+at the finite places.
+\end{lemma}
+\begin{proof}
+Every hyperplane restriction of $C$ is geometrically integral,
+also modulo all sufficiently large primes, uniformly in the
+hyperplane. Indeed the singular set stays at most finite, whereas
+a factorization on a projective five-space gives an intersection
+of dimension at least three where all tangential derivatives
+vanish. One more derivative leaves singular dimension at least
+two. A zero restriction is impossible for the same reason.
+Consequently for large primes away from $m$ and the coefficients,
+each primitive row defines a hyperplane admitting a smooth
+integral point of the level, by uniform Lang--Weil and lifting.
+Use a lattice basis of the kernel to see this in six variables.
+
+At each finite exception choose a local level point $u$ in
+the required open. There are hyperplanes through $w_*,u$.
+Each is transverse to the affine level at $u$ since
+$dC_u(u)=3m$. Local solubility in the open persists for nearby
+hyperplanes through $w_*$. Approximate these choices
+simultaneously, requiring also a smooth restriction. Indeed the
+system through $[w_*]$ has no base point on $C=0$ and a general
+member misses its finite singular set. The smooth projective
+equation $C|_E(w)=m z^3$ in seven coordinates has the rational
+point $[w_*:1]$. Use the finite-place theorem of
+\texttt{research/cubic-norm-strips/finite-seven.md}. This
+application needs a rational point but does not require that
+point to satisfy any prescribed local condition.
+\end{proof}
+
+\begin{theorem}[Four prime cubes for a finite singular locus]
+\label{thm:curve-marks}
+Let $F$ be an active cubic in eight variables, not a translated
+cone. Suppose its projective closure $X$ has at most isolated
+geometric singularities. Given smooth integral local points on
+a full lattice coset at every prime and finitely many open
+conditions about them, suppose no global integral point meets
+the requests. Then for every $N\ge1$ and every bound there is
+a Zariski dense set of smooth integral quaternary forms $D$
+with
+\[
+ D(e_i)=p_i^3,\qquad
+ D(X_1,\ldots,X_4)\equiv\left(\sum_{i=1}^4 p_i X_i\right)^3
+ \pmod N,\qquad 1\notin D(\Z^4),
+\]
+where the $p_i$ are distinct primes coprime to $N$ above the
+bound. In particular the conclusion includes a curve of
+singularities at infinity. The projective inputs are the same
+smooth Hasse and approximation results used in the tangent
+sequel, including the stated Tate--Shafarevich input.
+\end{theorem}
+\begin{proof}
+Parametrize the coset and write $C_0=F_3$, $D_0=\{C_0=0\}$
+at infinity. Its singular locus $Z$ has dimension at most
+one because intersecting it with $F_2=0$ gives singularities
+of $X$. In particular $C_0$ is geometrically integral.
+Every hyperplane restriction of $C_0$ is geometrically
+integral, including after good reduction independently of
+the hyperplane. Here the factor intersection on a projective
+six-space has dimension at least four and imposing the normal
+derivative leaves at least three. Thus the uniform local
+hyperplane assertions of \texttt{radial/centers.tex} still hold.
+
+At a general affine point $P$ the tangent direction space
+$T_P=\ker dF_P$ cuts $D_0$ in a hypersurface with at most
+isolated singularities. Indeed it cannot contain a fixed curve
+component of $Z$ for all $P$, since even one fixed vector
+annihilated by all $dF_P$ is a dead direction by irreducibility
+and degree. The exclusion of general tangency to the smooth
+part of $D_0$ in \texttt{radial/centers.tex} uses only finiteness
+of the singular set of $X$. To recall the argument, write $G$
+for the homogenization, $L_A=dG_A$ and suppose $v$ is such a
+contact varying over a generically finite separable cover of
+the general $P$. Differentiation of $L_P(v)=0$ makes
+$\nabla^2G(P)v$ proportional to $L_P$ since $L_P(dv)=0$ and
+the radial direction also pairs to zero. Hence $L_v(P)=0$
+and the spatial parts give $L_v$ proportional to $L_P$.
+The line $Pv$ lies on $X$ with gradient a binary quadratic
+times $L_P$, so meets the finite singular locus of $X$.
+Some singular point would join to a dense set of $P$ by
+lines in $X$, making $X$ a cone, excluded by activity and
+the translate hypothesis. The quadratic Taylor term $B$ on
+$T_P$ is generically nonzero because $P\mapsto[dF_P]$ is
+nonconstant and separable.
+
+Choose a general rational hyperplane $J$ as in
+\texttt{radial/centers.tex}, so $Y=X\cap J$ is smooth,
+meets this good open and meets the local requests at a fixed
+finite set containing all exceptions. Off that set the uniform
+hyperplane assertion gives smooth projective residue points of
+$Y$ outside $Z$, also when $J$ reduces to infinity. Use the
+smooth eight-coordinate theorem of \texttt{smooth-eight.md}
+and the avoidance lemma of \texttt{projective-avoidance.md},
+both in \texttt{research/cubic-norm-strips}, on $Y$ with
+the closed set $Y\cap Z$. It has codimension at least two.
+After excluding finitely many primes before choosing $J$ the
+model of $Z$ captures all reduced boundary singularities.
+Thus a rational $P$ in the open can meet the old requests
+and avoid $Z$ in reduction at every new pole.
+
+Choose rational coordinates on $T_P$ with embedding $\iota$.
+Writing $C=C_0\circ\iota$, we have
+\[
+ F(P+\iota w)=C(w)+B(w),\qquad
+ R(w)=P-\frac{B(w)}{C(w)}\iota w .
+\]
+At each pole the tangent row has a unit spatial coefficient
+after primitive projective normalization, so the uniform
+hyperplane argument gives a smooth integral point on the
+tangent section. It can be perturbed to have $BC\ne0$ in
+displacement coordinates by irreducibility. At all places
+where $P$ itself is in the requested box, radial outputs
+with $BC\ne0$ approach $P$. For isotropic nonsingular part
+of $B$, perturb a smooth null vector with $C\ne0$, available
+by irreducibility and local density on a smooth quadric patch
+(or on a hyperplane for split rank two). Otherwise $B$ has
+rank at most four by the local quadratic theorem. Its kernel
+has dimension at least three and cannot lie in the singular
+cone of $C$. A general line through a kernel vector outside
+that cone gives order two in the numerator and order at most
+one in the denominator. In either case the required local
+outputs exist.
+
+Now apply the construction in the proof of the one-pole
+lemma of \texttt{radial/primes.tex} (the binary prime-value
+theorem of Heath-Brown and Moroz). After a common clearing
+of $B,C$ and fixing all exceptional primes $S$, it gives an
+integral direction $w_*$ with
+\[
+ C(w_*)=a\ell,\qquad a\text{ supported on }S,
+\]
+where $\ell$ is an arbitrarily large prime outside $S$,
+and $R(w_*)$ meets the conditions at $S$. Indeed in that
+proof $a$ is the removed content supported on $S$, and
+$w_*=Xu+m_0Yv$ comes from a prime value of the primitive
+binary restriction. The proof only needs irreducibility of
+$C$, ensured here by its isolated singularities. We may
+include all denominators of $P,\iota$ in $S$. Off $S$ and
+$\ell$ every integral vector of this level has integral output.
+At $\ell$ the supplied point generally has the wrong residue.
+
+To correct that residue there are at least $\ell^2$ common
+affine zeros of $C,B$ modulo $\ell$. Here is a quick proof.
+The indicator $(1-C^{\ell-1})(1-B^{\ell-1})$ is nonzero at
+zero and after reduction modulo $X_i^\ell-X_i$ has individual
+degrees at most $\ell-1$ and total degree at most $5(\ell-1)$.
+If its lexicographically leading monomial has exponents $d_i$,
+successive univariate root bounds give support of size at
+least $\prod_i(\ell-d_i)$, by induction on the leading
+coefficient in the first variable. This product is minimized
+by filling five exponents to $\ell-1$ and leaving the others
+zero, by transferring degree to the larger of two intermediate
+exponents. Only $O_C(\ell)$ vectors are singular for $C$ at a
+sufficiently large prime. At a remaining common zero lift
+$C=a\ell$ in one coordinate, keeping $B=0\bmod\ell$.
+This gives an integral output of $R$ at $\ell$.
+
+Use Lemma~\ref{lem:shrink-six} with this new open at $\ell$,
+small opens about $w_*$ at $S$, and integral level points
+elsewhere. We obtain a smooth sextenary form
+$H=C|_E/(a\ell)$ after choosing coordinates on $E$.
+The level $H=1$ has finite weak approximation and the
+specified local boxes, standard almost everywhere. In
+particular its rational points in any finite list of
+nonempty relative opens are Zariski dense, by shrinking a
+single local patch.
+
+For clarity, Proposition 11.3 of \texttt{radial/primes.tex}
+now applies by the same proof in \emph{six} variables.
+For $H=1$ the projective closure is smooth and finite
+approximation has just been supplied. The tangent direction
+space has dimension five, so an anisotropic quadratic part
+still has nonzero kernel and the smooth tangent top ensures
+the order argument above. Every good hyperplane restriction
+of the smooth sextenary form is geometrically integral since
+the Gauss map is finite and a reducible restriction would
+be singular in positive dimension. Thus the uniform local
+pole argument and one-pole lemma give dense pairs
+$(p,A)$ on $H(A)=p^3$ with $A/p$ satisfying the boxes away
+from $p$ and $A$ integral at $p$. As in that proposition
+density follows by taking scaling lines through the dense
+set of centers, each center being a local limit of its own
+radial outputs.
+
+Finally include in the exceptional list the primes dividing
+$N$, all coordinate exceptions and the primes where $H$ is
+not integral. At each exceptional $q$ choose a local vector
+$w_q$ on $H=1$ with allowed original radial output. Take four
+columns successively, excluding previous primes, with
+$A_i/p_i$ sufficiently close to $w_q$ at all these places.
+Then $D(X)=H(\sum_i A_iX_i)$ is integral everywhere and
+satisfies the claimed congruence, including congruence to
+the weighted cube modulo $q$ at each exceptional prime.
+If $D(X)=1$ for integral $X$, the sum $\sum p_iX_i$ is a
+unit there. Dividing the vector by this sum brings it near
+$w_q$ and leaves its original radial output unchanged.
+At all other places integrality of the level vector suffices.
+This contradicts the failure. Successive column projections
+are dense because projection of $H(A)=z^3$ onto $A$ is
+dominant. Lemma~\ref{lem:five-dominance} and Bertini now give
+density of the smooth quaternary outputs.
+\end{proof}

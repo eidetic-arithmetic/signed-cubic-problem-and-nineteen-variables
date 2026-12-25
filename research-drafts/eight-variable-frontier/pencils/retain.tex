@@ -1,0 +1,195 @@
+\section{Keeping a point while choosing the section}
+\label{sec:retain}
+
+Fix a center $P_0$ with the local radial patches and
+rank bound of Theorem~\ref{thm:tern}, and assume that on
+its seven directions $V$ the top $H$ has zero radical and
+$k(H)\le2$. Assume also the hypotheses of Lemma~\ref{lem:joint}
+on the ambient input. Write $Z=(B=H=0)\subset\PP V$.
+
+\begin{theorem}\label{thm:retain}
+Fix any rational direction $[u]$ with $B(u)H(u)\ne0$
+for which reflection in $u$ for $B$ does not preserve $Z$.
+There are Zariski densely many three-spaces $U$ through $u$
+on which all the geometric and Brauer conclusions of
+Theorem~\ref{thm:jointheight} hold, with nonempty radial
+patches everywhere. Both prime saturations can then be made
+on each such $U$. The reflection exclusion removes only a
+proper closed subset of the indicated open of directions.
+
+In particular if
+$P_0-B(u)u/H(u)$ is integral, every one of the resulting
+five-column systems has a solution of \eqref{eq:jointheight}.
+This also holds with any fixed local requirements already
+met by that integral point.
+\end{theorem}
+
+\begin{proof}
+Write $B(x,y)$ for the symmetric bilinear form. Projection
+from $u$ maps $Z$ finitely to a hypersurface in $\PP^5$,
+since a fiber lies on a line through $u$ and the quadric
+misses $u$. The other possible intersection of that line
+with the quadric is
+\[
+                  x-2B(x,u)u/B(u).
+\]
+Thus by the exclusion and geometric integrality the projection
+is birational and the image has degree six. The exclusion is
+proper: choose $x\in Z$ off the radical, then a general
+quadric point $y$ outside $Z$ with $B(x,y)\ne0$. Reflection
+in $x-y$ sends $x$ to $y$. Preservation is closed on the
+open $B(u)\ne0$, by testing the reflected cubic modulo
+the homogeneous ideal of $Z$. Intersecting the complement
+with $H(u)\ne0$ still gives a dense open.
+
+Planes through $[u]$ correspond to lines in the target.
+A general such line gives six points with geometric monodromy
+$S_6$. Indeed cut the integral sextic hypersurface by a general
+plane to obtain an integral plane sextic by Bertini. General
+lines in this plane miss the finite exceptional set where
+the inverse projection or smoothness fails. Ordered pairs
+of distinct points of the curve give an irreducible incidence
+over the line space, and a general tangent has one ordinary
+contact, by the tangent differentiation argument of
+Section~\ref{sec:tern} (in the plane the tangent line itself
+is the dual point). The resulting transposition and double
+transitivity suffice. Restricting to this subfamily can only
+decrease the full monodromy.
+
+For torsion take a general projective three-space through
+$[u]$. Its section of $H=0$ is a smooth cubic surface $D$.
+Indeed the singular locus of $H$ has projective dimension
+at most two by the zero-radical estimate used in
+\cite[\S16]{radial}, and $[u]$ lies outside $H=0$.
+Apply Bertini and avoidance after projection. In this
+three-space the planes through $[u]$ have base-point-free
+restriction to $D$. The incidence over $D$ is a projective
+line bundle, and over the parameter plane all but finitely
+many fibers are integral, since every reducible plane cubic
+contains a line and each of the 27 lines gives just one
+such plane. The Picard calculation of \cite[\S16]{radial}
+now gives the Picard group of the generic curve over the
+complex parameter field as $\operatorname{Pic} D$.
+
+There is a subtlety here: the external point does not
+supply a section of the generic curve. A rational point
+of its Jacobian might fail to be represented by a line
+bundle. To handle this, let $K$ be the complex function
+field of the parameter plane and $Y$ the total incidence.
+The map $\operatorname{Br}K\to\operatorname{Br}K(Y_K)$
+is injective. For every prime divisor of the parameter
+plane its generic fiber is geometrically integral of
+multiplicity one. Thus the corresponding residue of a
+kernel class restricts to zero under a regular function
+field extension, with ramification index one. This
+restriction on $H^1(-,\Q/\Z)$ is injective, so the
+class is everywhere unramified on the plane. Purity and
+the vanishing of the complex projective plane Brauer group
+give zero. Here we use the usual functoriality of divisorial
+Brauer residues, as in the purity calculation of
+\cite[\S16]{radial}. The Picard--Brauer sequence therefore
+identifies rational Jacobian points with actual degree-zero
+classes. There is no invariant nonzero torsion since
+$\operatorname{Pic} D$ is torsion free. This proves the
+required geometric monodromy assertion on the family
+through $[u]$.
+
+Finally the fixed radial output is integral except at
+finitely many primes. At each exception choose a local
+three-space containing $u$ and a direction giving integral
+output, and allow small perturbations through $u$.
+The local condition persists by varying the second direction
+in a local frame. At all other primes $u$ itself works.
+Hilbert specialization of the joint finite cover on the
+Grassmannian through $u$, with these finite local opens,
+retains the full arithmetic image. Equivalently use the
+finite Frobenius tests of \cite[\S16]{radial} away from
+the exceptions and ordinary approximation on a Grassmannian
+chart. The same Mazur and Brauer arguments there apply.
+The prime constructions of Section~\ref{sec:joint} only
+change the generators. The given integral displacement
+therefore survives by part three.
+\end{proof}
+
+\begin{theorem}\label{thm:blocks}
+For the conclusion about constant Brauer classes, retention
+of the point and both saturations, the reflection exclusion
+in Theorem~\ref{thm:retain} can be dropped. In the exceptional
+case replace the $S_6$ assertion by transitivity on the six
+points and on ordered pairs from different blocks of a
+partition into three pairs.
+\end{theorem}
+\begin{proof}
+If reflection preserves $Z$, the projection is generically
+two to one: the fixed hyperplane cannot contain $Z$, which
+spans by its complete intersection ideal. Its image is an
+integral cubic hypersurface. General lines meet that image
+in three distinct points with two distinct lifts each.
+The transverse reduced intersection follows by restricting
+to the finite \'etale open of the projection over the smooth
+locus. The incidence for ordered lifts over distinct points
+is an open of $Z\times Z$, since two distinct images
+determine the line. Hence the geometric action is transitive
+on these ordered pairs. Specialize with the full finite
+image as before, retaining also the torsion conditions.
+
+Write $\Omega$ for the six points and $G$ for their finite
+permutation group. The geometric Picard lattice of the smooth
+affine locus is $\Z^\Omega/\Z$ with diagonal denominator
+as in \cite[\S16]{radial}. Its first cohomology is the
+kernel of restriction of characters $G\to\Q/\Z$ to a point
+stabilizer by the diagonal sequence and Shapiro. For a
+character $\chi$ in the kernel put $c(gx)=\chi(g)$ with
+$x$ fixed. This is well defined and
+$c(gy)-c(gz)=c(y)-c(z)$. Thus every ordered cross-block
+difference has the same value. Taking one point in each
+of the three blocks and adding differences shows that
+value is zero. The cross-block graph is connected, so
+$c$ is constant and $\chi=0$. The geometric Brauer
+invariant calculation is unchanged. Transitivity alone
+excludes rational common directions, as needed for
+Corollary~\ref{cor:exactmoving}. This proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:primeinsert}
+Any ordinary radial point of sufficiently large exact prime
+denominator $p$ on the full tangent can be made the first
+column of a height-saturated five-column construction on a
+section with constant Brauer classes. One may use arbitrarily
+large distinct primes for all the other columns.
+\end{corollary}
+\begin{proof}
+Apply the preceding theorems to its direction $u$. For its
+displacement $d$ we have $(p,pd)\in\Lambda_l$ away from
+$p$. At $p$ the ordinary integral structure on $U$ might
+depend on the chosen section, so this inclusion needs a
+separate check. In choosing $U$ at $p$ insist that $B,H$
+are both nonzero on its reduction in a saturated basis.
+Indeed take a primitive representative of $u$ over $\Z_p$
+and adjoin a vector independent modulo $p$ on which $BH$
+is a unit, then complete to a primitive triple. This is
+possible uniformly outside fixed small and coefficient
+exceptions of the full tangent, by the polynomial grid
+bound. The new direction provides an integral local output.
+To ensure coprimality as well, require the restricted forms
+to be coprime modulo $p$. For every line of vector directions
+$[u]$ in reduction this is a nonempty open on planes through
+it: project the four-dimensional common locus in $\PP^6$
+from that point. A general line in $\PP^5$ has finite
+inverse image away from the center, since the locus of
+positive-dimensional fibers has dimension at most three.
+Indeed the only possible positive-dimensional fibers are
+punctured lines. The common locus has dimension four at
+all sufficiently large primes by spreading out. These
+open tests have bounded degree uniformly in the center
+(use the closed conditions for a common factor of degree
+one or two on ternary forms and a frame chart), so again
+the grid bound supplies a simultaneous choice. Retain
+it during specialization. Now the reduction argument
+of Theorem~\ref{thm:jointheight} gives the ordinary lattice
+at $p$. The column is primitive there because the pole
+is exact and $P_0$ is integral there. Elsewhere its height
+is a unit, so the column is primitive globally. Start
+the saturation induction with it, choosing the remaining
+columns successively as before.
+\end{proof}

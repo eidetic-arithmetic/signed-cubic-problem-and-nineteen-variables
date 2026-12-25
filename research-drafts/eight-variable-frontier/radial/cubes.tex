@@ -1,0 +1,142 @@
+\section{Four coprime cubes instead of local conditions}\label{sec:cubes}
+
+The quantifier over cosets can be removed from the sufficient
+four-variable problem. Even the local tests can be replaced
+by four marked values. Write $e_i$ for the coordinate vectors.
+
+\begin{theorem}\label{thm:cubes}
+Suppose there is a failure as in Theorem~\ref{thm:eight}.
+For \emph{each} integer $N\ge1$ there is a Zariski dense set
+in the space of twenty coefficients of smooth integral cubic
+forms $D$ with all the following properties:
+\begin{align*}
+ D(e_i)&=d_i^3,\qquad d_i>1,\quad (d_i,d_j)=1\quad(i\ne j),\\
+ d_i&\equiv1\pmod N,\qquad
+ D(X)\equiv (X_1+X_2+X_3+X_4)^3\pmod N,\\
+ D(x)&\ne1\qquad\text{for every }x\in\Z^4 .
+\end{align*}
+The congruence is coefficientwise. Each $d_i$ can be required
+to exceed any fixed bound.
+\end{theorem}
+
+In particular the following single question suffices for the
+eight-variable decision in Theorem~\ref{thm:eight}.
+\begin{quote}
+Does there exist a nonempty Zariski open of quaternary forms
+on which every integral form taking four pairwise coprime
+positive cubes on the coordinate vectors represents one over
+the integers?
+\end{quote}
+One can even impose the displayed congruences for any one
+fixed $N$. The four rational points $e_i/d_i$ on $D=1$ are
+given, and at every prime at least three of them are integral.
+All are smooth by Euler. Thus the question is about removing
+denominators on a single equation with no congruence on the
+unknowns.
+
+\subsection{Encoding directions in the columns}
+Fix one failed septenary level constructed in
+Theorem~\ref{thm:eight}, and write $H=C'/m$, $m=al$.
+Keep the rational output map
+\[
+               w\longmapsto P+\Psi(w)
+\]
+in the tangent coordinates of that proof, with the rational
+basis understood. Take a finite set $S$ containing the old
+places, $l$, primes dividing $N$, and all exceptions to the
+following two assertions off $S$. The form $H$ has integral
+coefficients, and any integral $w$ with $H(w)=1$ has output
+in the requested local set. These assertions hold almost
+everywhere by the fixed denominators.
+
+For $p\in S$ choose $w_p$ with $H(w_p)=1$ giving an allowed
+output. At $l$ use the lift with the quadratic congruence.
+At any added place use the local conditions on the failed
+level. Choose a matrix $A$ of four columns all close to
+$w_p$ at each $p\in S$. For sufficiently close columns
+\[
+        H(A X)\equiv (X_1+X_2+X_3+X_4)^3
+                        \pmod {p^{\max(1,v_p(N))}} .
+\]
+This is continuity of the coefficients at the matrix with
+four equal columns, even if $w_p$ has denominators. In
+particular the coefficients are integral there. For any
+$x\in\Z_p^4$ with $H(Ax)=1$, the sum $s=\sum_i x_i$ is
+a unit. Thus $Ax/s$ is close to $w_p$, uniformly in $x$.
+The output is unchanged by this division, so it lies in the
+requested local set by continuity. Only invertibility of $s$
+is needed. There is no extraction of a specified cube root
+at three or at a split prime.
+
+We now choose these columns integral off $S$ while also
+making their values pairwise coprime cubes. The projective
+cubic
+\[
+                        H(w)=z^3
+\]
+is smooth in eight homogeneous variables by smoothness of
+$C'$ and $m\ne0$. It has all finite local points by construction
+and a real point by odd degree. By \cite{smooth} its affine
+rational points approximate arbitrary finite local points of
+$H=1$ simultaneously. In particular the rational choices in
+any such product of opens are Zariski dense, by shrinking
+one local patch off a proper closed subset.
+
+Choose $u_i$ on $H=1$ successively. Require approximation to
+$w_p$ at $S$, and integrality at every prime dividing the
+previously chosen $d_j$. These latter local points exist
+by construction off $S$. Clear the denominators of $u_i$
+outside $S$ with $b_i>0$ supported away from $S$ and the
+previous $d_j$. Choose a large positive multiple $d_i$ of
+$b_i$ coprime to all earlier $d_j$ and sufficiently close
+to one throughout $S$, including $d_i\equiv1\bmod N$.
+This is CRT. Set $A_i=d_i u_i$. The closeness required of
+$d_i$ is chosen so $A_i$ still meets all column conditions.
+
+The polynomial $D(X)=H(A X)$ is integral everywhere. Its
+four marked values are as claimed. Any integral representation
+of one would give a global output meeting every local request,
+a contradiction. To see density, for each fixed prefix of
+columns the eligible $u_i$ are dense on $H=1$, and for each
+one infinitely many scales are available. Their multiples
+are dense in the ambient seven-space since every direction
+of nonzero value over the algebraic closure meets $H=1$.
+Induct on the columns, expanding any alleged polynomial
+relation in the last column. The matrices are therefore
+Zariski dense. Apply Lemma~\ref{lem:dominant} and restrict
+to the smooth open, proving Theorem~\ref{thm:cubes}.
+
+\subsection{What survives from the anisotropic case}
+If the original top has no nonzero zero over some $\Q_p$,
+the same is true of every $D$ just constructed with
+independent columns. Indeed it is a scalar multiple of a
+restriction of that very top. In that case the output
+problem still cannot be entered by a rational point at
+infinity. Zariski density here gives no distribution theorem
+in coefficient height, nor permission to impose additional
+arithmetic hypotheses on the forms.
+
+\subsection{A case of the four-cube question}
+\begin{proposition}\label{prop:two}
+Let $D$ be a smooth integral quaternary cubic form.
+Suppose a rational point $v$ of $D=0$ has real component
+containing a point of indefinite second fundamental form,
+and its tangent hyperplane contains two integer vectors
+$b,c$ with $D(b)=h^3$, $D(c)=j^3$, $hj\ne0$, $(h,j)=1$.
+Then $D=1$ has Zariski dense integral points. In particular
+\[
+        a^3 x^3+b^3 y^3+c^3 z^3+d^3 t^3=1
+\]
+has Zariski dense integral solutions for nonzero integers
+$a,b,c,d$ as soon as $(c,d)=1$.
+\end{proposition}
+\begin{proof}
+At every prime one of $b/h,c/j$ is an integral level-one
+point of the same tangent hyperplane. Apply the quaternary
+moving tangent theorem \cite{four}. For the diagonal example
+use $(1/a,-1/b,0,0)$. Its tangent contains the last two
+axes, and its component contains the real line given by
+$ax+by=cz+dt=0$.
+\end{proof}
+The common tangent hypothesis is substantial. The anisotropic
+case above excludes even a single point $v$.

@@ -1,0 +1,173 @@
+\section{Resolving isolated singularities on translated cones}
+\label{sec:iso}
+\begin{theorem}\label{thm:iso}
+Let $C$ be a rational octonary cubic with zero radical and at most
+isolated projective singularities. Smooth projective points over
+every finite completion suffice for a smooth rational point and
+simultaneous approximation at all finite lists of smooth local
+points. Every translated cone of this type is decidable on every
+full lattice coset.
+\end{theorem}
+
+The inputs below named by file are in
+\texttt{research/cubic-norm-strips}. We extend the geometric
+tests in \texttt{eight-section.md}, with the refinement of the
+third test in \texttt{polar-avoidance.md}. The arithmetic uses
+the same degree-five descent and two-binary theorem, including
+its Tate--Shafarevich finiteness input. We explain the changes
+needed when the gradient has base points. All dimensions until
+specialization are geometric. Write $X=(C=0)$ in $\PP^7$,
+$T$ for the symmetric polarization and $g$ for the polar map
+$[x]\mapsto [T(x,x,-)]$. The cubic is geometrically integral
+by the singular dimension bound.
+
+\paragraph{Small fibers.}
+For a projective $j$-space in the dual, the closure of its
+inverse image away from the base has dimension at most $j+1$.
+Indeed a larger component cut by $j+1$ general members of
+the polar system would still have positive dimension, yet would
+lie in the finite base. In particular fibers have dimension at
+most one. On a stratum of Hessian rank $r$ away from the base,
+the projective differential has rank $r-1$, so separability
+bounds its dimension by $r$. Also a variety of dimension at
+most $j+1$ carries at most a $(j+1)$-dimensional family of
+projective $j$-planes: at a general smooth point of a swept
+component the planes through it lie in the projective tangent
+space, with at most $j$ parameters, and each plane contributes
+$j$ incidence dimensions.
+
+\paragraph{Triple contact.}
+Use a component of the line variety sweeping $X$. Lines exist
+through a general point by the two direction equations in
+$\PP^5$. Such a point is on no line to any singular point $a$,
+as this requires $T(a,x,x)=0$, a nonzero quadric by zero radical.
+Thus the general line avoids the base and the component has
+dimension eight by the coprime quadrics argument of
+\texttt{triple-planes.md}. Its three polar rows are independent.
+Indeed dependence gives a binary quadratic tensor in the kernel
+which factors as $vv'$ with factors independent by avoidance.
+Pairs with $T(v,v',-)=0$ have dimension at most $r+7-r=7$
+by the rank estimate above.
+
+A general such line is on no plane of $X$. Planes through the
+base were already excluded by the general point. For planes
+$\PP A$ avoiding the base use the plane tangent calculation
+of \texttt{triple-planes.md}. If the complementary polar
+quadrics have dimension at least four, products with linear
+forms fill the ternary cubics and give tangent dimension five.
+Indeed a nonzero annihilating tensor would have at most two
+essential variables and its contractions would contain a square,
+giving a base point. In dimension three the quadrics are a
+regular sequence and tangent dimension is six. On a putative
+six-dimensional component, put $N=\langle T(A,A,-)\rangle$
+and $D=N^\perp$. All maps $A\to D/A$ are then tangent motions.
+Differentiating the constant-rank condition with motions
+$a\mapsto l(a)w$ yields $l(a)T(a,w,z)$ in the old net for
+all $w,z\in D$. A nonzero linear factor would give a net with
+a base line. Thus $T(A,D,D)=0$, so the map to $N$ has zero
+differential. It is constant by separability. But the preimage
+of $\PP N$ has dimension at most three, allowing at most three
+parameters of planes. Thus the plane family has dimension at
+most five, giving at most seven parameters of lines.
+
+The last transversality argument of \texttt{triple-planes.md}
+now applies: on a plane restricting to a nonzero cube, the
+three polar rows on the line fill the binary quadrics. Their
+products fill the seven normal coordinates to the pure cubes.
+The incidence is smooth of dimension eight, and a general
+fiber over the line is finite reduced by generic smoothness.
+The two conics on the polar quotient therefore have four
+transverse common points, with nonzero remaining cubic values.
+This is exactly the line input of \texttt{scaled-pencil.md}.
+Its scaling, irreducibility and odd discriminant valuation
+arguments use only these line properties, so give tests one
+and two without smoothness of $X$.
+
+\paragraph{Avoidance away from the base.}
+Lines of triple contact cost two conditions by the tangent
+quadric count in \texttt{polar-avoidance.md} (the Gauss map
+is nonconstant by degree). Lines meeting the finite base
+have dimension at most six. For the other bad incidence we
+must bound by six the dimension of vector four-spaces $A$
+on which the restriction is a separable binary with radical
+a two-space $V$. Complements add four parameters. When
+$\PP V$ avoids the base, the rank-three and mixed rank-two
+calculations in that file apply verbatim, since the complementary
+polar quadrics on $V$ are base-point-free. They give ten
+independent normal variations in the Grassmannian of dimension
+sixteen. In the remaining rank-two case write
+$N=\langle T(V,V,-)\rangle$, $D=N^\perp$ and let $h$ be
+the common radical dimension of the two forms $T(V,-,-)$
+on $D/V$. Here $A/V$ lies in that radical. The differential
+of $V\mapsto N$ has rank at most $2(4-h)$ as there: motions
+take values in $D/V$ by absence of a linear syzygy and the
+varied rows annihilate the lifted common radical. Fibers now
+cost at most two dimensions by the small-fiber calculation
+for $j=1$. This gives in total
+$2(4-h)+2+2(h-2)=6$, still sufficient.
+
+\paragraph{Avoidance through a singular point.}
+Fix $[a]\in\PP V$ singular on $X$. Write
+$C=tQ(y)+P(y)$ with $a$ the $t$ axis and $y$ septenary.
+Then $A$ is determined by its projected three-space $W$,
+$Q|_W=0$ and $P|_W$ is a separable binary with a radical
+point. On $Q=0$ there are only finitely many projective $y$ with
+$dP_y$ proportional to $dQ_y$ and $dQ_y\ne0$, since these
+lift to singular points of $X$. On the radical of $Q$,
+$dP_y$ cannot vanish, since this would give a singular line.
+
+Let $r=\rank Q\ge1$. For $r\ge5$ the isotropic three-spaces
+alone have dimension at most six. More explicitly, for intersection
+dimension $b$ with the radical of dimension $e=7-r$, put
+$j=3-b\le\lfloor r/2\rfloor$. Choosing the intersection,
+the isotropic image and its lifts costs
+\[
+ b(e-b)+j(r-j)-j(j+1)/2+j(e-b)\le6 .
+\]
+For $r=3,4$ every $W$ lies in a maximal null five-space
+$M$ depending on one parameter. If $P|_M$ has singular locus of dimension at least two,
+then on a surface therein impose the two remaining normal
+derivatives of $P$. This gives a point $y$ with $dP_y=0$,
+necessarily outside the radical of $Q$. The determinant
+of the two normal rows $dP,dQ$ vanishes there, so its zero
+set on the surface contains a curve through that point.
+This contradicts finiteness away from the radical. Thus the
+singular locus has dimension at most one. A general three-space
+in $M$ cuts smoothly by Bertini and avoidance. This leaves
+at most $1+(6-1)=6$ parameters.
+
+For $r=1,2$ choose one of the finitely many null hyperplanes
+$M$. The same argument with one normal derivative shows that
+$P|_M$ has at most isolated singular points. At such a point
+there are at most six parameters of three-spaces through it.
+At a smooth radical point of the restriction to $W$ (meaning
+smooth on $P|_M=0$), $W$ lies in the tangent hyperplane and
+its two directions are totally null for the second form on
+the four-dimensional tangent quotient. For rank $i$ of that
+form the point stratum has dimension at most $\min(4,i+1)$
+by the small-fiber argument applied to the polar system on
+$M$ and the Gauss differential. The dimensions of the null
+two-space choices at ranks $0,1,2,3,4$ are respectively
+$4,2,2,1,1$, by splitting off the radical. Each sum is
+at most six. This proves the last avoidance bound.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:iso}]
+Use \texttt{eight-section.md} for specialization and the construction of the first point. At the old places use smooth
+points to obtain simple binary roots. At new places exclude
+the two codimension-two closures above: a double and simple
+root lifts directly, and for separable reduction the second
+binary form is nonzero, allowing the unit-level argument.
+The degree-sixteen line field and nonsquare test give the
+two-binary theorem over that field, and the tower descent
+of \texttt{degree-five.md} allows singular cubics. This
+produces a rational point. A singular one gives rational
+projection since the radical is zero. Otherwise choose a
+general rational hyperplane through the smooth point, locally
+through each desired smooth target up to perturbation, transverse
+there. This is possible by approximation of hyperplanes and
+the implicit function theorem. The general section is smooth
+by Bertini and avoidance of the finite singular set. It has
+the original rational point, so \texttt{finite-seven.md} gives
+the desired approximation. Clear new denominators as in
+Section~\ref{sec:remaining} and use the singular-prime exit.
+\end{proof}

@@ -1,0 +1,102 @@
+\section{Separation at the cubic scale}
+The longer horizon in Theorem~\ref{future} can be removed on
+the residual noncone branch. We use three inputs from the
+opening of Pencils under its Section 25 hypotheses: rational
+points of $F=0$ are Zariski dense (assume the smooth integral
+local conditions there), the projective Gauss rank is at least
+five and hyperplane sections of the projective closure are
+geometrically integral. In fact the spatial gradient direction
+$[\nabla F(x)]$ alone has image dimension at least five.
+Projection of the projective Gauss image from the height row
+cannot lose dimension: otherwise the image is a cone with
+that vertex. Its tangent spaces then contain the vertex,
+whereas differentiating the tangent equation shows that
+a general such tangent space annihilates $(x,1)$, impossible.
+Here and below take the closure of the image before using
+the tangent-space assertion, and use generic smoothness.
+
+\begin{lemma}\label{blind}
+At a general affine zero $x$, put $g=\nabla F(x)$.
+The space
+\[
+     \mathcal M=\{M_C(v)+t M_Q:v\in\mathbb A^8,\ t\in\mathbb A^1\}
+\]
+contains no nonzero matrix restricting to zero on $\ker g$.
+\end{lemma}
+\begin{proof}
+Otherwise form the incidence of $x$ and a projective matrix
+in this kernel. On the generic constant-rank open it is a
+projective bundle with dense rational points, by rational
+density on the base and linear elimination. The image closure
+in projective matrix space has dimension at least five:
+the matrix quadratic is divisible by the linear form $g$,
+so determines at most two possible gradient directions.
+
+If the general matrix lies outside the subspace of $M_C$,
+normalize its $M_Q$ coefficient to one. Otherwise work on
+the affine cone of the image inside the subspace of $M_C$.
+In either case the resulting variety has dimension at least
+five, has dense rational points, and its tangent vectors
+are matrices $M_C(v)$. At a general rational smooth point
+the tangent matrices have rank at most four by the bordered
+minor argument, since the matrices have rank at most two.
+On quotienting by the radical of $C$, these form a rational
+linear space of the same dimension in the Hessian image.
+The rank-space bound of Section 13 gives dimension at most
+four, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{three}
+Under these hypotheses there is a dense open of the smooth
+affine cubic such that, at every sufficiently large prime,
+all distinct canonical prefixes modulo $p^n$ reducing into
+this open have incomparable completion sets already at $m=3n$.
+The conclusion holds simultaneously for all $n\ge1$.
+\end{theorem}
+\begin{proof}
+Spread out the rank test of Lemma~\ref{blind}, retaining
+activity. Suppose there is inclusion and use $h,k,P$ as in
+Theorem~\ref{future}. The same Taylor test at the first point
+$x$ forces the restriction of $\bar P$ to vanish to order
+at least three since $3n-k>2n$. Indeed if any coefficient
+of degree at most two is a unit, higher terms cannot interfere
+at the least valuation. Thus for some scalar $\lambda$,
+\[
+ \nabla\bar P(x)=\lambda g,\qquad
+       (M_C(v)-\lambda (M_C(x)+M_Q))|_{\ker g}=0,
+\]
+where $v$ is the reduction of $h/p^k$ and $\bar P$ is
+$\partial_v F$ for $k>0$, or $F(-+v)-F$ for $k=0$.
+The Hessian difference vanishes as a matrix by the lemma.
+For $\lambda=0$ the polynomial $\bar P$ is affine with zero
+value and gradient, contradicting activity as in
+Theorem~\ref{future}.
+
+Otherwise $M_Q$ belongs to the image of $M_C$, an ordinary
+linear test stable at good primes. Translate over the rationals
+to remove $Q$, harmless also modulo all good primes.
+Then $v=\lambda x+r$ with $r$ in the radical of $C$.
+Writing $l=\nabla L$, the gradient equation for $k>0$ becomes
+$2\lambda\nabla C(x)=\lambda(\nabla C(x)+l)$, impossible
+generically by variation of the spatial gradient direction.
+For $k=0$ it becomes
+$(1+\lambda)\nabla C(x)=l$ after division by $\lambda$.
+If $l\ne0$ this again fails on a dense open. If $l=0$,
+$\nabla C(x)\ne0$ forces $\lambda=-1$, and the other point
+is singular, excluded. All exceptional conditions here are
+fixed algebraic tests. This proves the assertion.
+\end{proof}
+
+There is a useful finite certificate of noninclusion.
+Lift the first prefix to one smooth zero and vary the seven
+free coordinates by $p^n u$, solving the eighth by lifting.
+One of the 36 choices
+$u=0,e_i,2e_i,e_i+e_j$ ($i<j$ for the pairs) separates
+the two prefixes: otherwise the least-valuation polynomial
+of degree at most two in the proof vanishes on a quadratic
+interpolation set. Thus a list of 36 accepting continuations
+chosen for each prefix separates it from \emph{all} other
+prefixes on the open. The number of different continuation
+sets is $(1+O_F(p^{-1/2}))p^{7n}$ by Lang--Weil and smooth
+lifting. This is a statement about the original eight-variable
+polynomial, without the auxiliary binary system.

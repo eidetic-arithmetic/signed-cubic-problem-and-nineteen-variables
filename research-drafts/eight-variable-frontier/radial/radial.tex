@@ -1,0 +1,261 @@
+\input{../eight/preamble}
+\title{One prime on a tangent section\\and integral zeros of signed cubics}
+\author{Research notes by OpenAI Codex for Jason Gray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a cubic with a rational double point we transfer integral
+approximation from nonzero levels of the leading form.
+A common residue zero suffices to cancel the denominator of
+projection at a single prime, even if the two equations are
+everywhere nontransverse along their intersection. This allows
+arbitrary quadratic coupling of previously separated blocks.
+For eight active variables with at most isolated singularities
+both on the closure and at infinity, we show that an open-set
+theorem on quaternary forms at level one would give a decision.
+It suffices to handle integral forms taking the cubes of four
+distinct primes on the axes. We can also put three marks
+on the tangent at the fourth, reducing to a ternary equation
+with a single prime congruence and six base points of full
+symmetric group. A varying conic obstructs this tangent
+problem even with full symmetric group. The reduction extends
+to noncones with a singular curve on the closure. We
+exhibit a smooth ternary form
+where three such cubes do not suffice. In two variables even
+the open-set version fails.
+The reduction uses dominance of four-variable restriction for
+every smooth septenary cubic. It requires no rational point
+at infinity. A separate reduction by parallel sections covers
+all eight-variable inputs under an affine four-variable
+local principle with smooth closure and smooth boundary.
+A determinant classification settles the translated cones
+that would otherwise need singular sections. A norm equation
+with nine nodes disproves the broader affine principle.
+For residual noncones we can choose ternary sections
+with only constant Brauer classes on the smooth affine
+locus, excluding the varying conic obstruction. On one
+fixed smooth affine threefold we can then move points
+with a single simple prime pole in arbitrary integral
+local patches outside a fixed finite set. We can also iterate
+prime tangencies indefinitely on a single such threefold,
+retaining the six-point group and constant Brauer classes.
+On nonzero septenary levels we remove the prime given a
+rational singular direction, zero radical and no rational
+vector three-space of zeros. A short lift of a bounded
+pole forces a repeated intersection below the square-root
+scale and recovers the denominator of the repeated point.
+On ternary sections without a rational point at infinity we
+control all minima of the differentiated divisibility equation
+and, with full mod-three monodromy, exclude geometric Galois
+covers as sources of unusually short relations.
+A separate counting theorem gives integral existence in seven
+and eight variables for moving squarefree ternary blocks,
+including coupled norms with no dyadic point at infinity.
+Balanced relation lattices force simultaneous simple prime
+factors outside the common resultant divisor. A three-direction
+estimate gives another eight-variable family. A fourth
+moment with a linear frequency allows a nonsplit binary
+block and gives an all-level example with no seven-adic
+point at infinity. For unequal mixed coefficients a Gram bound restricted to exceptional frequencies handles any private binary with two distinct geometric factors. On selected
+ternary sections an intersection identity in each exceptional
+fiber excludes non-Galois covers carrying infinitely many
+lifted witnesses at transverse indices up to nine. Moving smooth
+surface sections give a sufficient open-set problem in all twenty
+ternary coefficients, with full line monodromy and constant
+Brauer group. For noncones four independent prime marks
+survive simultaneous local variation. Integral
+existence in general remains open.
+\end{abstract}
+
+\section{The change of problem}
+All lattices here are full rational lattice cosets
+$b+M\Z^n$, $M\in\mathrm{GL}_n(\Q)$. We ask for one zero in the
+coset. Write $\mathcal A(C)$ for the following property of a
+rational cubic form. For each $m\in\Q^\times$, if $C=m$ has
+points in the local coset at every finite prime, it has a point
+in the coset. This quantifies over all cosets, hence permits
+arbitrary additional finite open conditions by the Chinese
+remainder theorem. Indeed one may shrink to a product of local
+balls at a finite list containing the denominators and lattice
+exceptions, with the standard lattice elsewhere. Clearing
+denominators reduces this assertion to ordinary CRT.
+
+\begin{theorem}[Projection from a double point]\label{thm:transfer}
+Let $C$ be smooth projectively in $r\ge6$ variables and
+satisfy $\mathcal A(C)$. Let $B$ be \emph{any nonzero}
+homogeneous quadratic form. Then
+\[
+                         C(x)+B(x)=0
+\]
+has points in a given coset if it has smooth local points
+there at every finite prime. One obtains Zariski density and
+simultaneous approximation to any finite list of such points.
+Integral existence is decidable on this class, also after
+any invertible rational affine change.
+\end{theorem}
+
+The antecedent is an arithmetic theorem about levels, stronger
+than having an algorithm that answers individual level queries.
+The conclusion allows mixed quadratic terms between all blocks
+of $C$. No isotropic vector of $C$ over $\Q$ or even over every
+$\Q_p$ is required. The starting map and the idea of selecting
+one prime are from \cite{affinetangent}. The change is to solve
+the level in the whole space of directions, dispensing with the
+second tangent and its rational seed.
+
+\begin{lemma}[One derivative suffices]\label{lem:prime}
+At any prime $l$ of integral coefficients and smooth projective
+reduction of $C$, every $m\in l\Z_l$ has a representation
+\[
+           C(w)=m,\qquad w\in\Z_l^r\setminus l\Z_l^r,
+                    \qquad B(w)\in l\Z_l .
+\]
+\end{lemma}
+\begin{proof}
+By Chevalley--Warning the number of common affine zeros of
+$C,B$ over $\mathbb F_l$ is divisible by $l$, since $3+2<r$.
+The origin accounts for only one. At a nonzero common zero
+some partial derivative of $C$ is a unit. Hensel lift just
+$C=m$ in that coordinate. The other congruence survives.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+The cubic is geometrically integral by its leading form,
+since a reducible projective hypersurface here would be
+singular. On the open $BC\ne0$ the map
+\[
+            [w]\longmapsto \Psi(w)=-\frac{B(w)}{C(w)}w
+\]
+is the inverse of radial projection on the corresponding
+open of the cubic. A smooth local patch is Zariski dense by
+local parameters. We may therefore work in this open at
+each specified prime, avoiding also any prescribed proper
+closed subset at one further prime.
+
+Choose a finite nonempty $S$ containing these places, the
+coefficient and lattice exceptions, bad reduction of $C$,
+all sufficiently small primes and $2,3$. At $p\in S$ take
+$w_p$ to be a local point in that open in the required box,
+so $\Psi(w_p)=w_p$.
+Put $a=\prod_{p\in S}p^{v_p(C(w_p))}$. The units
+$C(w_p)/a$ prescribe a reduced progression for a positive
+prime $l$ outside $S$ to arbitrary fixed precision. Choose
+it by Dirichlet and put $m=al$. Since cubing maps a
+neighborhood of one onto a neighborhood of one in each
+$\Q_p^\times$, we can rescale each $w_p$ to have value
+$m$ without changing its image. Retain small balls about
+these rescalings on which the output conditions persist.
+
+At $l$ take the class from Lemma~\ref{lem:prime}. At every
+other prime outside $S$ the unit $m$ is represented
+integrally. Indeed the projective
+hypersurface $C(w)=m t^3$ is smooth in reduction and
+geometrically integral. By the uniform Lang--Weil bound
+it has $p^{r-1}+O_r(p^{r-3/2})$ points, of which
+$O_r(p^{r-2})$ are at infinity. Lift an affine residue point
+using Euler's identity.
+
+By $\mathcal A(C)$ choose a global $w$ with these
+conditions. Off $S\cup\{l\}$ the denominator is a unit.
+At $l$ its order is one and $B(w)$ cancels it. Thus
+$\Psi(w)$ is in the required coset everywhere, hence
+globally. The additional avoidance proves density.
+
+Finally run the integral search against a search for a
+prime without smooth local points, using local field
+decision. In the latter case use the singular-prime
+lemma of \cite{tools}. This proves termination without
+an effective bound on the witness.
+\end{proof}
+
+\section{Quadratic coupling of blocks}\label{sec:blocks}
+\begin{corollary}\label{cor:blocks}
+Theorem~\ref{thm:transfer} applies to each of the following
+smooth projective tops in rational linear coordinates.
+\begin{enumerate}
+\item In seven variables take two ternary cubics and a
+nonzero multiple of one cube, added in disjoint variables.
+\item In eight take a sum of a quinary and a ternary cubic.
+\item In eight take
+$G(x,u)+H(y,v)+M(u,v)$ with $x,y$ triples, $u,v$ scalars,
+all summands homogeneous cubics, $M_{uv}\ne0$, and
+$G(x,0),H(y,0)$ geometrically integral.
+\end{enumerate}
+In particular all the resulting equations with a rational
+affine singular point are decidable on every full lattice
+coset, including the translated cone case.
+\end{corollary}
+\begin{proof}
+The two-block and three-block smoothness assumptions imply
+smoothness of each disjoint summand by setting the other
+coordinates to zero. For the first and third use
+\cite{bridge}, for the second \cite{five}, applied solely
+to $C-m$. Euler makes every local point smooth. These
+inputs use the uniform counting consequence of OpenAI's
+Vojta theorem as detailed in those sources. Translating a
+singular point to zero leaves $C+B$. Such a point can be
+found when promised by enumeration. If $B=0$ use the same
+block decision at zero directly, including singular points.
+\end{proof}
+
+\input{frames}
+\input{centers}
+\input{cubes}
+\input{obstruction}
+\input{parallel}
+\input{example}
+\input{norm}
+\input{endpoint}
+\input{primes}
+\input{six}
+\input{curves}
+\input{planes}
+\input{conic}
+\input{torsion}
+\input{motion}
+\input{escape}
+\input{inert}
+\input{node}
+\input{repeat}
+\input{reverse}
+\input{covers}
+\input{slopes}
+\input{boundary}
+\input{squarefree}
+\input{simultaneous}
+\input{triangle}
+\input{trace}
+\input{trees}
+\input{fiber}
+\input{convolution}
+\input{nine}
+\input{slice}
+\input{crossing}
+\input{mixed}
+\input{nodalslice}
+\input{privatecount}
+\input{window}
+\input{residue}
+\input{returns}
+\input{sparsepair}
+\input{probes}
+\input{carries}
+\input{surfaces}
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{affinetangent} \emph{Integral points from a tangent at a finite point},
+\texttt{affine-tangent.md},
+especially the section on the prime to cancel.
+\bibitem{bridge} \emph{Seven and eight variables with two ternary pieces},
+\texttt{bridged.md}, Theorem.
+\bibitem{five} \emph{Five plus three for arbitrary levels},
+\texttt{five-three.md}, Theorem.
+\bibitem{tools} \emph{Useful Tools on Cubic},
+\texttt{localdecision.tex}, Lemma on a singular prime.
+\bibitem{qmean} \emph{A power saving for the minor arc second moment in five variables}, \texttt{cubic-norm-strips/quinary-means.md}.
+\bibitem{transferletter} Where the proof was hiding, research/cubic-transfers.
+\input{sources}
+\end{thebibliography}
+\endgroup
+\end{document}

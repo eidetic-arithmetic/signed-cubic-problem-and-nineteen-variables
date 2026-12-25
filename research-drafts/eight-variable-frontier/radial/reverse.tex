@@ -1,0 +1,181 @@
+\section{Reading the previous denominator from a single pole}
+\label{sec:reverse}
+
+There is a distinction between moving a pole and finding
+a point from which one can recover an integral zero.
+It can be measured on one line, without being told the
+center used to construct the point. Throughout this section
+first parametrize the required lattice coset, including
+the congruence in \eqref{eq:single}. Write $F$ for the
+resulting integral polynomial in $n$ variables, $C$ for
+its cubic part and $|\cdot|$ for the maximum norm.
+
+\begin{lemma}\label{lem:trace}
+Let $P=A/d$ be a zero of exact denominator $d>1$.
+For a primitive integral $w$ with $C(w)\ne0$ suppose
+$A\equiv k w\bmod d$. Take $0\le k<d$ and put
+$u=(A-kw)/d$. Divide $F(u+tw)$ by its content and
+choose sign for positive leading coefficient. The result is
+\[
+              (dt-k)(a t^2+b t+c),\qquad a>0,
+\]
+with primitive integral quadratic factor. If the line is
+tangent at a distinct rational zero of exact denominator
+$r$, then $a=r^2$. Conversely if $a=1$ and $b^2-4c$ is
+a square, the line gives an integral zero.
+\end{lemma}
+\begin{proof}
+Primitivity gives $\gcd(k,d)=1$ by exact denominator,
+and Gauss's lemma gives the factorization. The denominator
+of any rational parameter equals that of its point by
+a Bezout combination of the coordinates of $w$.
+A repeated rational root $s/r$ in lowest terms gives
+exactly $(rt-s)^2$ as primitive residual factor.
+For a monic quadratic, rational roots are integral.
+\end{proof}
+
+\begin{theorem}[Forced tangency]\label{thm:forced}
+For $|P|\le K$ in Lemma~\ref{lem:trace} there is an effective
+constant $\delta(F,K)>0$ such that whenever
+$|w|<\delta(F,K)\sqrt d$, the residual quadratic is a
+square of a primitive integral linear form. In particular
+$a=r^2$ and the repeated point $O$ satisfies
+\[
+       r^2\le |C(w)|/d,\qquad
+       |O-P|\ll_{F,K}\frac{|w|^3}{r^2 d}.
+\]
+There is at most one such direction up to sign, taking
+$\delta<1/\sqrt 2$. In the smaller range $|w|\le Kd^{1/3}$
+all repeated points belong to a fixed finite set of
+rational zeros depending only on $F,K$.
+\end{theorem}
+\begin{proof}
+Write $F(P+sw)=sL_P(w)+s^2 B_P(w)+s^3 C(w)$.
+Let $g$ be the signed content removed in the lemma.
+Translate the factorization by $t=k/d+s$. Translation
+preserves the quadratic discriminant, giving the exact
+integer identity
+\[
+       b^2-4ac=\frac{B_P(w)^2-4C(w)L_P(w)}{g^2d^2}.
+\]
+Its absolute value is at most $M(F,K)|w|^4/d^2$ by
+coefficient bounds, so it vanishes in the indicated range.
+Primitivity gives the asserted square, including when
+the triple intersection is at $P$. Now $C(w)=gdr^2$
+and the repeated parameter relative to $P$ is
+$-B_P(w)/(2C(w))$, proving both inequalities. All two-row
+minors of two lifts vanish modulo $d$ since each multiplier
+is a unit. Their absolute values are bounded by twice the
+product of the norms, proving uniqueness. In the smaller
+range both the denominator and the real norm of $O$ are
+bounded, proving finiteness.
+\end{proof}
+
+Thus even an infinite family at the cubic scale lies on
+finitely many tangent sections, allowing the whole
+hypersurface at singular centers. In particular on a
+smooth affine cubic with geometrically integral closure
+it cannot be Zariski dense for fixed $K$. One must let
+the bounds vary to iterate densely.
+
+\begin{theorem}\label{thm:shortreverse}
+Suppose $n\ge3$ and $C$ has no nonzero rational zero.
+Assume each integral zero is smooth with nonzero quadratic
+Taylor term on its tangent directions. Then an integral
+zero exists if and only if there are constants $K,h$,
+with $h$ a positive integer, and arbitrarily large primes
+$p$ with a zero $P=A/(hp)$ of exact denominator $d=hp$
+and a primitive $w$ such that
+\[
+ |P|\le K,\qquad |w|\le Kp^{1/3},\qquad
+ A\equiv k w\bmod d,\qquad |C(w)|<4d\,|g|,
+\]
+where $g$ is the content of the line restriction in
+Lemma~\ref{lem:trace}. The same equivalence holds with
+$Kp^{1/3}$ replaced by $\delta(F,K)\sqrt d/2$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:forced} forces $r^2<4$, hence an
+integral zero, for either bound and sufficiently large $p$.
+
+Conversely let $O$ be an integral zero. Take a rational
+two-space in its tangent directions on which the quadratic
+term $B$ is nonzero, with a saturated integral basis.
+The binary restriction of $C$ is irreducible by anisotropy,
+so coprime to $B$. Use the binary prime construction of
+Lemma~\ref{lem:onepole} on this plane, omitting the local
+output requirements. More explicitly take a primitive
+first column $v$, let $H$ be the part of $|C(v)|$ supported
+on the content primes of the binary cubic and primes
+through three, and take $m$ supported there and sufficiently
+divisible. Choose a second independent column $z$ with
+$C(z)$ a unit at every other divisor of $C(v)$. Then
+$C(Xv+mYz)/H$ is integral with no fixed prime divisor
+by testing the two axes. We can take $C(v+mz)>0$
+by choosing $z$ in a real cone within its progression.
+By the box asymptotic of \cite[Theorem 1]{hbm} take
+prime values $p$ with $X,Y$ comparable to $p^{1/3}$
+(use the boxes about the positive diagonal, where the
+form is nonzero). The vector $Xv+mYz$ has content whose
+cube divides $Hp$, so after division and passage to a
+subsequence the primitive $w$ has $C(w)=H' p$ for fixed
+$H'>0$. The binary resultant gives $p\nmid B(w)$ outside
+a fixed set, by saturation. Hence
+\[
+                    P=O-B(w)w/C(w)
+\]
+is bounded, with exact denominator $hp$ for a divisor
+$h$ of $H'$ fixed on a further subsequence. The line
+contains $O$, giving the required congruence on $A$.
+The repeated root is integral, proving the remaining
+conditions since $a=1$.
+\end{proof}
+
+\paragraph{Application to the two smoothness questions.}
+On the ternary surfaces of Theorem~\ref{thm:inert} the
+congruence excludes the unique node. At any other rational
+affine point the quadratic on the tangent is nonzero.
+Indeed otherwise the tangent plane cuts three geometric
+lines through the point, counted with multiplicity, since
+the restriction is a binary cubic in centered coordinates.
+Every line on the nodal surface belongs to a set of six
+or fifteen permuted transitively by $S_6$. To see this,
+lines through the node correspond to the six base points.
+A line missing the node projects isomorphically to a line
+of directions, on which $E$ is a linear multiple of $Q$
+by the equation $tQ+E=0$. The two zeros of the restricted
+$Q$ are distinct by transversality with $E$ (a double
+zero would make the line tangent to both). The pair
+determines the lifted line by division. Neither orbit
+allows a rational divisor of three lines. Thus the theorem
+applies after the lattice substitution.
+
+For a smooth cubic threefold with smooth anisotropic
+boundary one may first check the finitely many exceptions
+where the tangent quadratic vanishes. Indeed the differential
+of the projective Gauss map vanishes there. The Gauss map
+is finite by ampleness, so in characteristic zero it cannot
+have zero differential along a curve, by restriction to
+the normalization. The exceptional set is given by
+algebraic equations on tangent charts and can be enumerated
+by zero-dimensional elimination.
+
+\paragraph{Why the existing prime supply misses the test.}
+Fix a nonintegral rational center of denominator $r$ in
+the chosen lattice coordinates. For a successor of prime
+denominator $p\nmid r$, its joining line contains an
+integral point by combining the two numerators with
+Bezout coefficients for $p,r$. Here this means an integral
+point of the ambient line, without imposing $F=0$.
+If the primitive joining direction has size at most
+$Kp^{1/3}$, it is the unique short candidate and the
+test returns $a=r^2>1$. This applies also to projection
+from the excluded ternary node, which has denominator
+$p_0$ in the congruence lattice. The short range occurs
+in the fixed binary construction by the same box argument
+as above. Thus changing fixed binary frames at the same
+center cannot correct this factor. The theorem does not
+exclude longer joining directions, or points produced
+independently of that center. Nor does it bound $K,h$
+in terms of the input. It gives no negative decision from
+an unsuccessful search.

@@ -1,0 +1,348 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Sing}{Sing}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{6em}
+\title{Prime denominators and moving sections\\of integral cubics in eight variables}
+\author{Research notes by OpenAI Codex for Jason Gray}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the step from eight to seven in signed integral cubic feasibility.
+For a nonconical eight-variable equation whose projective closure
+contains no rational plane we obtain simultaneous finite approximation
+with one exceptional simple prime pole. No bound on the singularities
+at infinity is imposed. We use the nine-variable theorems on the
+homogenization, then repair singular reductions of a center on its
+own tangent section. We decide the case of a rational line singular on the boundary
+and give a second decision for two ternary blocks with a shared
+parameter, including examples anisotropic at two. In the residual
+noncone case we reduce a sufficient assertion to a ternary
+quadratic plus cubic with one congruence and six intersection
+points of Galois group $S_6$. We isolate the remaining
+oscillatory sum for a squarefree alternative. We settle translated cones with isolated projective singularities
+on the base and prove a height obstruction for the marked family.
+On fixed tangent sections we prove local independence of all
+seven mixed coefficients under rank and singularity hypotheses.
+We also construct a frame with this independence for which
+the same primes and diagonal quadratic values determine all
+three global columns uniquely.
+We obtain a first point for a class of singular curves and
+deform singular secants to control residue classes on curves
+and surfaces. Four moving prime columns generate the whole
+displacement lattice on a marked ternary section. We prove
+full generic Gauss rank for the remaining cones and handle
+local singular pairs down to rank three. We combine constant
+Brauer classes with simultaneous saturation of heights and
+displacements. We retain a prescribed prime pole on the selected
+section and obtain an integral replacement there for septenary
+tops with a rational singularity, and under a separate smooth
+tangent criterion. We settle two configurations of singular
+points on cones. Using the truncated Vojta inequality we bound
+the number of integral points of height at most $B$ on a fixed
+marked ternary section with no rational direction at infinity
+by $O_\eps(B^\eps)$ for every $\eps>0$, with constants depending
+on the section. We compute the translation group on division
+points of the five marked differences, including a transfer
+to fixed inputs at levels prime to six. For pairs with a common
+prime pole we disprove a universal exact chord count, repair
+the local obstruction by retaining line content, and obtain
+a fixed system of four cubics and one quadratic at the
+square-root scale. The general reduction
+to seven is open.
+\end{abstract}
+\section{Moving through a bad reduction}\label{sec:move}
+Let $F$ be an integral cubic in eight variables, $C$ its top,
+$G$ its homogenization and $X=(G=0)$ in $\PP^8$ with boundary
+$D=(C=0)$. Parametrize any full lattice coset first.
+Assume $F$ active (no translation symmetry), not a translate
+of $C$, with maximum rational vector dimension $k\le2$ of
+zero spaces of $G$.
+
+\begin{theorem}\label{thm:one}
+Prescribe relatively open subsets of $F=0$ in $\Z_p^8$ containing
+smooth points at all primes, using the whole integral locus almost
+everywhere. There are rational zeros $A/p$, $A\in\Z^8$, meeting
+every prescription away from one arbitrarily large prime $p$,
+with $A\not\equiv0\bmod p$. The pairs $(A,p)$ are Zariski dense
+on $G=0$.
+\end{theorem}
+
+\begin{lemma}\label{lem:space}
+Under the theorem's hypotheses rational points approximate smooth
+points of $X$ at finitely many finite places. Every hyperplane
+section is geometrically integral, also uniformly in large
+residue characteristics. The Hessian has generic rank at least
+seven on $X$.
+\end{lemma}
+\begin{proof}
+A radical vector of $G$ at height zero is dead and one at height
+one gives a translated cone. By \cite[Theorem 1.1]{nonary} we have
+$k\ge1$. Both $X,D$ have singular loci of projective dimension at
+most three by the singular dimension lemma of \cite[\S2]{eight}.
+In particular both are geometrically integral. A reducible
+hyperplane section of $X$ would have a factor intersection of
+dimension at least five where all tangential derivatives vanish.
+The normal derivative leaves dimension at least four, impossible.
+This includes repeated factors and works in large characteristics
+by upper semicontinuity.
+
+If $X$ has a rational singular point, project from it. The equation
+is $xQ(y)+R(y)=0$ with $Q\ne0$ since the radical is zero.
+Smooth patches meet $Q\ne0$ so ordinary approximation applies.
+Otherwise there is no rational singular two-space. Use
+\cite[Theorem 1.2]{eight} on $G$ itself with zero radical, imposing
+small integral balls about local representatives by CRT, excluding
+the origin at one prime. Elsewhere the unrestricted lattice contains
+zero. This proves approximation and permits any additional nonempty
+Zariski open condition by shrinking one smooth patch.
+
+For the Hessian use the proof of \cite[Lemma 3.1]{nonary} from
+the height-one prime $(G)$ onward. Its anisotropic rank count is
+needed only for nonvanishing of the Hessian determinant, given
+here by the rank count in \cite[\S2]{eight} for zero radical and
+$k\le2$. Indeed generic rank at most six forces rank six and
+determinant $cG^3$ by degree. The four-space generated by the
+point and the Hessian kernel then carries the nonsingular scalar
+polar form of that proof. Its null quadric over the four-dimensional
+Gauss image gives a six-dimensional incidence. For the affine
+dimension $s$ of the resulting singular cone and its general
+Hessian rank $r$, one has $6\le s-1+r-2\le6$. Thus $r\ge5$
+since $s\le4$. The symmetric-square map at the end of that
+proof has rank $r$ and kernel dimension at least two, impossible
+since $s(s-1)/2\le6$. These steps use no further arithmetic
+hypothesis.
+\end{proof}
+
+\begin{lemma}[Repair on the saturated tangent]\label{lem:repair}
+Let $a$ be a smooth rational point of $X$ with nonzero second
+fundamental form. At all sufficiently large primes (bound depending
+only on $G$) its tangent section has a point in the projection chart
+from $a$ whose reduction lies outside $\Sing D$, even if $a$
+reduces to a singular point of $X$.
+\end{lemma}
+\begin{proof}
+Complete a primitive representative of $a$ to a basis of the
+saturated kernel of $dG_a$ over $\Z_p$. In these coordinates
+the section has equation
+\[
+                  t B(w)+J(w)=0,\qquad w\in\Z_p^7.
+\]
+Its reduction is geometrically integral by Lemma~\ref{lem:space}.
+If $B$ is primitive, the chart $B\ne0$ is dense in reduction.
+Choose a residue point there outside $\Sing D$ and lift by
+solving for $t$.
+
+Otherwise write $B=p^e B_0$ with $e>0$ and $B_0$ primitive.
+Then $J$ has geometrically integral reduction. Choose a smooth
+residue point of $J=0$ with $B_0$ a unit and $[0:w]$ outside
+$\Sing D$. The base has projective dimension five, the excluded
+singular locus at most three, and a nonzero quadric cannot
+vanish on this cubic. Lang--Weil gives both choices uniformly
+by the fixed degrees. Lift on $J=0$ with $t=0$. Over $\Q_p$
+this still lies on the required chart $B\ne0$, however large
+$e$ is.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+Take $S$ nonempty containing all fixed exceptions and small primes
+in the uniform geometric estimates, and all prescribed primes.
+Choose by Lemma~\ref{lem:space} a smooth rational affine $a$
+in the required boxes there with Hessian rank at least seven.
+The tangent quadratic modulo the radial line has rank at least
+five since restricting to a hyperplane costs at most two ranks
+and the radial line is then radical by Euler. Its projection
+chart has points arbitrarily near $a$ at every finite place.
+Indeed $B$ has a smooth isotropic point by the local quadratic
+theorem. Perturb on the quadric to make $J$ nonzero (otherwise
+$B$ divides $J$), then approach from $B\ne0$ in the formula
+\[
+                  w\longmapsto[-J(w):B(w)w].
+\]
+This applies to any such center.
+
+Replace $a$ by a rational point $P$ in that chart meeting the
+old boxes and avoiding $\Sing D$ in reduction everywhere off
+$S$. Use a fixed rational basis for the formula, expressed
+back in ambient coordinates and cleared of fixed denominators.
+The set mapping into the cone over $\Sing D$ including zero
+has codimension at least two in $\PP^6$. The base $B=J=0$
+has this bound by integrality of the section. Elsewhere $B=0$
+maps to $a$ and the other chart is an isomorphism onto an open
+of the section, so the remaining bad set has dimension at most
+three.
+
+Use an affine parameter chart, changing projective basis by
+finite approximation so local choices at $S$ have integral
+coordinates. Choose an integral $s_0$ meeting the old opens,
+off the geometric bad set, with affine output of Hessian rank
+at least seven. The last open is nonempty since $a$ is in
+the closure. Only finitely many primes outside $S$ give bad
+reduction there. At these choose good local parameters by
+Lemma~\ref{lem:repair}, perturbing into the chart. Choose $s_1$
+rational close to these, integral elsewhere off $S$, so that
+the line $s_0+s(s_1-s_0)$ misses the geometric bad set. Indeed
+directions towards that set from $s_0$ lie in a proper closed
+subset after closure, and CRT allows Zariski dense choices.
+On that line the bad equations generate the unit ideal over
+$\Q$. Clearing the identity leaves only finitely many primes
+to check for integral $s$, including denominator primes.
+At each off $S$ some endpoint works in actual projective
+reduction. Choose $s$ close to working endpoints and to zero
+at $S$ by CRT, avoiding finitely many values to retain the
+open conditions. This gives $P$.
+
+At primes off $S$ where $P$ is integral, use the same proximity
+argument as at $S$. At any remaining prime the primitive
+reduction of $P$ is a smooth point of $D$. Its tangent row
+therefore has a unit spatial entry. The tangent section has
+geometrically integral reduction and is not contained in the
+hyperplane at infinity. Lang--Weil gives a smooth affine residue
+point uniformly, which lifts. In every patch perturb into the
+radial chart by integrality of the section. In affine tangent
+coordinates the top is $C$ on a rational seven-space and is
+irreducible over $\Q$: a linear factor would give a rational
+six-space of zeros. The binary prime lemma of
+\cite[\S11]{radial} now applies.
+
+For each $P$ that lemma gives every scaling line over the
+closure of its radial outputs in the closure of the pairs.
+This includes $P$ by the proximity argument. Such $P$ are dense
+in $X$ since we can shrink a smooth local request off any
+proper closed subset before starting. This proves the theorem.
+\end{proof}
+\input{marks}
+\input{ternary}
+\input{line}
+\input{cones}
+\input{coupling}
+\input{divisors}
+\input{homogeneous}
+
+\section{What would finish the reduction?}\label{sec:remaining}
+
+Two precise assertions together suffice for $I_\infty\equiv_T I_7$
+with at most one forward oracle call. They are open here.
+\begin{enumerate}
+\item In the noncone case exclude total failure of
+\eqref{eq:onecong} among the choices constructed in
+Theorem~\ref{thm:tern}. It suffices to do this for $k\le2$
+with no singular rational boundary line. Sections~\ref{sec:exact}--\ref{sec:pairtest} give another sufficient
+target, a pair at the content-adjusted chord level.
+Other sufficient targets are existence
+on one of the squarefree levels of Corollary~\ref{cor:alllevels},
+or on one of the sections of Corollary~\ref{cor:five}.
+By Section~\ref{sec:joint} one may instead seek one solution
+of \eqref{eq:jointheight} on a section with only constant
+Brauer classes. Sections~\ref{sec:retain} and~\ref{sec:cancel}
+allow prescribed poles and give two cases of integral replacement.
+\item For the remaining translated cones, prove rational
+approximation in the specified finitely many smooth local
+boxes on the homogeneous equation in eight variables. Here
+only zero radical, at most one rational zero direction in
+the sense of vector dimension, and projective singular locus
+of dimension one or two need be considered. Section~\ref{sec:iso}
+settles isolated singularities. Smooth tops
+are covered by \texttt{smooth-eight.md}. The projective
+dimension-three endpoint is \cite[\S10]{radial}. A rational
+singular point gives rational projection as above. By
+Theorem~\ref{thm:hom} a further sufficient approach is to
+exclude the indicated families of projective failures in five
+through seven variables. The coefficient-space result in Section~\ref{sec:height}
+admits local realization under the hypotheses of
+Section~\ref{sec:frame}. Exact integral transfer is open.
+Sections~\ref{sec:curve} and~\ref{sec:pairs} give further
+cone exits. Sections~\ref{sec:gauss} and~\ref{sec:low}
+remove the generic Gauss rank hypothesis and the singular
+curve Hessian bound in these applications. Section~\ref{sec:moving}
+removes the index of a moving prime frame using a fourth
+column, leaving the level-one equation.
+\end{enumerate}
+
+Indeed in the second assertion, translate back to the homogeneous
+coordinates. A rational vector meeting the boxes can be multiplied
+by an integer clearing all new denominators and arbitrarily close
+to one at the old primes by CRT. The result remains in the
+lattice coset. In the first assertion a single success produces
+an integral zero by the relevant construction. Interleave
+the integral search with the singular-prime procedure and
+the plane decisions in \cite[\S7]{radial}. All negative
+instances then terminate. Use \cite{eight} above dimension
+eight, and pass smaller inputs unchanged after deleting dead
+directions. No recognition of absence of a rational plane is
+needed. A negative decision on one chosen ternary section does
+not prove total failure.
+
+\paragraph{The analytic alternative.}
+For triples $x,y$, the general perturbation
+$G(x,u)+H(y,v)+M(u,v)+vL(x)$ still allows $x,u$ to interact.
+Section~\ref{sec:shared} proves cases where separation is possible
+after fixing $v$ and includes a single quadratic interaction that
+cannot be absorbed into the earlier separated presentation.
+For the general case the relevant minor-arc mean squares are
+precisely those of a nine-variable collision polynomial
+\[
+ G(x,u)-G(x',u')+M(u,v)-M(u',v)+vL(x-x').
+\]
+It vanishes on a vector five-space even in the top. Thus the
+analytic part of \cite[Theorem 1.2]{eight} cannot simply be
+applied to this mean square. The bare decision for the collision
+equation is automatic from the diagonal and gives no cancellation.
+The missing estimate is a saving over $B^6$ for the integral
+over minor arcs of the sum over $v$ of the squared absolute
+$x,u$ sums, or a direct saving after pairing with the $y$ sum.
+
+\paragraph{Scope of the arithmetic inputs.}
+The logical implications here use the indicated research
+manuscripts as mathematical inputs. In particular the passage
+to rational centers uses the nonary criterion and the analytic
+nine-variable result, not just the statement that a decision
+exists. Section~\ref{sec:wrong-residue} uses the smooth projective
+results and their stated arithmetic inputs. Section~\ref{sec:shared}
+uses the uniform count. The local repair, factoriality argument,
+Fourier localization and chord identity have separate proofs
+independent of those global counting theorems.
+\input{isolated}
+\input{heights}
+\input{frame}
+\input{curve}
+\input{secants}
+\input{moving}
+\input{gauss}
+\input{low}
+\input{joint}
+\input{retain}
+\input{cancel}
+\input{normalcurve}
+\input{sparse}
+\input{kummer}
+\input{exact}
+\input{pairgeometry}
+\input{pairlocal}
+\input{balance}
+\input{pairtest}
+\begin{thebibliography}{9}
+\bibitem{nonary} \emph{The Hasse principle for nonary cubic forms},
+\texttt{../nonary/nonary.tex}.
+\bibitem{eight} \emph{Reducing a single cubic equation over the integers
+to eight variables}, \texttt{../eight/eight.tex}.
+\bibitem{radial} \emph{One prime on a tangent section and integral zeros
+of signed cubics}, \texttt{../radial/radial.tex}, including
+\texttt{endpoint.tex} and \texttt{primes.tex}.
+\end{thebibliography}
+\end{document}

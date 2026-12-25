@@ -1,0 +1,150 @@
+\section{Charging a branch curve to one point at infinity}
+\label{sec:trees}
+
+Use the notation of Sections~\ref{sec:boundarycover}
+and~\ref{sec:trace}. A branch curve here means a geometric
+branch divisor of the normalization over $Y$. No row map
+is required.
+
+\begin{theorem}\label{thm:trees}
+Let $B$ run through the branch curves other than $D$ and
+the strict conic $L$. Put $k_B=B\cdot D$. Each $B$ is
+rational and cuts out $k_B q_B$ on $D$ at a single point.
+There is a nonempty finite set $T_B\subset P$ above $q_B$,
+equivariant in $B$, such that
+\[
+                  \sum_B k_B |T_B|\le ed-3f.
+\]
+\end{theorem}
+\begin{proof}
+The representative of $K_X+P'$ given by the pulled
+back two-form is supported on $\rho$-exceptional curves:
+its pushforward was zero in the contraction argument of
+Section~\ref{sec:boundarycover}. Every ramified divisor
+above $B$ occurs in it with positive coefficient, so
+is exceptional for $\rho$. Its image $B$ is rational
+and $k_B>0$ by the conic calculation of
+Section~\ref{sec:trace}.
+
+Consider a whole exceptional fiber of $\rho$ containing
+such a divisor. It meets $\pi^{-1}D$. The latter is
+connected, and apart from $P'$ consists only of
+$\rho$-exceptional curves contracted by $\pi$ to points
+of $D$. Thus the fiber lies over a point $p\in P$.
+Indeed any component of the inverse boundary other than
+$P'$ connects to $P'$ within its own exceptional fiber.
+The strict transform $P'$ meets the fiber at a single
+point, since $P'\to P$ is an isomorphism. It follows
+also that all contacts in this fiber map to the same
+$q_B$, the image of $p$. Take all such $p$ for $T_B$.
+
+The total transform of the first exceptional curve over
+$p$ contains every curve in that fiber with positive
+multiplicity. Its image cycle therefore has $D$-degree
+at least the sum of the $k_B$ charged there. The sum of
+these degrees over first centers is at most the sum over
+all centers on successive strict transforms of $P$, which
+is $ed-3f$ by intersecting $\pi^*D$ with $P'$ as in
+Corollary~\ref{cor:four}.
+\end{proof}
+
+\begin{theorem}\label{thm:nocubic}
+Assume the hypotheses of Corollary~\ref{cor:four},
+retaining the full joint geometric action on labels,
+two-torsion and halves of differences as in
+Proposition~\ref{prop:allmarks}, and irreducibility on
+five-torsion. A geometrically non-Galois cover carrying
+infinitely many lifted witnesses has $e\ge4$.
+If $e=4$ it has degree four.
+\end{theorem}
+\begin{proof}
+For $e\le3$ it remains to consider $(e,f)=(3,1)$.
+For $e=4$ we have $f\le5$ by Theorem~\ref{thm:covertrace}.
+Orders two and five are impossible for the dual isogeny
+kernel by irreducibility and three is already excluded.
+We treat $(3,1)$ and $(4,4)$ together. In both cases
+\[
+                       ed-3f\le24.
+\]
+
+Write $B=aH-\sum m_i A_i$ and $k=3a-\sum m_i>0$
+for a branch curve as in Theorem~\ref{thm:trees}.
+On $D$ we have
+\[
+                  kq_B\sim aL_D-\sum m_i a_i.
+\]
+If the $m_i$ are constant, $3\mid k$ and
+$(k/3)(3q_B-L_D)=0$ in the Jacobian. The orbit of
+$q_B$ has size divisible by three by the index of $D$,
+so $k\le8$. For $k=3,6$ the point is either a flex or
+$3q_B-L_D$ is nonzero two-torsion. In the latter case
+$L_D-2q_B$ is a degree-one class whose triple is
+$L_D$, hence defines a flex over the field of $q_B$.
+The flexes form one orbit of length nine by
+Section~\ref{sec:cover}, violating $9k\le24$.
+
+For nonconstant multiplicities the orbit has size at
+least six, so $k\le4$. If $k\ge2$, only the pattern with
+one distinguished index $i$ is possible, since all others
+have at least fifteen permutations. Write $m_i=m+s$
+and all other entries $m$. Then
+\[
+ s\equiv-k\pmod3,\qquad
+ 5s^2/6=\|B_V\|^2\le k^2/3-k+2,\qquad
+ kq_B\sim ((k+s)/3)L_D-sa_i .
+\]
+For $k=3$ these bounds are incompatible. For $k=2$
+one has $s=1$, so $2q_B\sim L_D-a_i$.
+Over the field of the labels and two-torsion the orbit
+of such a half has size four. Indeed the translations
+form a subspace stable under the torsion image of the
+label-$i$ stabilizer, which is full by the product or
+common-sign description in Lemma~\ref{lem:twofixed}.
+If zero, conjugating and subtracting would fix halves
+of all differences, contrary to that lemma. Thus this
+case costs at least $6\cdot4\cdot2$.
+
+For $k=4$ we have $s=-1$ or $2$. There can be only
+one curve per index. All six points $q_i$ so obtained
+are defined over the label field. Subtraction gives
+$4[q_i-q_j]=-s[a_i-a_j]$. For $s=-1$ this gives a
+half directly. For $s=2$ it gives a half up to
+two-torsion, in the sense that
+$2[q_i-q_j]+[a_i-a_j]$ is two-torsion. This point is
+fixed by the ordered-pair stabilizer, which still
+projects onto the full two-torsion group, so is zero.
+Again this contradicts the choice of labels.
+
+Finally $k=1$ gives an exceptional curve or a chord
+by the plane degree bound of Section~\ref{sec:trace}.
+If a chord occurs, all fifteen occur. Each has just
+one center in $T_B$, and all corresponding first
+exceptional image cycles have degree one. Indeed if
+several chords share a center one must account for
+their joint degree. This cannot happen: equality of
+two residual points gives equality of two pair sums.
+Overlapping pairs are impossible, and for disjoint
+pairs a permutation fixing three indices and changing
+the fourth gives a contradiction. Each image cycle
+therefore projects to the chord projection, since
+degree-zero components are strict conics. These fifteen
+total transforms alone cost $15\cdot4/3=20$ in the
+trace, whereas the available trace is at most $5b$
+by orthogonal projection (the pushforward of the five
+differences is perpendicular to $P$ by Galois
+equivariance, since the five-space has no invariant functional).
+For $(3,1)$ this is impossible. For $(4,4)$ use instead
+the unique centers for the chords: subtracting centers
+above two chords sharing one label gives a half of a
+marked difference as in Corollary~\ref{cor:four}.
+
+Thus on the plane there is no branching outside the
+conic and cubic. Purity and the abelian complement
+argument of Section~\ref{sec:cover} force geometric
+Galois symmetry, as required.
+\end{proof}
+
+The additional five-torsion condition is available by
+the same two transvections of Section~\ref{sec:cover}
+at five and the joint specialization of
+Section~\ref{sec:torsion}.

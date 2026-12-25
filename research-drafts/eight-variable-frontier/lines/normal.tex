@@ -1,0 +1,101 @@
+\section{Short normals on the solution variety}
+We now impose the residual noncone hypotheses of Pencils \S25,
+including $k(C)\le2$ (vector dimensions). In particular $G$ is
+geometrically integral, the full Hessian determinant of $G$ is
+nonzero as a polynomial by the rank argument cited in the proof
+of Pencils, Lemma 1.2, and $\dim\operatorname{Sing}(C=0)\le3$
+projectively. Write $A(z,t)=G_{xx}(z,t)$, an eight by eight
+linear matrix. Let $l$ be the minimum rank of $A$ on a general
+geometric projective line in $\mathbb P^8$.
+
+\begin{lemma}\label{rankline}
+We have $l\ge4$, and $l\ge7$ for smooth projective top.
+\end{lemma}
+\begin{proof}
+The generic rank $s$ is at least seven by deleting a row and a
+column. A divisor on which rank drops to at most three occurs
+in every nonzero $s$-minor with multiplicity at least $s-3$,
+by elimination over the discrete valuation ring at that divisor.
+Since $2(s-3)>s$, it must be a unique rational hyperplane $J$.
+At a rational point of maximal rank on $J$ the kernel $U$ has
+dimension at least five. For $v,w\in U$ and any vector $b$ of
+the hyperplane, $v^t A(b) w=0$: differentiate a local section
+of the constant-rank kernel in direction $b$ and multiply by
+$v^t$. Taking $b=(v,0)$ gives $C(v)=0$ on a rational subspace
+of $U$ of dimension at least four, impossible. A general line
+misses a codimension-two closed subset.
+
+For smooth top the polynomial gradient of $F$ is a finite map
+since the leading forms have no common projective zero (homogenize
+with the square of the height coordinate). On a subvariety where
+the differential has rank at most six, separability bounds the
+dimension by six. The same argument for $\nabla C$ excludes
+the hyperplane at infinity as a component of rank at most six.
+\end{proof}
+
+Change variables by the frame $K,D$ over any residue ring.
+The eighteen entries become $z=(u,w,d,j)$, with
+$R=dK+jD$, and the equations are the four coefficients of
+\[
+                F(u+tw)-ct(dt-j)(dt-j-1)=0 .
+\]
+Call the coefficient map $P$. On $d j(j+1)\ne0$ its zero
+set is isomorphic to the open of pairs
+\[
+ F(x)=F(y)=0,\quad d=c/C(y-x),\quad
+ w=d(y-x),\quad u=x-(j/d)w .
+\]
+Indeed $x,y$ are the ordered roots at $j/d,(j+1)/d$;
+the leading coefficient determines $d$, and the third root
+on $x+s(y-x)$ determines $-j$. These operations are regular
+on the open of three simple finite roots with nonzero leading
+coefficient.
+
+Restrict to the smooth open $V$ of this chart where the line
+has minimum rank at least $l$ and avoids $G_x=0$. The latter
+locus has dimension at most four by intersecting with infinity.
+The line conditions are open by properness; a general affine
+line is obtained since it cuts the cubic in three distinct
+finite smooth points. Thus $V$ has dimension fourteen and
+$p^{14}(1+O_G(p^{-1/2}))$ points for large $p$, by the
+geometrically integral product chart and Lang--Weil.
+All open conditions and rank bounds spread out after excluding
+finitely many primes. The chart is smooth as an equation scheme
+because the indicated changes have regular inverses, with the
+third root read from the quadratic coefficient.
+
+\begin{theorem}\label{shortnormal}
+For a fixed nonzero row $b$ on the eighteen variables, consider
+points of $V(\mathbb F_p)$ with $b=\xi\,dP_z$ for some row
+$\xi$. The number arising from noncube $\xi$ is
+$O_G(p^{14-(2l-6)})$, and from cubes $O_G(p^{14-(l-3)})$.
+In the latter case the spatial part of $b$ is nonzero of matrix
+rank one and its auxiliary pair lies in the same binary direction
+after the fixed quarter-turn identifying rows and brackets.
+\end{theorem}
+\begin{proof}
+For fixed noncube $\xi$ the spatial Hessian of $\xi P$ has
+rank at least $2l$. For distinct roots it becomes a direct
+sum of two scaled matrices $A$ evaluated on the line, by
+expressing the functional as a sum of two independent evaluations
+over the algebraic closure. For a double root it is a directional
+derivative at one parameter in an independent direction. The
+two off-diagonal blocks are the same invertible scalar times
+$A$ there, and the second diagonal block vanishes. An invertible
+minor of $A$ gives twice its size in the block matrix.
+Thus the prescribed spatial gradient has fibers of dimension
+at most $16-2l$ on this open, by the Jacobian bound. The spatial
+columns determine finitely many auxiliary pairs by coefficient
+comparison. Allow four parameters for $\xi$.
+
+For a cube the spatial gradient is a nonzero scalar times
+$G_x$ at the evaluation point tensored with its binary parameter.
+That parameter is therefore fixed by $b$, leaving only the scalar.
+The auxiliary gradient differentiates through the one value
+of $[R,T]$, proving the direction assertion in the original
+coordinates. The spatial rank is at least $l$, giving dimension
+at most $16-l+1$. All counts follow from bounded degrees
+(uniformly by taking the incidence in the row and point variables).
+The frame changes preserve the assertions since they act by
+binary changes and their induced action on coefficients.
+\end{proof}

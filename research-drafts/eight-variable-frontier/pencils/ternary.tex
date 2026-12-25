@@ -1,0 +1,107 @@
+
+\section{One congruence for all residual noncones}
+\label{sec:tern}
+The singular-curve result of \cite[\S13]{radial} gives two
+marked conclusions. Corollary~\ref{cor:five} extends the
+five-point conclusion. We now extend the ternary one as well.
+
+\begin{theorem}\label{thm:tern}
+Under the hypotheses of Theorem~\ref{thm:one}, in the absence
+of a global integral solution after parametrizing the coset,
+there are distinct arbitrarily large primes $p_0,p_1,p_2,p_3$
+and projectively smooth rational ternary forms $Q,E$ of
+degrees two and three, with
+\[
+  Q(e_i)\ne0,\qquad E(e_i)=-p_i Q(e_i),\qquad 1\le i\le3,
+\]
+whose six common projective zeros are distinct with Galois
+group $S_6$, such that
+\[
+          Q(y)+E(y)=0,\qquad
+          \sum_{i=1}^3p_i y_i\equiv1\pmod {p_0}
+          \tag{*}\label{eq:onecong}
+\]
+has no integral solution. At every prime at least two of
+$e_i/p_i$ are smooth local solutions meeting all requirements.
+\end{theorem}
+
+\begin{proof}
+First require that the pole in Theorem~\ref{thm:one} reduce
+outside $\Sing D$. In the binary construction of
+\cite[Lemma 11.1]{radial} choose the projective line of
+directions disjoint from $\Sing D$ in the spatial tangent
+$\PP^6$, possible since $\dim\Sing D\le3$. Choose the first
+direction outside this set and require the open condition on
+the second in the Hilbert specialization. The line stays
+disjoint at all sufficiently large primes by properness.
+The numerator at the prime produced there reduces to a unit
+multiple of a direction on that line.
+
+Use the resulting $P_0$ with prime denominator $p_0$ as new
+center, with second form $B$ of rank at least five. The old
+radial construction works again at this center, including at
+$p_0$ by the unit spatial row and Lemma~\ref{lem:space}.
+Write $V$ for its spatial tangent and $H=C|_V$.
+For general $P_0$ the singular set of $H$ has projective
+dimension at most three. Indeed a component of dimension
+at least four, cut by the remaining normal derivative, would
+give a subset of $\Sing D$ of dimension at least three
+inside $\PP V$. A general such hyperplane contains no
+three-dimensional component of $\Sing D$, since annihilating
+even one fixed nonzero vector for all $P_0$ would make it
+dead by irreducibility and degree. Thus a general plane
+in $\PP V$ cuts both $H$ and $B$ smoothly.
+
+The fourfold $B=H=0$ is geometrically integral by
+Lemma~\ref{lem:joint}. Cut it by a general projective
+three-space. Successive Bertini irreducibility gives a
+geometrically integral degree-six curve, possibly singular.
+It spans that three-space since its ideal as a complete
+intersection of type $(2,3)$ has no linear part.
+There are only finitely many singular points. General
+planes miss them, and the ordered-pair incidence on the
+smooth locus gives double transitivity as in
+\cite[\S12]{radial}. To retain the transposition, a general
+tangent plane must avoid the singular points too. For each
+fixed such point the general tangent line does not pass
+through it, since otherwise projection from it would have
+zero differential and thus be constant in characteristic zero.
+A general plane through the tangent line therefore misses
+the finite set. At a general smooth point the first two
+derivatives with the position vector are independent, since
+otherwise the tangent line is constant. A general tangent
+plane avoids the second derivative. The incidence of such
+planes has differential of rank two to the dual space,
+and the tangent space to its image recovers the point of
+contact by differentiating the incidence. Thus the general
+tangency is unique and simple, giving a transposition. This
+proves $S_6$ also for the full plane family.
+
+Specialize by Hilbert irreducibility on the Grassmannian,
+then preserve the cycle types $(6),(5,1),(2,1,1,1,1)$ at
+three distinct good primes by Chebotarev as in
+\cite[\S12]{radial}. In detail choose a rational basis of the
+specialized three-space with $BH$ nonzero on each vector,
+and the good primes so that the frame and these values have
+good reduction and $P_0$ is integral. All directions in small
+neighborhoods give integral radial outputs there and retain
+the cycle types. A six-cycle makes the action transitive, a
+five-cycle makes a point stabilizer transitive on the rest,
+and a transposition now generates all transpositions by
+conjugation. Smoothness and transversality are open as well.
+
+Apply the binary prime lemma three times at $P_0$ with
+these local direction requests. Its proof allows the directions
+themselves to be prescribed there by imposing the first-column
+conditions in the binary form. This gives $P_i$ with distinct
+new prime denominators $p_i$. Set $v_i=p_i(P_i-P_0)$.
+Their projective directions are the ones just selected.
+Restrict $B,H$ to $\sum v_i y_i$ to obtain $Q,E$. Evaluation
+at $e_i/p_i$ gives the identities and smoothness follows by
+the nonzero radial derivative. An integral solution of
+\eqref{eq:onecong} gives the integral zero
+\[
+          \left(1-\sum p_i y_i\right)P_0+\sum y_i p_i P_i
+\]
+of $F$, a contradiction.
+\end{proof}

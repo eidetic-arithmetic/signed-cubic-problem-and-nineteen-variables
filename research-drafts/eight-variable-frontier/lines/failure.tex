@@ -1,0 +1,140 @@
+\section{A growing modulus in the integer box}
+\begin{theorem}\label{fixed}
+Even for each fixed determinant-one frame modulo $p$, the
+distribution $\nu$ obtained from $X,Y,R$ satisfies
+$\sum_{\xi\ne0}|\widehat\nu(\xi)|\ll_G p^{-1/2}$
+under Theorem~\ref{prime}'s hypotheses. The same estimate holds
+with any fixed linear additive twist in the eighteen entries
+inside the transform, still summing over nonzero $\xi$.
+\end{theorem}
+\begin{proof}
+Omit the shear. A linear twist leaves the leading forms unchanged,
+translates the gradient target for the double root, and leaves
+each Gaussian bound unchanged by completing the square or
+gives zero in a radical direction. Among the distinct-root tensors at most $O(p^3)$
+have $H(K)=0$: this is a nonzero quadratic condition since
+contraction at a fixed nonzero vector surjects onto symmetric
+matrices. The auxiliary average therefore costs $p^{-1}$ off
+that set and $p^{-1/2}$ on it. Multiply by the spatial bound
+$p^{-4}$. Double roots already cost $O(p^3p^{-4})$.
+Of the cubes only $O(p)$ evaluate at the direction $K$.
+For all others the auxiliary cost is $p^{-1/2}$.
+This last estimate alone loses a square root, since the
+spatial cost is only $p^{-2}$. Thus the cube contribution is $O(p^{-1/2})$ and dominates.
+\end{proof}
+
+\begin{corollary}\label{integer}
+In the centered integral box of radius $H$ with $[K,D]=1$
+there are $\asymp H^{20}/q^4$ tuples in each coefficient
+class modulo any good squarefree $q\le H$ having at most
+$L$ prime factors, for fixed $L$. One can require
+$|K|_\infty,|D|_\infty\asymp H$ and $|[R,D]|\asymp H^2$
+if $q\le\eta H$ for an absolute sufficiently small $\eta$.
+\end{corollary}
+\begin{proof}
+Fourier inversion and CRT give the estimate in complete blocks
+of the eighteen free entries, uniformly for each frame,
+after increasing the good-prime cutoff. Tile intervals of length
+at least $q$ from inside and outside by complete blocks, losing
+bounded factors. There are $\asymp H^2$ frames. Indeed each
+primitive $K$ of norm $h$ has $O(1+H/h)$ completions by
+shearing. For the lower bound take coprime positive coordinates
+of $K$ in $[H/4,H/3]$ (positive density by ordinary M\"obius
+inversion). Choose $D_1$ in $[H/3,2H/3]$ solving
+$K_2 D_1=-1\bmod K_1$. Then $D_2=(1+K_2D_1)/K_1$
+is positive and below $H$ for large $H$. Take $R_1$ in
+$[H/2,H]$ and $R_2$ in $[-H,-H/2]$.
+\end{proof}
+
+
+\begin{theorem}\label{beyond}
+Write $r=8-\dim\{\nabla C=0\}$ using affine dimension.
+Fix $0<\delta<(r-3)/(21-r)$.
+This allows every $\delta<1/17$ even at $r=4$, and
+every $\delta<5/13$ for smooth projective top. For every prime $p$ between $H$ and
+$H^{1+\delta}$ every coefficient target occurs in the restricted
+box with frequency
+\[
+                  p^{-4}(1+O_{G,\delta}(H^{-\rho}))
+\]
+for some $\rho>0$, even separately for each allowed frame.
+\end{theorem}
+\begin{proof}
+Normalize each interval to mass one modulo $p$. Its Fourier
+transform has $\ell^1$ norm $O((p/H)\log p)$ by the geometric
+series bound $\min(1,O(p/(H |a|)))$ at centered nonzero
+frequency $a$. Expand the product of the eighteen densities
+relative to uniform measure. The zero coefficient frequency
+contributes exactly one before division by $p^4$.
+Put $L=(p/H)\log p$. For distinct and double roots the spatial
+cost in the proof of Theorem~\ref{prime} improves to $p^{-r}$
+since the two independent leading blocks have total gradient
+codimension $2r$, and the double-root derivative fiber has
+dimension at most $8-r$. Thus the noncube error is
+$O_G(p^{3-r}L^{18})$ by Theorem~\ref{fixed}'s proof.
+
+A cube evaluating at $T$ only sees one linear combination
+of each of the eight spatial pairs and one of the auxiliary
+pair. Complete these nine combinations directly. For any
+nonzero row the Fourier transform of its pushforward of the
+interval product has $\ell^1$ norm $O(L)$: use a nonzero
+coefficient to permute frequencies and bound the other factor
+by one. The spatial cost becomes $p^{-r/2}$. The exceptional
+direction $K$ costs $O(p^{1-r/2}L^9)$, the others together
+$O(p^{(3-r)/2}L^9)$. The latter is the square root of the
+noncube bound. Hence the claim for
+$\delta<(r-3)/(21-r)$.
+\end{proof}
+
+\section{Propagation through the remaining digits}
+Let $\mathcal B$ be the restricted box, and $N(q)$ its
+count with $E=0\bmod q$. Write $e(t)=\exp(2\pi i t)$.
+For a good prime $p$ put
+\[
+ W_j=\sum_{\substack{a\bmod p^j\\a\not\equiv0\bmod p}}
+       \sum_{\mathcal B} e(\langle a,E\rangle/p^j),
+ \quad j\ge1,
+\]
+where $a$ has four entries. The following test avoids an
+absolute bound over frequencies. In particular excess mass at
+one level must be paid back at a later level in a failed input.
+
+\begin{theorem}\label{prop}
+Take $P=H^{1+\delta}/2$ as in Theorem~\ref{beyond} and $p\in[P,2P]$ and $H$ sufficiently large.
+If $F$ has no integral zero then
+\[
+ W_2+W_3=-|\mathcal B|(1+O_{G,\delta}(H^{-\rho}))
+\]
+
+More precisely $W_2+W_3=-p^4N(p)$
+in the sense that the sum is negative of magnitude $\asymp H^{20}$.
+For at least one fixed $j\in\{2,3\}$ this forces a negative
+sum of order at least $H^{20}P/\log P$ over a subset of
+$\gg P/\log P$ primes at that level.
+Conversely a bound
+\[
+ \sum_{p\in[P,2P]}\sum_{j=2}^3
+             \max(0,-W_j)=o(H^{20}P/\log P)
+\]
+suffices for $\gg H^{8-12\delta}$ exact solutions in the box.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{beyond} at the first level. Orthogonality telescopes:
+$W_j=p^{4j}N(p^j)-p^{4(j-1)}N(p^{j-1})$.
+Every coefficient is $O_G(H^3)$ with $c$ fixed, so $N(p^3)$
+counts exactly the zeros. Evaluation at $K$ gives
+$F(K_1 X+K_2Y)=0$ for each. Under failure one of two terms
+must be at most $-p^4 N(p)/2$. Apply the prime number theorem
+and pigeonhole. Conversely sum the identity over primes and
+divide by $\sum_p p^{12}\asymp P^{13}/\log P$.
+\end{proof}
+The decisive missing estimate is one-sided. Even square-root
+cancellation in an individual complete auxiliary sum does not
+justify extending complete blocks to $p^2$ in a box of side $H$.
+
+For the full exponent take instead $P=A H$ with a fixed
+$A$ large enough that $P^3$ exceeds the coefficient bound.
+The same argument gives $\gg_{G,A} H^8$ under the displayed
+saving at this scale. In fact the terminal sum is rigid:
+$W_3=p^{12}N_{\rm exact}-p^8 N(p^2)$. Thus a lower bound
+for level two alone cannot finish the argument.

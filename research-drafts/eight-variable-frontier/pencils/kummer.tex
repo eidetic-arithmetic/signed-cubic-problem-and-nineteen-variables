@@ -1,0 +1,118 @@
+\section{Division of the five marked differences}
+\label{sec:kummer}
+Section XII of \texttt{The-Last-Denominator.md} asks what
+new monodromy the positions of the six points carry beyond
+the labels and boundary torsion. The answer away from six
+can be transferred even from arbitrary pairs to one fixed
+input by a degree comparison.
+
+Write $D$ for the smooth plane cubic, $L$ its hyperplane class,
+$J$ its Jacobian and $P_1,\ldots,P_6$ the ordered intersections
+with a transverse smooth conic. Put $d_i=[P_i-P_6]$ for
+$i\le5$. Over the complex parameter space take the subgroup
+of geometric monodromy fixing the labels and $J[m]$ pointwise.
+Its translations on choices $mR_i=d_i$ form a subgroup
+$T_m\subset J[m]^5$, independent of the choices.
+
+\begin{theorem}\label{thm:kummer}
+For freely varying ternary pairs,
+\[
+ T_m=\{(a_i)\in J[m]^5:\ \sum_i a_i\in 2J[m]\}.
+\]
+If the embedded cubic is fixed and only the conic varies,
+replace $2J[m]$ by $6J[m]$.
+For the plane restrictions of one fixed seven-variable pair
+satisfying Theorem~\ref{thm:frame} and the joint monodromy
+hypotheses of \texttt{The-Last-Denominator.md}, Section XII,
+the index in the first displayed group is at most
+$2^6 3^{10}$. Moreover for every $m$ prime to six,
+$T_m=J[m]^5$ on this fixed input.
+\end{theorem}
+
+\begin{proof}
+Fix a flex as origin on a fixed cubic. Ordered distinct
+sextuples with sum zero are an open subset of $D^5$, the
+sixth point being determined. They come from unique projective
+conics by the restriction isomorphism for quadrics onto
+$H^0(D,2L)$. Smoothness removes only another proper closed
+set. Passing to actual coefficients adds a scalar with
+connected fiber. Removing complex algebraic subsets of positive
+codimension still allows every loop class of the full torus
+to be represented, by general position. The map to differences
+in these coordinates is the integer matrix
+$I+\mathbf1\mathbf1^t$. Its image on five copies of any
+abelian group is precisely the vectors whose sum belongs to
+six times that group: subtract a common sixth part from
+each coordinate. Tracking lifts under multiplication by $m$
+on the complex torus reduces this matrix on periods modulo
+$m$, proving the fixed-cubic formula.
+
+In every family $\sum d_i=2[L-3P_6]$, so translations have
+sum in $2J[m]$ (choose an $m$-division of the bracket and
+compare twice it with the sum of the lifts). To obtain the
+missing loops, take any $\tau\in D[3]$ and a period-space
+lift $v$ of $\tau$ in the universal cover of $D$, so $3v$
+is a period. Translate the six points continuously on the
+fixed cubic from $P_i$ to $P_i+\tau$ with lifted increments
+$v$ on the first five and $-5v$ on the last. Their sum stays
+fixed. Perturb the path relative to its endpoints inside
+the sum fiber to avoid collisions and singular conics,
+preserving the increments. Return the translated configuration
+by a path of projectivities from the identity to translation
+by $-\tau$ on $D$, which extends linearly since it preserves
+$L$. Along this second path transport the embedded cubic too.
+Close any scalar factors in the coefficient fibers. The
+Jacobian is transported by the projectivities and the final
+translation acts trivially on it. Thus the loop fixes labels
+and torsion, with difference increments $6v$ each and sum
+$30v=10(3v)$. As $3v$ runs over periods these sums together
+with six times the periods generate twice the periods.
+This proves the first formula.
+
+For the fixed pair use the dominant frame map of
+Theorem~\ref{thm:frame}. Cut its affine source by a general
+affine sixteen-plane. The result is dominant and generically
+finite by transversality at a full-rank frame, and its degree
+is at most $2^6 3^{10}$ by affine B\'ezout on the six
+quadratic and ten cubic coordinate equations. On shrinking
+the target it is finite \'etale. Its fundamental group image
+therefore costs at most this index on any finite monodromy
+data, since shrinking a smooth complex open surjects on
+the old fundamental group. The full frame family contains
+this image and corresponds to the pullback of the plane
+family (the frame fibers are connected). Intersecting with
+the translation kernel cannot increase the index.
+
+For a prime $\ell\ge5$ dividing $m$, the reduction of
+$T_m$ in $J[\ell]^5$ is invariant under the full product
+$S_6\times\mathrm{SL}_2(\F_\ell)$ by the joint monodromy
+calculation in Section XII cited above, applied at level
+$m$. Indeed conjugation acts by change of labels on the
+differences and by the torsion action on their values.
+The resulting module is the tensor of the dual of the
+sum-zero permutation module with the natural two-space.
+It is irreducible. The sum-zero module is self-dual since
+six is invertible, and subtracting a transposition from
+a nonconstant vector supplies a coordinate difference.
+These span under permutation. On the other factor the
+two elementary unipotents minus identity and their products
+supply all matrix units, so any invariant subspace splits
+as two copies of one invariant subspace on the first factor.
+A proper reduction would therefore be zero and cost index
+at least $\ell^{10}\ge 9765625>3779136=2^6 3^{10}$.
+Full reduction implies fullness on the primary part by
+successive lifting (or Nakayama). The primary projections
+of a subgroup split by integer multiplication, proving
+the assertion.
+\end{proof}
+
+For any one prescribed finite level the same geometric
+translation subgroup can be retained in arithmetic
+specialization by adding the finite division data to the
+joint cover of \cite[\S16]{radial} and retaining all conjugacy
+classes of the arithmetic image at auxiliary primes. For
+$m$ prime to six this gives equality since the geometric
+kernel is already full. This asserts no simultaneous
+specialization over infinitely many levels. The theorem
+measures independence of division choices. It does not
+give the divisibility $E(w)\mid Q(w)$.

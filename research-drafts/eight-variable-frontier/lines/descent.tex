@@ -1,0 +1,133 @@
+\section{Descent from a small polar rank}
+The error alphabet alone supplies no multiplication on witnesses.
+We instead look for operations that pass between the three
+arguments of the top form. First we give the arithmetic step
+they will need. Assume $k(C)\le2$ in eight variables and write
+$T$ for the symmetric trilinear polarization with $C(x)=T(x,x,x)$.
+
+\begin{theorem}\label{linearpolar}
+Let $v$ be a primitive rational integral direction with
+$T(v,v,-)=0$ and $Q(v)=0$. On the seven-dimensional quotient
+by $v$ let $r$ be the rank of $T(v,-,-)$, and let $\delta$
+be zero if the row $dQ_v$ belongs to its row space and one
+otherwise. Suppose $r+\delta\le2$. If $F$ is active, smooth
+integral local zeros everywhere imply an integral zero.
+In fact one can meet finitely many prescribed open neighborhoods
+of smooth integral zeros.
+\end{theorem}
+\begin{proof}
+Take $v$ as the first column of a unimodular basis. Then
+\[
+ F(s,y)=s A(y)+B(y),\qquad
+ A(y)=3T(v,y,y)+dQ_v(y)+L(v).
+\]
+The common kernel of the polar matrix and linear row has
+dimension $m=7-r-\delta\ge5$. Split its saturated lattice
+as the free coordinates $z$, writing the others as $t$.
+Now $A=A(t)$ and the cubic top $D$ of $B(t,z)$ in $z$ is
+fixed. Every rational zero space for $D$ extends by $v$
+to one for $C$. Thus $k(D)\le1$. In particular $D$ is
+nonzero and geometrically integral: a rational linear factor
+would give a hyperplane of zeros, and three conjugate linear
+factors would give a rational common kernel of dimension
+at least $m-3\ge2$. This argument also gives geometric
+integrality of $F$ by restriction of its top.
+
+Uniformly in integral $t$, at every sufficiently large prime
+$B(t,z)=0$ has a smooth residue point lifting through all
+powers. Indeed reduction of the fixed top stays geometrically
+integral, so the affine polynomial does too; apply uniform
+Lang--Weil and discard the lower dimensional singular set.
+At the finitely many exceptions and prescribed places choose
+local zeros with $A(t)\ne0$. This is possible by density of
+each smooth patch, since $A$ is nonzero by activity and
+has smaller degree. Fix $t$ integral close enough there to
+preserve those valuations and avoid $A(t)=0$. At these places
+choose $z$ close enough to the local vectors that
+$-B(t,z)/A(t)$ remains integral and as close as requested
+to the chosen first coordinate, by continuity. At every
+other prime dividing $A(t)$ use the smooth residue construction
+to impose divisibility by the full prime power. CRT in $z$
+then makes the displayed quotient an integer.
+
+\end{proof}
+
+\begin{lemma}\label{avoid}
+The approximation argument still works when $A$ is nonconstant
+and, on every geometric component of $A=0$, the general
+$B(t,-)$ is geometrically integral of fixed positive degree
+in $z$ (with that degree constant for all $t$).
+\end{lemma}
+\begin{proof}
+Choose an integral polynomial $H(t)$ vanishing on the bad
+locus and coprime to $A$. Indeed reducibility of the fixed
+degree homogenization is closed by projectivity of multiplication
+of forms. Use a general linear combination of defining equations,
+clearing denominators. Good reduction outside $H=0$ persists
+at all sufficiently large primes by spreading out. We need
+only prevent simultaneous divisibility of $A,H$ at new primes.
+
+Choose an integral direction along which the top of $A$ is
+nonzero. Enlarge the initial finite set to include primes
+dividing this value and primes up to $\deg A$, as well as
+all uniform point-count exceptions. Choose an integral base
+point $t_0$ meeting the prescribed local conditions for $t$
+and with nonzero resultant of the restrictions of $A,H$
+to the line in that direction. This is a nonempty open
+condition by coprimality over the field of transverse parameters
+and the constant nonzero leading coefficient of $A$.
+At new primes dividing that resultant choose the line parameter
+to avoid the roots of $A$; elsewhere outside the initial set
+a common root is impossible. CRT, keeping the parameter close
+to zero at initial primes, finishes the choice of $t$.
+Then use the previous argument in $z$.
+\end{proof}
+
+\begin{theorem}\label{threecost}
+Theorem~\ref{linearpolar} holds also for $r+\delta=3$.
+In the entire range $r+\delta\le3$, integral existence is
+equivalent to smooth integral local existence at every prime and
+is decidable.
+\end{theorem}
+\begin{proof}
+Now $m=4$. The sole extra possibility for $D$ is a product
+of three conjugate linear forms. Their common kernel must
+be a rational line $\mathbb Q w$, since $k(D)\le1$.
+In particular the factors are independent. Over the geometric
+generic point of $A=0$ this does not by itself prohibit
+a linear times quadratic factorization of $B$. But $A=0$
+is geometrically integral: its quadratic part has rank three,
+or the unused linear coordinate occurs with a nonzero constant
+coefficient. Its function field is therefore regular over
+$\mathbb Q$. The three leading factors remain transitive
+over that field. If $B$ splits geometrically at all, unique
+factorization partitions those three factors into a Galois
+invariant partition. Transitivity forces three singletons.
+Each affine factor is then independent of $w$. Consequently
+$\partial_w B$ vanishes on $A=0$, hence equals $\lambda A$
+for a rational constant by total degree. This makes
+$w-\lambda v$ a dead direction, impossible. Apply
+Lemma~\ref{avoid}.
+
+For decision it suffices to smooth local zeros when needed.
+Suppose a prime has integral points but none smooth, and
+suppose there is a global integral zero $a$. It must be
+singular. Translate it to zero and write the equation as
+$Q_a+C$. If $Q_a$ has a nonzero isotropic vector in its
+nonsingular quotient over $\mathbb Q_p$, lift it to a smooth
+zero of $Q_a+tC$ for sufficiently small nonzero $t$, then
+multiply by $t$. Otherwise the quotient has dimension at
+most four by the local quadratic theorem. Its kernel is
+rational of dimension at least four. When $Q_a\ne0$ choose
+a rational kernel vector $b$ with $C(b)\ne0$ by $k(C)\le2$.
+For $y$ sufficiently close to $b$ with $Q_a(y)\ne0$, the
+simple root $-Q_a(y)/C(y)$ on the line gives a smooth
+integral point. When $Q_a=0$ use $C(v)=0$: if $v$ is
+singular, join it to a general vector to find a simple
+rational zero using the nonzero quadratic Taylor term
+(activity excludes a radical). Scale to enter the local ball.
+Thus no global zero exists at a prime with only singular
+solutions. Decide by searching for integral points and in
+parallel testing primes for absence of smooth integral zeros
+by decidability over $\mathbb Q_p$.
+\end{proof}

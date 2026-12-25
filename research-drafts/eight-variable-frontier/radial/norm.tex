@@ -1,0 +1,68 @@
+\section{A failure of the affine principle}\label{sec:norm}
+
+\begin{proposition}\label{prop:norm}
+There is an integral cubic in four variables with smooth
+projective top and nonconical closure which has a smooth
+integral point at every prime, even a smooth rational point,
+but no integral point. Its closure has nine ordinary double points.
+\end{proposition}
+\begin{proof}
+Put $\theta=2\cos(2\pi/7)$, with polynomial
+$h(T)=T^3+T^2-2T-1$, and write $N$ for the norm from
+$\Q(\theta)$. Use the equation
+\[
+ N(1+y\theta+z\theta^2)=abc,\qquad
+ a=1+7u,\quad b=-2+7v,\quad c=3-a-b .
+\]
+Its top is
+\[
+ y^3-y^2z-2yz^2+z^3+343uv(u+v).
+\]
+Indeed $N(\theta)=1$. Both binary cubics are separable and
+hence the top is smooth.
+
+Away from seven take $y=z=0$ and $a=b=c=1$.
+The $y$ derivative is $\operatorname{Tr}(\theta)=-1$.
+At seven take $y=-1$, $z=u=v=0$ modulo seven.
+The norm is $h(1)=-1$ and the product is $-8$.
+Since $h(T)\equiv(T-2)^3\bmod 7$, the norm reduces to
+$(1+2y+4z)^3$ and its $y$ derivative here is a unit.
+Hensel gives the remaining smooth local point.
+
+For integral $y,z$ the norm is nonzero. If a prime $p\ne7$
+is not $\pm1\bmod 7$, the polynomial $h$ is irreducible
+modulo $p$. Indeed Frobenius acts on the three pairs of
+inverse primitive seventh roots by multiplication by $p$
+on the exponents modulo sign, a three-cycle. Their pair
+sums are distinct, being the roots of $h$.
+Thus $1+yT+zT^2$ is a nonzero element of the residue field
+$\mathbb F_p[T]/(h)$, so $p$ cannot divide the norm.
+In a solution every prime factor of $b$ must therefore be
+$\pm1\bmod 7$, since $7\nmid b$. This contradicts
+$b\equiv-2\bmod7$, even allowing either sign for $b$.
+
+To see the geometry, homogenize with $x$ and use the three
+conjugates $s_i=x+y\theta_i+z\theta_i^2$. Over $\ol\Q$
+the equation and one linear relation become
+\[
+ s_1s_2s_3=abc,\qquad \sum_i\alpha_i s_i=a+b+c,\qquad
+ \alpha_i=\frac{3}{\theta_i h'(\theta_i)} .
+\]
+The coefficients follow by interpolation at zero.
+Their product is $-27/49$ by the discriminant of $h$.
+At a singular point the gradient of the cubic difference
+is proportional to the normal of the relation. A nonzero
+multiplier requires all factors nonzero and
+$\alpha_i s_i=a=b=c$ for each $i$, impossible by the
+product. For zero multiplier exactly one coordinate on
+each side survives. This gives nine points. In the chart
+where the surviving $s_i$ is one, eliminate the surviving
+coordinate on the right. The quadratic part is a product
+of two variables minus a nonzero multiple of the product
+of the other two. Thus all nine are nodes and no vertex
+is possible.
+\end{proof}
+
+This obstruction concerns the singular closure. For smooth
+$D$ the projective equation $D(X)=x^3$ is smooth, so this
+example leaves the four marked cubes question open.

@@ -1,0 +1,3 @@
+cap = 527960365443/250000000000 ; rank <= 10, count <= 155
+X, strict clean, one exception, marks, signed trace, clean marks
+1000000 439 1246 1798 -142 552

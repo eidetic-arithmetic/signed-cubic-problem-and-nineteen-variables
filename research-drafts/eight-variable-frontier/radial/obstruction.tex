@@ -1,0 +1,132 @@
+\section{A smooth ternary obstruction}\label{sec:counter}
+
+\begin{proposition}\label{prop:three}
+There is an integral ternary cubic form $D$ smooth
+projectively, with $D(e_1)=2^3$, $D(e_2)=5^3$ and
+$D(e_3)=17^3$, which does not represent one over the
+integers.
+\end{proposition}
+
+\begin{proof}
+Put $S(x,y,z)=x^3+y^3+z^3$, $n=170$ and take columns
+\[
+ a=(179,-257,224)^t,\quad b=(35,-38,23)^t,\quad
+ c=(-153,74,147)^t .
+\]
+All three have $S$-value $n$. Set $M=(2a,5b,17c)$ and
+$D(X)=S(MX)/n$. The determinant of $M$ is $33986400$,
+so the form is smooth. At each prime dividing $n$ its
+column space after reduction is a line, with the following
+projective coordinates:
+\[
+\begin{array}{c|ccc}
+p&2&5&17\\\hline
+\mathbb P(\operatorname{im}\bar M)&(1:0:1)&(1:2:1)&(1:13:6)\\
+{[\bar a]} &(1:1:0)&(1:2:1)&(1:13:6)
+\end{array}
+\]
+Each line kills $S$ identically as a polynomial. Since
+$n$ is squarefree this proves integrality coefficientwise,
+and the three axis values follow. If $D(X)=1$ with integral
+$X$, the triple $MX$ would have $S$-value $n$. It cannot
+reduce to zero at any of the three primes by valuation.
+Thus its reductions would have the first row of the table.
+
+We give the reciprocity calculation, using the character
+from \cite{levels}. Let $\zeta$ be a primitive cube root
+of unity and $K=\Q(\zeta)$. For either of the two triples
+$MX,a$ write
+\[
+              u=\zeta^2\frac{x+\zeta^2 y}{x+\zeta y}.
+\]
+The expressions are defined and nonzero since $n$ is not
+a cube. Apply Hilbert reciprocity to the cubic symbols
+$(u,n)_v$ over $K$. Off $3n$, if $u$ is a unit the symbol
+is trivial by the tame formula. Otherwise a numerator or
+denominator factor vanishes in reduction, so $n\equiv z^3$
+in the residue field. This is a unit and lifts to a cube,
+again giving trivial symbol. At three, $n\equiv-1\bmod9$
+is a cube in $\Q_3$ since $(-1+3t)^3=-1+9(t-3t^2+3t^3)$
+and the polynomial in parentheses has unit derivative and
+is the identity modulo three.
+Complex places contribute nothing.
+
+At five and seventeen the common projective reductions
+have $z\ne0$, so both linear factors are units and the
+two ratios have identical reductions. The corresponding
+symbols agree. But two is inert with residue field
+$\mathbb F_4$. Both factors are units there, and $u$
+reduces to $\zeta^2$ in the first row and to $\zeta$ in the
+second. Since $v_2(n)=1$, the tame symbol takes distinct
+values on these residues, its exponent being $(4-1)/3=1$
+up to inversion. This contradicts the two product formulas.
+\end{proof}
+
+At every prime two of the three marked rational points
+are integral. The obstruction concerns choosing a single
+integral point. It disproves the unrestricted three-variable
+analogue. The forms obtained by this construction are
+geometrically equivalent to the Fermat form, so this
+example alone does not refute a generic ternary assertion.
+Nor does adding a free variable give a smooth quaternary
+counterexample.
+
+\subsection{How few columns can one retain?}
+\begin{corollary}\label{cor:fewer}
+The conclusion of Theorem~\ref{thm:cubes} also holds with
+three columns and with two, using the corresponding number
+of variables everywhere in the conclusion. In particular,
+an affirmative answer to the \emph{generic} three-cube
+question would suffice in Theorem~\ref{thm:eight}.
+\end{corollary}
+\begin{proof}
+Project the dense set of coefficient vectors by setting
+the last one or two variables to zero. The linear map is
+surjective, so the image is dense and remains so on deleting
+singular forms. Restriction preserves all the displayed
+conditions, including failure to represent one.
+\end{proof}
+
+There is a genuine stopping point for this argument. In
+two variables even generic success is false, including with
+the extra congruences.
+
+\begin{proposition}\label{prop:binary}
+For each positive $N$, smooth integral binary cubic forms
+satisfying the two-column conclusions of
+Theorem~\ref{thm:cubes} are Zariski dense in affine four-space,
+unconditionally.
+\end{proposition}
+\begin{proof}
+Consider
+\[
+      D(X,Y)=\prod_{i=1}^3 (a_i^3 X+b_i^3 Y),
+                   \qquad a_i,b_i>1,\quad a_i,b_i\equiv1\bmod N .
+\]
+Choose the six numbers pairwise coprime. The two marked
+cube roots are $\prod a_i$ and $\prod b_i$. First choose
+$a_1,b_1,a_2$, then $b_2$ sufficiently large that
+\[
+    |a_1^3 b_2^3-a_2^3 b_1^3|>
+                 \max(a_1^3+a_2^3,b_1^3+b_2^3).
+\]
+This is possible since $a_1>1$. If the product were
+one, each factor would be $\pm1$. Cramer's rule on the
+first two would give $|X|,|Y|<1$, impossible for an
+integral solution. Take the last two numbers to keep
+the factors pairwise nonproportional.
+
+At each step the next number has infinitely many choices
+by CRT, even with any fixed lower bound. Thus these
+sextuples are Zariski dense by successive polynomial
+interpolation. The coefficient map is dominant because
+over the algebraic closure binary cubics split and every
+coefficient of a linear factor has a cube root. This
+proves the assertion.
+\end{proof}
+The binary examples all split over $\Q$. This does not
+contradict the elementary geometry of a smooth binary
+form, whose projective zeros need only be distinct.
+In three variables Proposition~\ref{prop:three} exhibits
+a different obstruction, on a geometrically integral curve
+at infinity. It leaves the generic question open.

@@ -1,0 +1,181 @@
+\section{Three of the primes on one tangent}\label{sec:six}
+
+Instead of density in coefficient space, impose an incidence
+on the four marks. This gives a different sufficient problem
+in only three variables, with a single congruence.
+Here and below $S_6$ acts on six geometric points.
+
+\begin{theorem}\label{thm:six}
+If there is a failure as in Theorem~\ref{thm:cubes}, there
+are smooth integral forms $D$ as in
+Theorem~\ref{thm:primemarks}, now indexed from zero to
+three, with the additional identity
+\[
+ D(X_0,y)=T^3+TQ(y)+E(y),\qquad
+ T=p_0X_0+\sum_{i=1}^3p_i y_i ,
+\]
+where the rational ternary quadratic $Q$ and cubic $E$
+are projectively smooth. Their projective intersection
+consists of six distinct points with Galois group $S_6$.
+Moreover $Q(e_i)\ne0$ for $1\le i\le3$.
+In particular
+\begin{equation}\label{eq:single}
+ Q(y)+E(y)=0,\qquad
+             \sum_{i=1}^3p_i y_i\equiv1\pmod {p_0}
+\end{equation}
+has no integer solution, although $E(e_i)=-p_i Q(e_i)$
+and at least two of the smooth rational zeros $e_i/p_i$
+meet the local requirements at every prime.
+\end{theorem}
+
+\subsection{Six points with a prescribed permutation group}
+
+Take $H$ as in Theorem~\ref{thm:primemarks}. We record the
+geometry for a general center $P$ on $H=1$. On the six
+dimensional space $V=\ker dH_P$ write
+\[
+           H(tP+w)=t^3+tB(w)+C(w).
+\]
+Then $B,C$ and their common projective zero locus in
+$\mathbb P(V)$ are smooth of the expected dimensions.
+For $C$ use the center argument. For $B$, the Gauss map
+of the smooth closure $H=z^3$ is finite by ampleness, so
+its differential has full rank generically in characteristic
+zero. Its matrix on tangent spaces is the second fundamental
+form, given here by $B$. Moreover a general tangent
+hyperplane has just one contact point. Indeed at a smooth
+general image the tangent space to the dual hypersurface
+consists of hyperplane variations vanishing at the contact
+point, by differentiating the incidence. This recovers the
+point uniquely, since every preimage is then unramified.
+The tangent section has equation $tB+C=0$. Dependence of
+$dB,dC$ on a common projective zero would give a second
+singular point of that section by choice of $t$.
+
+For a general three-space $U\subset V$ the restrictions
+of $B,C$ are smooth and their common zeros are six reduced
+points by Bertini. The restriction of $H$ to $\Q P+U$ is
+also smooth generically. Indeed general successive hyperplanes
+through $P$ are base point free on $H=0$. We may in addition
+ask that the six points have Galois group $S_6$ over $\Q$
+when $P$ is rational. Here are details which allow us to
+keep this condition during prime selection.
+
+Cut the smooth intersection in $\mathbb P(V)$ by a general
+projective three-space to get a smooth integral curve of
+degree six, by Bertini and connectedness of positive
+dimensional projective complete intersections. Its plane
+sections have doubly transitive geometric monodromy. The
+incidence with two ordered distinct points is irreducible
+since the planes containing them form a projective line.
+A general tangent plane to the curve has one double
+intersection and all others simple. Indeed a general
+point has independent position, first and second derivative
+vectors in a local lift, since otherwise the tangent line
+would be constant in characteristic zero. A general plane
+through that line avoids the second derivative. The
+incidence of tangent planes therefore maps with full
+differential rank two to the dual surface (differentiate
+the position and first derivative equations). At a general
+image all preimages have this property, and the same
+dual tangent argument as above recovers the unique contact.
+The simple quadratic contact gives a transposition by
+local continuation around a transverse disk. A doubly
+transitive group containing a transposition is $S_6$.
+These loops also occur in the family of all planes in
+$\mathbb P(V)$, so the latter has full monodromy.
+
+By Hilbert irreducibility on a Grassmannian chart we can
+specialize to a rational $U$ with this group, keeping
+all the indicated open conditions. Fix a rational basis
+of $U$ with $BC$ nonzero on each vector. By Chebotarev
+choose three distinct arbitrarily large good primes
+where the six points have cycle types $(6),(5,1)$ and
+$(2,1,1,1,1)$ respectively. The types persist on small
+local neighborhoods of the three projective basis vectors
+at these primes, by finite étale reduction. Require good
+reduction there also for the basis, $P$, the coordinates
+of $V$, and the nonvanishing conditions on its vectors.
+Any rational triple in those neighborhoods still gives
+$S_6$, since a six-cycle gives transitivity, a five-cycle
+then gives double transitivity, and there is a transposition.
+We can retain the smoothness conditions by shrinking as well.
+
+\subsection{Choosing the columns}
+\begin{proof}[Proof of Theorem~\ref{thm:six}]
+By Proposition~\ref{prop:sevenprime} take the first column
+$A_0=p_0P$ with $P$ satisfying the general center conditions
+above. Use boxes as in the proof of
+Theorem~\ref{thm:primemarks}, with $S$ enlarged at the
+outset for the uniform hyperplane assertion of
+Proposition~\ref{prop:sevenprime}. Choose the three
+auxiliary primes just described outside $S$ and distinct
+from $p_0$.
+
+At $S$ and at every prime other than $p_0$ we can find
+directions whose radial outputs are in the desired boxes
+by taking outputs near $P$, as in that proposition.
+At $p_0$ the uniform assertion gives an integral radial
+output, since the primitive center reduces to a smooth
+boundary point. At the three auxiliary primes instead
+use the respective basis direction neighborhoods for each
+column. The outputs remain integral there since the
+cubic values are units. Apply Lemma~\ref{lem:onepole}
+on $V$ three times with these additional direction
+conditions, excluding all previously used primes as new
+poles. This use of the lemma is legitimate because its
+proof keeps the projective directions in any given open
+neighborhoods at the chosen finite places, by including
+them in its working set. We get
+\[
+           A_i=p_i(P-B(w_i)w_i/C(w_i)),\qquad
+           v_i=A_i-p_iP\quad(1\le i\le3).
+\]
+The directions of the $v_i$ are those of the $w_i$.
+Hence they span a three-space with all the properties
+proved above. Put $Q(y)=B(\sum v_i y_i)$ and
+$E(y)=C(\sum v_i y_i)$. The displayed identity of the
+theorem follows by substitution. The same column argument
+as before proves integrality, the congruence and failure
+to represent one. Evaluating at each axis gives the
+individual coefficient identities. On $T=1$ an integral
+$X_0$ exists exactly under the congruence in
+\eqref{eq:single}. At $y=e_i/p_i$ the radial derivative
+of $Q+E$ is $-Q(e_i)/p_i^2\ne0$. Each mark works away
+from its own prime, proving the local assertion.
+\end{proof}
+
+\subsection{The arithmetic left on this tangent}
+
+For the ternary problem clear a common denominator in
+$Q,E$. Write $L(y)=\sum p_i y_i$. There is an exact
+equivalence between \eqref{eq:single} and existence of
+a primitive integer triple $w$ with
+\[
+ E(w)\ne0,\qquad E(w)\mid Q(w),\qquad
+                  -\frac{Q(w)}{E(w)} L(w)\equiv1\bmod p_0 .
+\]
+Indeed write $y=kw$ and use $k\ne0$ by the congruence.
+The six points have no rational member, so the vanishing
+of both values is impossible. Conversely the quotient
+with the negative sign supplies $k$.
+
+At every good prime dividing $E(w)$ the primitive direction
+must reduce to a fixed point of Frobenius on the six points.
+There is no restriction to a proper subgroup of an abelian
+quotient of $S_6$ from this condition alone. The stabilizer
+contains odd permutations as well as the identity. In
+particular the simple residue-subgroup obstruction of
+Section~\ref{sec:norm} cannot be inferred this way.
+This does not prove that the divisibility can be achieved.
+
+In fact the same fixed ternary problem admits infinitely
+many rational solutions integral except for one new simple
+prime pole, satisfying the congruence at $p_0$. Apply
+Lemma~\ref{lem:onepole} with center zero, using the marks
+for the local radial outputs. The rational solutions are
+dense on $Q+E=0$ since the inverse on $E\ne0$ takes the
+projective direction. Thus even on this one surface a
+supply of separate prime denominators is already available.
+Failure on the tangent alone would not imply failure on
+$D=1$, where $T$ may vary.

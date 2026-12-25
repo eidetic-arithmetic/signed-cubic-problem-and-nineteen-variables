@@ -1,0 +1,100 @@
+\section{Seven and eight singular points in linear general position}
+\label{sec:normalcurve}
+
+The final question of \texttt{The-Last-Denominator.md}, Section IX
+(version \texttt{f9023bd}), suggests generalizing its twisted cubic
+by interpolating a rational normal curve. There is an asymmetry
+between the next two degrees.
+
+\begin{theorem}\label{thm:normalcurve}
+Assume the octonary cone hypotheses of Theorem~\ref{thm:gauss}.
+Suppose the geometric singular set contains a Galois-stable
+set of $e+3$ distinct points spanning a projective $e$-space
+$W$, every $e+1$ of them independent.
+\begin{enumerate}
+\item For $e=4$ this is impossible. In fact the configuration
+forces a rational line of zeros, even without the Gauss hypotheses.
+\item For $e=5$ the cubic has a smooth rational point and satisfies
+weak approximation at the finite places on the smooth locus.
+In particular the translated problem on full lattice cosets
+is decidable in this case.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We give the interpolation explicitly. Over the algebraic closure
+put the first $e+1$ points at the coordinate vertices, the next
+at $(1:\cdots:1)$ and the last at $(c_0:\cdots:c_e)$. The
+$c_i$ are nonzero and pairwise distinct by the minors. The map
+with coordinates
+\[
+                   b_i(s,t)=\prod_{j\ne i}(s-c_j^{-1}t)
+\]
+has the prescribed points at $s/t=c_i^{-1},\infty,0$.
+The forms are independent by evaluation at the vertices, so
+the image is a rational normal curve. It is unique: normalize
+the last two parameters to infinity and zero. Each coordinate
+must vanish at all the other vertex parameters, its leading
+coefficient is fixed up to common scale by the point at infinity,
+and the values at zero force the vertex parameters to be
+proportional to the $c_i^{-1}$. Thus both $W$ and the curve
+descend. The genus-zero curve has rational divisors of degrees
+$e$ and $e+3$ from a hyperplane and the marked set. For $e=4,5$
+these degrees are coprime, so a rational divisor of degree one
+exists and Riemann--Roch gives a rational point. Henceforth
+use a parametrization $b$ by degree $e$ forms over $\Q$.
+
+The pullback of $C$ vanishes twice at each mark and
+$2(e+3)>3e$, so the curve lies on $X$. Dividing the row
+$dC_b$ by the binary form of the marks leaves a row $R$
+of degree $e-3$, possibly zero. On $W$ use the monomial
+basis $b(1,t)=(1,t,\ldots,t^e)$. Then
+\[
+              R(1,t)b(1,t)=R(1,t)b'(1,t)=0
+\]
+by Euler and differentiation. When $e=4$, differentiating
+the first identity gives $R'(1,t)b(1,t)=0$ where the prime
+denotes the affine derivative. This derivative row is constant,
+so it kills $W$ by spanning. The remaining constant row
+on $W$ must vanish as well. Consequently every point of
+the curve is singular for the restriction to $W$ in the
+sense of vanishing first derivatives, even if that restriction
+is zero. Every chord between two rational parameters lies
+on $X$ by the two double roots. This proves the first claim.
+
+For $e=5$ the ambient row $R$ cannot vanish identically,
+since the curve has rational points and there is no rational
+singularity. Nor can its entries have a nonconstant common
+factor. A root of such a factor would give a singular
+point of degree at most two. A conjugate pair gives a rational
+line by joining its members, excluded by $k(C)\le1$.
+Thus the residual binary quadratics have no base point and
+the normal map is nonconstant. Every rational parameter
+away from the marks supplies a smooth rational point.
+
+We recall the approximation step to specify exactly which
+line argument is being used. At a general parameter the
+second form on the tangent quotient is nonzero by separability
+of the nonconstant normal map. The tangent section is integral
+by the polar fiber bound in Corollary~\ref{cor:component}.
+Use the rational map choosing a parameter and then a tangent
+direction at $b$, returning the third intersection. For a
+general smooth local target $P$ the equation $R(s,t)P=0$
+has two simple roots. Indeed a base-point-free system of
+binary quadratics contains a squarefree member, so its
+discriminant in the target is a nonzero quadratic and cannot
+vanish on $X$. Avoiding finitely many bad parameters costs
+only finitely many hyperplanes. The target normal avoids
+the curve of normals by Theorem~\ref{thm:gauss}, so the
+target is smooth on either chosen tangent section. Over a
+quadratic local extension splitting the roots, the same
+holds on a neighborhood by simplicity. Tangent parametrization
+is dense at smooth local points of the section. Thus the
+image closure over that field contains a whole neighborhood
+of $P$. Apply the coalescing and two-center argument of
+Theorem~\ref{thm:pairs} with this map in place of the three
+tangent operations. Only one quadratic step is needed for
+each target, and the map may depend on the place and target.
+The coset assertion follows by scaling and the singular-prime
+test as in Corollary~\ref{cor:pairdecision}.
+\end{proof}

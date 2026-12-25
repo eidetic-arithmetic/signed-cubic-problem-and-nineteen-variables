@@ -1,0 +1,150 @@
+\section{Existence when the mixed difference vanishes}
+\label{sec:convolution}
+
+\begin{theorem}\label{thm:convolution}
+For active polynomials of block sizes $3,2,1$ all conclusions of
+Theorem~\ref{thm:triangle} hold with \emph{arbitrary}
+$M$ of degree at most three. More explicitly, take
+\[
+       G(x,u)+H_1(y_1,v)+H_2(y_2,v)+J(z,u+v)+M(u,v)
+\]
+with smooth ternary cubic top in $x$ alone and nonzero
+coefficients of $y_1^3,y_2^3,z^3$. All the displayed
+polynomials have degree at most three. The counting
+statement allows rational linear coordinates as in
+Section~\ref{sec:sf}. Activity is needed here only
+in the triple-root case of the proof.
+\end{theorem}
+\begin{proof}
+It remains to treat equal mixed coefficients. By
+subtracting scalar polynomials in $u,v,u+v$ separately
+one can then remove $M$ altogether, including its
+quadratic and lower terms. Incorporate them in the other
+blocks. Use the same scalar progressions, product weights,
+major arcs and real patch as in Theorem~\ref{thm:triangle}.
+Write $t=u+v$. The following argument allows a repeated
+root in the binary cubic $J_3(z,t)$.
+
+\paragraph{A maximal Fourier estimate.}
+First suppose that $J_3$ is not a cube up to scalar.
+Use a smooth cutoff in $t/B$ equal to one on all needed
+sums of parameters and write
+\[
+ K(\alpha,\theta)=\sum_{z,t} w(z/B,t/B)
+                    \e(\alpha J(z,t)+\theta t).
+\]
+We claim that on the minor arcs $\mathfrak m$
+\[
+ \int_{\mathfrak m}\sup_\theta |K(\alpha,\theta)|^6\,d\alpha
+                           \ll B^{9-\eta}
+\]
+for some $\eta>0$. Uniformly in $\theta$ the scalar
+cubic Weyl inequality in $z$ gives $K\ll B^{2-\lambda}$
+there, for some $\lambda>0$. Indeed use the Dirichlet
+approximation in Section~\ref{sec:triangle}; multiplying
+by the fixed nonzero leading coefficient reduces the
+denominator by at most a fixed factor. Partial summation
+handles the weights.
+
+The joint fourth moment on the two circles is
+$O_\epsilon(B^{4+\epsilon})$. To see this set
+$\sigma=(1,1,-1,-1)$ and impose
+\[
+      \sum_i\sigma_i t_i=0,\qquad
+      \sum_i\sigma_i J(z_i,t_i)=0.
+\]
+Eliminate $t_4$ and apply \cite{fourcount} in seven
+variables. We check the exceptional spaces explicitly.
+For squarefree binary top the unrestricted signed sum
+has critical codimension eight. Restriction to a
+hyperplane loses at most two in codimension, since
+one drops one partial equation and then restricts
+the ambient space by one dimension. A vector five-space
+of zeros would give critical dimension at least three
+by the two normal partials, impossible.
+
+For a double root change binary coordinates geometrically
+to write $J_3=r^2s$. The old $t$ is $c r+d s$ with
+$cd\ne0$ since the $z^3$ coefficient is nonzero.
+Criticality on the hyperplane gives
+$2r_i s_i=c\mu$, $r_i^2=d\mu$ for a common multiplier.
+For nonzero multiplier this gives dimension at most one.
+The remaining critical space is $r=0$, $\sum\sigma_i s_i=0$,
+of dimension three. Any vector five-space of zeros
+would have to contain this entire space by the same
+normal-partial argument. Varying $s$ along it would
+force all $r_i^2$ equal on the five-space. The image
+in $r$ would have dimension at most one, a contradiction.
+An affine five-plane would give such a vector space
+at the top. This proves the fourth moment bound.
+
+Bernstein's inequality for trigonometric polynomials
+of degree $O(B)$ gives
+\[
+  \sup_\theta|K|^4\ll B\int|K|^4\,d\theta
+\]
+at each
+$\alpha$, by integrating on a short interval around
+a maximum. Multiplying by the squared Weyl bound proves
+the claim.
+
+\paragraph{Convolution.}
+Let $A_u,D_v$ be the private sums in $x$ and $(y_1,y_2)$
+including parameter weights. Fourier inversion in $t$
+and Parseval bound the full sum by
+\[
+       \|A\|_2\|D\|_2\sup_\theta |K|.
+\]
+The first two factors have circle norms of orders two
+and three bounded respectively by $B^{2+\epsilon}$
+and $B^{3/2+\epsilon}$ as in Section~\ref{sec:triangle}.
+H\"older with the maximal estimate saves a power over
+$B^5$, as required.
+
+\paragraph{A triple root.}
+Here a rational shear in $z$ removes $t$ from the top
+of $J$. Absorb the remaining pure $t$ terms into a
+binary quadratic in $u,v$. If this introduces a mixed
+$uv$ term, keep it for the moment. The resulting
+polynomial has the form
+\[
+   G_0(x,u)+H_0(y_1,y_2,v)+R(z)+c z(u+v)+buv .
+\]
+For $c=0$ use the shared-parameter shape of
+Theorem~\ref{thm:sf} with common parameter $u$ and
+distinguished scalar $z$. For $c\ne0$ put
+$z'=z+(b/c)v$. The only link between $(x,u)$ and
+$(y_1,y_2,v,z')$ is now $cuz'$. Use the other
+eight-variable shape of Theorem~\ref{thm:sf}.
+In either case the ternary top on $y_1,y_2,v$ is
+squarefree because on $v=0$ it is a squarefree binary
+cubic. The critical codimension is at least six by the
+private gradients.
+\end{proof}
+
+\begin{corollary}\label{cor:novanish}
+With $C$ as in Proposition~\ref{prop:triangle}, every
+integral level of
+\[
+                   C-1715u^2v+uv+v
+\]
+has Zariski dense integral points with finite approximation.
+The top is smooth with no projective line over $\Q_7$.
+Neither eight-variable form of Theorem~\ref{thm:sf}
+is obtainable even by a complex affine change.
+\end{corollary}
+\begin{proof}
+Use the same local tests as in Proposition~\ref{prop:triangle}:
+the changed terms vanish on each test subspace, and the
+unit derivative used there is unchanged. The smoothness
+test modulo five and the anisotropic section $v=0$ are
+unchanged. Theorem~\ref{thm:convolution} applies with
+equal mixed cubic coefficients. For the affine exclusion
+use the span of the Hessian matrices, including the
+constant term, which is invariant under changing the
+origin. The computation in \texttt{check\_three.py}
+again gives dimension 1997 and the same support and
+kernel tests as in Proposition~\ref{prop:triangle}.
+The constant term can only add constraints to the
+kernel tests on the linear part.
+\end{proof}

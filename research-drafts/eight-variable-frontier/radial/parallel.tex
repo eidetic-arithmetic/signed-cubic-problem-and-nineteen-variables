@@ -1,0 +1,153 @@
+\section{An alternative sufficient problem covering all eight variables}
+\label{sec:parallel}
+
+For larger singular loci we can keep four variables at the
+cost of restoring lower terms. Consider the following test.
+\begin{quote}
+For an integral cubic polynomial $f$ in four variables with
+smooth projective top, whose homogenization is not a cone,
+does smooth solubility in $\Z_p$ for every prime imply solubility
+in $\Z$?
+\end{quote}
+Smooth solubility means an exact zero in $\Z_p^4$ with
+nonzero gradient over $\Q_p$. The leading condition forces the projective closure
+to have at most isolated singularities, since its singular set
+misses infinity. At a singular point
+the quadratic Taylor term is nonzero, as otherwise the input
+is a translated cone. In anisotropic rank four there is no
+kernel available for the local perturbation in
+Section~\ref{sec:eight}. This is why we retain the smooth
+local hypothesis and use the singular-prime decision separately.
+
+\begin{theorem}[Parallel four-spaces]\label{thm:parallel}
+Assume the implication only for smooth closures and for
+the singular families specified below on the cone branch. Then
+every active eight-variable signed cubic is decidable, so
+$I_\infty\equiv_T I_7$ with at most one forward query.
+
+More precisely, apart from the existing decisions, a failure
+of the smooth integral local principle in eight variables
+forces failures on every member of an arithmetic progression
+of parallel four-spaces outside a proper closed set of
+parameters. Their common leading form is smooth and none
+is a translated cone. The four-space direction may be taken
+general. Unless the eight-variable input is a translated
+cone, one can require smooth projective closure as well. In
+the translated cone case the general closure is either
+smooth or has at least two distinct geometric singularities.
+\end{theorem}
+
+\begin{proof}
+Parametrize the original coset first. Write $C$ for the top,
+$G$ for the homogenization in nine variables, and $k$ for
+maximum rational vector dimension of zeros of a form.
+If $k(G)\ge3$, a projective plane in the closure either
+lies at infinity or meets the affine chart in an affine
+plane. Use the two decisions of \cite{planes}. In the
+remaining argument $k(C)\le k(G)\le2$. By the singular
+dimension lemma of \cite{eight}, Section 2, the affine
+critical locus of $C$ has dimension at most four. Thus
+a general rational vector four-space $W$ has smooth
+projective restriction of $C$, by avoiding the projective
+singular locus and applying Bertini on the smooth part.
+This step is what allows a fixed dimension even when the
+starting boundary has a positive dimensional singular set.
+
+Choose a basis of $W\cap\Z^8$ and extend to a unimodular
+basis by saturation. In these coordinates write
+\[
+        f_t(x)=F(x,t)=C_0(x)+Q_t(x)+L_t(x)+c_t,
+                \qquad x,t\in\Z^4 .
+\]
+The fixed top $C_0$ is smooth. The total polynomial is
+geometrically irreducible by restricting its top to $W$.
+For all sufficiently large primes and \emph{every} integral
+$t$, the fiber admits a smooth integral point. Indeed the
+fixed smooth reduction of $C_0$ makes the reduction of
+$f_t$ geometrically integral. Use uniform Lang--Weil,
+remove the singular locus and lift. The bound is independent
+of the lower coefficients.
+
+At each exceptional prime start with a smooth integral
+point of $F$. Perturb in its open patch so at least one
+$x$ derivative is nonzero. This is possible by geometric
+irreducibility and the degree bound for a nonzero derivative.
+The implicit function theorem keeps an integral fiber point
+with nonzero derivative for all nearby parameters. CRT
+now gives a full progression of integral $t$ with smooth
+integral points everywhere locally. This argument also
+retains any initial open requests after encoding them by
+a subcoset.
+
+The cone condition is closed in $t$. Indeed a vertex at
+infinity is impossible by smoothness of $C_0$. For a finite
+vertex $b$, comparison with $C_0(x-b)$ requires
+$Q_t=-\partial_b C_0$. The derivative map on vectors is
+injective by smoothness. Choose a linear left inverse, so
+the only candidate $b(t)$ is affine in $t$. Test the full
+polynomial identity with this candidate. If it holds on
+a dense set, $F=C_0(x-b(t))$ identically, contradicting
+activity. Thus we lose only a proper closed set.
+
+For the extra smoothness assertion suppose $F$ is not a
+translated cone. Then $G$ has zero translation radical,
+since a direction with nonzero last coordinate would give
+a finite vertex and the others would be dead. If $k(G)=0$,
+the nonary Hasse theorem of \cite{nonary} forces a local
+obstruction since any affine point gives a nonzero vector.
+Otherwise $1\le k(G)\le2$. By the same singular dimension
+lemma of \cite{eight} in nine variables the projective
+singular set of $G$ has dimension at most three. Its
+affine part projects to a proper closed subset after taking
+closure in parameter space. On the smooth locus of $F=0$
+the projection to $t$ is generically smooth in characteristic
+zero. It is dominant since every geometric fiber is a
+nonconstant hypersurface. Thus general fibers have no affine
+singularities, and smoothness at infinity follows from $C_0$.
+
+For a translated cone the affine singular locus is a
+translate of the critical cone of $C$, of dimension at
+most four. If its dimension is less than four the same
+argument works. Otherwise take the reduced union of its
+four-dimensional components. Its degree is at least two.
+Indeed degree one would give a unique linear component
+before translation, necessarily rational, contradicting
+$k(C)\le2$. A general parallel fiber meets that union
+in its degree many distinct points. To see this, the
+projective center at infinity of projection onto the
+parameters misses the closure of the singular locus,
+since $C_0$ is smooth. Thus the projection of each
+top-dimensional component to projective parameter space
+is finite, with pullback of the hyperplane bundle equal
+to the hyperplane bundle. Its degree is the degree of
+the component, and the general fibers are reduced by
+separability. Component intersections have smaller image.
+All these points are singular on the corresponding fiber.
+Generic smoothness on the ambient smooth locus again
+excludes any others for general parameters.
+
+All the open restrictions together still meet the progression
+in a set of full relative density by the polynomial grid bound.
+
+A global point on any retained fiber gives an original point.
+Consequently an everywhere smoothly soluble negative input
+forces the asserted entire family of failures. Under the
+hypothesis this cannot happen. Interleave the search for
+a plane and its decision, the search for an integral point
+and the search for a prime lacking a smooth point with
+the singular-prime decision of \cite{tools}. There is no
+need to certify absence of a plane. This gives termination
+in active dimension eight. Combine with \cite{eight} in
+higher dimensions and pass smaller inputs unchanged.
+\end{proof}
+
+\paragraph{Where the two questions differ.}
+Theorem~\ref{thm:cubes} keeps only a homogeneous level and
+explicit rational points. Theorem~\ref{thm:parallel} covers
+all eight-variable inputs, but retains the affine terms.
+Proposition~\ref{prop:norm} below disproves the unrestricted
+test. It would suffice to exclude entire progressions of
+failures as in the proof.
+Deciding individual fibers does not certify the absence
+of such a progression. Neither implication alone gives
+an unconditional reduction to seven.

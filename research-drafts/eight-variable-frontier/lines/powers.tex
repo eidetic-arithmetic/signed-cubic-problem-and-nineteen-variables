@@ -1,0 +1,84 @@
+\section{Every conductor on a smooth open}
+Shrink $V$ by requiring the three coefficient vectors of the
+binary quadratic $G_x(XT_1+YT_2,[T,D])$ to be independent.
+This is a condition on the underlying projective line.
+
+\begin{lemma}
+The new open is dense. At every point on it the second derivative
+of a linear height $b$ on $V$ at a critical point $b=\xi dP$
+has rank at least $2a$ for a noncube and $a$ for a cube,
+where $a=l-3$.
+\end{lemma}
+\begin{proof}
+For density it suffices to exhibit lines at infinity. Choose
+a general $x$ there with $A(x,0)$ of rank at least four,
+possible by Lemma~\ref{rankline} and its proof. Set
+$g=\nabla C(x)$, $B=A(x,0)$. If $g,By,\nabla C(y)$ are
+always dependent, project modulo $g$. The projected linear
+row has at least three independent entries, so divisibility
+in the polynomial ring gives
+$\nabla C(y)=L(y)By+Q(y)g$ for a linear and a quadratic form.
+On $\ker g$ the differential of the restricted cubic is then
+$L$ times the differential of $y^tBy/2$ restricted there.
+The restricted matrix has rank at least two. Equality of mixed
+partials forces the restricted $L$ to vanish (otherwise all
+differential rows are proportional to it). Thus $C$ vanishes
+on a hyperplane, impossible by geometric integrality.
+
+Write $J=dP$. On $\ker J$ the height Hessian is the restriction
+of $-\xi d^2P$, by twice differentiating the equations. Its
+kernel consists of the vectors $v$ in $\ker J$ satisfying
+\[
+                 (\xi d^2P)v=J^t\eta
+\]
+for some $\eta$. Projection of $\ker J$ to the sixteen spatial
+entries is injective: the two auxiliary derivatives are independent
+multiples by linear forms of the same nonzero binary quadratic.
+For a noncube the spatial block has rank at least $2l$ and
+there are no mixed spatial-auxiliary terms. The kernel thus
+has dimension at most $16-2l+4$. For a cube take coordinates
+so evaluation is at $(1,0)$. The second spatial block on the
+left vanishes. On the right it is the pairing of $\eta$ with
+$T_2G_x$, forcing $\eta$ to be a multiple of evaluation
+by independence of the three vectors. Thus the dimension is
+at most $16-l+1$. Subtract from fourteen.
+\end{proof}
+
+Let $\sigma_n$ be uniform probability on solutions modulo $p^n$
+reducing into this open, in the original eighteen coordinates,
+at a fixed integral frame. The total number is
+$|V(\mathbb F_p)|p^{14(n-1)}$ by smooth lifting.
+\begin{theorem}\label{allpowers}
+For $n\ge2$ and primitive $b$ modulo $p^n$,
+\[
+ |\widehat\sigma_n(b)|\ll_G p^{-an}
+     +{\bf1}_{\mathcal R(b\bmod p)}p^{-an/2},
+\]
+where $\mathcal R$ means rank one of the nine binary rows,
+the last row turned by a quarter-turn. In particular this
+estimate is uniform in $n$ and the frame.
+\end{theorem}
+\begin{proof}
+Partition the sum by the base point modulo $p$. Summation of
+the last digit eliminates every noncritical point. For
+either type put $h=2a$ or $a$ respectively. By
+Theorem~\ref{shortnormal} the proportion of possible base
+points is $O_G(p^{-h})$. At each use fourteen free coordinates
+in the residue ball, solving for the other four by a unit minor.
+These charts have integral Taylor coefficients around each
+lift, by formal substitution and inversion of the minor degree
+by degree. Their reductions modulo each power are bijective
+on the free digits.
+
+For $n=2m$ sum the last $m$ digits first. The height gradient
+in free coordinates must vanish modulo $p^m$. Each lift of
+a critical point to the next gradient precision costs a factor
+at most $p^{-h}$ by linearizing the gradient with the Hessian.
+Thus the bound is $O_G(p^{-mh})$. For $n=2m+1$, $m\ge1$,
+sum the last $m$ digits first, with the same condition.
+The intervening digit has normalized quadratic sum of modulus
+at most $p^{-h/2}$ by diagonalization: expand around the
+representative modulo $p^m$ to degree two, using $3m\ge2m+1$.
+The base-point count and the lifting proof give the result
+without a constant raised to the number of digits.
+\end{proof}

@@ -1,0 +1,182 @@
+\section{A separate intersection identity in each exceptional fiber}
+\label{sec:separate}
+
+We can prescribe a finite degree range before choosing
+the ternary section. The following restriction on branching
+then works throughout that range. We use only the existence
+of infinitely many lifted witnesses, regardless of the
+sizes of their relations.
+
+\begin{theorem}\label{thm:separate}
+Fix $N\ge9$. In the setting of Theorem~\ref{thm:nocubic},
+with the section hypothesis of Lemma~\ref{lem:twofixed},
+one can retain additional finite data in the specialization
+so that for $e\le N$ every plane branch curve other than
+the conic and cubic has equal multiplicities at the six
+marks. It meets the strict boundary on $Y$ at one point
+$q$ with $3q-L_D$ torsion. A geometrically non-Galois
+cover with infinitely many lifted witnesses must satisfy
+\[
+                    ed-3f\ \ge\ \frac{81}{\gcd(3,e)} .
+\]
+In particular the only possible indices up to nine
+are six and nine.
+\end{theorem}
+
+\paragraph{The finite data.}
+Take a common multiple $M$ of all integers through
+$100N^2$, and retain the joint action on labels, $M$-torsion
+and $M$-division points of marked differences. As in
+Section~\ref{sec:torsion}, this involves only one finite
+cover and finitely many prime tests.
+
+We give details of the geometric image. On $M$-torsion
+it is $\mathrm{SL}_2(\Z/M)$: the meridians on the cubic
+surface give full image at every prime as before. For
+each $\ell^a\Vert M$, powering two transvections with
+independent directions modulo $\ell$ by a multiple of
+$M/\ell^a$ prime to $\ell$ isolates that factor. In the
+basis of those directions their powers give all elementary
+matrices over the local ring, which generate by elimination.
+The joint label and torsion image contains pure $A_6$.
+Indeed the only possible common quotient other than
+a sign or the trivial group is $S_6$ itself. No product
+of these matrix groups maps onto $S_6$: the congruence
+kernels are solvable, and the only nonabelian simple
+composition factors are $\mathrm{PSL}_2(\mathbb F_\ell)$
+for primes $\ell\ge5$, none of order $360$.
+
+For every $\ell\mid M$, the subgroup fixing labels and
+all $M$-torsion still gives full translations on the
+$\ell$-division points of each difference. To see this,
+commute elements fixing labels and $\ell$-torsion with
+lifts of pure even label permutations fixing $M$-torsion.
+The commutators fix labels and $M$-torsion, and at level
+$\ell$ their translations are the differences of the
+original translation vectors and their permuted vectors,
+up to sign. In the six-coordinate description modulo
+constants of Proposition~\ref{prop:allmarks}, take a
+coordinate difference tensored with an arbitrary torsion
+vector and move one of its indices by a three-cycle
+fixing the other. This gives every coordinate difference
+tensored with every vector, hence surjects on each
+individual marked difference. Reduction of translations
+from $\ell^a$ to $\ell$ is multiplication by $\ell^{a-1}$
+on the target torsion. Fullness modulo $\ell$ thus gives
+fullness at $\ell^a$ by elementary module theory. Taking
+primary parts proves the assertion for every divisor of
+$M$. All these subgroup statements persist in the
+specialization with full joint arithmetic image.
+
+\paragraph{One fiber.}
+Use the blowup basis $U_j$ of Theorem~\ref{thm:covertrace}
+and put $k_j=D\cdot\pi_*U_j$. For a point $p\in P$
+write $I_p$ for all centers above it, including itself
+if blown up, and $t_p$ for the sum of $k_j$ there over
+centers on successive strict transforms of $P$. Then
+\[
+         \sum_{j\in I_p} k_j^2=e t_p,\qquad
+                       \sum_p t_p=ed-3f .
+\]
+Indeed $\pi^*D-eP'$ is supported on the exceptional
+fibers, with coefficients $e(P'\cdot U_j)-k_j$ in
+the total transform basis. Its part in each fiber
+is contracted by $\pi$, so pairing that part with
+$\pi^*D$ gives the first identity. The second was used
+in Theorem~\ref{thm:trees}.
+
+The five marked differences are independent modulo
+torsion over $\Z$. A relation space over $\Q$ would
+be invariant and hence the whole standard representation.
+If all differences were torsion,
+the finite group they generate would admit a faithful
+$A_6$ action (the kernel on labels is normal and a
+three-cycle moves a difference). On each primary part
+the kernel of reduction on its subgroup killed by the
+prime is solvable, and $A_6$ cannot embed in
+$\mathrm{GL}_2(\mathbb F_\ell)$: its determinant would
+be trivial and it contains a four-group, whereas in odd
+characteristic $\mathrm{SL}_2$ has only one involution,
+and at two the group is too small.
+
+All image cycles in the fiber have their $D$-contacts
+at the same $q$ as in Theorem~\ref{thm:trees}. Thus
+for any branch curve $B$ charged there, of degree $k$
+against $D$, we have
+\[
+                    (\pi_*U_j)_V=(k_j/k) B_V .
+\]
+Indeed subtract the two classes after cross multiplication
+by their degrees. The restriction to $D$ is trivial.
+Using $\sum a_i\sim2L_D$ and clearing denominators gives
+a relation of degree zero on the marks, proving the claim.
+This also covers degree zero. Consequently the fiber
+contributes $e t_p\|B_V\|^2/k^2$ to the trace bounded
+by $5ef$ in Section~\ref{sec:trees}.
+
+\paragraph{Division above the contact.}
+The dual isogeny kernel of order $f\le4N/3$ is stable
+under the full special linear image, hence is the full
+$n$-torsion for some $n$ with $n^2=f$ (apply elementary
+matrices to a vector of maximal order in each primary
+part). Identify the map on Jacobians with multiplication
+by $n$. Write $B=aH-\sum m_iA_i$ and suppose the entries
+are nonconstant. Let $g>0$ be the gcd of their pairwise
+differences. For $p\in T_B$, the orbit of $p$ over the
+field of labels and $M$-torsion has size at least
+\[
+                        (nk/\gcd(nk,g))^2.
+\]
+Indeed $nk\mid M$ since $k\le9N$. On the subgroup
+fixing those data, $\sigma p-p$ is a homomorphism to
+$J_E[nk]$ by the contact equation. Its image is stable
+under the torsion image fixing the labels: conjugating
+$p$ by an element fixing the labels changes it only by
+$nk$-torsion. This image of translations is therefore
+full torsion of some order dividing $nk$ (the possible
+sign restriction at two still contains an order-three
+element irreducible modulo two, so the same maximal-order
+argument works). In detail, the label kernel contains
+the full odd special linear factors and at least the
+sign kernel at two by the common quotient argument
+above (odd factors are generated by elements of odd order).
+Conjugates of $p$ thus have the very same translation
+subgroup. For a lift $\tau$ of a transposition $ij$,
+\[
+             nk[p-\tau p]=\pm(m_i-m_j)[a_i-a_j].
+\]
+The translations on this division point contain
+$(m_i-m_j)J_E[nk]$ by the finite data, proving the
+orbit bound.
+
+Distinct permutations of the multiplicity vector require
+disjoint sets of centers for fixed $k$, by the projection
+identity in a fiber. There are at least six permutations.
+Each center has $t_p\ge k$, and the variance of six
+entries separated when distinct by at least $g$ is
+$\|B_V\|^2\ge5g^2/6$ in the sum-of-squares convention.
+Thus
+\[
+ 5ef\ \ge\ 6\left(\frac{nk}{\gcd(nk,g)}\right)^2
+                     \frac{e}{k}\frac{5g^2}{6}
+            \ \ge\ 5efk .
+\]
+This forces $k=1$ and exactly six permutations, so
+$B$ is an exceptional curve, since chords have fifteen.
+It does not give a plane branch curve.
+
+\paragraph{The symmetric case.}
+A geometrically non-Galois cover must have an extra
+plane branch curve by the complement argument. For its
+strict transform all multiplicities are equal, so
+$3\mid k$ and $(k/3)(3q-L_D)=0$. By the fiber projection
+identity every $k_j$ in the fiber is also divisible by
+three. Thus $3\mid t_p$ and $9\mid e t_p$, giving
+$t_p\ge9/\gcd(3,e)$. The orbit of $q$ has at least
+nine elements. Indeed if $3q-L_D$ has order prime to
+three, subtract from $q$ its unique third in the cyclic
+group it generates to obtain a flex. Otherwise a multiple
+gives a nonzero three-torsion point, of orbit eight, and
+the orbit size of $q$ is also divisible by three by index.
+Summing over conjugates gives the claimed bound.
+\hfill$\square$

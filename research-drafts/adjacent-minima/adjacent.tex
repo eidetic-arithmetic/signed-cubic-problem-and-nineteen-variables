@@ -1,0 +1,707 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\title{Undecidability of equality between adjacent integer minima of a cubic}
+\author{Research draft for Jason Gray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a rational polyhedron with bounded slices indexed by the integers
+$n\ge2$. Minimize an integer cubic on the lattice points of each slice.
+We construct a fixed polyhedron and a fixed cubic for which the existence
+of equal consecutive minima is undecidable as the coefficient of one
+affine perturbation varies. In each even--odd pair the optimizer sets
+coincide and the minimum increases by a bit. The construction uses
+a rational cubic with an irrational direction of vanishing curvature
+and elementary rounding with three explicit quadratic units.
+A related comparison captures the integer zeros of one cubic.
+Its decidability remains open. We also compress quadratic systems
+to one cubic on optimizer states and prove an obstruction to removing
+that restriction while preserving all successful lifts.
+\end{abstract}
+
+\section{The two questions}
+An algorithm for minimizing over a given finite slice can always
+enumerate it. Even the whole sequence of minimum values is computable.
+We ask whether the search for a repeated value at adjacent positions
+can be made to terminate on every input. Our input coefficient ranges
+over the nonnegative integers. All variables of the program, including
+the slice parameter, count towards total degree. The central step is
+to force an arbitrary tuple to occur as freely optimized coordinates
+with a large cost gap to all other outputs.
+
+\begin{theorem}\label{freehalt}
+There is no algorithm deciding, for an integral cubic on
+a rational polyhedron with one designated coordinate $n$,
+whether the integer minima on slices $n$ and $n+1$ ever
+agree for $n\ge2$. This holds with fixed dimension, nonempty
+bounded slices and positive costs on their integer points.
+Even testing just the pairs $2t,2t+1$ is undecidable.
+Within a pair the two costs on the common free variables
+have identical sets of minimizers and differ at the
+minimum by zero or one. One may fix the polyhedron
+and all coefficients of degree at least two.
+Equivalently there is no computable upper bound on first
+equality on the soluble inputs in this family.
+\end{theorem}
+
+\begin{theorem}\label{signedfree}
+For every signed integral cubic $F$ one can effectively
+construct two integral joint cubics on a common rational
+polyhedron with bounded nonempty integer slices $t\ge1$.
+The two minimum values agree at some integer $t$ exactly
+when $F$ has an integer zero. In that case they agree
+infinitely often. The two costs differ only by a linear term and have the
+same minimizers on every slice. A minimizing tuple of the first cost
+on any successful slice gives a zero by linear decoding.
+\end{theorem}
+
+All degrees include the parameter. We impose no convexity
+or uniqueness promise. The first theorem uses a larger
+class of comparisons than the second. In particular these
+results do not decide single-cubic feasibility. For comparison,
+\href{https://github.com/Jason1649/Math/blob/c2bd6a79c/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/Ramanujan-challenges/breakthrough-secant-real-s2/useful-tools-on-cubic/six-inventions/44-one-cubic.md}{Chapter 44}
+uses a strongly convex joint cubic and applies a cubic to
+differences of minimum values.
+
+\section{A uniform approximation in a thin region}
+
+Set
+\[
+ a=\sqrt2,\quad b=\sqrt3,\quad c=\sqrt6,\quad
+ \alpha=(a,b,c),\quad k=(b/a,a/b,-1/c)=(3,2,-1)/c,
+ \quad \nu=(b,a,-1).
+\]
+Use the scalar product with diagonal weights $\alpha_i$,
+writing $|v|_\alpha^2=\sum\alpha_i v_i^2$.
+Then $\langle v,k\rangle_\alpha=\nu\cdot v$.
+
+\begin{lemma}\label{slab}
+For every sufficiently large real $S$, every interval
+of length $S$ and every $v\in\mathbb R^3$, there are
+an integer $t$ in the interval and $z\in\Z^3$ with
+\[
+ e=z-t\alpha+v,\qquad
+       \|e\|_\infty\le 10^{-3},\qquad |\nu\cdot e|\le S^{-2/3}.
+\]
+\end{lemma}
+
+\begin{proof}
+We give a constructive proof. Order the embeddings of
+$\Q(a,b)$ by the signs of $(a,b)$ as $++,+-,-+,--$.
+For real coordinates $(t,z)$ take the four linear forms
+\[
+    T_{\epsilon\eta}=t+\epsilon z_1/a+
+            \eta z_2/b+\epsilon\eta z_3/c.
+\]
+The inverse takes signed averages multiplied respectively
+by $1,a,b,c$. In particular elements of $\Z[a,b]$ have
+embedding vectors in the image of the integer lattice:
+$u+v_1a+v_2b+v_3c$ corresponds to $(u,2v_1,3v_2,6v_3)$.
+The last form on differences $(\Delta t,\Delta z)$ equals
+$-\nu\cdot(\Delta z-\alpha\Delta t)/c$.
+
+Here is an explicit covering bound. For any positive
+$R_i$ of product one there is a unit $U$ in $\Z[a,b]$
+with $|U_i|\le 10R_i$ in each embedding. Indeed the
+logarithms of the absolute conjugates of $1+a,2+b,5+2c$
+are the three nonconstant sign columns of the four by
+four Hadamard matrix, multiplied by the corresponding
+positive logarithms. These columns span the sum-zero
+hyperplane. Express $(\log R_i)$ in this basis and round
+each coefficient to a nearest integer. The product with
+these integer exponents is the required unit since the
+three inverses belong to the ring and the loss is at most
+$\sqrt{(1+a)(2+b)(5+2c)}<10$.
+For any target of four real numbers, expand it in the
+embedding columns of $U,aU,bU,cU$ and round the four
+coefficients. The error in position $i$ is at most
+$5(1+a+b+c)R_i<34R_i$.
+
+Let $T$ be the midpoint of the interval and use the target
+given by $(T,T\alpha-v)$. Choose
+\[
+ (R_1,R_2,R_3,R_4)
+       =(S^{11/12}, S^{-1/12}, S^{-1/12}, S^{-3/4}).
+\]
+For the resulting integer tuple the first coordinate error
+is at most $34S^{11/12}$. In each component of $e$
+the first embedding cancels, so $\|e\|_\infty\le
+34c S^{-1/12}$, and $|\nu\cdot e|\le34c S^{-3/4}$.
+These imply the stated bounds, for instance for $S\ge10^{60}$.
+The same proof allows an interval of any fixed positive
+fraction of $S$, after increasing the threshold.
+\end{proof}
+
+\section{One rational cubic}
+
+Use integer $t\ge1$, $0\le y\le t$, $0\le z_i\le4t$.
+With $K=10^9$ put
+\[
+ G(t,z,y)=\sum_i(z_i^3-3\alpha_i^2t^2z_i)
+       +6y(z_1z_2-tz_3)+3y^2\sum_i k_i^2 z_i+K y^3 .
+\]
+All coefficients are rational. Write $h=z-t\alpha$,
+$A=2\sum_i\alpha_i^3$. Exact expansion gives
+\[
+ G+A t^3=3t|h+ky|_\alpha^2+K y^3+
+ \sum_i h_i^3+6y h_1h_2+3y^2\sum_i k_i^2 h_i .             \tag{1}
+\]
+The last three terms are bounded in absolute value by
+$10^8(y+1)^3$ if $\|h\|_\infty\le100(y+1)$.
+Outside that range use the original expansion of the
+pure cubes, whose excess is
+$\sum_i h_i^2(z_i+2\alpha_i t)\ge2t\|h\|_\infty^2$.
+The mixed term is bounded by $60ty\|h\|_\infty$ using
+$z_2\le4t$, and the $y^2$ term is nonnegative. Thus for
+$\|h\|_\infty>100(y+1)$ the excess including the other
+terms is at least $t\|h\|_\infty^2+K y^3$.
+For a uniform bound use the same split at $100y$
+instead, obtaining $G+A t^3\ge (K-10^8)y^3$.
+At $y=0$ nearest integer rounding costs at most $10t$
+above $-At^3$.
+
+Fix any desired nonnegative integer $x$ and take a
+large integer $S$. Choose $t\asymp S^2$ by
+Lemma~\ref{slab} with $v=kx$, so that $z_*$ supplied
+by the lemma is feasible and
+$e=z_*-t\alpha+kx$. Write $e_\perp$ for the weighted
+orthogonal projection off $k$, and $B_t=3t|e_\perp|_\alpha^2$.
+For every feasible $z,y$ we have
+\begin{align}
+ G(t,z,y)+At^3&\ge B_t+10^7 y^3-10^8,                 \tag{2}\\
+ G(t,z_*,x)+At^3&= B_t+o(S).                          \tag{3}
+\end{align}
+Indeed the projection of any nonparallel integer
+difference $z-z_*$ has weighted length at least
+$1/\sqrt{14}$ by the integral cross product with
+$(3,2,-1)$. Therefore $e_\perp$ already gives the
+shortest transverse component. Apply (1) in the small
+range, using $(y+1)^3\le8y^3$ for $y\ge1$, and the
+large range estimate otherwise. The longitudinal cost
+in (3) is $O(t S^{-4/3})=o(S)$.
+Moreover for each fixed $y\ne x$ the bound (2)
+improves by $\gg_{x,y}t$ for sufficiently large $S$.
+For parallel differences this follows from
+$z-z_*=j(3,2,-1)$ and $jc+y-x\ne0$, bounded away from
+zero over integer $j$. For nonparallel differences use
+the strict projection gap.
+
+\section{Passing the choice to an independently optimized smaller scale}
+
+For $m$ outputs take $t_1=t$ and free integer variables
+\[
+ 1\le t_{i+1}\le t_i,\quad 0\le y_i\le t_i,\quad
+                 0\le z_{ij}\le4t_i\qquad(1\le i\le m).
+\]
+In particular these are linear constraints. Set $C=10^6$.
+Use either $\delta=0$ or $\delta=1$ in the sum
+\[
+ P_\delta=C t_{m+1}^3+
+ \sum_{i=1}^m\left(Ct_i^3+G(t_i,z_i,y_i)-\delta y_i^3
+                      +t_{i+1}y_i^2-t_i t_{i+1}\right).
+\]
+Denote the optimum of a suffix with $j$ outputs and first
+scale $t$ by $V_j(t)$, suppressing $\delta$. Let
+$c_0=C$, $c_j=C-A$ for $j>0$. We prove the following uniform discrete estimate,
+writing $W_j(s)=V_j(s)-c_j s^3$:
+\[
+ W_j(s)-W_j(S)\ge -(s+11S)(s-S)^2
+                       \qquad(s,S\ge1).                    \tag{4}
+\]
+In particular $V_j$ is increasing, since for $s>S$ one has
+$c_j(s^2+sS+S^2)>(s+11S)(s-S)$. Both claims hold
+at zero depth. For the induction take the actual next
+scale $u\le s$ of an optimizer at $s$. By (1),
+$W_j(s)\ge V_{j-1}(u)-su$. At $S$ take output zero,
+nearest integer rounding, and the next scale
+$v=\min(u,S)$. Thus $W_j(S)\le V_{j-1}(v)-Sv+10S$.
+By induction $V_{j-1}(v)\le V_{j-1}(u)$.
+For $s<S$ the loss is at most $10S$.
+For $s>S$ it is at most $10S+(s+S)(s-S)$, since
+$su-Sv\le s^2-S^2$ in both cases $u\le S$ and $u>S$.
+As $|s-S|\ge1$ this proves (4).
+We also use the coarse bounds
+$V_j(t)\ge c_j t^3-t^2$ and
+$V_j(t)\le c_j t^3+10t+m(C+10)$, by positivity of the
+remaining suffix and the trial with all subsequent
+scales one and output zero.
+
+\begin{lemma}\label{freevisit}
+For either choice of $\delta$ and each prescribed vector
+of nonnegative integers, there are arbitrarily large
+integer $t$ at which every optimizer has exactly these
+outputs. Along a sequence of such $t$ the gap to every
+different output tends to infinity.
+\end{lemma}
+
+\begin{proof}
+Induct on the number $j$ of outputs, starting with the
+empty vector. Take $S$ tending to infinity along the
+sequence already obtained for the last $j-1$ entries.
+Write $c'=c_{j-1}$. For the first entry $x$ choose
+$t$ by the slab lemma in
+$[3c'S^2,3c'S^2+S]$ as in (2)--(3).
+The smaller scale is forced to be exactly $S$.
+
+Here are the details of that assertion. Put
+$D(s)=V_{j-1}(s)-ts$. For all large $S$ and $s\ne S$,
+\[
+                    D(s)-D(S)\ge c'S(s-S)^2.                \tag{5}
+\]
+Indeed the cubic and linear terms give at least
+$c'(s+2S)(s-S)^2-S|s-S|$. By (4) the other loss is
+at most $(s+11S)(s-S)^2$. Since $|s-S|\ge1$ and
+$c'>10^5$, this proves (5). For the proposed output the cost above
+$c_jt^3+B_t+D(S)$ is at most $Sx^2+o(S)$.
+For any competitor with cost within $\sqrt S$ of this
+upper bound, (2) and (5) imply $s-S=O_x(1)$ and
+$y=O_x(1)$ by the nonnegative term $sy^2$.
+The strict improvement after (3) forces $y=x$,
+since $t\asymp S^2$. Now $sy^2-Sx^2=O_x(1)$,
+so (5) forces $s=S$. Any different output in the
+remaining suffix pays the induction gap, because
+the first block can be kept unchanged when replacing
+the suffix by its optimum. This proves the lemma.
+\end{proof}
+
+This use of a second scale is essential to the argument:
+the acceptable longitudinal error costs $o(S)$, while
+a competing unbounded output costs at least $sy^2$.
+No simultaneous approximation in a dimension increasing
+with the number of outputs was required.
+
+\subsection{An explicit visit without enumeration}
+
+In fact let $g\ge1$ be a requested gap and
+$x_1,\ldots,x_m$ the requested outputs. Start at
+\[
+             t_{m+1}=\max(10^{96},\lceil g\rceil,
+                              x_1^{12},\ldots,x_m^{12}).
+\]
+At each step with successor $S$, choose a slab point
+as above, and keep $z_*$ as the proposed minimizing triple.
+The outer slice satisfies
+\[
+         t_1\le (4C t_{m+1})^{2^m}.
+\]
+We check that this particular state wins by at least $g$
+against every other output vector for either $P_\delta$.
+
+Write $r=S^{1/12}\ge10^8$, $x=x_i\le r$.
+Let $A_*$ denote the head cost $G-\delta x^3$ at the
+proposal and $A'$ its value at $y,z$. Put $D=A'-A_*$.
+We claim
+\begin{align*}
+ D&\ge-S,\\
+ D&\ge S(x^2+2)\quad
+       (y\ne x,\ y^2<2(x^2+2)),\\
+ D&\ge0\quad(y=x).
+\end{align*}
+Indeed after subtracting the common $-At^3+B_t$ the
+proposed cost is at most
+$3t r^{-16}+2\cdot10^9(r+1)^3<S/2$.
+This uses $|\nu\cdot e|\le r^{-8}$ and
+$|k|_\alpha^2\ge1$. Equation (2) gives the first claim.
+For the other claims take $y\le2r$ and any competitor
+other than the proposal. Outside the small range of (1)
+the large range estimate suffices. Inside it the
+remainder including $(K-\delta)y^3$ is at least $-10^8$.
+A nonparallel difference gives excess squared norm over
+the transverse minimum greater than $1/100$.
+For a parallel difference the longitudinal displacement
+from the proposed value is $(jc+y-x)k$ for $j\in\Z$.
+Unless $j=0,y=x$ its scalar has absolute value at least
+$1/(20r)$: for $|j|>2r$ this is immediate, and otherwise
+multiply by its conjugate and use the nonzero integral
+norm. After the proposed longitudinal error, squared
+norm above the transverse minimum is at least
+$1/(2000r^2)$. Since $t\ge 3\cdot10^5 S^2$ this gives
+both remaining claims.
+
+If $y=x$ but $s\ne S$, (5) pays for both the change
+$(s-S)x^2$ and a gap of $S$. For a different $y$ with
+$y^2\ge2(x^2+2)$, either $2s\ge S$, in which case
+$sy^2\ge S(x^2+2)$, or (5) supplies that much.
+Thus in every case with changed head output or changed
+successor the loss is at least $S$. Otherwise the
+same-output inequality and induction suffice.
+The script \texttt{construct.py} builds such visits by
+integral arithmetic in the power basis and checks the
+slab bounds independently using rational intervals.
+The bound depends on the prescribed tuple. It gives
+no computable bound on which tuple first solves a
+given system.
+
+\section{Two comparisons and their different logical strengths}
+
+Write signed inputs as differences of pairs of nonnegative
+outputs, denoting the linear map by $\pi$. Given finitely
+many perturbations $R(y)$ of degree at most three, choose
+a positive integer $M$ clearing the denominators in $P_0$
+and large enough that
+\[
+           |R(y)|\le (M/2)(1+\sum_i y_i^3)
+\]
+for every perturbation. Twice the maximum coefficient
+one-norm suffices before rounding up to a suitable multiple.
+At every fixed requested vector $x$, along the sequence
+of Lemma~\ref{freevisit} for $\delta=1$, all the costs
+$M P_0+R(y)$ eventually attain their minima only at
+output $x$. Indeed they equal
+$M P_1+M\sum_i y_i^3+R(y)$ and the last two terms
+are bounded below uniformly and fixed at $x$.
+The same argument works with a pointwise minimum of
+the listed perturbations. This step retains all
+competing outputs, however large.
+
+\begin{proof}[Proof of Theorems~\ref{signedfree} and \ref{freehalt}]
+For a single cubic introduce signed product variables
+$w_{ij}=X_iX_j$ and replace two factors of every cubic
+monomial by the corresponding variable. The result,
+including the product equations, is a system of integral
+quadratics. More generally start with any finite system
+$Q_i=0$ of integral quadratics and encode all its signed
+variables by $\pi y$. Use one binary selector $b_{i,\pm}$
+per signed test, with $b\ge0$ integral and $\sum b\le1$.
+Write $B=\sum b$. On the same polyhedron compare for
+$\epsilon=0,1$ the costs
+\[
+    M P_0+\sum_{i,\sigma=\pm1}
+              b_{i,\sigma}\,4\sigma Q_i(\pi y)
+                            +(2+\epsilon)B .                  \tag{6}
+\]
+Choose $M$ as above for all the finitely many possible
+perturbations, including the empty choice.
+Take $M$ also large enough that $M P_0$ has coefficients
+divisible by four. At $\epsilon=0$ all objective values
+are even, congruent to $2B$ modulo four. Thus all
+minimizers have the same bit $B$, and every nonoptimizer
+loses by at least two. Adding $B$ preserves precisely the
+minimizers and the minimum increases by this bit.
+A minimizing tuple with $B=0$ must satisfy every equation,
+since otherwise a sign choice lowers the cost. Conversely
+given a solution prescribe any nonnegative encoding of it.
+By the perturbation argument both minima eventually use
+this output on its visiting sequence. Their selector costs
+are then both zero. This proves the signed assertion. The intermediate
+products were included to permit a sign selector in
+degree three. Merely adding the two minima for opposite
+cubic perturbations could hide opposite nonzero changes.
+
+For the single sequence use the fixed linear constraint
+$n=2t+\epsilon$, $0\le\epsilon\le1$ integral, $t\ge1$.
+Now (6) is one integral polynomial after the choice of
+$M$, and $\epsilon B$ has degree two. Put
+$L=100M(m+1)(C+10)$ and add $Lt$. This makes all
+integer costs positive and rules out equality on
+crossings from odd to even. Indeed each minimum
+before this addition lies between
+\[
+ M(c_m t^3-t^2-1)
+ \quad\text{and}\quad
+ M(c_m t^3+10t+m(C+10)).
+\]
+For the lower bound use $P_1$ and the uniform perturbation
+inequality, and for the upper bound take $B=0$.
+The leading cubic increment and $L$ strictly dominate
+the errors at $t,t+1$.
+
+Finally integer feasibility for finite systems of
+quadratics is undecidable by the Davis--Putnam--Robinson--%
+Matiyasevich theorem~\cite{dprm} and introducing product variables.
+One fixed Diophantine representation of a nonrecursive
+recursively enumerable set suffices, converting
+nonnegative variables by four squares and then splitting
+the fixed arithmetic circuit into quadratic gates.
+For the stronger coefficient assertion leave the
+nonnegative input $q$ as a signed variable $X_1$ and
+add the test $X_1-q=0$. Choose $M$ once using $q=0$.
+Add the common constant $4q$ to (6) on both slices.
+The resulting extra cost is
+$4q(1-b_{1,+}+b_{1,-})\ge0$ with index one assigned to
+the new test. This leaves the lower bound unchanged.
+The upper bound still holds with an extra three units:
+take all outputs zero and select $b_{1,+}=1$.
+Thus $L$ works unchanged. For each fixed $q$ the
+perturbation argument still applies, since the extra
+term is bounded independently of the visiting sequence.
+The parity argument is unchanged. This gives a fixed
+polyhedron and a fixed cubic plus $q$ times one fixed
+affine form. Each individual slice is finite and can
+be searched, so an upper bound for successful instances
+would decide feasibility. Conversely a decider would
+give a bound by searching the yes instances. This proves
+Theorem~\ref{freehalt}.
+\end{proof}
+
+Thus unrestricted first equality is undecidable even
+with a single change of one linear selector cost between
+the two slices of a pair. The signed subclass has the
+specific product equations and one final quadratic
+obtained from one cubic. The proof for arbitrary systems
+does not give a reduction back into that subclass.
+Nor does it address equality for strongly convex
+objectives or minimization of a single objective over
+all slices. The latter can choose a cheap parameter
+without ever encountering a pair of equal values.
+
+\paragraph{Exact checks.}
+The program \texttt{../descent/check\_freeoptimizer.py} verifies (1)
+symbolically and checks one block with $M=8$, the test
+$y-q=0$ and the common shift $4q$. The pairs
+\[
+ (t,x)=(10000003115,0),\ (10000004004,1),        (30000000580,2),\ (50000001265,3)
+\]
+give output $x$ both for $q=x$ and $q=x+1$, with respective
+minimum differences zero and one. The check uses rational
+bounds on $A$. Above the baseline
+$8((C-A)t^3+\min_s(Cs^3-ts))$ the exhibited excess
+is below $8\min(t,9\cdot10^8\cdot4^3)$. The selector
+with its shift is nonnegative. Thus the estimates after
+(1) exclude $y\ge4$. For smaller outputs
+$\|h\|_\infty\ge10$ gives either the large range bound
+or $\|h+ky\|_\infty\ge6$ in (1), with the cubic
+remainder absorbed by $Ky^3$ for $y\ge1$.
+For $y=0$ use the pure cube bound. This leaves a small
+finite box and a univariate terminal minimization.
+These examples exercise the arithmetic of the construction.
+The existence of infinitely many visits follows from the unit construction and induction.
+
+\section{Compressing the tests and removing the optimizer}
+
+Here we give a positive construction and a limitation for
+single cubic equations. The distinction is whether every
+integer assignment to the free coordinates is admissible.
+
+\begin{theorem}\label{weighted}
+Given integral quadratics $Q_1,\ldots,Q_r$ on nonnegative
+integer variables, there is a single integral cubic $H$
+on a longer chain such that at every integer optimizer
+of $P_0$, for all sufficiently large first scales,
+\[
+                     H=0\quad\Longleftrightarrow\quad
+                      Q_1(y)=\cdots=Q_r(y)=0 .
+\]
+Here $y$ consists of the outputs after the first $r$ blocks.
+The scale cutoff is computable from the list. Hence
+existence of a zero of one cubic on such optimizers above
+a supplied cutoff is undecidable.
+\end{theorem}
+
+\begin{proof}
+Use $H=\sum_{i=1}^r t_i Q_i(y)$. We give crude uniform
+bounds for \emph{all} optimizers. Every suffix is optimal
+at its own first scale. For the next scale $s$ after $t$,
+subtract the leading $c_jt^3$ and use the coarse bounds
+above (4). Thus
+\[
+ (C-A)s^3-s^2-ts\le 10t+m(C+10)
+\]
+where $m$ is the total number of outputs. In particular
+$s\le 2\sqrt t$ for large $t$. Conversely the trial
+$s=\lfloor\sqrt{t/(4C)}\rfloor$ and output zero give
+excess at most
+$Cs^3-ts+10t+10s+m(C+10)\le-t^{3/2}/(10\sqrt C)$
+eventually. Positivity of the suffix gives
+$s\ge\sqrt t/(10\sqrt C)$. These thresholds are effective
+by the displayed inequalities. At fixed $s$, comparing
+with output zero gives $9\cdot10^8 y_i^3\le10t_i$
+in each block by (1). Thus the magnitude of every
+$Q_i(y)$ is at most $B t_{r+1}^{2/3}$ for the maximum
+absolute coefficient sum $B$ (enlarged to at least one).
+For the first nonzero test $i<r$, the tail relative to
+$t_i$ is at most
+\[
+  rB\,t_{i+1}t_{r+1}^{2/3}/t_i
+        \le 4rB\,t_{i+1}^{-1/3},
+\]
+eventually less than one. The last nonzero term needs
+no comparison. The visits of Lemma~\ref{freevisit}
+cover any solution, with arbitrary prefix outputs.
+\end{proof}
+
+\subsection{How much freedom the coordinates retain}
+
+\begin{lemma}\label{dense}
+Fix all the outputs of $P_0$ to prescribed nonnegative
+integer values. Among the actual global slice optimizers
+with these outputs, the remaining coordinates
+$(t_1,\ldots,t_{m+1},z_1,\ldots,z_m)$ are Zariski dense
+in their full affine space over $\mathbb R$. This still
+holds after imposing any fixed positive lower cutoff on
+$t_1$.
+\end{lemma}
+
+\begin{proof}
+We refine the choices in Lemma~\ref{freevisit}. At a
+step with successor $S$, choose the limit of
+$(t-3c'S^2)/S$ arbitrarily in $(0,1)$. Choose the
+limiting transverse error $e_\perp$ arbitrarily in
+a small open disk about zero, and the limit of
+$S^{1/2}\nu\cdot e$ arbitrarily in $(-1/10,1/10)$.
+Indeed center the rounding construction at this real
+target for $t$, and replace $v=kx$ by $kx$ minus the
+desired error vector, whose longitudinal part is a
+multiple of $k$ of order $S^{-1/2}$. The bounds in
+the explicit proof give $o(S)$ error in time, $o(1)$
+in the transverse plane and $o(S^{-1/2})$ in the
+longitudinal coordinate. Keep the disk small enough
+for the projection argument in (2).
+
+For clarity, the longitudinal error now costs $O(S)$
+instead of $o(S)$. The same comparison as before first
+bounds $s-S$ and the output by constants, then forces
+the output $x$ by the strict gap of order $t$. With
+this output fixed, the minimizing $z$ is precisely the
+chosen lattice point for all sufficiently large $S$.
+Every other lattice point pays a strict gap of order
+$t$ by the projection argument or the nonzero parallel
+step. Hence the entire block cost $G$ cancels when
+comparing $s$ with $S$, and (5) again forces $s=S$.
+The choices at the different steps are independent.
+
+Make the following invertible polynomial coordinate
+change, with $R=t_{m+1}$:
+\[
+ R,\qquad u_i=t_i-3c' t_{i+1}^2,\qquad
+ (e_{i,\perp}^{(1)},e_{i,\perp}^{(2)},\nu\cdot e_i),
+ \quad e_i=z_i-t_i\alpha+kx_i ,
+\]
+using fixed linear coordinates in the transverse plane
+and the appropriate suffix constant $c'$ at each step.
+Along the constructed visits, $t_{i+1}$ divided by
+$R^{d_i}$ for $d_i=2^{m-i}$ tends to a positive fixed
+constant. Assign weights $1$ to $R$, $d_i$ to $u_i$,
+zero to the transverse coordinates and $-d_i/2$ to
+the last coordinate of each block. After dividing each
+coordinate by $R$ raised to its weight, the possible
+limits contain an open set with the first coordinate
+fixed to one. If a nonzero polynomial vanished, divide
+by the largest power of $R$ from its monomials and pass
+to the limit. Its top weighted part would vanish on this
+set. Setting the first coordinate to one cannot merge
+two distinct monomials of equal weight with identical
+other exponents. This is a contradiction.
+\end{proof}
+
+\begin{theorem}\label{erase}
+Use six outputs $(x,y,u,v,p,q)$ with the requested
+tests $p=xy$, $q=uv$, and allow arbitrarily many
+additional blocks. No one rational cubic in the chain
+coordinates can have both the following properties:
+\begin{enumerate}
+\item it vanishes on every sufficiently late optimizer
+whose outputs satisfy both tests,
+\item every unrestricted integral zero projects to a
+correct pair of products.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix any nonnegative output tuple satisfying both tests,
+with arbitrary nonnegative filler outputs. Lemma~\ref{dense}
+makes the polynomial identically zero on the entire
+affine fiber. Set the unused coordinates and fillers
+to zero. The resulting cubic $P$ in six variables vanishes
+on the entire product graph by polynomial identity
+on the nonnegative grid. Division gives
+\[
+                 P=(p-xy)A+(q-uv)B
+\]
+with $A,B$ affine. Indeed replace occurrences of $xy,uv$
+by $p,q$ respectively. The reduced monomials remain
+distinct on substitution back, since the smaller exponent
+in each input pair recovers the exponent of its product.
+
+Choose a nonzero integral pair $(l,h)$ killing the constant
+term of $L=lA+hB$. If a coefficient of $x,y,u,v$ in
+$L$ is nonzero, keep just that variable free among the
+four and put $(p,q)=j(l,h)$. The equation $L=0$ is
+homogeneous linear in the free variable and $j$ and
+has an integral solution with $j\ne0$. If all four
+coefficients vanish, put $p=q=0$ and choose
+$xy=-l$, $uv=-h$. Again $L=0$. Both cases give a
+false integral zero.
+\end{proof}
+
+\begin{theorem}\label{affinelifts}
+The obstruction of Theorem~\ref{erase} persists with
+any finite number of extra integer coordinates, under
+the following two requirements:
+\begin{enumerate}
+\item On each correct optimizer from that theorem one
+can obtain an integral zero by appending the values
+of one of a fixed finite list of rational affine maps
+of the entire state. The choice of map may be arbitrary.
+\item Every unrestricted integral zero, including choices
+of the extra variables outside those maps, projects
+to a correct pair.
+\end{enumerate}
+This includes extra coordinates given by fixed Presburger
+functions. The correct optimizers need only be covered
+beyond a cutoff depending on the output.
+\end{theorem}
+
+\begin{proof}
+Write the outputs as $Y$ and the remaining chain
+coordinates as $Z$. Let $M$ clear the denominators
+of all maps. Restrict to outputs divisible by $M$,
+including fillers. Retain a map $L$ only when there
+is some integral $Z_L$ with $L(0,Z_L)$ integral.
+This discards no candidate needed on these outputs.
+If $P$ is the proposed cubic, form
+$P_L(Y,Z)=P(Y,Z,L(Y,Z))$. For each correct $Y$
+in this subgrid, the product of the $P_L(Y,Z)$
+vanishes identically in $Z$ by Lemma~\ref{dense}.
+Thus at least one factor is identically zero.
+Now set
+\[
+          Y=(Mx,My,Mu,Mv,M^2xy,M^2uv,0,\ldots,0).
+\]
+All nonnegative integer inputs are covered. Therefore
+the product vanishes as a polynomial in the four
+inputs and $Z$. One fixed factor vanishes identically.
+Take its $Z_L$ and consider
+\[
+ P_L((Mx,My,Mu,Mv,M^2p,M^2q,0,\ldots,0),Z_L).
+\]
+This is a cubic of degree at most three in six variables
+vanishing on the product graph. The proof of
+Theorem~\ref{erase} supplies an incorrect integral
+point. It lifts integrally by the choice of $Z_L$
+and the divisibility of $Y$. Scaling the inputs and
+products preserves incorrectness.
+\end{proof}
+
+The same proof gives a necessary condition for a finite
+list of rational polynomial maps of arbitrary degree,
+clearing all coefficient denominators. One map must
+produce, on an entire scaled product graph, a polynomial
+section with the chain coordinates fixed. The final
+six-variable degree bound can then fail. Thus the
+obstruction identifies two possible escape routes,
+selecting only particular successful states or using
+genuinely nonlinear witnesses.
+
+\begin{thebibliography}{9}
+\bibitem{dprm}
+Y. V. Matiyasevich, \emph{Hilbert's Tenth Problem},
+MIT Press, 1993.
+\bibitem{chain}
+J. Gray and collaborators, \emph{Six inventions}, Chapters
+40--45, research notes, December 2026.
+\bibitem{draft}
+\emph{Rigidity of integral descent on two cubic surfaces},
+Sections 60--61, research notes, December 2026.
+Theorem~\ref{freehalt} is Theorem 61.1 there.
+That proof of the approximation lemma uses transference
+and Schmidt's subspace theorem.
+\end{thebibliography}
+\end{document}

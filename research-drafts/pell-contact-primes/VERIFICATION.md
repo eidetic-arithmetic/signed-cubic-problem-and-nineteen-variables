@@ -49,3 +49,42 @@ The branch and split scripts check finite residues and polynomial identities; th
 ## Typeset edition
 
 The December 24 source revision `36b9ecb5b60c1e8e81663dace2ec7be68109acf0` adds the 14-page PARITY PDF and links it in PELL.md. The Markdown PARITY proof is byte-identical to the prior reviewed release. The PDF was decoded and its text extracted successfully, matching the title, nine-section narrative, assumptions, bounds, open problem and verification scope of the source. SHA-256: `1bbd15d9a7b1bc0e9bb45b44a729b0f7b68422b379d2863ba265976ed7385971`. This is a typeset edition rather than a new mathematical result or fresh proof certification. The previous finite checker receipts remain applicable to the unchanged sources.
+
+## Simultaneous reduction continuation — public December 25, 2026 (UTC)
+
+The original manuscript is dated December 24, with final initial source `334e95e2657c7db83026b232db059fbef30f2fda` (23:11:19 UTC). Exact files copied from December 25 Math snapshot `d15522e79054d496e9759653ab38c2e6ca496650`; Git blob and SHA-256 recorded. Fresh replays used Python 3.12.16 and SymPy 1.14 with assertions enabled:
+
+### check_simultaneous.py
+Exit 0.
+```
+Pell return 20 steps. Descent and polynomial checks passed.
+```
+
+### check_diagonal.py
+Exit 0.
+```
+Gram residuals, comparison transform and all three exterior norms passed
+biquadratic degree and both simultaneous error formulas passed
+fixed offset, exceptional primes and shifted approximation forms passed
+```
+
+### mixed_check.py
+Exit 0.
+```
+two elimination identities and both slope charts passed
+2112 nonsingular slope matrices passed
+rank-one Gram identities and digit obstruction through n=7 passed
+```
+
+### mixed_rivals.py
+Exit 0.
+```
+N = 1 two unimodular frames, exact first diagonal, defect degree 4
+N = 8 two unimodular frames, exact first diagonal, defect degree 4
+N = 9 two unimodular frames, exact first diagonal, defect degree 4
+N = 25 two unimodular frames, exact first diagonal, defect degree 4
+N = 4081 two unimodular frames, exact first diagonal, defect degree 4
+N = 596160 two unimodular frames, exact first diagonal, defect degree 4
+```
+
+The finite checks do not verify the global height or infinite family theorems. The historical polar C++ search was not rerun. The PDF is the exact archived source edition; no fresh typesetting was performed.

@@ -1,0 +1,116 @@
+\section{Saturating the displacements with moving primes}
+\label{sec:moving}
+
+There is a way to remove the moving divisibility conditions of
+Section~\ref{sec:frame} simultaneously, at the price of one
+redundant column. The quadratic values now move along with the
+primes. A single lattice will work for every prospective witness.
+
+Fix a center $P_0=A_0/p_0$ as in Section~\ref{sec:tern}
+and a rational subspace $U$ of its spatial tangent of dimension
+$r\ge2$. Use the original ambient integral structure. Assume
+$B|_U\ne0$, $H|_U$ irreducible over $\Q$, and at each finite
+place $l$ assume the following set is nonempty:
+\[
+ \mathcal D_l=\{-B(w)w/H(w):w\in U(\Q_l),\
+ B(w)H(w)\ne0,\ P_0-B(w)w/H(w)\in\Z_l^8\}.
+\]
+Let $L_l$ be its $\Z_l$-span and $L$ the rational lattice
+with these localizations.
+
+\begin{theorem}\label{thm:saturate}
+There are arbitrarily large distinct primes $p_1,\ldots,p_{r+1}$
+different from $p_0$ and zeros $P_i$ on $P_0+U$ of exact
+denominator $p_i$ such that
+\[
+                 v_i=p_i(P_i-P_0),\qquad
+                 \sum_i\Z v_i=L .
+\]
+Every $r$ columns can be required independent. Such tuples
+$(p_i,v_i)_i$ are Zariski dense in the product of the closures
+of the scaled radial graphs
+$(\lambda,-\lambda B(w)w/H(w))$. In particular the $r+1$
+pairs $(p_i,B(v_i))$ range Zariski densely in affine space.
+\end{theorem}
+
+\begin{proof}
+Each $L_l$ is bounded in $p_0^{-1}\Z_l^8$ and full by the
+open set of projective directions. Almost everywhere it is
+the ordinary lattice of $U$: use a saturated integral basis
+and choose a basis modulo $l$ avoiding $BH=0$, successively
+avoiding the current span as well. The polynomial grid bound
+allows this at all sufficiently large $l$. Thus $L$ exists
+by lattice patching.
+
+At any finite set of places we can require the next column
+to avoid any one proper subspace of $L_l/lL_l$ at each
+place. Indeed some element of $\mathcal D_l$ does so by
+definition, and the condition persists on a small open.
+Use \cite[Lemma 11.1]{radial} with the pole outside the set
+and all lattice exceptions. Multiplication by the pole prime
+is a unit at the specified places, so the avoidance persists.
+At the pole the column belongs to the ordinary lattice by
+integrality after multiplication, and everywhere else it
+belongs to $L_l$ by construction. The cited lemma retains
+Zariski density for each such choice.
+
+Choose the first $r$ columns successively independent over
+$\Q$. After $j$ choices their rank modulo every prime in
+$L$ is at least $j-1$. Indeed before the $j$th choice the
+rank can be below $j-1$ at only finitely many primes, by
+a nonzero minor. At each of those insist on avoiding the
+current span. After $r$ choices the last column therefore
+repairs every remaining prime at once. Require it also to
+avoid all rational spans of $r-1$ previous columns. The
+index is now one. Successive density, including the last
+choice, proves product density by polynomial interpolation.
+On a scaled graph $B(v)/\lambda^2=B(w)^3/H(w)^2$ is
+nonconstant by irreducibility, proving the final assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:exactmoving}
+Take as $U$ the span of the three columns constructed in
+Section~\ref{sec:tern}, with the smoothness and $S_6$ tests
+there. For every saturated quadruple above put
+$V y=\sum v_i y_i$. For every positive integer $m$ prime to
+$p_0$ and all primes where $L_l$ differs from the ordinary lattice, the image under $y\mapsto mP_0+Vy$ of
+\[
+ mB(Vy)+H(Vy)=0,\qquad \sum p_i y_i\equiv m\bmod p_0,
+                 \qquad y\in\Z^4
+\]
+is exactly the set of integral $A$ with $A/m\in P_0+U$ and
+$F(A/m)=0$. Each point in this image has infinitely many
+representatives with all coordinates arbitrarily large in
+absolute value. For $m=1$ this gives an exact integral test
+on the fixed section. Moreover one may choose $m$ to be an
+additional arbitrarily large prime and obtain witnesses of
+exact denominator $m$ for every such quadruple.
+\end{corollary}
+
+\begin{proof}
+The original three points supply local displacements at all
+places, and the smooth plane cubic $H|_U$ is geometrically
+integral. No nonzero rational direction on $U$ kills both
+forms by transitivity on the six points. Thus $A/m-P_0$,
+which cannot vanish, is a radial displacement. We need
+$A-mP_0\in L$. At primes not dividing $m$ this follows
+from the definition. At primes dividing $m$ it follows
+from ordinary integrality whenever $L_l$ is the ordinary
+lattice.
+Then saturation gives $Vy=A-mP_0$. Integrality of
+$mP_0+Vy=(m-\sum p_i y_i)P_0+\sum y_i p_iP_i$
+is precisely the displayed congruence. Homogeneity of the
+two terms proves the equation in both directions. The
+primitive kernel generator has no zero entry by independence
+and preserves the congruence by the same integrality identity.
+Finally use the binary prime lemma again on $U$ excluding
+all exceptional and previously used primes.
+\end{proof}
+
+The redundant column introduces a genuine kernel. Eliminating
+it by an integral basis change leaves three coordinates on
+$L$, with the single old congruence. Thus the simultaneous
+prime conditions cost no further index. The missing step is
+to reach level $m=1$ on some such section. Having witnesses
+at arbitrarily large prime levels does not give this by
+division: at the moving pole the numerator is primitive.

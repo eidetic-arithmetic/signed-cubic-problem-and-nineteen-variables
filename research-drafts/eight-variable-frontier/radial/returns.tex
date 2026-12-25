@@ -1,0 +1,324 @@
+\section{Two nonsplit pairs and a separated scalar}
+\label{sec:twopairs}
+The regrouping of \cite[Chapter I]{transferletter} solves
+the unequal mixed case of Section~\ref{sec:mixed} without
+the positive test. Here is an immediate case of the $2,2,2$
+question at the end of that argument. Equivalently move $V$ into the first block and apply that theorem directly.
+
+\begin{theorem}
+Let $x,y$ be pairs and $z,w,u,v$ scalars. For
+\[
+      A(x,u)+D(y,v)+U(z,u+v)+V(w)+M(u,v)
+\]
+of degree at most three over $\Q$, assume the binary
+tops in $x,y$ separately each have at least two distinct
+geometric factors and the coefficients of $z^3,w^3$
+are nonzero. Assume the coefficients of $u^2v,uv^2$
+in $M$ differ. Then all conclusions of
+Theorem~\ref{thm:triangle} hold. In particular both
+binary blocks may be nonsplit and both may have double
+roots. The same holds after an invertible rational
+affine change, allowing for example $V(w+c(u+v))$.
+\end{theorem}
+\begin{proof}
+For fixed parameters the private leading critical
+loci have dimensions at most $1,1,0,0$ by their tops.
+Off $uv(u+v)=0$, homogeneity makes the private critical
+values of the full leading form before adding $M_3$
+sums of multiples of $u^3,v^3,(u+v)^3$ from finite
+lists. Indeed the polynomial at parameter one is
+constant on each irreducible critical component by
+characteristic zero. Euler's identity forces the total
+leading value to vanish at a full critical point.
+None of the resulting binary equations is identically
+zero by the mixed hypothesis. Hence the critical cone
+has dimension at most three. Match nonzero scalar
+values at zero parameters for a smooth real patch.
+Use the major arcs and lattice reduction of
+Section~\ref{sec:triangle}.
+
+Write the same letters for the private sums with
+subscripts indicating parameters. On minor arcs the
+three-sequence estimate there gives
+\[
+ B^{1/2-\lambda}\|A\|_2\|D\|_2\|U\|_2 |V|
+\]
+as an upper bound up to a constant. The separation
+of $V$ makes it possible to apply Cauchy on the circle
+with the two squared costs
+\[
+ \sum_u\int|A_uV|^2\ll_\epsilon B^{4+\epsilon},
+ \qquad
+ \sum_{v,t}\int|D_vU_t|^2\ll_\epsilon B^{5+\epsilon}.
+\]
+Each summand is a ternary collision with geometrically
+integral top: adjoining a scalar cube to the binary
+form gives an irreducible cubic over the binary function
+field by valuation at a simple factor. Apply the uniform
+collision argument of \cite{bridge}. This saves a power
+over $B^5$ and the usual local and singular-point steps
+of Theorem~\ref{thm:triangle} conclude. If both scalar
+sums move, replacing $\|U_tV_t\|_2$ by the product of
+two counting norms costs an extra half power in this
+proof.
+\end{proof}
+
+\section{A return with nonidentity derivative at five}
+\label{sec:fiveword}
+\begin{theorem}
+In equation (7) of \cite[Chapter IV]{transferletter},
+\[
+ (xy-1)h=x^3+a_4x^2+a_3x+a_2+a_1y+a_0y^2+y^3 ,
+\]
+take integral coefficients $(a_0,\ldots,a_4)$ congruent
+to $(3,2,0,4,2)$ modulo 125. Every solution modulo
+$5^k$ lifts to a Zariski dense set of integral solutions.
+\end{theorem}
+\begin{proof}
+Use the polynomial isomorphism to
+$(xy-1)w=P(x)+y$, $P=x^5+\sum a_ix^i$, and the
+integral automorphism $M$ of that chapter. Use the seed
+$L(t)=(0,t,-t-a_0)$. Modulo five its point at zero
+has orbit all 21 points. In the disk $x,y\in5\Z_5$
+use $x,y$ as coordinates, and put $g=M^{21}$.
+The finite checks in \texttt{check\_five.py} give
+\[
+ g(x,y)\equiv(x+15,y+x+15)\pmod {25},
+ \qquad g^5(x,y)\equiv(x+100,y+25*)\pmod {125}.
+\]
+The star may vary. The first calculation gives derivative
+modulo five with rows $(1,0),(1,1)$ by integral Taylor
+expansion. Its fifth power is the identity, so in the
+second check it suffices to test inputs modulo 25,
+since displacement modulo 125 is unchanged by a shift
+of 25. All formulas are integral analytic on the disk.
+
+For $j\ge2$ the displacement of $g^{5^{j-1}}$ is divisible
+by $5^j$, with first coordinate $4\cdot5^j$ modulo
+$5^{j+1}$. Indeed if its derivative is $I+5A$, the
+sum of its first five powers starting with $I$ is
+$5I$ modulo 25. Taylor errors in five iterations vanish
+modulo $5^{j+2}$ since $2j\ge j+2$. This proves induction.
+Consequently
+\[
+ (n,t)\longmapsto M^nL(t),\quad
+ n\bmod 21\cdot5^{k-1},\quad t\in5\Z/5^k\Z
+\]
+is bijective for $k\ge1$. Rotate back to the seed disk
+using the first residue. For the next digit of the return
+exponent the first displacement is a unit after scaling,
+including at the first step by the formula for $g$.
+The new seed digit moves vertically since every power
+of the derivative fixes $(0,1)$. The two digits therefore
+solve uniquely. Nonnegative exponents give integer lifts.
+Further lifts fill a dense subset of a smooth local disk,
+which is Zariski dense on the integral surface (the
+equation is primitive linear in $w$).
+\end{proof}
+
+\section{A positive-pencil test can miss dense integral points}
+\label{sec:miss}
+\begin{proposition}
+In Theorem 3 of \cite{transferletter} take
+$b=c=d=e=k=u=1$, $P(s)=-s^2-1$. On the coset
+$s\equiv-3\bmod9$ the section has no local lift at
+three. Yet the integral points are Zariski dense on
+\[
+        s(x^2+y^2-s^2-1)+(y-1)^2+z^2=0
+\]
+in that coset, and there are also solutions with
+unbounded positive $s$ there.
+\end{proposition}
+\begin{proof}
+The section requires $s=L^2+T^2$, of even valuation
+at three when nonzero, by anisotropy modulo three.
+The line $(x,y,z)=(s,1,0)$ supplies the positive levels.
+
+For density take $s=-n$, $n=3r^2$ with positive $r$
+prime to three. The fiber has equation
+\[
+ z^2-nx^2-(n-1)y^2-2y+n^3+n+1=0.
+\]
+At $y=1$ use powers of a norm-one unit greater than
+one in $\Z[\sqrt n]$ on $z+x\sqrt n$ starting at
+$(z,x)=(0,n)$. This gives infinitely many distinct $x$.
+For each such $x$ put $Y=(n-1)y+1$. The equation
+fixes $Y^2-(n-1)z^2$. Since $n-1$ is two modulo three
+it is nonsquare. Take powers of a norm-one unit in
+$\Z[\sqrt{n-1}]$ congruent to one modulo $n-1$ to
+preserve the integrality of $y$. The initial $Y=n$
+is nonzero, so the orbit is infinite. Except for at
+most two $x$ the conic has nonzero norm level and is
+geometrically integral. Thus the points are dense on
+each of these quadric fibers and hence on the threefold.
+Indeed the fibers are irreducible by quadratic rank
+three, and the total equation is primitive over $\Q[s]$
+with irreducible generic fiber. This disproves necessity
+for integral existence and density, without asserting
+density on the positive real side.
+\end{proof}
+
+\section{Balanced witnesses on a progression of marked sections}
+\label{sec:balancedfamily}
+\begin{theorem}
+There are fixed distinct primes $p_0,p_1,p_2,p_3$, a
+fixed smooth integral ternary cubic $E$ with no projective
+$\Q_7$-point, and integral ternary quadratics $Q_N$
+with coefficients polynomial in $N$ such that on an
+infinite arithmetic progression of positive $N$:
+\begin{enumerate}
+\item $Q_N$ is smooth and its six intersections with
+$E$ have Galois group $S_6$. We have
+$E(e_i)=-p_iQ_N(e_i)\ne0$ for $1\le i\le3$.
+\item Equation~\eqref{eq:single} has the primitive witness
+$w_N=(1,N,N^2+1)$. Both successive minima of its
+relation lattice are comparable to $|w_N|^{1/2}$.
+\item With $T=p_0X_0+\sum p_i y_i$ the form
+$D_N=T^3+TQ_N(y)+E(y)$ is smooth and represents one
+integrally. Thus $D_N=1$ has smooth closure and smooth
+boundary, with $D_N$ taking the four prime cubes on
+the axes.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Take $p_0=2$ and $p_1,p_2,p_3=3,5,11$ in that order.
+Every $w_N$ satisfies the congruence by parity.
+First work at $N=1$. Put $w=w_1$. On the rational
+linear space of pairs $Q,E$ impose the three axis
+conditions and $E(w)=-Q(w)$. Projection to $E$ is
+surjective: after setting the diagonal one mixed entry
+suffices. Thus we can require seven-adic anisotropy
+by local approximation to the norm of the unramified
+cubic extension in an integral basis, as well as
+smoothness of $E$.
+
+Here are details ensuring the Galois requirement.
+Projection to $Q$ is also surjective by cubic interpolation
+at the four points $e_i,w$, no three collinear.
+Fix a general smooth conic avoiding them and work over
+the algebraic closure. Differences of allowed cubics
+are exactly cubics through those four points. Restricted
+to the conic this system is base point free and embeds
+the conic: the pencil of conics through the four points
+has just those base points (use two pairings by lines),
+and multiplying a pencil member by all linear forms
+separates any two points and tangent vectors where
+the member is nonzero. A member avoiding any prescribed
+pair exists. The embedded curve has degree six.
+Its general hyperplane has full symmetric monodromy:
+ordered distinct pairs give an irreducible incidence
+bundle, and a general tangent hyperplane has contact
+two at one point only by characteristic-zero biduality
+and generic separability, giving a transposition.
+This also holds in the affine family of allowed cubics:
+if the fixed translate is outside the difference system
+on restriction, use the enlarged linear span and its
+open chart with translate coefficient one. Otherwise
+the difference system itself suffices. Passing to
+actual coefficients only adds affine fibers (and in
+the latter case a scalar). Thus the full family has
+geometric group $S_6$.
+
+Hilbert irreducibility with weak approximation now
+gives the required rational pair. Clear denominators
+by simultaneous scaling. We can also ensure smoothness
+of $T^3+TQ+E$ by further common integral scaling:
+a singularity must have $T\ne0$ by smoothness of $E$,
+and in the chart $T=1$ the polynomial $Q+E$ has only
+finitely many critical values by constancy on irreducible
+critical components.
+
+Write $R_N=Q(w_N)+E(w_N)$ and take
+\[
+          Q_N=Q-R_N(y_1y_3-Ny_1y_2).
+\]
+The parenthesis evaluates to one and preserves the
+axis data. At $N=1$ the correction vanishes. Choose
+good Frobenius primes for every conjugacy class of
+the six labels there by Chebotarev. Keep $N=1$ modulo
+their product and additional good reduction primes
+for smoothness. Then all classes persist, forcing the
+full group since a proper subgroup misses a class
+by the derangement lemma on its cosets.
+
+The two rows $(-N,1,0)$ and $(-1,-N,1)$ have cross
+product $w_N$, hence form a saturated basis; their
+length product is comparable to the covolume and each
+length is comparable to $N$. Finally set $y=w_N$
+and solve $T=1$ for the integral $X_0$. Smoothness
+of the closure follows by differentiating the fourth
+homogenizing coordinate in $D_N-Z^3$.
+\end{proof}
+
+This constructs inputs together with their witnesses.
+It does not produce a witness for a prescribed quadratic
+or establish unbounded witnesses on one fixed section.
+
+\section{Freezing eight combinations of the high digits}
+\label{sec:frozen}
+Use the eighteen-variable four-coefficient map of
+\cite[Theorem 5]{transferletter}, with smooth projective
+top, fixed integral determinant-one frame, fixed target
+and the indicated smooth open $V$ in the low fiber.
+\begin{theorem}
+Take $n=3,4$ and $m=n+7$. There is a fixed integral
+$18$ by $m$ matrix $B$ of rank $m$ such that for every
+sufficiently large prime the following holds. Start with
+any prescribed product of intervals of length $p$ and
+translate it by
+\[
+           pB t,\qquad t\in(\Z/p^{n-1})^m .
+\]
+For all but an $O(p^{-1})$ fraction of these translations
+the box contains a solution modulo $p^n$ reducing into
+$V$. In fact, after deleting a fixed proper closed
+subset of $V$, the count has mean asymptotic to
+$p^{18-4n}$ and relative variance $O(p^{-1})$.
+The matrix can be taken from a nonempty Zariski open.
+\end{theorem}
+\begin{proof}
+Work first in characteristic zero. For two low points
+write $8-i$ for the rank of the stacked Jacobian.
+By (10) of \cite[Chapter V, normal-space calculation]{transferletter}
+the pair stratum has dimension at most $28-c_i$,
+where $(c_0,\ldots,c_4)=(0,5,8,11,14)$.
+For a fixed pair, postmultiplication by a variable
+matrix $B$ drops this rank by at least $j$ in
+codimension
+\[
+                j(m-8+i+j).
+\]
+Indeed the independent rows map onto arbitrary rows
+of length $m$, so this is the ordinary determinantal
+codimension. By fiber dimension over the matrix space,
+for a general fixed $B$ the pair dimension drops by
+at least the same amount from the stated upper bound.
+Likewise the single Jacobian loses rank on a locus of
+dimension at most $14-(m-3)$, which we delete. There
+are finitely many strata. Choose an integral matrix
+in the simultaneous open and spread out these dimension
+bounds, using bounded-degree point counts at good primes.
+
+The initial box gives one representative per residue.
+The retained low count is $N\sim p^{14}$ by the
+first-level estimate there. Each further digit of $t$
+has probability exactly $p^{-4}$ of satisfying a
+single point's conditions. For a pair the conditional
+probability is at most $p^{-8+i+j}$ at each step
+with $j$ the actual drop, since carries affect only
+the right hand sides. Thus the mean is $Np^{-4(n-1)}$.
+After division by its square the unexceptional pairs
+contribute at most one to the second moment, and each
+other stratum costs at most a constant times
+\[
+          p^{-c_i+(n-1)i-j(i+j)} .
+\]
+This is $O(p^{-1})$ for either $n$. Chebyshev proves
+the assertion. The proof is uniform in the initial
+representatives, including their carries.
+\end{proof}
+
+At $n=3$ the allowed shifts lie in the kernel of
+eight fixed independent integral linear forms, obtained
+by taking a saturated annihilator of $B$. The zero
+shift itself could still be exceptional.

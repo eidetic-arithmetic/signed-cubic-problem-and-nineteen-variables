@@ -1,0 +1,210 @@
+\section{Starting with a singular curve}\label{sec:curves}
+
+The ternary problem can be reached directly, even when
+the singularities are too large for the smooth septenary
+level used above. There is a parallel gain for the affine
+four-variable question.
+
+\begin{theorem}\label{thm:curves}
+Let $F$ be an active integral cubic in eight variables,
+not a translated cone. Assume the projective singular
+locus of its closure $X$ has dimension at most one.
+Suppose there are smooth integral zeros at every finite
+prime. Then rational zeros integral except for one
+arbitrarily large simple prime pole are Zariski dense.
+If there is no integral zero, both of the following occur.
+\begin{enumerate}
+\item There is a failure of \eqref{eq:single} with all the
+stated conditions on $Q,E$, the three marks and the six
+points in Theorem~\ref{thm:six}.
+\item There is an integral cubic in four variables with
+smooth closure and smooth boundary, without integer zeros,
+having five affinely independent rational zeros of distinct
+prime denominators. The primes may all exceed any given
+bound.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Centers on a smaller projective section}
+
+Write $C_8$ for the top and $D_8$ for its projective
+zero locus. Then $\dim\Sing D_8\le2$: one more derivative
+at infinity cuts out $\Sing X$ there. Thus every hyperplane
+restriction of $C_8$ is geometrically integral, since the
+two-factor argument of Section~\ref{sec:eight} would
+give at least three singular dimensions. This holds also
+in all sufficiently large characteristics. In particular
+the uniform affine hyperplane assertion of that section
+applies. The same dimension bound gives geometric
+integrality of $X$.
+
+By \cite{nonary} there is a rational point of $X$. We
+may take a smooth one $O$. Indeed a singular point would
+give a birational projection as in
+Theorem~\ref{thm:endpoint}, since the homogenization
+has zero radical by activity and the noncone assumption.
+
+Let $S$ contain all exceptions to the uniform assertions
+and any desired additional finite conditions. Choose a
+rational projective six-space through $O$ whose section
+$Y$ is smooth, meets any required dense open of $X$,
+and has local points in the desired smooth affine patches
+at $S$. For the geometric conditions use Bertini off $O$,
+transversality there and avoidance of $\Sing X$ by the
+general six-space through $O$. To see the open condition,
+the incidence with a second point of $X$ distinct from
+$O$ is irreducible by its Grassmannian fibers, dominant
+on both factors. For each local condition take a six-space
+through $O$ and the patch point, transverse at the latter.
+The implicit function theorem gives a neighborhood of
+such spaces. Use weak approximation on the Grassmannian.
+
+The smooth fivefold $Y$ has the rational point $O$.
+Apply the finite-place theorem \cite{seven} and the
+projective avoidance lemma \cite{avoid} on $Y$, with
+forbidden set $Y\cap\Sing D_8$ of dimension at most two.
+Use the ambient integral equations for the forbidden set.
+At finitely many further primes where these models need
+adjustment or avoidance might fail, require reduction
+away from $\Sing D_8$ as follows. Reduce the saturated
+lattice of the six-space. Its intersection with infinity
+contains a projective five-space. We need smooth local
+points of the section outside the forbidden reduction,
+uniformly even if this six-space has bad reduction.
+
+\paragraph{Uniformity for the six-space.}
+In fact it suffices to use the entire reduced six-space.
+For any such space a reducible nonzero restriction of
+the homogenization would give an intersection of two
+factors of dimension at least four in $\mathbb P^6$.
+Imposing the two remaining normal derivatives leaves
+dimension at least two in $\Sing X$, impossible. An
+identically zero restriction gives the same contradiction.
+This uses only $\dim\Sing X\le1$, valid also outside a
+fixed finite list put into $S$ before choosing $Y$.
+Uniform Lang--Weil and lifting now supply smooth points
+off the forbidden set at all large primes, even if the
+six-space reduces into infinity. Thus any enlargement
+needed for the integral models in \cite{avoid} is harmless.
+
+It follows that we may take a rational affine center $P$
+in a prescribed dense open of $X$ matching the boxes at $S$,
+such that at every pole its projective reduction misses
+$\Sing D_8$. Here we use integral boxes at $S$. At such
+a pole the spatial row of the primitive tangent equation
+is a unit row, so the uniform affine hyperplane assertion
+supplies a smooth integral point on the tangent section.
+
+\subsection{The contact dimension and the six points}
+
+At a general $P$ let $V=\ker dF_P$ and write
+$F(P+w)=B(w)+C(w)$ on $V$. We claim
+\[
+  \rank B\ge5,\quad
+  Z=\{B=C=0\}\subset\mathbb P(V),\quad
+  \dim Z=4,\quad \dim\Sing Z\le1 ,
+\]
+with $Z$ geometrically integral.
+Let $d$ be the dimension of the general Gauss fiber on
+the smooth locus of $X$. Its closure is a projective
+$d$-space. Indeed the Gauss image has dimension $7-d$
+and at a general image point differentiating the incidence
+places every point of contact in the annihilator of its
+embedded tangent space, of projective dimension $d$.
+Generic smoothness and dimension give equality after
+closure. On this linear space the gradient of the
+homogenization is a fixed row times a nonzero quadratic.
+Thus for $d>0$ there are at least $d-1$ singular dimensions,
+giving $d\le2$. The differential of the Gauss map gives
+$\rank B=7-d$.
+
+Since $C$ is geometrically integral the indicated pair
+is a complete intersection. Where $dB=0$ in projective
+coordinates the dimension is at most one. Else dependence
+of the two differentials gives a singular point of the
+projective tangent section $tB(w)+C(w)=0$ for some $t$,
+projecting from $P$ to $[w]$. Such points are in $\Sing X$
+or in the contact space just described. Projection from
+$P$ takes the latter into dimension at most one, proving
+the singular bound. Two distinct components of dimension
+four in $\mathbb P^6$ would meet in dimension at least
+two. Hence the intersection is irreducible and generically
+reduced, and reduced by the complete intersection property.
+
+Consequently the argument of Section~\ref{sec:six}
+still gives $S_6$ for the six points of a general plane
+cut, in the sense of geometric monodromy. The intermediate
+general three-space avoids the singular locus and cuts
+a smooth integral curve by Bertini. A general plane
+restricts $B$ smoothly and also $C$. For the latter,
+singular points of $C$ lie either in $\Sing D_8$ or at
+smooth contacts of $D_8$ with the hyperplane. Alternatively
+use the following direct bound, which needs no generic
+contact statement on $D_8$. The singular locus of $C$
+has dimension at most three, since one more normal
+derivative leaves dimension at most two in $\Sing D_8$.
+This suffices for avoidance by a general plane in
+$\mathbb P^6$.
+
+\subsection{Two applications of the prime construction}
+\begin{proof}[Proof of Theorem~\ref{thm:curves}]
+At integral places of the chosen center the rank of $B$
+gives isotropic smooth local directions, since it is at
+least five. Use the near-center construction of
+Section~\ref{sec:eight}. At poles perturb the smooth
+integral points already obtained off $C=0$ on the
+tangent section, using irreducibility of the top.
+Lemma~\ref{lem:onepole} gives rational points with a
+single simple pole. As before one can avoid any proper
+closed subset by imposing a box at an extra prime.
+We may further require that the new pole reduces away
+from $\Sing D_8$. Indeed in the binary proof choose $u$
+and then $v$ so their projective line misses this closed
+set geometrically, possible by dimension in $\mathbb P^6$.
+This only adds open conditions. By properness the line
+still misses it outside finitely many primes, and the
+new pole reduces on that line by the unit numerator
+calculation.
+
+Now choose such a point $P_0$ in the good open of centers,
+with denominator $p_0$ beyond the uniform exceptions.
+At this center all the radial local arguments apply
+again, including at its one pole. Choose three further
+points $P_i$ on the tangent section there with denominators
+$p_i$ by Lemma~\ref{lem:onepole}, using the three
+Frobenius neighborhoods of Section~\ref{sec:six} on
+$V=\ker dF_{P_0}$. Set $v_i=p_i(P_i-P_0)$.
+For $w=\sum v_i y_i$ we have
+\[
+ F(P_0+w)=Q(y)+E(y),\qquad
+ P_0+w=\left(1-\sum p_i y_i\right)P_0+\sum y_i p_i P_i .
+\]
+The right side is integral for every integral $y$
+satisfying the congruence. The axis identities, smoothness
+and Galois group follow as before. This proves the first
+assertion without a smooth septenary level.
+
+For the second assertion instead choose five independent
+general points $P_0,\ldots,P_4$ by the first construction,
+each with a different large prime denominator. Their
+projective span is a general four-space in the sense that
+we can impose any fixed nonempty open condition there.
+Indeed a general four-space cuts a smooth cubic by
+Bertini and avoidance of $\Sing X$, and its intersection
+at infinity is smooth by $\dim\Sing D_8\le2$. The affine
+points of this section geometrically span the four-space.
+Thus the span map on independent quintuples is dominant,
+and the successive choices are dense. Restrict the
+original polynomial to
+\[
+                   x=\sum_{i=0}^4 t_i p_i P_i,\qquad
+                   \sum_{i=0}^4 p_i t_i=1 .
+\]
+The integral parameter hyperplane has a unimodular
+parametrization by four variables since the row is
+primitive. This gives the required integral polynomial.
+The marks $e_i/p_i$ keep their exact denominators by
+the integral affine parametrization and its integral
+inverse. Each prime sees at least four integral marks,
+and any integer zero gives an original one.
+\end{proof}

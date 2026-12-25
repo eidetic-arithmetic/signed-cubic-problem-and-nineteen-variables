@@ -1,0 +1,630 @@
+\section{Moving smooth affine cubic surfaces}\label{sec:moving-surfaces}
+
+We vary the offset along with the three columns. This gives a
+different sufficient problem from either a nodal tangent with
+marks or a smooth affine threefold. All twenty coefficients,
+including the constant, can move independently to first order.
+
+\begin{theorem}\label{thm:surface-failure}
+Parametrize the coset first. Suppose the active octonary $F$
+has smooth integral local zeros at all finite places, no integral
+zero and $k(G)\le2$ for its homogenization. In the translated
+cone case assume the critical cone of the top has dimension at
+most three. For a positive lower density of integral frames
+$(b,A)$ in centered boxes in $\Z^{8\times4}$ the polynomial
+\[
+                f(y)=F(b+Ay),\qquad y\in\Z^3
+\]
+has the following properties.
+\begin{enumerate}
+\item Its cubic surface $S$ and plane boundary $D$ are smooth.
+It has integral zeros at every finite place and none globally.
+\item The action on the lines is $W(E_6)$. The boundary has
+no rational flex and its Jacobian has trivial rational torsion.
+For $U=S\setminus D$,
+$\operatorname{Br}U=\im\operatorname{Br}\Q$, and every
+morphism $\mathbb A^1_\Q\to U$ is constant.
+\item The frame-to-coefficient differential has rank twenty.
+One may exclude any fixed proper closed subset of coefficient
+space. For frame bound $H$ there are $\gg_F H^{20}$ distinct
+outputs for sufficiently large $H$ (with dependence also on
+the excluded set).
+\end{enumerate}
+For noncones one can separately retain all these qualitative
+conditions, including avoidance of any such closed set, with
+four affinely independent rational zeros of distinct arbitrarily
+large prime denominators. Even with the marks the outputs are simultaneously dense
+in positive-measure local open sets as specified below.
+No frame count is asserted with the marks.
+\end{theorem}
+
+\subsection{The offset in the polar calculation}
+
+Let $V=\Q^9$ with last coordinate height and $V_0$ its
+height-zero hyperplane. Write $W$ for the four-space spanned
+by $(b,1)$ and the three height-zero columns. These frames
+dominate the Grassmannian and have rational local sections
+on charts. In the noncone case $G$ has zero radical. For a
+translated cone its radical is the vertex line transverse to
+$V_0$, since $F$ is active. In either case the projective
+singular locus has dimension at most three, by
+\cite[Section 2]{eight} and the cone hypothesis. The same
+bound holds for the boundary by Theorem~\ref{thm:parallel}'s
+dimension argument. Thus general sections $S,D$ are smooth.
+
+\begin{lemma}\label{lem:offset}
+For general $W$ the eight quadrics
+$(\partial_v G)|_W$, with $v$ running over a basis of $V_0$,
+are independent and have no common projective zero.
+\end{lemma}
+\begin{proof}
+For the base locus, at nonzero height the common zeros lie
+on the affine critical set of $F$. The closure of each positive-dimensional component meets
+infinity in dimension one less, inside the projective singular
+set of the top. At height zero the common zeros are precisely
+the singular points of the top.
+Thus the full common zero set in $\mathbb P^8$ has dimension
+at most four and misses a general $\mathbb P^3$.
+
+For independence adapt the polar incidence in
+\emph{Integral lines}, Section 13, Lemma 13.1, to a hyperplane
+of allowed variations. Quotient by the radical if present,
+putting $m=9$ or $8$ respectively. The image of $W$ remains
+general and $V_0$ still injects. Suppose a kernel persists.
+The projective kernel bundle on the open of constant rank
+is rational. Let $Y\subset\mathbb P(V_0)$ be the closure of
+its image, with generic Hessian rank $r\ge1$ on the quotient.
+At a general rational point $v$ of the cone over $Y$, every
+vector $u$ tangent to that cone satisfies
+\[
+             M(u)|_{\ker M(v)\times\ker M(v)}=0,
+             \qquad M=\nabla^2 G
+\]
+in quotient coordinates. This follows by differentiating
+the bordered minors of order $r+1$. The rational tangent
+space thus consists of matrices of rank at most $2r$.
+By the rational rank-space bound of \cite[Section 2]{eight}
+on the radical-free quotient, $\dim Y\le 2r-1$.
+
+For fixed $v$, total isotropy of the four-space for $M(v)$
+costs at least
+\[
+        (4-i)(r-i)+i(i+1)/2
+\]
+dimensions if its projection off the kernel has dimension
+$i$. The first cost is the Grassmannian intersection condition
+and the second is isotropy in the nonsingular quotient.
+For $r=1,\ldots,8$ the minima allowing
+$0\le i\le\min(4,\lfloor r/2\rfloor)$ are
+$4,4,7,7,9,9,10,10$, and rank nine costs ten.
+Dominance requires $\dim Y$ at least this cost.
+Only rank four could survive, and would require
+$Y=\mathbb P(V_0)$. But the restriction of $M(v)$ to
+height-zero arguments is the Hessian of the octonary top.
+Its generic rank is at least six by removing its radical
+of dimension at most two and using \cite[Section 2]{eight}.
+This excludes the last case.
+\end{proof}
+
+Homogenizing the output in the three variables identifies
+its coefficient space with $\operatorname{Sym}^3 W^*$.
+Varying each column, including the offset, gives the products
+of the eight quadrics with arbitrary linear forms. A cubic
+tensor annihilating these products has all contractions in
+the two-dimensional annihilator of the quadrics. Hence it
+uses at most two variables, by taking coordinates adapted to
+the kernel of contraction. A nonzero such tensor yields a
+rank-one contraction over the algebraic closure. Indeed in
+two essential variables the contraction pencil meets the
+binary determinant conic, and in one variable this is immediate.
+That square gives a common projective zero, impossible.
+Thus the coefficient map is dominant. On a chart with a
+fixed invertible twenty-column minor, fixing the other twelve
+entries and the output leaves only isolated simple solutions,
+at most $3^{20}$ by B\'ezout. This gives the stated count
+from positive frame density. It is not density in coefficient
+boxes of radius $O_F(H^3)$.
+
+\subsection{Keeping all finite primes}
+
+The locus of four-spaces on which the section is geometrically
+reducible, nonreduced or identically zero has codimension at
+least two. Indeed a general projective four-space cuts a
+smooth cubic threefold. Every one of its hyperplane sections
+is integral, since its Gauss map is finite and a factorization
+would give a singular curve. Thus the bad closed locus misses
+a projective four-dimensional family of hyperplanes. Any
+effective nonzero divisor on the Grassmannian is ample by
+its Pl\"ucker Picard group, and must meet that family.
+Pulling back to frames preserves the codimension by the
+smooth frame charts, and rank loss of $A$ costs six conditions.
+
+Off finitely many primes the same closed conditions contain
+every bad reduction, by spreading out the projective
+factorization incidence. For all sufficiently large primes
+outside this locus uniform Lang--Weil on the smooth affine
+part gives a residue point which lifts. Indeed an integral
+cubic surface cannot be contained at infinity.
+At each small or exceptional prime choose $b$ at a given
+smooth local point and one column in a direction with nonzero
+derivative. The implicit function theorem retains solubility
+on a neighborhood. At any other fixed prime large enough the
+good locus has positive proportion, with loss $O_F(p^{-2})$.
+
+For clarity, the tail in this sieve is uniform in the frame
+bound. Choose two coprime integral polynomials vanishing on
+the bad locus by prime avoidance. Make the first have constant
+nonzero leading coefficient in the last variable by a fixed
+unimodular change. For primes up to $H$ use residue boxes
+and sum $O_F(p^{-2})$. For primes above $H$ discard the
+$O_F(H^{30})$ base tuples where the nonzero resultant in
+the other 31 variables vanishes. Each remaining resultant
+has only boundedly many prime factors above $H$ and each
+allows boundedly many last coordinates by the first polynomial.
+Together with CRT at a fixed cutoff this proves positive
+lower density. Proper closed exceptions cost density zero.
+
+\subsection{The arithmetic of the surface}
+
+The geometric monodromy on the 27 lines is $W(E_6)$.
+Indeed restrict to the hyperplanes of a fixed general smooth
+cubic threefold as above and use Kr\"amer, \emph{Cubic
+threefolds, Fano surfaces and the monodromy of the Gauss map},
+arXiv:1501.00226v2, proof of Theorem 9(2), p.~8.
+Removing further closed exceptions preserves the image.
+The boundary planes vary freely in the height-zero space,
+with rational frame and offset parameters. Lemma~\ref{lem:generic}
+applies since the top has a smooth cubic surface section.
+Include the flexes as in Proposition~\ref{prop:flex} and
+the torsion of orders $2,3,5,7$ with roots of unity as in
+Theorem~\ref{thm:clean}. Specialize this joint finite image
+by Hilbert irreducibility and preserve it with finitely many
+Frobenius conditions as in that theorem. These conditions
+can be imposed at large good primes with smooth surface
+reduction, so they replace only finitely many factors of
+the preceding sieve by positive proportions. The same Mazur
+and dual-isogeny argument excludes both rational torsion
+and all nonzero maps $\mu_r\to J_D[r]$ for primes $r$.
+
+Write $H_S$ for the hyperplane class. The geometric Picard
+lattice of $S$ is unimodular and $H_S$ is primitive by
+intersection with a line. Thus the geometric Picard group
+of $U$ is the dual lattice of $H_S^\perp$, the $E_6$ weight
+lattice, by restriction of the pairing. Units are constant.
+The first cohomology of the Weyl group on that weight lattice
+vanishes. On a simple reflection a cocycle takes values
+on the anti-invariant line, hence in integral multiples of
+the simple root since its Cartan column contains a $-1$.
+Subtract a single coboundary using the corresponding
+fundamental weights to kill all six values. The reflections
+generate, and the Galois kernel contributes no continuous
+homomorphisms to a free lattice. Purity and Hochschild--Serre
+now give the Brauer assertion exactly as in
+Theorem~\ref{thm:clean}, using the rationality of the geometric
+surface and the exclusion of twisted boundary torsion.
+
+A nonconstant affine line map would extend to a projective
+line map whose image curve meets $D$ at a single rational
+point $v$. Its invariant class is $nH_S$, $n>0$, since
+the reflections span the primitive part and $H_S$ is primitive.
+Restriction gives $n(3[v]-\mathcal O_D(1))=0$ in the
+Jacobian, forcing a rational flex, a contradiction.
+
+\subsection{Keeping four simple poles}
+
+In fact we obtain a local density assertion in the twenty
+coefficients, even with the four marks. At every sufficiently
+large prime $p$ there is a union $\Omega_p$ of residue balls
+in $\Z_p^{20}$ of measure at least a fixed $\delta_F>0$.
+For any finite set of these primes, the marked failures
+are dense in the product of the corresponding $\Omega_p$.
+For the unmarked assertion this holds also on the cone branch.
+
+To construct $\Omega_p$, use the frame open with smooth
+surface and boundary and a fixed nonzero differential minor
+of order twenty invertible. For large $p$ it has
+$p^{32}+O_F(p^{31})$ residue frames. The same isolated
+solution bound as above gives at least $\delta_F p^{20}$
+outputs, with $\delta_F=1/(2\cdot3^{20})$ admissible. Take their full residue balls. Multivariate Hensel
+lifting in the twenty selected entries realizes any coefficient
+lift by a local frame. Use primes outside the fixed Frobenius
+tests. In the unmarked case these extra local specifications
+to any finite precision are compatible with the sieve, proving
+the claim.
+
+For a noncone, prescribe such frames to arbitrary precision
+at a nonempty finite set of these primes and include frames
+giving the fixed Frobenius tests. Write $m$ for the product
+of the requested prime powers, taking enough precision for
+all tests. On each local surface choose four integral points
+spanning the plane even in reduction. Uniform Lang--Weil
+and avoidance of proper linear sections allow this at all
+the chosen large primes. Prescribe their images in the
+ambient smooth locus to sufficient accuracy that the spans
+agree with the prescribed affine planes modulo $m$ locally.
+
+Here is how to control the integral basis of the resulting
+plane before knowing its determinant. Let $D_0$ be the least
+common multiple of the positive integers up to $m$ coprime to
+$m$. At each prime dividing $D_0$ ask all four points to
+agree modulo the corresponding prime power with a common
+smooth integral point. Use \cite[Theorem 1.1]{pencils} four
+times, choosing the exceptional primes successively distinct,
+arbitrarily large and away from $mD_0$. Write the points as
+$P_i=a_i/p_i$. They are independent by the spanning tests.
+Their affine plane contains an integral point $b$ with the
+common residues modulo $D_0$. Indeed choose integers $c_i$
+with $\sum c_i p_i=1$ and take $b=\sum c_i a_i$.
+Let $A$ be a saturated basis of the direction lattice. Then
+\[
+             a_i-p_i b\in D_0 A\Z^3
+\]
+by saturation. At primes dividing $m$ the three differences
+from the first point form a basis of the local direction
+lattice by independence in reduction. Hence modulo $m$
+the desired frame is $(b+Au,AM)$ for some $u$ and
+$M\in\mathrm{GL}_3(\Z/m)$, using CRT.
+
+Choose $1\le d\le m$ representing $\det M$ and set
+$B=\operatorname{diag}(d,1,1)$. Then $d\mid D_0$.
+Lift $B^{-1}M$ to $L\in\mathrm{SL}_3(\Z)$ by elementary
+matrices over the local factors and CRT. Lift $B^{-1}u$ to
+an integral $v$. The frame
+\[
+                    (b+ABv,ABL)
+\]
+now has the requested residues. Each mark has denominator
+dividing $p_i$ in this frame by the displayed divisibility,
+and exactly $p_i$ since the ambient frame is integral.
+Every prime therefore has an integral point using another
+mark. This proves simultaneous density. To avoid any fixed
+proper closed set, use one extra prime and a smaller ball
+where a defining nonzero polynomial does not vanish. This
+completes the proof of Theorem~\ref{thm:surface-failure}.
+
+\begin{corollary}\label{cor:open-surface}
+It suffices for $I_\infty\equiv_T I_7$ with at most one
+forward query that on some nonempty Zariski open of the
+twenty coefficients, every integral ternary cubic satisfying
+the smoothness, Galois and boundary conditions above with
+integral points at every finite place have an integral point.
+On the noncone branch one need only test the four-mark cases.
+\end{corollary}
+\begin{proof}
+Use the searches of Theorem~\ref{thm:parallel} and the
+exceptional cone decision of Theorem~\ref{thm:endpoint}.
+Every remaining negative input with smooth local points
+would contradict the asserted implication by
+Theorem~\ref{thm:surface-failure}. No effective description
+of the open is needed for the interleaving.
+\end{proof}
+
+The implication remains open. A thin exceptional set could
+still contain a dominant image of rational frames. Even a
+decision on each individual surface would leave the
+termination problem for the whole family.
+
+\subsection{How high must a residue test look?}\label{sec:height-test}
+
+Let $\mathcal E$ consist of integral ternary cubics with
+the smoothness and arithmetic properties in parts 1 and 2
+of Theorem~\ref{thm:surface-failure}, including local
+solubility and global failure. Height here means maximum
+absolute coefficient, not the height of a point.
+
+\begin{theorem}\label{thm:bounded-support}
+Under the negative input hypotheses of
+Theorem~\ref{thm:surface-failure}, for some $c_F>0$ and
+every sufficiently large prime $m$ there are at least
+$c_F m^{20}$ distinct coefficient residues modulo $m$
+represented by members of $\mathcal E$ of height at most
+$O_F(m^3)$.
+More generally for arbitrary $m$ supported on sufficiently
+large primes we can realize every class in the product of
+the $\Omega_p$ modulo $p^{v_p(m)}$ at height
+\[
+ \ll_F \left(m\frac{\log(3m)}{\log\log(9m)}\right)^3.
+\]
+These height bounds do not require or assert the four marks.
+\end{theorem}
+\begin{proof}
+For a prime $m$, take frames of radius $\lfloor m/3\rfloor$.
+They inject on reduction. Discard the zeros modulo $m$ of
+one fixed nonzero differential minor, costing $O_F(m^{31})$
+frames. Positive density leaves $\gg_F m^{32}$ frames.
+Each output residue costs at most $3^{20}m^{12}$ frames
+by the isolated solution argument over the residue field.
+The coefficient height bound follows by substitution.
+
+For the uniform assertion, lift the required residue to a
+frame modulo $m$ as in Section~\ref{sec:moving-surfaces}.
+Combine with fixed congruences modulo $M$ at the exceptional
+and Frobenius primes, taking the threshold above them.
+In the unimodular coordinates of the sieve write the frame
+as $a+mM z$, with $|a|_\infty\le mM$ and
+$1\le z_i\le L$. We may include all primes through a fixed
+cutoff in $M$ so the sum of the residue-box losses at
+remaining primes through $L$ is less than $1/4$. Indeed
+at primes not dividing $mM$ the affine substitution is
+invertible and each coordinate class occurs at most
+$2L/p$ times. Primes dividing $mM$ are already handled.
+
+Discard the zero resultant tuples as before, losing
+$O_F(L^{30})$ of the $L^{31}$ bases by the grid bound.
+The remaining resultants have size at most $(2mL)^{O_F(1)}$,
+hence have $O_F(\log(2mL)/\log L)$ prime factors above $L$.
+Each such prime outside $mM$ excludes only boundedly many
+last coordinates. The relative loss is therefore
+\[
+ O_F\left(L^{-1}+\frac{\log(2mL)}{L\log L}\right).
+\]
+Choose $L$ the ceiling of a sufficiently large fixed multiple
+of $\log(3m)/\log\log(9m)$. The smoothness and Galois tests
+persist and substitution gives the claim.
+\end{proof}
+
+Consequently it suffices to show, for every fixed $K>0$,
+\[
+ \liminf_{p\to\infty}
+ p^{-20}\#\{ f\bmod p:f\in\mathcal E,\ \|f\|_\infty\le Kp^3\}=0
+\]
+along primes. The quantifier on $K$ absorbs the unknown input.
+Even a bound $o(H^{20/3})$ on the total number of failures
+through height $H$ would imply this. Mere density zero in
+the ambient twenty-dimensional box is much weaker.
+
+\subsection{Soluble equations with the same four points}
+\label{sec:imitators}
+
+\begin{theorem}\label{thm:imitators}
+Let $f\in\mathcal E$ have four affinely independent rational
+zeros $P_0,\ldots,P_3$. For every modulus $m$ there are
+integrally soluble cubics $g\equiv f\bmod m$ with exactly
+the same degree-three part, retaining all four given points,
+smooth closure and the arithmetic properties of part 2.
+In fact such $g$ are Zariski dense in the six-dimensional
+affine space obtained by fixing the top and these points.
+\end{theorem}
+\begin{proof}
+Increase $m$ by the finite Frobenius tests for the actual
+line group of $f$, including smooth reduction at a good
+prime. The boundary is fixed. Write $\lambda_i$ for the
+affine barycentric coordinates of the four marks. A basis
+of the quadratics of degree at most two vanishing there is
+$h_{ij}=D\lambda_i\lambda_j$ for $i<j$, clearing denominators
+with a common integer $D$. Indeed homogenize in the four
+barycentric coordinates. The common affine zeros are exactly
+the marks. Outside finitely many primes the same holds in
+reduction, with the four points distinct.
+
+Include the exceptional primes, those dividing $m$ and all
+small primes in a fixed set $S$. At each choose a smooth
+integral local zero $x_p$ away from the marks, possible by
+the implicit function theorem. For integral $x$ sufficiently
+close to these points,
+\[
+ v_p(f(x))\ge v_p(m)+\min_{i<j}v_p(h_{ij}(x))
+ \qquad(p\in S).
+\]
+The minimum stays finite and fixed. Outside $S$ avoid the
+four residue points at every prime. Such $x$ have positive
+lower density by the same coprime polynomial sieve as above
+in three coordinates, with local losses at most $4/p^3$.
+Explicitly the common locus has codimension three, so take
+two coprime combinations and use their resultant for primes
+above the box radius, retaining the full common locus test
+below it. Thus for a Zariski dense set of integral $x$,
+\[
+                  m\gcd_{i<j}h_{ij}(x)\mid f(x).
+\]
+B\'ezout gives integral $u_{ij}$ with
+$g=f+m\sum u_{ij}h_{ij}$ vanishing at $x$. The full set
+of such integral coefficients is a translate of a rank-five
+lattice dense in its rational hyperplane. Infinitely many
+distinct hyperplanes occur since the normal
+$[h_{ij}(x)]$ varies nontrivially on a dense set. Their
+union is dense, as a nonzero polynomial has only finitely
+many distinct linear factors. The line group and smoothness
+persist by the chosen tests. All remaining assertions of
+part 2 follow from the fixed boundary and the same Picard
+calculation.
+\end{proof}
+
+Without marks one can even retain every nonconstant
+coefficient. Enlarge the modulus in the same way and choose
+$x$ by CRT with $m\mid f(x)$. Then $f-f(x)$ works.
+Thus a positive lift of a residue, even preserving the four
+specified marks and the exact boundary, cannot by itself
+exclude a negative lift. The bounded support estimate sought
+above must constrain the negative lifts themselves.
+
+\subsection{Counting distinct failures by short frame differences}
+\label{sec:shortframes}
+
+The residue argument counts only twenty powers of the frame
+radius. We can recover more than four further powers by using
+equality of the entire output over the integers.
+
+\begin{theorem}\label{thm:shortframes}
+Write $E(H)$ for the number of members of $\mathcal E$ through
+coefficient height $H$. Under the hypotheses of
+Theorem~\ref{thm:surface-failure}, assume also that the quadratic
+part is nonsingular on the translation radical of the cubic
+top (vacuously for zero radical). Then
+\[
+                  E(H)\gg_F H^{193/24}
+\]
+for all sufficiently large $H$. In particular even
+$E(H)=O(H^8)$ would give the reduction to seven.
+\end{theorem}
+
+\begin{proof}
+Write $P(X)$ for the twenty coefficients from a frame $X$
+of four columns, putting the offset last. Let $B$ be the
+frame radius. We will show that for sufficiently small fixed
+$c>0$, all but a small fraction of the frames have no collision
+\[
+             P(X+D)=P(X),\qquad 0<|D|_\infty\le L=cB^{11/32}.
+\]
+We count collisions before imposing the sieve.
+
+Write $d\le2$ for the radical dimension and $m=8-d$.
+By a fixed rational linear change splitting the quadratic
+part orthogonally along the radical, the input becomes
+\[
+             C(x)+Q(x)+\ell(x)+q(z)+a(z)+b,
+              \qquad \dim x=m,\quad \dim z=d,
+\]
+where $C$ has zero radical and $q$ is nonsingular. Fixed
+denominators and box enlargements cost only constants.
+Write the difference in these blocks as $(U,V)$ and set
+$s=\rank V$. For fixed $D$ a codimension bound $t$ for the
+collision variety gives $O_F(B^{32-t})$ integral frames.
+Indeed all degrees are bounded, and a generic linear
+projection to the dimension of each component can be chosen
+finite with bounded integral coefficients. To see uniformity,
+avoid its projective part at infinity by successive hyperplanes,
+each avoiding containment of boundedly many components by
+the grid bound. The resulting affine fibers have bounded
+cardinality by B\'ezout.
+
+\paragraph{The quadratic cost.}
+For $s=0$ use all $n=4$ columns of $U$. For $s>0$ first
+use just the $n=3$ direction columns and the degree-three
+output. Let $r$ be the maximum Hessian rank of $C$ on the
+span of the selected differences. Denote the corresponding
+variable columns by $X_i$ in the $x$ block.
+The terms quadratic in these columns in the collision
+equations are the coefficients in $y$ of
+\[
+                3T(Xy,Xy,Uy),
+\]
+where here $X,U$ are restricted to these blocks and $T$
+polarizes $C$. If $r>0$, change the $y$ basis so that
+$M=\nabla^2 C(U_n)$ has rank $r$ in the last column.
+This change is only for geometric dimension counting, after
+taking quadratic leading parts. Give the last variable column
+weight one and the others weight two. The leading parts of
+the coefficients of $y_i y_j y_n$ now give
+\[
+                      X_i^t M X_j=0\quad(i\le j\le n).
+\]
+Indeed replacing the distinguished difference $U_n$ by
+another difference introduces one more last variable column.
+Repeated indices only change nonzero scalar factors.
+Passing to these initial equations gives an upper bound on
+dimension, by the degree filtration followed by the weight
+filtration on the homogeneous ideal.
+
+If the projected columns span an isotropic space of dimension
+$i$ in the rank-$r$ quotient, the cost is
+$(n-i)(r-i)+i(i+1)/2$ by the isotropic Grassmannian count.
+Minimizing gives the following lower bounds $t_n(r)$,
+including the trivial case.
+\[
+\begin{array}{c|rrrrrrrrr}
+ r&0&1&2&3&4&5&6&7&8\\ \hline
+ n=4&0&4&4&7&7&9&9&10&10\\
+ n=3&0&3&3&5&5&6&6&6&6
+\end{array}
+\]
+
+In the two cases $(n,r)=(4,8),(3,7)$ add one to the
+cost if the selected differences span at least two dimensions.
+Choose $U_1$ independent of $U_n$. The coefficient of $y_1^3$
+also imposes $X_1^t\nabla^2 C(U_1)X_1=0$.
+The two quadrics are independent by zero radical. In both
+cases only $i=n$ attains the table minimum. On each component
+of this full-rank stratum the first column ranges densely
+over the isotropic cone. Indeed the connected special
+orthogonal group preserves each component and is transitive
+on nonzero isotropic vectors over the algebraic closure.
+The cone is irreducible, so the extra equation cuts dimension
+on each component, including both rulings in rank eight.
+
+For $s>0$ the remaining output equations give a further
+$e_s=4,7$ conditions respectively for $s=1,2$. In fact
+after homogenization and division of the difference by the
+height variable in the radical contribution, its dependence
+on the variable radical frame $Z$ is linear through the
+polar pairing of $Zy$ with $Vy$, now in four variables.
+Its image consists of the quadratics in the ideal of $s$
+independent linear forms, by nonsingularity of $q$. This
+gives the asserted codimension in every nonempty fiber over
+the $x$ columns.
+
+\paragraph{Paying for the differences.}
+By the rational rank count in \cite[Section 2]{eight},
+each selected column costs $O_{F,\eps}(L^{r+\eps})$
+choices, with no epsilon needed for $r=m$. A rank-one
+$d$ by four integral matrix costs $O(L^4)$ choices for
+$d\le2$, by summing $(L/|v|_\infty)^4$ over primitive
+column directions $v$. Rank two costs at most $O(L^8)$.
+Consequently the number of differences is $O_{F,\eps}
+(L^{a+\eps})$ with
+\[
+\begin{array}{c|c|c}
+ s&a&\text{codimension before the extra equation}\\ \hline
+ 0&4r&t_4(r)\\
+ 1&3r+m+4&t_3(r)+4\\
+ 2&3r+m+8&t_3(r)+7 .
+\end{array}
+\]
+For $s=0$ omit $r=0$. For $s=1,2$ use $m\le7,6$
+respectively. Direct substitution gives $11a<32t$ for
+the resulting cost $t$, except for the two high ranks
+just treated. There the extra equation gives $a=32,t=11$
+in the worst case, with no epsilon loss. If the selected
+differences instead have rank one, their number is
+$O(L^{m+n-1})$ by fixing a nonzero pivot row and column.
+Thus in these two cases $a$ drops to at most $11$ and
+$20$ respectively, enough without the extra equation.
+Taking $\eps$ small in the strict cases bounds all collision
+pairs by
+\[
+                    O_F(c^{32}B^{32})+o_F(B^{32})
+\]
+for fixed $c$. Choose $c$ small compared with the positive
+density from Theorem~\ref{thm:surface-failure}. There remain
+$\gg_F B^{32}$ frames giving failures, of differential
+rank twenty and with no short collision.
+
+\paragraph{Packing a fiber.}
+For a fixed output the rank-twenty locus in its fiber is
+semialgebraic of dimension at most twelve and bounded
+complexity, uniformly in the output. It meets
+$O_F((1+B/L)^{12})$ grid boxes of side $L$ in the frame
+box. Here is a proof of the covering assertion. Translate
+the grid generically so that every intersection with $j$
+coordinate grid hyperplanes in distinct directions has
+dimension at most $12-j$, using generic slicing for the
+finitely many choices. On each slice the number of connected
+components is uniformly bounded by semialgebraic cell
+decomposition with parameters. A box meeting a component
+either contains it or has a face meeting it, by connectedness.
+Count the former by the component bound and recurse on the
+grid hyperplanes for the latter, with bounded incidence
+multiplicity at each step. Stop at dimension zero.
+One may intersect with the original closed frame box first.
+
+Each such box holds at most one remaining frame for the
+given output. Hence the number of distinct failures is
+\[
+              \gg_F B^{20} L^{12}\gg_F B^{193/8}.
+\]
+Their heights are at most $C_F B^3$, proving the claim
+by choosing $B=\lfloor(H/C_F)^{1/3}\rfloor$.
+
+Finally, if the additional quadratic hypothesis fails, a
+primitive radical direction in the kernel of the restricted
+quadratic makes the polynomial linear in that coordinate
+with affine coefficient. Use the affine coefficient decision
+as in \cite[Section 1]{eight}, or delete a dead direction.
+The other exits are those of Corollary~\ref{cor:open-surface}.
+\end{proof}
+
+This is a lower bound conditional on one residual failure.
+It does not supply the opposing upper bound. The input to
+the packing argument is that every selected frame fails,
+a property the soluble imitations of individual outputs
+have no reason to preserve.

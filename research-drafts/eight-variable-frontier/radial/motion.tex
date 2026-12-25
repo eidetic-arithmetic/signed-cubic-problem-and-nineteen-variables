@@ -1,0 +1,233 @@
+\section{Moving the last prime on a fixed smooth threefold}
+\label{sec:motion}
+
+We now keep the affine four-variable equation fixed while
+varying the tangent, even at primes that were not specified
+when constructing the equation. Write $G$ for the homogeneous
+equation, $X$ for its projective zero locus and $S_a$ for
+the section by $dG_a=0$. Say $b\in S_a$ is an ordinary
+output if $dG_b(a)\ne0$. Thus the line has a double root
+at $a$ and a simple root at $b$, so $b$ is in the radial
+chart and is smooth on $S_a$.
+
+\begin{theorem}\label{thm:motion}
+Let $F$ be an integral polynomial in four variables defining
+a smooth cubic threefold $X$ with smooth boundary. Suppose
+there is a rational affine point $a$ with nonsingular second
+fundamental form such that $S_a$ has an ordinary integral
+output at every finite place, allowed to vary with the place.
+There is a finite set $S$ such that the following holds.
+
+At each prime in $S$ choose any ordinary integral output of
+$S_a$. At any finite list of other primes choose
+\emph{arbitrary} integral points of $F=0$. Approximate all
+these choices simultaneously to any finite precisions.
+This can be done with rational zeros $A/p$ integral everywhere
+except at one arbitrarily large prime $p$ outside the list
+and $S$, with $A\in\Z^4$ nonzero modulo $p$.
+The pairs $(A,p)$ remain Zariski dense on $G=0$ for each
+such request.
+\end{theorem}
+
+\subsection{A two-step parametrization}
+
+\begin{lemma}\label{lem:two-step}
+With $X,a$ as above, one can choose a dominant rational
+map from rational affine space to $X$ passing through $a$
+at a rational parameter and having dense image over $\Q_q$
+at every sufficiently large prime $q$.
+\end{lemma}
+\begin{proof}
+The Gauss morphism of $X$ is finite by ampleness. Every
+$S_b$ is therefore geometrically integral since its
+singular set is finite, whereas two surface factors in
+$\mathbb P^3$ meet in a curve. These facts persist in
+all sufficiently large residue characteristics.
+
+First parametrize $b\in S_a$ by lines through $a$, then
+$c\in S_b$ by lines through $b$. Both parametrizations
+are birational on the respective surfaces at general
+parameters. For the second one the second form at $b$
+is nonzero on an open of $S_a$ containing $a$. Use rational
+frames over an open in the first parameter plane. We claim
+the resulting rational map $\phi$ has a geometrically
+integral generic fiber of dimension one.
+
+Indeed consider the projective incidence
+\[
+          b\in S_a,\quad c\in X,\quad dG_b(c)=0 .
+\]
+Over $b$ the fibers are the integral surfaces $S_b$.
+This is an integral fourfold, since the single equation
+on the product has no vertical component and the generic
+fiber is geometrically integral. Its singular locus has
+dimension at most two. Over the finitely many singular
+$b$ of $S_a$ this follows from the fiber dimension, and
+elsewhere a singular pair requires $c$ singular on $S_b$
+by differentiation in $c$. Over general $c$ the fiber is
+the intersection of $S_a$ with a quadric in its ambient
+three-space. The quadric does not vanish identically for
+general $c$, since $X$ spans and $dG_b\ne0$. Thus projection
+is dominant and general fibers avoid the singular set.
+Generic smoothness gives a smooth complete intersection
+curve, geometrically connected and hence geometrically
+integral. Passing to the open of the two parametrizations
+retains a dense open of the generic fiber.
+
+Consequently outside finitely many primes the local image
+contains the residue tubes of a fixed dense open of $X$
+in reduction. Indeed shrink the target and the source so
+the map is smooth with nonempty geometrically integral
+curve fibers there. Spread out, use uniform Lang--Weil
+on the bounded degree open fibers and lift over each
+specified target by smoothness.
+
+Write $\sigma(b,c)$ for the residual intersection on an
+ordinary chord with three distinct points. For each $b$
+it is a birational involution in $c$. The two tangency
+conditions are proper by degree and smoothness, since
+$\partial_bG$ cannot vanish identically. The map
+$\sigma(\phi,\phi)$ on two independent sets of parameters
+has dense local image for all sufficiently large primes.
+In fact for any residue target $u$ choose $v$ in the
+preceding open with chord $uv$ ordinary and
+$\sigma(u,v)$ in the same open. These are nonempty open
+conditions by the involution, with a residue solution by
+uniform Lang--Weil. For any lift of $u$, lift $v$ smoothly
+and form the third point. Both inputs are in the image of
+$\phi$ by the tube assertion. Their chord recovers the lift.
+
+Finally choose a rational output $c_0$ of this dominant
+map making an ordinary chord with $a$. Compose with the
+fixed involution centered at $\sigma(c_0,a)$. This maps
+$c_0$ to $a$ and preserves local density, since the
+isomorphism opens are locally dense. This proves the lemma.
+\end{proof}
+
+\subsection{Even a degenerate second form at the target}
+
+\begin{lemma}\label{lem:back}
+At every sufficiently large prime $q$, each affine integral
+point on $X$ is arbitrarily close to an ordinary output
+$u$ of some affine $\Q_q$-center $b$.
+\end{lemma}
+\begin{proof}
+Perturb the given point arbitrarily little to $u$ so
+that $\partial_uG$ does not vanish identically at infinity.
+This is possible since it is a linear condition on $u$
+which cannot hold on all of $X$, by spanning and the
+nonzero spatial partials of the top. In good reduction put $\bar u=(1,0,\ldots,0)$ and write
+\[
+            G=t^2 s+tB(w)+C(w),\qquad w=(s,w_2,w_3,w_4).
+\]
+A center with $s\ne0$ is given by $t=-B/(2s)$ and
+$4sC-B^2=0$. This open of the quartic in $\mathbb P^3$
+is smooth, since in the chart $s=1$ completing the square
+and using smoothness of $X$ gives a smooth branch locus.
+
+If $B|_{s=0}\ne0$, it and $C|_{s=0}$ are coprime by
+integrality of $S_{\bar u}$. At $s=0$ a singular point of
+the quartic must kill both, by the normal derivative.
+Thus the quartic has only finitely many singularities
+and is geometrically integral. If $B=sL$, use instead
+$4C-sL^2=0$. Its section at $s=0$ is a smooth plane
+cubic, since the cone $S_{\bar u}$ has finite singular
+locus. This gives geometric integrality again.
+Uniform Lang--Weil supplies a smooth residue solution
+with $s\ne0$. Lift for the actual $u$ by Hensel on the
+original quartic, whose differential there is nonzero
+in both cases. The open of centers over $\Q_q$ so
+obtained can avoid infinity. Indeed at infinity the
+polar equation $dG_b(u)=0$ restricts to a quadric on
+the smooth boundary. It cuts at most
+a curve there by the perturbation and irreducibility.
+The lifted smooth surface patch is Zariski dense in a
+surface, so can leave this curve.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:motion}]
+Include the exceptions of both lemmas and all small and
+bad primes in $S$. At each requested place we now have a
+local center and an ordinary local output in the required
+open. At $S$ use $a$ as center. The output persists on
+varying the center locally, by the implicit function
+theorem on the smooth tangent section at the output.
+By Lemma~\ref{lem:two-step} and weak approximation of
+parameters take a single rational affine center $b$
+meeting these center conditions. At $S$ use the rational
+parameter giving $a$. We can require $b$ general,
+in particular with nonsingular second form and smooth
+tangent top by Section~\ref{sec:eight}. Those geometric
+arguments use only smoothness of closure and boundary
+here.
+
+At all remaining primes reduce the tangent hyperplane
+of the primitive projective representative of $b$.
+It cannot reduce to infinity by smoothness of the
+boundary. Its section is geometrically integral by the
+finite Gauss argument. Uniform Lang--Weil therefore
+supplies a smooth affine residue point and hence a lift,
+with the lower cutoff fixed before choosing $b$. Perturb
+into the radial chart in characteristic zero.
+Now apply Lemma~\ref{lem:onepole} to the three directions
+at $b$. An ordinary output in this affine chart has both
+Taylor terms nonzero, since otherwise its whole joining
+line would be on $X$.
+
+For density the resulting closure of pairs contains the
+scaling cone on $S_b$ for every such $b$, by the birational
+radial parametrization. The eligible centers are Zariski
+dense by dominance and approximation of parameters.
+The union of their tangent sections is dense, for example
+because each contains its center. This proves the assertion.
+\end{proof}
+
+\subsection{Simultaneous occurrence on one section}
+
+\begin{corollary}\label{cor:fixed}
+Under the failure hypothesis of Theorem~\ref{thm:clean}
+one can choose a \emph{single} smooth affine four-variable
+failure with smooth boundary having all the conclusions
+of Theorem~\ref{thm:motion}, five affinely independent
+prime-denominator marks, and a tangent at the first mark
+carrying the ternary failure of Theorem~\ref{thm:clean}.
+\end{corollary}
+\begin{proof}
+Use the four rational points $P_0,\ldots,P_3$ of the
+companion construction with the additional conditions of
+Theorem~\ref{thm:clean}. Their span $J$ is a projective
+three-space. Its cubic section has equation $tQ+E=0$
+in centered coordinates. It has just one singularity,
+the node at $P_0$, by transversality on $Q=E=0$.
+Its boundary is smooth. The ambient eight-variable
+closure is smooth along this section, including at $P_0$.
+
+Extend $J$ to a general projective four-space. The cubic
+section is smooth away from $J$ by projection from $J$
+and generic smoothness, since the ambient singular locus
+of dimension at most three misses a general fiber there.
+In detail the parameter space of extensions is
+$\mathbb P^4$ and the fibers off $J$ are the extensions
+intersected with the hypersurface off $J$. They are
+nonempty since the restriction to $J$ is nonzero and
+has smaller zero dimension. At $J$ only $P_0$ needs
+attention and one simply avoids extension within its
+tangent hyperplane. The same argument at infinity uses
+the smooth plane cubic at infinity on $J$ and the same
+bound of three for the boundary singular locus.
+Choose the fifth point $P_4$ producing such an extension
+by prime-point density in \cite{pencils}, Theorem 1.1,
+since the projection is dominant. Use distinct primes
+$p_i$ for all denominators.
+
+As in Section~\ref{sec:curves} use the integral coordinates
+on $\sum_{i=0}^4 p_i t_i=1$ and map by
+$\sum t_i p_iP_i$. This gives the fixed four-variable
+input without an integral zero. Its tangent at the first
+mark is $t_4=0$, giving exactly the earlier ternary problem
+by eliminating $t_0$. The three independent displacements
+give nonsingular second form there, and all three other
+marks on that tangent are ordinary outputs by
+$Q(e_i)\ne0$. At every prime at least two are integral,
+as required for Theorem~\ref{thm:motion}.
+\end{proof}

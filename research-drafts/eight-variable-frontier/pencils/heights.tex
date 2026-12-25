@@ -1,0 +1,109 @@
+\section{Integral points in the marked coefficient space}
+\label{sec:height}
+
+Fix four distinct primes in \eqref{eq:onecong}. Clear a common
+denominator and parametrize the marked coefficients by the six
+coefficients of $Q$ and seven mixed coefficients of $E$, with
+$[y_i^3]E=-p_i[y_i^2]Q$. Write $a\in\Z^{13}$ for these free
+coefficients. We distinguish variation in this space from variation
+of the three directions on a given input.
+
+\begin{theorem}\label{thm:lift}
+Fix a smooth $Q$ with nonzero diagonal entries and one integral
+$E$ satisfying the marks, smoothness and $S_6$ condition of
+Theorem~\ref{thm:tern}. For every modulus $M$ one can keep $Q$,
+the marks and the class of $E$ modulo $M$ and obtain a Zariski
+dense set of mixed coefficients satisfying all these hypotheses
+for which \eqref{eq:onecong} has an integral solution with all
+coordinates nonzero. The solutions can be made arbitrarily large.
+\end{theorem}
+\begin{proof}
+Enlarge $M$ by three good primes retaining the cycle types used in
+Theorem~\ref{thm:tern} and by $p_0$. At each prime dividing $M$
+choose an integral local mark $e_i/p_i$. This is a smooth point
+by the radial derivative. Perturb on the local surface so all
+coordinates are nonzero, retaining the congruence at $p_0$.
+Indeed one can freely perturb both other coordinates by the
+implicit function theorem. In particular some coordinate remains
+a unit. Let $b_l$ be the minimum valuation of the seven mixed
+monomials at this local point at $l\mid M$.
+Choose $y$ integral near these points so the valuations persist
+and $Q(y)+E(y)$ is divisible by $l^{v_l(M)+b_l}$ at each $l$.
+
+Outside these primes we may insist the three coordinates are
+pairwise coprime. Choose them successively by CRT, making each
+new coordinate a unit at every outside prime dividing a previous
+coordinate. These choices are Zariski dense by successive
+interpolation, even with arbitrary lower bounds on absolute
+values. The gcd of the seven mixed monomials now equals
+$\prod_{l\mid M}l^{b_l}$, since at least two coordinates are
+units at every outside prime. Thus a change by $M$ times an
+integral mixed cubic cancels the error exactly by B\'ezout.
+For each such $y$ the choices fill a dense subset of the
+corresponding affine hyperplane of coefficients, by translating
+the integral kernel lattice. The hyperplanes are infinitely many
+distinct ones since the mixed monomials recover the projective
+ratios on the coordinate torus. Their union is Zariski dense.
+Remove the proper closed nonsmooth locus. The retained reductions
+keep the six points distinct with the required Galois group.
+\end{proof}
+
+\begin{theorem}\label{thm:short}
+For $2\le Y\le H$ the number of coefficient vectors of sup norm
+at most $H$ admitting a solution of \eqref{eq:onecong} of sup norm
+at most $Y$ is $O_{\eps,p_i}(H^{12}Y^\eps)$. In any fixed
+progression containing a smooth $S_6$ example with nonzero
+diagonal, a positive proportion of all vectors have these
+geometric properties. Among them the proportion admitting a
+solution up to height $H$ tends to zero.
+\end{theorem}
+\begin{proof}
+An axis alone gives only zero or a nonintegral mark and zero
+fails the congruence. Exclude zero diagonal coefficients at
+cost $O(H^{12})$. Write $y=t u$ with $t>0$, $u$ primitive,
+$U\le |u|_\infty<2U$ dyadic and support at least two.
+The coefficient row after dividing by $t^2$ consists of
+\[
+ u_i^2(1-p_i t u_i),\quad u_i u_j\ (i<j),\quad
+ t u^\alpha\ (|\alpha|=3,\ \#\operatorname{supp}\alpha\ge2).
+\]
+Its size is comparable to $tU^3$. Let $g$ be its gcd.
+The integral kernel has covolume comparable to $tU^3/g$
+by the primitive normal formula. It has twelve independent
+vectors of size $O_p(tU)$. Indeed each mixed cubic entry
+is $t u_k$ times a mixed quadratic entry. All nonzero mixed
+quadratic entries are linked by ratios of coordinates of $u$,
+using equations with coefficients of size $O(U)$. Each
+nonzero diagonal entry is linked to $u_i u_j\ne0$ by
+multiplication by $u_j$ on one side and $u_i(1-p_i t u_i)$
+on the other. Zero entries give free vectors. These equations
+leave just one dimension for the row. Consequently the covering
+radius in the kernel is $O_p(H)$, by rounding in this independent
+system. Counting lattice cells in an enlarged ball therefore
+costs $O_p(H^{12}g/(tU^3))$.
+
+For each prime power exactly dividing $g$ precisely one
+coordinate is a unit at its prime by primitivity and the mixed
+quadratics. Assign the power to that coordinate. Thus
+$g=d_1d_2d_3$ with coprime factors, $d_i$ dividing all other
+coordinates and $1-p_i t u_i$. For full support and fixed
+$d_i$ there are $O(U^3/g^2)$ choices since $d_jd_k\mid u_i$
+and none is zero. Each $d_i\le2U$, so summing $g$ over $u$
+costs $O(U^3\log^3(2U))$. With just $u_1,u_2$ nonzero fix
+$u_1$. There are $O_\eps(Y^\eps)$ possibilities for $d_1$
+by the divisor bound on the nonzero integer $1-p_1t u_1$.
+For each, at most $O(U/d_1)$ nonzero $u_2$ are possible,
+and $d_2\le2U$, $d_3=1$. Thus the same sum costs
+$O_\eps(U^3Y^\eps)$, also for the other supports.
+Sum over $t\le Y/U$ with weight $1/t$ and over dyadic $U$,
+absorbing logarithms into $\eps$. For the proportion statement,
+retain the three Frobenius tests in a subprogression and remove
+the proper closed exclusions by the polynomial grid bound.
+\end{proof}
+
+Thus the coefficient construction survives every finite congruence
+test, while even a search of linear height is sparse in exactly
+the same ambient space. The change of mixed coefficients is not
+known to be realizable by changing the columns of a fixed input.
+Neither result asserts that the height distribution on that
+image is the ambient one.

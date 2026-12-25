@@ -1,0 +1,124 @@
+\section{A cubic field forced by the fifth control}
+\begin{theorem}\label{fivecost}
+Under the hypotheses of Theorem~\ref{linearpolar} with
+$r+\delta=5$ in place of the rank inequality, integral existence
+is decidable. Smooth integral local points suffice with finite
+approximation except possibly in the constant-offset cyclic
+case below, where a finite character test completes the decision.
+\end{theorem}
+\begin{proof}
+Now $z$ is binary. Its top $D$ is nonzero since $k(D)\le1$.
+As before $A=0$ is geometrically integral. If $B$ there is
+geometrically integral generically use Lemma~\ref{avoid}.
+If generically it has a unique linear factor or one distinguished
+by multiplicity or by a rational simple leading direction,
+this factor is defined over the function field. It yields a
+rational point by solving a linear equation. Clear denominators
+and avoid the exceptional locus by the same resultant proof:
+at new dividing primes solve the linear equation over
+$\mathbb Z/p^e$ since a leading coefficient is a unit and the
+factorization holds modulo $A$. This covers all reducible
+binary tops except a pure cube with three parallel affine
+factors. In that case the common kernel argument in
+Theorem~\ref{threecost} contradicts activity.
+
+The remaining top is irreducible binary cubic and $B$ splits
+geometrically over $A=0$. Normalize the three leading factors
+at a common rational vector as in Section 19. They give a
+cubic field $K$, and
+\[
+ B(t,z)=\kappa\,\operatorname{Nm}_{K/\mathbb Q}
+             (l(z)+b(t))+A(t)J(t,z).
+\]
+Indeed the three pair products are a basis of binary quadratics
+by testing at the three zeros. Reading the mixed coefficients
+therefore gives a unique affine offset in each conjugate,
+and descent gives $b(t)$ affine over $K$. The quotient $J$
+is rational affine. All these cases are effective by polynomial
+factorization or testing polynomial identities over the generic
+quadric. Let $U=l(\mathbb Q^2)\subset K$ and identify $K/U$
+with $\mathbb Q$. Denote the image of $b$ by $c(t)$.
+If identically zero use $l(z)=-b(t)$ at all new primes.
+
+\paragraph{Which primes may divide the coefficient?}
+Fix a finite set $S$ containing all requested places, the
+exceptions for Lemma~\ref{values}, ramified primes, and all
+denominator, nonunit scalar and basis exceptions in the norm
+identity (extend a basis of $U$ to one of $K$). At a new
+prime with a degree-one factor the norm congruence can be
+solved through every power: kill that component of $l(z)+b(t)$,
+whose linear row has a unit by the normalization. At an inert
+prime, divisibility of the norm even once requires $c(t)=0$
+in reduction. Conversely if $c(t)=0$ in reduction we can kill
+all components modulo the prime, enough for exponent one.
+
+Let $E$ be the normal closure of $K$. Write $H$ for its
+maximal abelian subfield, quadratic for $S_3$ and cubic for
+cyclic $K$. Include the conductor of $H$ in the sense of its
+prime support in $S$. With a fixed sign $\sigma$ taken by the
+quadratic part, choose local solutions at $S$ with $A\ne0$
+and $\nabla A\ne0$ by density. Retain neighborhoods in $t,z$
+that ensure approximation after division as before. Write
+$B_S=\prod_{p\in S}p^{v_p(A(t_p))}$. Seek
+\[
+                     A(t)=\sigma B_S q
+\]
+with $q$ a large prime. The local approximations in
+Lemma~\ref{values} specify a unit class for $q$ modulo a
+product of powers of $S$, chosen divisible by the conductor.
+For $S_3$ either restriction to $H$ lifts to a permutation
+with a fixed letter (identity or transposition).
+For cyclic $K$ this is possible exactly for trivial restriction.
+Indeed the cyclotomic field of the modulus intersects $E$
+in $H$ by maximality and the conductor choice. Chebotarev
+in the compositum now supplies arbitrarily large primes in
+the class with the desired factor. Apply Lemma~\ref{values}
+and then CRT in $z$ and division. No uniform prime bound is
+needed.
+
+\paragraph{Repairing a cyclic character.}
+If $c$ is nonconstant and the restriction is nontrivial,
+choose one large prime $p_0$ outside $S$ with that same
+Frobenius in $K$. Modulo $p_0$ impose $c(t)=A(t)=0$.
+In rank four, if the hyperplane retains the
+radical, $A$ has a nonzero linear derivative there along it,
+and otherwise the restricted rank is four. In rank five the
+restricted rank is at least three. Hence there is a transverse
+point for large primes by solving linearly or by a smooth
+finite-field quadric point. Lift to valuation exactly one
+for $A$, and impose $l(z)+b(t)=0$ modulo $p_0$. This gives
+an integral local quotient. Add this place to $S$. The
+previous class for $q$ at the conductor is divided by $p_0$,
+so now has trivial restriction. The additional unit prescription
+at $p_0$ does not change this. Proceed as above.
+
+\paragraph{The exact test for constant nonzero $c$.}
+Enlarge $S$ to make this constant a unit elsewhere.
+No rational solution has $A=0$ since a field norm vanishes
+only at zero. Outside $S$ every prime divisor of $A$ must
+split completely. Thus for a chosen sign the following test
+is necessary and sufficient in the unbounded sign range:
+choose local solutions at $S$ with $A\ne0$ for which the
+class of $A(t_p)/(\sigma B_S)$ at the conductor is trivial
+under the cubic character. Necessity follows by multiplying
+the split prime factors with their multiplicities. Sufficiency
+is the construction above, perturbing within these open
+conditions to avoid $\nabla A=0$.
+
+This is finite: at each place record the valuation modulo
+three and the unit part modulo the local conductor power.
+Other primes' powers in $B_S$ affect a cubic character only
+through exponents modulo three. Realizability of each record
+is decidable in $\mathbb Q_p$, for instance by writing
+$A=p^j u w^3$ with $j=0,1,2$ and $w\ne0$ and testing the
+unit character of $u$ (the unit of $w^3$ contributes trivially).
+All field and conductor data can also be obtained by searching
+cyclotomic embeddings of the abelian field. If the quadratic
+part is definite the opposite sign leaves only finitely many
+$t$ by completing the square; for each nonzero $A$ test
+divisibility modulo $|A|$. In rank four the free linear
+coordinate permits either sign by the first case of
+Lemma~\ref{values}. In the branches where smooth local
+solubility suffices, the final argument of
+Theorem~\ref{threecost} applies unchanged.
+\end{proof}

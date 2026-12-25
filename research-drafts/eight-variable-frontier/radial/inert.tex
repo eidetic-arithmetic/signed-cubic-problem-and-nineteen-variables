@@ -1,0 +1,173 @@
+\section{Forcing a boundary with no local point}
+\label{sec:inert}
+
+We can sometimes go much further than excluding polynomial
+families. Recall that $H$ is the cubic on the seven
+directions tangent at the chosen prime center in the
+companion construction, before restriction to three
+directions.
+
+\begin{theorem}\label{thm:inert}
+In Theorem~\ref{thm:clean}, suppose the projective
+hypersurface $H=0$ has generically finite Gauss map.
+One may require, simultaneously with the conclusions there,
+that $E=0$ have no projective point over each of as many
+distinct finite completions as desired. Consequently on
+\emph{every} proper closed subset of the resulting ternary
+surface there are only finitely many integral points.
+The Gauss hypothesis holds in particular if $H$ has at
+most a curve of singularities and zero radical.
+\end{theorem}
+
+\subsection{Two linear space exclusions}
+Under the failure hypothesis $H=0$ contains no geometric
+$\mathbb P^4$. Indeed weights $-1$ on five coordinates
+and $2$ on the two remaining ones are admissible.
+Descend as in \cite[\S2]{eight}. The negative weights
+in the rational basis have magnitudes $u\ge v\ge0$,
+allowing a missing one, since $k(H)\le2$.
+Their maximum is at most one and the positive mass
+is $P=u+v-1\le u$. The first variable occurs at most
+linearly, with a nonzero quadratic coefficient by the
+zero radical from Lemma~\ref{lem:radical}. A maximal
+minor gives rank at most $2P/u\le2$ as in that reference.
+But then the second-prime theorem in
+\cite[\S4]{pencils} gives integral approximation on
+every nonzero level of $H$. This contradicts the failed
+levels in the simultaneous residue construction of
+\cite[\S2]{pencils}, which applies at this very center
+by its integral radial patches everywhere and second
+form of rank at least five.
+
+Now assume the Gauss hypothesis and work geometrically.
+A general smooth $a$ has nonsingular second form in five
+variables. Write the equation on the tangent hyperplane
+as $tA(w)+J(w)$, with $a$ the $t$ axis. We claim
+\[
+                 A=J=0\qquad\text{in }\mathbb P^4
+\]
+is an integral surface. First $J$ cannot vanish identically
+on $A=0$. Otherwise the tangent section contains a
+$\mathbb P^4$. The coordinate ring modulo $A$ is factorial,
+by splitting a hyperbolic pair as in the simultaneous
+residue lemma of \cite{pencils}. A nonintegral section would
+therefore have a linear factor, so
+$J=LQ_2+A L'$ with linear $L,L'$ and quadratic $Q_2$.
+Then $L=t+L'=0$ gives a $\mathbb P^3$ on $H=0$
+inside the tangent hyperplane.
+
+There is no three-dimensional family of such
+$\mathbb P^3$'s on $H=0$. Indeed none passes through
+a general point, since that would give a totally null
+three-space for its nonsingular five-variable second
+form. The closure of the union of an irreducible family
+of dimension at least three therefore has dimension
+four, as dimension three would give only one member.
+Through a general smooth point of this union there is
+at least a two-dimensional family of these spaces by
+incidence. They lie in its projective tangent four-space
+and their union is dense there, forcing a $\mathbb P^4$
+on the cubic. This is impossible. Each $\mathbb P^3$
+is in only a two-dimensional family of ambient hyperplanes,
+whereas the tangent hyperplanes vary in dimension five.
+This proves the claim.
+
+\subsection{A binary form on the tangent quadric}
+
+Choose $a$ as above over a number field. Enlarge the
+field so the quadric $A=0$ is split. The lines on it
+form a rational threefold. For example with a fixed
+isotropic two-space and an opposite one, the open of
+two-spaces projecting isomorphically onto the first
+is a graph. The two entries into the middle one-space
+and the skew part of the remaining matrix are free.
+The lines through a point form a smooth conic, as seen
+in the perpendicular quotient. Thus the incidence of
+lines with a marked point on $A=J=0$ is irreducible
+(it is a smooth conic fibration over an integral base).
+A general line cuts that divisor in three reduced points.
+The lines cover the quadric, a general one is not
+contained in the divisor, and the resulting degree-three
+incidence is generically separable. More explicitly the
+incidence is generically reduced by smoothness over the
+divisor, and proper with finite fibers over the open of
+lines not contained in it.
+
+By Hilbert irreducibility choose a line over the number
+field with irreducible binary restriction of $J$.
+A transitive subgroup on three letters contains a
+three-cycle. Chebotarev supplies infinitely many degree-one
+prime ideals giving that cycle, avoiding all fixed
+exceptions. Indeed the ideals of larger residue degree
+have density zero. At the corresponding rational primes
+$r$ the data embed in $\Q_r$ after omitting ramification.
+Modulo $r$, on the plane spanned by $a$ and the chosen
+line, $H$ is an irreducible binary cubic in the two line
+coordinates with the third variable absent.
+
+Change an integral lift of the $a$ column by $r$ times
+a vector so its $H$-value has valuation one, possible by
+smoothness. The resulting ternary restriction is anisotropic
+over $\Q_r$. In a primitive zero the two line coordinates
+would have to vanish modulo $r$. All terms involving
+them then vanish modulo $r^2$, since the terms linear
+in those two coordinates have coefficient divisible by
+$r$. The remaining cube has valuation one. The same
+argument holds in a neighborhood of the modified plane.
+Choose a basis there on which each individual $H$-value
+is a unit, by giving each basis vector a nonzero projection
+onto the two line coordinates modulo $r$.
+
+Choose any finite number of these primes, outside the
+finite image tests of Section~\ref{sec:torsion} and all
+coordinate and center exceptions. The chosen basis
+directions give integral radial outputs at these places
+by the unit values. Impose the neighborhoods in the same
+three applications of Lemma~\ref{lem:onepole}. Independent
+nonzero column scalings do not affect local anisotropy.
+This proves the arithmetic assertion.
+
+\subsection{The Gauss condition and integral curves}
+
+Suppose $\dim\Sing(H=0)\le1$ and the radical is zero.
+A positive-dimensional general Gauss fiber has linear
+closure by the tangent annihilator argument of
+Section~\ref{sec:curves}. The gradient there is a fixed
+row times a quadratic. If the zero set of that quadratic
+has two distinct points through whose secant a general
+point of the fiber passes, the cubic would be swept by
+secants of the singular locus, of dimension at most three.
+This includes every quadratic of rank at least two by
+taking a general line through the point. The remaining
+case is a double hyperplane. Thus for general $x$ there
+is a singular $a$ with $\nabla^2 H(a)x=0$ by polarization
+on the fiber.
+
+A fixed $a$ cannot work densely by zero radical. Hence
+$a$ varies on a curve and for a general such $a$ the
+projective kernel contains at least four dimensions of
+points on the cubic. Rank at least three is impossible
+by dimension. Rank two would give a $\mathbb P^4$ on
+the cubic, impossible even by the singular dimension
+alone (impose the two normal derivatives). In rank one
+the Hessians at distinct points of the curve are squares
+of distinct linear forms up to scalars by zero radical.
+By symmetry their mixed polar is zero, being proportional
+to both forms. Thus their entire span of points is
+singular, so the curve would be a line. A line of
+independent rank-one symmetric matrices cannot consist
+of rank-one matrices. This proves the Gauss assertion.
+
+Finally let a curve on $Q+E=0$ have infinitely many
+integral points. We can take a geometrically integral
+component defined over $\Q$ since distinct components
+intersect in only finitely many points. By Siegel's
+theorem its smooth projective model has at most two
+geometric points above infinity. There is at least one
+by affineness. Their images give a point of degree one
+or two on $E=0$. In degree two the line through the
+conjugates gives a rational residual point on the smooth
+plane cubic. Both cases contradict the local exclusion.
+This proves Theorem~\ref{thm:inert}. The finiteness on
+each individual curve supplies no uniform bound as the
+curve varies.

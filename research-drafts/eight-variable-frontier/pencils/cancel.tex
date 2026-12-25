@@ -1,0 +1,170 @@
+\section{An integral replacement on a section through a prescribed pole}
+\label{sec:cancel}
+
+\begin{theorem}\label{thm:replacement}
+Keep the seven-space and hypotheses of Section~\ref{sec:retain}.
+Suppose $H$ has a rational projective singular point.
+Prescribe any ordinary radial point $P$ of sufficiently large
+exact prime denominator $p$, writing $[u]$ for its direction.
+There are Zariski densely many three-spaces $U$ through $u$
+with all of the following properties simultaneously.
+\begin{enumerate}
+\item The affine surface has only constant Brauer classes
+on its smooth locus. The six points have the action of
+Theorem~\ref{thm:retain} or Theorem~\ref{thm:blocks}.
+\item The pair $(p,p(P-P_0))$ is the first of five prime
+generators in Theorem~\ref{thm:jointheight}.
+\item Equation \eqref{eq:jointheight} has an integral solution
+with $y_1$ in any residue class prescribed modulo any fixed
+positive integer before choosing the last four generators. Its output may be required to meet any finite
+list of open integral radial requests on the original tangent
+outside $p$, fixed before choosing $U$. In particular it
+can agree with $P$ to any prescribed finite precisions away
+from the pole.
+\end{enumerate}
+More generally the same conclusion holds whenever the nonzero
+levels of $H$ admit integral approximation on full lattice
+cosets.
+\end{theorem}
+
+\begin{proof}
+The level assertion for the stated singular case is the
+theorem in \cite{radial}, file \texttt{node.tex}, on removing
+the pole at a singular septenary direction. The main issue
+is the order of selection. Write candidate frames as
+$(u,w,z)$. Use the specialization proofs in
+Section~\ref{sec:retain} to obtain finitely many auxiliary
+prime conditions on $(w,z)$ ensuring the required arithmetic
+image. These tests can avoid $p$ and all primes in the
+requests. At their reference rational frame take
+$B(w)H(w)\ne0$ and exclude also all primes where the
+reference radial value is nonintegral. This is possible by
+choosing the Chebotarev primes after the reference frame.
+Thus we have nonempty boxes for $w$ with integral radial
+output at every test prime. At $p$ take the primitive
+triple of Corollary~\ref{cor:primeinsert}, choosing $w$
+with $BH$ a unit. Only the direction of $w$ matters.
+All these conditions can be intersected with any prescribed
+nonempty rational Zariski open on the frame space: use an
+additional good prime and a neighborhood of a rational
+frame in the open having ordinary integral radial value
+there. This gives the asserted density.
+
+We recall explicitly how to obtain one \emph{global} $w$
+meeting those projective boxes and the original requests.
+Use integral coordinates on $V$ and clear denominators of
+$B,H$ together. Enlarge a finite set $S$ containing all
+specified primes, including $p$, to include the fixed
+exceptions of Corollary~\ref{cor:alllevels}. At each of
+these places take an integral representative $w_l$ with
+$BH\ne0$ and admissible radial value, using the given
+patches elsewhere in $S$. Put
+\[
+               a=\prod_{l\in S}l^{v_l(H(w_l))}.
+\]
+Choose a new prime $q$ by Dirichlet so that $aq/H(w_l)$
+is sufficiently close to one at every $l\in S$. Rescale
+the representatives by local cube roots, retaining their
+directions. At $q$ impose $B(w)=0\bmod q$ on $H(w)=aq$
+using the transverse common residue point of
+Lemma~\ref{lem:joint}. Elsewhere outside $S$ all other unit
+levels have integral points by the uniform argument of
+Corollary~\ref{cor:alllevels}. The level approximation
+hypothesis gives $w$ integral with all these conditions.
+The sole new divisor $q$ of the denominator in
+\[
+                    P_* = P_0-B(w)w/(aq)
+\]
+cancels. Thus $P_*$ is integral, also at the original
+pole $p$, and it is ordinary by the old open conditions.
+
+Now complete $u,w$ by a rational $z$ approximating its
+prescribed components. When matching a frame box use the
+local rescaling of $w$ into that box, which leaves the
+plane unchanged. The resulting $U$ contains both $P-P_0$
+and $P_*-P_0$. Every local patch is supplied by $P_*$,
+and at $p$ the lattice is ordinary. Thus the prescribed
+column extends to five generators as in
+Corollary~\ref{cor:primeinsert}.
+
+For clarity let $M$ be the requested coefficient modulus.
+At its prime divisors also insist that the last four columns
+form a basis modulo that prime in $\Lambda_l$. One must
+avoid imposing two incompatible subspace exclusions at a
+single place. Instead, in the four-dimensional residue
+space start with the fixed nonzero first column $c$.
+At each of the next three steps choose a new vector outside
+the span of $c$ and all previous choices. At the last
+step choose outside the span of those three choices alone.
+The full rank has already been achieved at that place.
+This is a single avoidance per step, as required in the
+saturation induction. At other places run the ordinary
+induction. If $\Lambda'$ is the lattice generated by the
+last four, its finite index $D$ in $\Lambda$ is prime to
+$M$. The quotient is generated by $c$, now denoting the
+actual first column. The coefficient of $c$ in any expression
+for $(1,P_*-P_0)$ can therefore vary by all multiples of
+$D$. CRT proves the last assertion.
+\end{proof}
+
+This replacement keeps the marked pole, its center and the
+input polynomial fixed. The plane is chosen during the proof.
+The argument does not imply that a plane fixed in advance
+has an integral point. In particular constant Brauer classes
+alone have supplied no approximation theorem for the nonzero
+septenary levels.
+
+\begin{corollary}\label{cor:smoothretain}
+Suppose instead that $H=0$ is projectively smooth with
+a rational point. At $p_0$ suppose some admissible ordinary
+direction $w$ belongs to a tangent hyperplane of $H=0$
+defined by a local point. Then the conclusion of
+Theorem~\ref{thm:replacement} holds for requests which
+also admit such a local tangent direction at each requested
+place. In particular no further conditions are needed for
+integrality alone.
+\end{corollary}
+\begin{proof}
+Use the affine tangent theorem in
+\texttt{research/cubic-norm-strips/affine-tangent.md} in
+place of the level theorem. It gives dense integral outputs
+on the tangent with prescribed finite open conditions if
+each admits a local ordinary direction $w$ with
+\[
+                       H(v)=dH_v(w)=0,\qquad v\ne0 .
+\]
+At unrequested places other than $p_0$ the center is
+integral and this holds by part one of the local lemma
+in \texttt{center-poles.md}. It remains to arrange this
+also at every new place used for section selection.
+
+For general $w$ the displayed intersection in $\PP^6$
+is smooth and geometrically integral of dimension four,
+by Bertini for the base-point-free polar system on the
+smooth cubic and connectedness of the complete intersection.
+Take the rational reference frame with $w$ in this open.
+At all sufficiently large primes its reduction therefore
+has a smooth point by Lang--Weil, which lifts for every
+$w$ in the residue patch. Choose the auxiliary Frobenius
+places and the extra density place only among these primes.
+At the prescribed pole $p$ add this same open to the
+frame conditions of Corollary~\ref{cor:primeinsert}. It
+is a fixed nonempty open on the second vector, independent
+of the first, so the same bounded degree argument and
+uniform Lang--Weil apply for sufficiently large $p$.
+
+At each new place require the output in a sufficiently
+small neighborhood of the chosen ordinary radial value.
+This enforces the direction conditions because the inverse
+on the ordinary chart is $P_*\mapsto[P_*-P_0]$.
+The affine tangent theorem now supplies the integral
+$P_*$ used in the preceding proof. The rest of the argument
+is unchanged.
+\end{proof}
+
+For example, with smooth ambient top of good reduction at
+$p_0$, the condition at $p_0$ for integrality alone follows
+from part two of \texttt{center-poles.md} when $p_0>3$ and
+the boundary second form at the reduced pole has rank at
+least three. The rational point required in this corollary
+is on the septenary top, not just on the octonary boundary.

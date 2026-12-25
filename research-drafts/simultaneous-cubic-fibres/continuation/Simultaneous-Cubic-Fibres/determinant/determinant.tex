@@ -1,0 +1,185 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.89in,top=.96in,bottom=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ink}{HTML}{142D45}
+\definecolor{grey}{HTML}{405769}
+\definecolor{wash}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Determinant and alternating sums}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}NUMBER THEORY\quad / \quad RESEARCH SUPPLEMENT}
+\fancyhead[R]{\footnotesize\sffamily\color{grey}22 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Simultaneous local selection \quad / \quad Fixed spacing}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\pagehead}[2]{\pdfbookmark[1]{#2}{ch#1}{\sffamily\bfseries\color{teal}#1\quad}\textcolor{ink}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\slabel}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\td}{\mathrm d}
+
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Pn}{\mathcal P}
+\newcommand{\Sift}{\mathcal S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathcal M}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Zs}{Z^{[s]}}
+\newcommand{\ellx}{\ell_X}
+\newcommand{\Bcal}{\mathcal B}
+\pdfbookmark[1]{Results}{start}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont The determinant and the alternating sums\par}
+{\large Three fixed shifts, two large primes, and a smooth divisor cutoff\par}
+\sub{Problem}
+Use \(X<t\le2X,\ t\equiv3\bmod M,\ M=\operatorname{lcm}(108,m)\) for fixed \(m\ge1\). Let \(n_i=t-i\), with \(i,j,k\) distinct in \(\{0,1,2\}\). Let \(\Pn\) be the inert primes of \(\Q(\sqrt[3]2)\) outside \(M\) and \(A(n)\) the indicator of no such divisor. Put
+\[
+ U=X^{.14},\quad V=X^{.9999999},\quad S=\sqrt{2X},\quad z=X^{1/5},
+ \quad\HH=\frac XM\prod_{\substack{r\le z\\r\in\Pn}}(1-3/r)\asymp_m X/\log X .
+\]
+For each \(i\) let \(Q_i\) be the least prime of \(\Pn\) dividing \(n_jn_k\), or infinity. Mark primes \(p>z,\ p\equiv1\bmod3\), with trace \(\chi(p)=\#\{x\bmod p:x^3=2\bmod p\}-1\). It is \(2\) for split primes and \(-1\) for inert ones. We study
+\[
+ E_{\rm mid}=\sum_{t,i}\mathbf1_{U<Q_i\le V}
+ \sum_{p\mid n_i\ {\rm marked}}\chi(p)A(n_i/p).
+\]
+Assign \(j\) to the position hit by \(q=Q_i\), uniquely determined since \(q>3\). The part with \(p,q>S\) is \(H_2\). The previous work [1--2] reduces the matching lower bound for [3] to \(E_{\rm mid}\le .037\HH\).
+
+\panel{\slabel{Partial results.} Grouping by \(t\) gives an exact sign rule for \(H_2\). The determinant gives an \(O_m(\lambda^{3/7}\HH)\) limiting bound for the absolute mass with \(X^{-\lambda}\le p/q\le X^\lambda\). For the two residual sums a smooth cutoff gives
+\[
+ E_{\rm mid}=H_2+\widetilde C_L+\widetilde C_R+o(\HH).
+\]
+For fixed cutoff, residual terms with an additional inert divisor below \(X^\theta\) have total absolute weight \(O_{m,\psi}(\theta^{2/3}\HH)\) in the limit.}
+
+The last bound takes absolute values after pairing divisors within each candidate. It would generally be much weaker before pairing. The estimates do not control the sign on the remaining configurations. The target inequality and the unconditional matching lower bound remain unproved here. Page 6 gives separate finite computations of the original sharp residuals.
+\newpage
+\pagehead{02}{Grouping the determinant solutions}
+An \(H_2\) mark satisfies
+\[
+ n_i=ap,\qquad n_j=bq,\qquad ap-bq=j-i,\qquad
+ n_k=ap+i-k=bq+j-k.
+\]
+Here \(a,b<S\) are clean. The remaining factor \(n_k\) has no inert divisor below \(q\). In particular \(H_2\) vanishes on any triple with an inert prime at most \(S\). On a surviving triple, each position admits at most one prime above \(S\). Count its three positions by the following statistics:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \(B\) counts inert primes in \((S,V]\), and \(E\) counts inert primes above \(V\).
+\item \(G\) counts split primes above \(S\), without an upper cutoff at \(V\).
+\end{itemize}
+The whole contribution of the triple is
+\[
+ \boxed{\,\mathbf1_{B\ge1}\big(2G-E-B\mathbf1_{B\ge2}\big).\,} \tag{1}
+\]
+Indeed each split prime is eligible exactly when another position supplies a prime counted by \(B\). The same eligibility rule applies to an inert prime above \(V\), with weight \(-1\). For a prime itself counted by \(B\) one needs a second such prime. The least-prime rule counts only once however many choices there are. Thus if \(B\ge2\) the sum is nonpositive, with exact cancellation for \(B=2,G=1\). For \(B=1\) a positive sum requires \(G\ge1\). Those configurations still occur.
+
+\sub{Cofactors near the ends}
+Write \(L=\log X,\ \ellx(a)=\log a/L\). A useful one-position bound for the absolute mass with \(\ellx(a)\in I\subset[0,.5+o(1)]\), divided by \(\HH\), is
+\[
+ \ll_m \int_I u^{-1/3}\,du+o(1)
+\]
+for fixed intervals, allowing endpoint perturbations tending to zero. The same holds for \(b\). To prove it, fix \(a\) and sieve the prime variable through \(X^{.01}\) for primality and the other two positions for inert divisors. At each inert prime there are three distinct forbidden classes since \(A(a)=1\). The upper sieve at level \(X^{1/4}\) gives \(O_m((X/a)L^{-5/3})\), including the CRT error. Sum \(1/a\) over clean cofactors by partial summation using \(\sum_{n\le x} A(n)\ll_m x/(\log(2x))^{1/3}\) from [4]. This gives the displayed estimate, including vanishing mass at the endpoint \(a=1\) on this scale.
+
+\newpage
+\pagehead{03}{A bound on the near-diagonal part}
+Fix \(a,b\). Compatibility gives \((a,b)\mid j-i\), and every solution lies on one line
+\[
+ p=p_0+\frac b{(a,b)}v,\qquad q=q_0+\frac a{(a,b)}v .
+\]
+The progression on \(t\) restricts the line to an empty set or a single progression of bounded modulus. The number of parameters before primality is \(O_m(X/(ab)+1)\). For \(u=\ellx(a),\,v'=\ellx(b)\), set \(s=1-u-v'\). On a compact region \(s\ge\eta>0\), sieve the line at level \((X/(ab))^{1/2}\) through primes up to \((X/(ab))^{1/100}\). At each prime outside \(Mab\) the roots for \(p,q\) are distinct, and the third root at an inert prime is distinct from both. This follows from the three different residues \(i,j,k\) of \(t\). Dropping primes dividing \(ab\) costs at most \(F(a)F(b)\), where \(F(n)=\prod_{r\mid n}(1+10/r)\), over prime divisors. The upper sieve of dimension \(7/3\) bounds the number by
+\[
+ \ll_m \frac{X\,F(a)F(b)}{ab(sL)^{7/3}} .
+\]
+Indeed the CRT errors are \(O((X/(ab))^{1/2+o(1)})\), uniformly negligible for fixed \(\eta\).
+
+The harmonic estimate on p.~2 also holds with \(F\) inserted. Expand \(F(n)\) over squarefree divisors \(d\) with coefficient \(10^{\omega(d)}/d\). For the counting estimate split at \(d=\sqrt x\), using the clean counting bound for \(n/d\) below the split in \(d\), and the trivial bound above. The tail of \(\sum_d10^{\omega(d)}/d^2\) is power saving. Hence by fixed rectangles and upper approximation the limiting absolute mass in any polygon inside \(s\ge\eta\), normalized by \(\HH\), is bounded by a constant times the integral there of
+\[
+ (uv')^{-1/3}(1-u-v')^{-7/3}\,du\,dv',\qquad 0<u,v'<1/2 .
+\]
+The axes are handled by the one-position bound or by integrability on \(s\ge\eta\).
+
+Now \(|\ellx(p/q)|\le\lambda\) implies \(|u-v'|\le\lambda+o(1)\) by the determinant. In \(s<\eta\) both cofactors lie within \(\eta+o(1)\) of exponent \(1/2\), costing \(O_m(\eta)\) by p.~2. For \(s\ge1/4\) the strip costs \(O_m(\lambda)\), since \(u^{-2/3}\) is integrable on the diagonal. For \(\eta\le s<1/4\) it costs \(O_m(\lambda\eta^{-4/3})\). Take \(\eta=\lambda^{3/7}\) for small fixed \(\lambda\), proving the bound on p.~1.
+
+This bound is for the absolute mass of the indicated marks. It cannot be extended to the entire square of exponents with a small constant by letting \(\lambda\) increase.
+\newpage
+\pagehead{04}{A smooth form of both residuals}
+Delete marked \(p^2\mid n_i\) as in [1], at cost \(o(\HH)\) in the original count. For all candidates below require \(p\mid n_i,\ p^2\nmid n_i,\ q\in\Pn,\ q\mid n_j\). Define \(R\) to be the product of distinct primes indicated, with empty product one.
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item On the left use \(U<q\le S,\ A(n_i/p)=1,\ w=q\). Include in \(R\) all inert \(r<q\) dividing \(n_jn_k\).
+\item On the right use \(S<q\le V,\ p\le S,\ A(n_j/q)=1,\ w=p\). Include all inert \(r\mid n_i/p\) and all inert \(r<q\) dividing \(n_k\).
+\end{itemize}
+Here and below inert means in \(\Pn\). The candidates with \(R=1\) give exactly the desired contributions outside \(H_2\). No preliminary cutoff at \(Y\) is used in these definitions.
+
+Fix \(0<\alpha<\beta<1/2\) and a twice continuously differentiable function \(\psi\) equal to 1 on \([0,\alpha]\) and 0 on \([\beta,\infty)\). Put
+\[
+ W(w,R)=\mathbf1_{R=1}-\sum_{d\mid R}\mu(d)\psi(\ellx(wd)),\qquad
+ \widetilde C_{L,R}=\sum_{\text{respective candidates}}\chi(p)W(w,R).
+\]
+Here \(W=0\) when \(wR\le X^\alpha\). It is also zero when \(R>1\) and \(w\ge X^\beta\). For \(R=1\) the transition \(1-\psi(\ellx(w))\) must be retained. These sums replace the original sharp residuals only in the combined asymptotic formula, not term by term.
+
+\sub{Removing the smooth divisor sum}
+First restrict to candidates with no \(r\mid R\) below or equal to \(X^\theta\) for fixed small \(\theta>0\). On this set the smooth divisor sum is a short-modulus test as on pp.~3--4 of [1]. Here are the changes in detail. Use level \(X^\gamma\), \(\gamma=(1/2-\beta)/2\), for the two small-prime exclusions. Their signed replacement by fundamental lemma divisor weights costs
+\[
+ O_{m,\psi,\beta}\big((\theta/\gamma)^{16}\theta^{-4/3}\HH\big)+o_\theta(\HH).
+\]
+Indeed the two-root survival factor contributes \(\theta^{-2/3}\) after normalization. The sum over \(d\) contributes at most \(\prod_{X^\theta<r\le X,\ r\in\Pn}(1+2/(r-1))\ll_m\theta^{-2/3}\). The marked prime reciprocal sum is bounded as \(w>U\). The upper-minus-lower gap bounds the error even for signed coefficients.
+
+\newpage
+\pagehead{05}{Pairing off small inert divisors}
+{\small
+The combined modulus \(wde\) with auxiliary index \(e\) is at most \(X^{\beta+\gamma}\). Apply the bilinear progression estimate of [1, p.~3] with this fixed power gap, separately for each prime class. Divisor multiplicities are bounded by a fixed divisor power. Restore prime squares for this calculation only, keeping \((w,d)=1\), at cost \(X^{1+o(1)}/z\). On the left distribute \(ap\), first with \(p\le X^{1-\eta}\). Before replacing the small sieve, the omitted endpoint costs \(O_{m,\theta,\psi}(\eta^{2/3}\HH)\) in the limit by p.~2 with sieve depth below \(X^\theta\) and boundedly many choices of \(q,d\). The principal term cancels by the fixed-field prime theorem for the trace in each compatible class modulo \(M\) (the cyclotomic intersection is \(\Q(\zeta_3)\)). Removing primes dividing the modulus costs \(X^{1+o(1)}/z\) by summing harmonic multiples.
+
+On the right distribute \(bq\), where \(q>S>wde\) and \(b\gg X^{10^{-7}}\). In the principal term dropping \(p\nmid b\) costs \(X^{1+o(1)}/z\) by summing \(1/(p-1)\) over \(p\mid b,\ p>z\). For fixed \(d\) the remaining prime sum over marked \(p\nmid d\) of \(\chi(p)\psi(\ellx(pd))/(p-1)\) saves every log power by partial summation of the same prime theorem. All primes in \(d\) are below \(q\). Send \(\eta\) to zero first.
+
+\sub{The complementary set}
+Let \(c=.01,\ 0<\theta<c\). Suppose the least prime \(r\mid R\) has \(u=\ellx(r)\le\theta\). Here \(W\) is minus the smooth sum. If no other prime of \(R\) is at most \(X^c\), pair \(d,rd\) for \(d\mid R/r\). The difference costs \(O_\psi(u)\) and requires \(wd\le X^\beta\). Each assignment of \(w,r,d\) fixes one progression modulo \(Mwrd\). All three positions avoid inert primes through \(X^c\) other than \(r\). Upper sieving at level \(X^{1/4}\) gives \(\ll_m\HH/(wrd)\) plus CRT errors. The remaining prime mark has bounded multiplicity. Both the \(w\) harmonic sum and the \(d\) harmonic sum weighted by \(2^{\omega(d)}\) are bounded since their primes exceed \(X^c\). Thus the normalized cost is \(\ll_{m,\psi}\sum_{r\le X^\theta}u/r\ll_{m,\psi}\theta\).
+
+Otherwise let \(s\) be the second prime, \(v=\ellx(s)\le c\). Group \(d,rd,sd,rsd\) with \(d\mid R/(rs)\). The second difference costs \(\|\psi''\|_\infty uv\), again with \(wd\le X^\beta\). Sieve all three roots below \(s\), skipping \(r\), and the distributed position alone from \(s\) through \(X^c\), skipping modulus primes. This last exclusion holds because the distributed position is a clean cofactor times a prime above \(U\). Relative to \(\HH\) the product loses at most \(O_m(v^{-2/3}d/\varphi(d))\) by inert Mertens. Including the progression density \(1/(wrsd)\), sum over assignments using \(\sum_d2^{\omega(d)}/\varphi(d)\ll_m v^{-2/3}\) for inert primes of \(d\) in \((s,X]\). Hence the normalized bound is
+\[
+ \ll_{m,\psi}\sum_{s\le X^c}\frac{v^{-1/3}}s\sum_{r<s,\ r\le X^\theta}\frac ur
+ \ll \sum_{s\le X^c}\frac{\min(v,\theta)}{s v^{1/3}}\ll\theta^{2/3},
+\]
+by dyadic intervals in \(v\) with bounded prime reciprocal sum. Both CRT errors total \(\ll X^{\beta+2c+1/4+o(1)}\) by divisor bounds. Letting \(\theta\) decrease to zero proves the formula on p.~1.}
+\newpage
+\pagehead{06}{Finite checks and the missing estimate}
+For \(M=108,\ \epsilon=1/200,\ D=X^{.495},\ D'=X^{.505}\), the preliminary cutoff \(X^{\epsilon^{9/8}}\) is below 2 throughout this table. Thus the sharp \(C_L,C_R\) of [1] use the candidates on p.~4 with weight
+\[
+ \chi(p)\mathbf1_{wR>D'}\sum_{d\mid R,\ wd>D}\mu(d).
+\]
+For the short sum take \(wd\le D\), and for the strip take \(wd>D,\ wR\le D'\). These partition all divisor terms, including \(R=1\), since \(D'<S\) at these sizes. Add back the deleted repeated marks to recover \(E_{\rm mid}\). All entries except ratios are signed integers.
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+\(X\)&\(H_2\)&\(C_L\)&\(C_R\)&\(E_{\rm mid}\)&\(E_{\rm mid}/\HH\)\\\midrule
+\(10^4\)&$-6$&$-2$&16&$-38$&$-.410400$\\
+\(10^5\)&$-16$&25&20&$-113$&$-.213570$\\
+\(10^6\)&46&90&205&$-237$&$-.058231$\\
+\(10^7\)&$-43$&26&547&623&.018177\\
+\(10^8\)&$-963$&2,417&5,752&$-6,935$&$-.022020$\\
+\(10^9\)&$-2,719$&48,541&35,745&$-208,295$&$-.069557$\\
+\(10^{10}\)&6,792&$-24,667$&130,487&167,902&.006566\\\bottomrule
+\end{tabular}
+\end{center}
+At \(10^{10}\) the two groups \(B=1\) and \(B\ge2\) contribute \(3,150,356\) and \(-3,143,564\). The short terms sum to \(28,746\), the strips to \(-300\), and repeated marks to \(26,844\). In particular, replacing the full count by the three displayed components would miss \(55,290\). The checks compare all seven totals with [1] and use trial division and explicit subsets through \(10^6\).
+
+\sub{What would finish the proof}
+Let \(T_{\lambda,\theta}\) sum the \(H_2\) marks outside the strip of p.~3 and both smooth residuals with no prime of \(R\) at most \(X^\theta\). Then
+\[
+ \limsup_{X\to\infty}|E_{\rm mid}-T_{\lambda,\theta}|/\HH
+ \ll_{m,\psi}\lambda^{3/7}+\theta^{2/3}.
+\]
+A limiting upper bound of .037 for \(T_{\lambda,\theta}/\HH\) as both parameters vanish would suffice because [2] gives \(32C\ge .03789\HH-E_{\rm mid}\) for its clean triple count \(C\). The gap leaves room for a vanishing error. On separated prime scales the determinant still leaves two simultaneous prime conditions with the third position sifted. The positive \(B=1\) mass alone is about \(.1232\HH\) in the last row. The upper sieve does not compare it to the negative mass. Also, divisors of \(R\) above the small cutoff can still take \(wd\) past the distribution level. No bound of .037 for this remainder follows from these estimates.
+
+{\footnotesize
+[1] \emph{Middle primes at fixed spacing}, pp.~2--5.\quad [2] \emph{The first inert divisor of the other two shifts}, p.~1.\par
+[3] J. Gray, \href{https://github.com/Jason1649/Math/blob/main/research/incident-recovery/volume-ii/Simultaneous-Cubic-Fibres.tex}{\emph{Simultaneous local selection on integral cubic fibres}}, 22 December 2026.\par
+[4] \emph{One remaining inert prime at fixed spacing}, pp.~2--5. Supporting notes are included.}
+\end{document}

@@ -1,0 +1,100 @@
+\section{Five singular conjugates force a line}
+\label{five}
+The reciprocal quadric in \emph{The Last Denominator}, X, gives a
+rational point by isotropy. Keep the reciprocal equation but give
+each coordinate its own pole. The residues are linear in the other
+four numerators.
+
+\begin{theorem}\label{orbit}
+Over any characteristic zero field $k$, a cubic hypersurface
+with a singular closed point of degree five contains a $k$-line.
+If the five conjugates are independent and the restriction to
+their span is nonzero, the construction gives a two-parameter
+family of distinct lines over the algebraic closure with
+Zariski dense $k$-members in the family.
+\end{theorem}
+\begin{proof}
+Work in a finite Galois splitting field. The group on the conjugates
+contains a five-cycle by orbit-stabilizer and Cauchy's theorem.
+On any line through two singularities the cubic vanishes by
+multiplicity. If three are collinear, the five cyclic translates
+of their line cannot be distinct, since they would use fifteen
+distinct pairs among ten. Thus the line is invariant under the cycle
+and contains all five, so descends. Otherwise if four are coplanar,
+rotating the plane preserves it by the common three points.
+The plane descends and its restriction vanishes by the ten lines.
+
+If the span is a projective three-space, use four vertices as basis.
+The restriction has only squarefree monomials by singularity.
+On the torus divide by the product of coordinates and invert them.
+The resulting linear form has a singular zero at the transformed
+fifth point, so vanishes identically. Again the span descends.
+
+In the remaining case normalize representatives to value one under
+a common general $k$-linear functional. This makes Galois act by
+permutations on the basis. The restricted equation is
+\[
+ \sum_{i<j} a_{ij}\prod_{\ell\ne i,j}x_\ell=0,\qquad a_{ji}=a_{ij}.
+\]
+Assume some coefficient nonzero. Its cyclic translates give a
+five-cycle of nonzero edges. For distinct $t_i$ put
+\[
+ B_{ij}=\frac{a_{ij}}{t_i-t_j}\ (i\ne j),\qquad B_{ii}=0.
+\]
+Every principal four-row Pfaffian is generically nonzero.
+Indeed deleting a vertex leaves a perfect matching in the cycle.
+Bring the two pairs separately together at distinct limits.
+After multiplying by the two corresponding differences only
+the matching term survives, with nonzero limit.
+
+Choose the $t_i$ conjugate over $k$ in this open set. This is
+possible because the underlying degree-five field as an affine
+$k$-space splits into the five independent coordinates, and $k$
+is infinite. The alternating matrix has rank four and its kernel
+descends to a one-dimensional vector space over $k$ by equivariance.
+Choose a descended generator $v$. Every $v_i$ is nonzero by
+invertibility of the complementary minor. Now take
+\[
+                     x_i=(U-t_i V)/v_i .
+\]
+These two columns descend and are independent. At $V=1$ divide
+the cubic by $\prod x_i$. The resulting rational function
+$\sum_{i<j}a_{ij}v_iv_j/((U-t_i)(U-t_j))$ has at most simple
+poles with residues $v_i(Bv)_i=0$ and vanishes at infinity.
+This proves the identity.
+
+The five labelled intersections with coordinate hyperplanes
+recover the pole configuration up to projectivity. Conversely
+$t'_i=(a t_i+b)/(c t_i+d)$ replaces $B$ by diagonal congruence
+with entries $ct_i+d$, divided by $ad-bc$. Thus $v'_i$ may be
+taken as $v_i/(ct_i+d)$ and the columns span the same line.
+Five ordered distinct points modulo projectivity have dimension
+two by fixing the first three. Density follows from the affine
+choice above.
+\end{proof}
+
+In particular an octonary cone with maximum rational vector
+dimension of a zero space at most one cannot have such an orbit.
+This removes the degree-five case even for prescribed residues,
+since it returns the input to the rational-line branch of the
+earlier reduction. No assertion about approximation from one
+seed is needed.
+
+\begin{corollary}
+The same conclusion holds if the singular locus contains an
+integral $k$-subvariety of degree five, even of positive dimension.
+More generally it suffices that an integral subvariety there
+admits a dominant rational map of generic degree five to a
+rational variety of the same dimension.
+\end{corollary}
+\begin{proof}
+For the second assertion use the generic fiber on the open
+where the map is finite separable. This is a closed point of
+degree five over a purely transcendental extension of $k$.
+Apply Theorem~\ref{orbit} there and specialize a matrix for
+the line away from its denominators and one nonzero minor.
+The cubic identities persist. For the first assertion project
+generically to projective space of the same dimension: a
+general center misses the variety and a general fiber is a
+complementary linear section of length five.
+\end{proof}

@@ -1,0 +1,238 @@
+\section{Eliminating Galois covers from the short relation problem}
+\label{sec:cover}
+
+We combine the truncated contact method of \cite{last,vojta},
+the comparison of ramification and contact in \cite{bm},
+and the use of line permutations to control Picard rank
+as in \cite{hesse}. The surface here is a cyclic cover of
+the direction plane. The calculation must work for every
+constant twist.
+
+Use the ternary data of Theorem~\ref{thm:clean}, clearing
+denominators together. Assume $E(\Q)=\varnothing$ for the
+projective cubic and that the image on $J_E[3]$ contains
+$\mathrm{SL}_2(\mathbb F_3)$. Write $y=tw$ for an integral
+witness to \eqref{eq:single}, with primitive $w$, and put
+$h=\log|w|$ in the maximum norm. A relation is a primitive
+integral row $n$ with $n\cdot w=0$. Consider the incidence
+threefold of pairs $([w],[n])$ in the plane times its dual.
+
+\begin{theorem}\label{thm:covers}
+Fix $\eta>0$. On any fixed geometrically integral surface
+in the incidence threefold projecting dominantly to the
+direction plane with geometrically Galois function field
+extension, only finitely many witness directions have a
+rational lift with
+\[
+                    \log |n|\le (1/2-\eta)h.
+\]
+In particular this eliminates every degree-two surface,
+including singular ones. In the finite exceptional list of
+\cite[\S\S VII--VIII]{last} it suffices to consider degrees
+at least three with non-Galois geometric extension. Even
+there, each branch curve other than $Q,E$ must have an
+unramified sheet at its generic point if infinitely many
+such directions lift.
+\end{theorem}
+
+\paragraph{Availability of the torsion condition.}
+In Theorem~\ref{thm:inert} we can retain the stated image.
+Indeed take hyperplane sections of the smooth cubic surface
+used in Lemma~\ref{lem:generic}. The dual surface is
+irreducible and a general tangent section has just one
+ordinary node by biduality and generic separability of the
+finite Gauss map. It is irreducible since a general point
+lies on no line. Meridians around this smooth open of the
+dual normally generate the fundamental group of the
+complement by filling loops in projective space and using
+transversality. By Picard--Lefschetz they act by
+transvections. The proof of Lemma~\ref{lem:generic} on
+this surface gives no common fixed vector. Hence two such
+transvections have distinct fixed lines, generating
+$\mathrm{SL}_2(\mathbb F_3)$ by elementary matrices in
+a basis on those lines. Retain the full finite image as
+in Section~\ref{sec:torsion}.
+
+\subsection{A branch curve must have simple contacts}
+
+We give details of the height losses since branch curves
+can be singular at all six points. Write $o(h)$ for a
+quantity of absolute value at most $\epsilon h+O_\epsilon(1)$
+for every $\epsilon>0$ along the witnesses. Proper closed
+sets of directions can be discarded by Theorem~\ref{thm:inert}
+(the proof uses just the absence of a rational point at
+infinity). Let $Y$ be the blowup of the six points,
+$A$ the exceptional sum, $H$ the plane class and $D$ the
+reduced total transform of $QE=0$. Then
+$K_Y+D=2H$. Outside a fixed finite set of places, truncated
+contact with $D$ costs at most $\log|Q(w)|\le2h+O(1)$
+since $E(w)\mid Q(w)$. Theorem A of \cite{vojta} gives
+the reverse bound up to $o(h)$. Thus the loss from repeated
+prime factors of $Q(w)$ and fixed places, including real
+proximity to the conic, is $o(h)$.
+
+Recall from \cite[\S VIII]{last} that proximity on $Y$
+to any fixed finite set of points, measured by the height
+of the exceptional divisor of its blowup, is $o(h)$.
+Indeed off crossings that blowup adds the exceptional
+divisor to the log canonical class using reduced inverse
+boundary, with no new contact cost. At crossings, fixed
+places are controlled by conic proximity. At good primes
+of conic order one, the cubic order is zero or one, so
+the lift misses crossings. Higher orders cost $o(h)$
+in total. This also bounds heights of exceptional divisors
+on any fixed further sequence of point blowups: the total
+pullback of the first exceptional sum above their images
+dominates each of them. All applications of Theorem A
+here are on fixed surfaces and their exceptional sets
+project to proper closed sets.
+
+Take a reduced rational orbit of geometric plane curves
+$R$ different from the two boundary curves, of total
+degree $l$ and common multiplicity $m$ at the six points.
+Its strict transform $R'$ has
+\[
+ h_{R'}=lh-mh_A+O(1)\ge(l-2m)h-O(1)\ge h-O(1)
+\]
+since $2H-A$ is effective and $6m\le2l$ by restriction
+to the conic. Resolve $D+R'$ by point blowups, taking
+reduced total boundary. By the preceding bounds the log
+canonical height there is $2h+h_{R'}+o(h)$, irrespective
+of the discrepancies. The new truncated contacts outside
+the old boundary cost at most $h_{R'}+O(1)$ by effectivity.
+Theorem A therefore forces at least $h_{R'}-o(h)$ of
+new contact. In particular the sum of $\log p$ at simple
+contacts away from any fixed finite set of points on
+$R'$ is $h_{R'}+o(h)$: multiplicities at least two cost
+at most twice the truncation loss, and reductions to
+the omitted points cost $o(h)$ at simple contacts.
+
+On a finite normalization with every sheet ramified over
+a geometric component, the same holds on its conjugates.
+Away from finitely many points of the branch orbit and
+bad primes, a rational lift cannot have simple contact:
+locally over an unramified extension the branch parameter
+pulls back to a unit times a power of exponent at least
+two. This follows by removing singularities and component
+intersections upstairs and spreading out the divisor
+identity on the remaining open. Properness extends the
+lift at each prime. This proves the last assertion of
+the theorem and rules out all such extra branching in
+the geometrically Galois case.
+
+\subsection{The only remaining nontrivial Galois cover}
+
+Work over $\C$. The fundamental group of the complement
+of the smooth transverse conic and cubic is abelian by
+the classical theorem on nodal plane curves (Deligne,
+Fulton). Its meridians $q,e$ have the sole relation
+$2q+3e=0$ by the homology sequence. The normalization
+is etale off these curves by purity. Its geometric
+group is therefore cyclic, written additively. We may
+work over the open where the given surface agrees with
+its finite normalization over the base, discarding proper
+closed images.
+
+On $Y$ the inertia generator over a general point of
+each exceptional curve is $q+e$, by the two local
+coordinates at the crossing. Outside fixed primes the
+simple conic contacts have total weight $2h+o(h)$.
+They are either simple on the strict conic or simple
+on an exceptional curve, according as the cubic order
+is zero or one. They avoid any fixed finite exceptional
+sets up to weight $o(h)$. Thus either $q=0$ or $q+e=0$
+by the same ramification argument. The latter forces
+both generators zero. In the former case the only
+nontrivial possibility has order three, branched over
+the cubic alone. The normalized cover is then
+\[
+                 Z:\quad E(w)=\kappa z^3
+                 \qquad (\kappa\in\Q^\times).
+\]
+Indeed over the algebraic closure the cyclic cover is
+unique by the meridian description, and its automorphisms
+over the plane are $\mu_3$. Descent gives precisely the
+constant twists by Kummer theory. These models are
+smooth, and rational lifts have $\log|E(w)|=o(h)$:
+outside the fixed primes every positive cubic order is
+at least three and is charged to repeated conic factors.
+For clarity a simple exceptional contact need only avoid
+the finitely many bad points for the normalization over
+$Y$, not their entire exceptional curves.
+
+\subsection{The Picard calculation on every twist}
+
+The geometric flexes form a torsor under $J_E[3]$.
+Their Galois image contains the full translation group.
+Indeed its translation kernel is an invariant subspace,
+hence zero or full. If zero the action is a cocycle on
+the linear image. The central element $-I$ has a unique
+fixed point in its affine action, necessarily fixed by
+the entire image, contradicting $E(\Q)=\varnothing$.
+
+Each flex tangent lifts to a triple of lines on $Z$,
+giving the 27 lines. The lift of a translation to a
+Galois permutation of lines commutes with the deck
+rotation since its determinant on torsion is one by the
+Weil pairing. Compare it with a geometric automorphism
+lifting the same translation. In Hesse coordinates
+the plane equation is proportional to
+$x^3+y^3+u^3-3\lambda xyu$ with $\lambda^3\ne1$.
+The cyclic coordinate permutation and
+$\operatorname{diag}(1,\zeta,\zeta^2)$ for a primitive
+cube root $\zeta$ fix the polynomial and generate the
+projective translations. Indeed each has no fixed point
+on the curve and hence acts by translation, and they
+generate nine projective elements. Lift them fixing $z$.
+Their commutator is a nontrivial deck rotation.
+
+Any incidence permutation fixing the nine triples
+individually and commuting with deck rotation is a
+single deck power. Between two triples the intersections
+are a perfect matching, by looking over the intersection
+of their two flex tangents, which is off the cubic.
+Thus the rotation on one triple determines all the others.
+Consequently the two Galois lifts differ from the indicated
+geometric lifts only by central rotations. Their commutator
+puts the deck rotation in the Galois image on lines.
+Since the lines generate the geometric Picard group,
+the invariant rational Picard space is spanned by the
+hyperplane class $H_Z$: averaging under the deck group
+is one third of pullback after pushforward to the plane.
+The class is primitive by intersection with a line.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:covers}]
+In the cyclic case the row defines a rational map on
+$Z$. It cannot be constant by dominance and incidence.
+Remove its fixed curves. The resulting linear system
+has class $jH_Z$ with integer $j\ge1$ by the Picard
+calculation and torsion freeness of the geometric Picard
+group of a smooth cubic surface. Its finite base scheme
+costs $o(h)$: the images of its support in the plane
+have proximity $o(h)$, since on $Y$ the exceptional sum
+over the six points now has height at most
+$\log|E(w)|+O(1)=o(h)$ by the effective strict cubic.
+Other point heights were bounded above. Pull back the
+ideal of the finite image set to $Z$; some power is
+contained in the base ideal, giving the claim by local
+heights, including infinitely near conditions. Hence
+$\log|n|=jh-o(h)$ up to a bounded term by the height
+formula for a linear system, contradicting shortness.
+
+In degree one the row is a rational map of the plane.
+Remove the fixed part on $Y$ as for $R'$ above. Its
+class is $lH-mA$ with $6m\le2l$ by a member missing
+the conic, and the finite base scheme again costs $o(h)$.
+This gives the same contradiction. Finally on the full
+incidence threefold the log canonical class with pulled
+back boundary is $3H-2N$ by adjunction, where $N$ is
+the dual plane class. Theorem A with ample error bundle
+$H+N$ and contact cost at most $2h+O(1)$ confines short
+flags to a proper closed set for each fixed $\eta$.
+This recovers the finite list assertion.
+\end{proof}
+
+The argument requires no lower bound on the cubic value
+relative to the conic value. It does not force a short
+relation. In particular a lattice with both minima of
+order $|w|^{1/2}$ is compatible with the theorem.

@@ -1,0 +1,123 @@
+\section{Four columns and the space of cubic surfaces}\label{sec:frames}
+
+Consider the following open problem, denoted by $\mathcal U_4$.
+\begin{quote}
+For each full rational lattice coset in four variables, is
+there a nonempty Zariski open in the affine space of twenty
+coefficients of smooth quaternary cubics such that for every
+rational form $D$ in the open, local solubility of $D=1$ in
+that coset at all finite places implies global solubility there?
+\end{quote}
+The open may depend on the coset. No answer is assumed.
+
+\begin{theorem}[Restriction in four variables]\label{thm:frames}
+Let $C$ be any smooth cubic form in $r\ge7$ variables.
+For a fixed $m\in\Q^\times$ suppose $C=m$ has local points
+in a full coset everywhere at finite places, but no global
+point there. Then a Zariski dense set of smooth rational quaternary
+forms $D$ fail the level-one principle in $\mathcal U_4$.
+In fact $D=C(A\,\cdot)/m$ for a positive lower density of
+integral $r$ by $4$ matrices $A$ in expanding centered cubes.
+The coset on the four coordinates can be kept fixed for
+this set of matrices.
+\end{theorem}
+
+\begin{lemma}[Dominance for every smooth source]\label{lem:dominant}
+Over an algebraically closed field of characteristic zero
+the map $A\mapsto C(A\,\cdot)$ is dominant onto the space
+of quaternary cubics.
+\end{lemma}
+\begin{proof}
+Write $C(x)=T(x,x,x)$ on $V$, with $T$ symmetric. For a
+general four-space $W\subset V$ we claim
+\[
+           T(x,y,-)\ne0 \qquad (0\ne x,y\in W).
+\]
+Indeed the gradient map on $\mathbb P(V)$ is finite since
+it is everywhere defined with ample pullback $\mathcal O(2)$.
+The locus where $T(x,-,-)$ has rank $j$ has projective
+dimension at most $j-1$. On the smooth part of each
+component the restriction of the gradient map has generic
+differential rank equal to that component's dimension by
+separability and finiteness. The ambient differential rank
+is $j-1$ by removing the radial image. Thus the ordered
+projective pairs with $T(x,y,-)=0$ have dimension at most
+$(j-1)+(r-j-1)=r-2$ on each stratum with a kernel.
+They are independent by smoothness. Containing their span
+costs $2(r-4)>r-2$ conditions on $W$, proving the claim.
+
+Consequently the kernel $K$ of
+$\operatorname{Sym}^2 W\to V^*$ induced by $T$ has no
+nonzero member of rank at most two. Over this field each
+such tensor factors as $xy$. The projective rank-at-most-two
+locus in $\mathbb P^9$ has dimension six by the unordered
+pair parametrization. Hence $\dim K\le3$.
+
+At a frame identifying the source four coordinates with
+$W$, the image of the differential is spanned by
+$\ell\, T(v,-,-)|_W$ for $v\in V$, $\ell\in W^*$.
+A nonzero annihilator would be a cubic tensor
+$U\in\operatorname{Sym}^3 W$ all of whose contractions by
+$W^*$ belong to $K$. If the space of contractions has
+dimension $d$, in suitable coordinates $U$ uses only $d$
+variables, by choosing the last $4-d$ partials to vanish.
+For $d\le2$ this immediately contradicts the rank exclusion.
+For $d=3$ the space contains a singular ternary quadratic,
+since its determinant vanishes somewhere on a projective
+line over the algebraic closure. This too has rank at most
+two on four coordinates. The differential is surjective.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:frames}]
+Include in $S$ all coefficient, level, model and coset
+exceptions, and all sufficiently small primes. At each
+$p\in S$ take a local point $w_p$ of $C=m$. Choose
+$d\in\Z_{>0}$ supported on $S$ with $d w_p$ integral
+at these places. Require the first column of $A$ close
+to $d w_p$. In the four variables take a fixed sufficiently
+small ball about $(1/d,0,0,0)$ at each such prime. Its image
+is in the given coset and the restricted equation has a
+point there. Indeed on the first axis alone correct the
+value by a cube root close to one, making the column
+condition sufficiently precise after fixing the ball.
+These conditions on $A$ cost only a fixed progression.
+Off $S$ use $\Z_p^4$.
+
+Let $f(a,b)$ be the discriminant of $C(sa+tb)$ in
+$s,t$. It is a nonzero polynomial by Bertini. At each
+$p\notin S$ require at least one of
+\[
+                     f(A_1,A_2),\quad f(A_3,A_4)
+\]
+to be a unit, with subscripts denoting columns. Such a
+binary form represents $m$ over $\Z_p$. Indeed its
+homogenized level is a smooth plane cubic in reduction,
+with more than three points by Hasse for sufficiently large
+$p$, and at most three at infinity. Lift in the affine chart.
+
+Clear fixed denominators in $f$ into $S$.
+The two independent tests fail together at a proportion
+$O_C(p^{-2})$ of residue matrices by the polynomial zero
+bound. Increase $S$ initially so each success proportion is
+positive. For primes through a fixed cutoff use CRT, giving
+a limiting product bounded below independently of the cutoff.
+For primes above the cutoff through the box radius $H$,
+count by residue boxes, losing at most a fixed factor since
+$p\le H$, and sum the same convergent tail. For $p>H$
+discard first pairs with $f=0$ over $\Z$, of proportion
+$O_C(1/H)$. Each remaining value has size $O_C(H^{O(1)})$,
+hence only boundedly many prime divisors above $H$. For
+each, the second pair has failure proportion $O_C(1/H)$
+by the polynomial zero bound on a grid modulo $p$ with
+bounded multiplicities. This proves positive lower density.
+
+The local balls and standard lattices give a single coset
+by CRT. Its image is contained in the original one for
+every retained $A$. Remove the proper closed loci of rank
+loss and singular restriction by Bertini. This costs density
+zero by the same grid bound. A solution of $D=1$ would map
+to the forbidden global point. Finally the matrices are
+Zariski dense, so Lemma~\ref{lem:dominant} gives density
+in the twenty coefficients. We claim no positive density
+in coefficient boxes.
+\end{proof}

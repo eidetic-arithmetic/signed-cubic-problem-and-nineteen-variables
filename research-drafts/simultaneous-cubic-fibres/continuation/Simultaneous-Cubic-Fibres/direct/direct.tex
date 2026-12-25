@@ -1,0 +1,138 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.89in,top=.96in,bottom=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ink}{HTML}{142D45}
+\definecolor{grey}{HTML}{405769}
+\definecolor{wash}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Counting clean triples}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}NUMBER THEORY\quad / \quad RESEARCH SUPPLEMENT}
+\fancyhead[R]{\footnotesize\sffamily\color{grey}22 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Simultaneous local selection \quad / \quad Fixed spacing}
+\fancyfoot[R]{\footnotesize\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\pagehead}[2]{\pdfbookmark[1]{#2}{ch#1}{\sffamily\bfseries\color{teal}#1\quad}\textcolor{ink}{\sffamily\bfseries\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\slabel}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\td}{\mathrm d}
+
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Pn}{\mathcal P}
+\newcommand{\Sift}{\mathcal S}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathcal M}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Zs}{Z^{[s]}}
+\pdfbookmark[1]{Results}{start}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont Counting clean triples at shift two\par}
+{\large Selective penalties and factorial moments of split primes\par}
+\sub{Setup and result}
+Use the notation of the accompanying note \emph{Prime marks on the determinant surface} [1]. Fix \(m\ge1\), \(M=\operatorname{lcm}(108,m)\), \(X<t\le2X\), \(t\equiv3\bmod M\), and \(n_i=t-i\) for \(i=0,1,2\). All inert primes considered are outside \(M\) in \(\Q(\sqrt[3]2)\). Set
+\[
+ z=X^{1/5},\quad w=X^{1/4},\quad
+ V_j(x)=\prod_{r\le x,\ r\text{ inert}}(1-j/r),\qquad \HH=(X/M)V_3(z).
+\]
+Call a position clean if it has no inert factor. Write \(C\) for the number of completely clean triples and \(S_1\) for triples with exactly one inert prime factor counted with multiplicity, that prime exceeding \(z\). For the signed sum \(E_{\rm mid}\) defined on p.~1 of [1], the following estimates hold for sufficiently large \(X\).
+
+\panel{\slabel{Partial theorem.}
+\[
+ 2C+S_1\ge .23385\HH,\qquad
+ E_{\rm mid}\ge \max\{.10526\HH-8C,\ .21961\HH-14C,\ .22245\HH-20C\}.
+\]}
+In particular the proposed upper bound \(.037\HH\) would imply \(C\ge .01304\HH\). An upper bound of \(.222\HH\) would already give \(C\gg\HH\). The inequalities above are lower bounds on the discrepancy. They give neither of these upper bounds.
+
+\sub{Only charge the second penalty where needed}
+Restrict to triples avoiding inert primes through \(z\). Write \(j_i\) for the inert factor count with multiplicity at position \(i\). Let \(W_i\) mean the two other positions avoid inert primes through \(w\). The pointwise weight
+\[
+ 2-\sum_i {\bf1}_{j_i\ge1}-\sum_i{\bf1}_{j_i\ge2}{\bf1}_{W_i}
+\]
+is at most twice the clean indicator plus the single-exception indicator. With two or more obstructed positions the first sum suffices. With one obstructed position its two neighbours are clean, so the second penalty is applied exactly when required.
+
+Let \(B_j\) be the single-position masses at parameter five, normalized by \((X/M)V_1(z)\), from \emph{One remaining inert prime at fixed spacing} [2, Eq.~(2)]. Using [1] for the first penalty and p.~2 below for the second gives
+\[
+ \liminf\frac{2C+S_1}{\HH}\ge 2(.997625)-3\left(1.060178\sum_{j\ge1}B_j+
+ 1.039203\sum_{j\ge2}B_j\right)>.23385 .
+\]
+\newpage
+\pagehead{02}{The extended sieve and split moments}
+For the second penalty sieve both other positions to \(w\). At level \(X^{1/2-\xi}\) the limiting parameter as \(\xi\downarrow0\) is 2. The survival product now gives the upper multiplier
+\[
+ (1+u(2))\lim_{X\to\infty}
+ \frac{V_3(w)/V_1(w)}{V_3(z)/V_1(z)}
+ =(1+u(2))(4/5)^{2/3}<1.039203
+\]
+by inert Mertens and the recursion in [1]. The small-parameter endpoint in that recursion is handled by its continuous upper bound at 2.
+
+One detail matters because moduli may now contain prime factors of the distributed position. Apply the bilinear estimate [2, Eq.~(4)] with unit-class main term restricted to \((n_i,d)=1\). The large sieve proof there is unchanged with the imprimitive coprimality restrictions on both variables. For small conductors, deleting marked primes dividing \(d\) costs at most \(O(\log X)\) choices per cofactor, giving a power saving since the mark exceeds \(z\). In restoring the unrestricted main term, each representation loses at most
+\[
+ \sum_{r\mid n_i,\ r\text{ inert},\ r>z}
+ \sum_{r\mid d,\ d\le X^{1/2}}\frac{K^{\omega(d)}}{\varphi(d)}
+ \ll_K z^{-1}(\log X)^{O_K(1)}
+\]
+for each fixed divisor weight. This uses squarefree moduli and the Euler product after removing \(r\). All smaller inert factors are absent. The two forbidden classes remain units. These observations justify the extended sieve for both penalties and moments.
+
+\sub{Many split marks on a clean position}
+Let \(g_i\) count distinct split primes above \(z\) dividing \(n_i\). For \(h=2,3,4\),
+\[
+ \limsup\frac1{\HH}\sum_{t\text{ clean}}\binom{g_i}{h}
+ \le 1.039203\,2^{-h}B_h .
+\]
+Indeed select an unordered set of \(h\) split primes and leave a clean cofactor. The proof of [2, Eq.~(2)] now integrates the same simplex with prime density \(1/6\) in place of \(1/3\) for each prime. The cofactor asymptotic is uniform in the finitely many allowed fixed unit classes, so the ratio is \(2^{-h}\). Repeated primes above \(z\) cost \(O(X/z)\) with bounded multiplicity. For progression distribution distinguish one of the selected primes and divide by \(h\), putting the bounded remaining selection weight on the other variable. Each variable exceeds a fixed power of \(X\). Use the same prime-class estimate and extended upper sieve just proved, since both remaining positions are clean. Five selected marks contribute \(o(\HH)\) by the zero-volume boundary in [2, p.~4].
+
+\newpage
+\pagehead{03}{From moments to the signed inequality}
+Define \(L(n)\) as the sum over primes \(p\mid n\), \(p>z\), \(p\equiv1\bmod3\), of the trace \(\chi(p)\) times the clean indicator of \(n/p\). The trace is 2 for split and \(-1\) for inert primes. Write \(Q_i\) for the least inert prime of the other two positions, or infinity. Then
+\[
+ Z_2=\sum_{t,i: Q_i=\infty}L(n_i)
+ =2\sum_{t\text{ clean}}\sum_i g_i-S_1 .
+\]
+The equality includes repeated split primes only once. A nonclean triple can contribute only when a single inert factor occurs simply and exceeds \(z\). Put
+\[
+ E_{\rm mid}=\sum_{t,i:X^{.14}<Q_i\le X^{.9999999}} L(n_i).
+\]
+By [1] and its endpoint estimates,
+\[
+ Z_2\ge-E_{\rm mid}-(.010995+.000000012+.0004)\HH
+\]
+for sufficiently large \(X\). For any integer \(k\ge1\), \(g\le k+\binom{g}{k+1}\) for nonnegative integral \(g\). Combining these bounds gives
+\[
+ (2+6k)C\ge(2C+S_1)+Z_2-
+ 2\sum_{t\text{ clean}}\sum_i\binom{g_i}{k+1}.
+\]
+Thus the limiting lower bound for \(((2+6k)C+E_{\rm mid})/\HH\) is at least
+\[
+ .23385-.011395012-6(1.039203)2^{-(k+1)} B_{k+1}.
+\]
+The certificate uses the unrounded margin from p.~1. The entries below are rounded down from the certified lower estimates.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+\(k\)&Coefficient of \(C\)&Lower bound\\\midrule
+1&8&.10526\\
+2&14&.21961\\
+3&20&.22245\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{What remains}
+If \(C=o(\HH)\) along a subsequence, the normalized discrepancy must be at least .22245 in the limit inferior along that subsequence. Ruling this out needs a one-sided upper estimate. The inequalities do not control how the split marks are distributed across the obstruction patterns of the other two positions.
+
+\sub{Reproduction}
+Run \texttt{python3 direct/verify.py} from the archive root. It imports \texttt{advance/certificate.py} and checks the earlier bounds as well as the new rational comparisons. Decimal output is for inspection. The supporting notes [1] and [2] and their predecessor notes are included.
+\end{document}

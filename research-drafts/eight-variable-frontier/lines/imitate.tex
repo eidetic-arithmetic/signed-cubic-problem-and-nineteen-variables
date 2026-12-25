@@ -1,0 +1,82 @@
+\section{One nonzero error can pass every finite local test}
+For $s>0$, $s^3\mid F(x)$ and $|x|_\infty\le Bs$, the
+error $d=F(x)/s^3$ ranges over a fixed finite set. Along a
+parallelepiped of such hits at common scale the fourth alternating
+difference is zero. More precisely, with edges $h_1,h_2,h_3$
+the third difference of $d$ is $\Phi(h_1,h_2,h_3)/s^3$,
+where $\Phi$ is the third derivative of $C$. These follow by
+expanding the polynomial. Even all such homogeneous fourth
+difference tests permit a constant nonzero error. We next give
+an arithmetic obstruction to forcing zero by finite precision.
+
+\begin{theorem}\label{imitate}
+Suppose $F$ is active with smooth integral local zeros everywhere,
+$k(C)\le1$, and $Q$ is nonsingular on the radical of $C$
+(including the zero space). Choose any fixed nonzero integer
+$d=C(w)$ with $w$ integral. At finitely many primes prescribe
+smooth integral local zeros of $F$ to arbitrary finite precision.
+Prescribe any positive integer $M$ and any real open set
+meeting $C(y)=d$. There are arbitrarily large positive multiples
+$s$ of $M$ and integral $x$ with
+\[
+             F(x)=d s^3,\qquad x/s\text{ in that open set},
+\]
+meeting all the prescriptions on $x$. In a fixed sufficiently
+small real patch the number with $P<s<2P$ is $\gg P^6$
+for all large $P$, with constants depending on the fixed data.
+\end{theorem}
+\begin{proof}
+Use the nine-variable theorem of \emph{Reducing a single cubic
+equation over the integers to eight variables}, Theorem 1.2,
+and its weighted conclusion in \texttt{eight/limit.tex}.
+The top $C(x)-ds^3$ has a rational zero $(w,1)$, and its
+zero spaces lose at most one dimension on intersecting $s=0$,
+so its maximum is one or two. Its radical is the old one
+with last coordinate zero. All singular vectors have $s=0$,
+hence no rational singular two-space exists. Activity is
+preserved by the independent cube. The required coset given
+by CRT and $M\mid s$ has smooth local points by taking
+$s=0$ locally. At infinity use the patch $(ty,t)$ with
+$1<t<2$. It is smooth by the last derivative. Generic
+Hessian rank there is at least six: after removing the old
+radical of dimension at most one the Hessian of $C$ is
+generically invertible by the rank-space input, and the
+projection of the real patch to $ty$ is open by the implicit
+function theorem. Pull the patch back by the linear part of
+the lattice parametrization, shrinking inside the strict
+inequalities to absorb the fixed translate. The positive
+weighted asymptotic gives the claim.
+\end{proof}
+
+In particular every accepting continuation of Section 15,
+on an input satisfying both sets of hypotheses, can be
+realized to its full precision by the same fixed nonzero
+error. Lift the accepted smooth residue by Hensel and include
+its modulus in $M$. Compatible tests at different primes can
+be realized by a single pair. Choosing successively more
+precise tests at more primes gives $x$ converging to any
+prescribed smooth integral adelic zero, $s$ converging to zero
+at every finite prime, and $x/s$ converging to any chosen
+point of $C=d$ at infinity. The error remains exactly $d$.
+
+This construction does not allow us to set $s$ equal to the
+tested prime power. The constants and starting scale in the
+weighted theorem depend on the prescriptions. Nor does it
+give solutions to the four binary coefficient equations.
+It identifies a loss in passing from the scalar equation to
+any finite collection of its local observations with unrestricted
+witness size.
+
+\paragraph{What would suffice for decision.}
+In the residual noncone case the missing assertion could be
+phrased as follows. If no integral zero exists despite local
+solubility, force either a collision of parallel section
+observations in Theorem~\ref{decode} or a completion inclusion
+between distinct prefixes in Theorem~\ref{three} on its good
+open at a good prime. Both alternatives have been ruled out
+for active inputs with no invisible direction. Thus deriving
+this disjunction would itself prove a local principle there.
+It is not a consequence of the pair moment. For general
+decision one should also allow a verifiable negative certificate,
+which need not produce any coefficient symmetry. The remaining
+translated cones require separate treatment.

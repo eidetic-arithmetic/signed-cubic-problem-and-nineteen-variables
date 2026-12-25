@@ -1,0 +1,106 @@
+\section{Constant Brauer classes and the height lattice}
+\label{sec:joint}
+
+\begin{theorem}\label{thm:jointheight}
+In a putative residual noncone failure of Section~\ref{sec:remaining},
+choose the center $P_0$ and the direction three-space $U$ as
+in \cite[\S16, Theorem 16.1]{radial}. Write
+\[
+   f(d)=B(d)+H(d),\quad S=(f=0)\subset U,\quad
+   K(m,d)=mB(d)+H(d).
+\]
+The conic and cubic in the direction plane are smooth with
+six transverse common points of group $S_6$, and
+$\operatorname{Br} S_{\rm sm}=\operatorname{im}\operatorname{Br}\Q$.
+One may simultaneously achieve the following on this very $U$.
+Once the section is selected, the lattice conclusions require
+only the stated geometry, a center of exact prime denominator
+and nonempty local radial patches everywhere. They do not
+require a failure of integral existence.
+\begin{enumerate}
+\item Four moving prime columns generate $L$ of
+Theorem~\ref{thm:saturate}, with the density and exact witness
+description of that theorem and Corollary~\ref{cor:exactmoving}.
+\item Five moving prime columns $(p_i,v_i)$ generate the lattice
+$\Lambda$ whose localizations are
+\[
+ \Lambda_l=\langle(1,d):d\in\mathcal D_l\rangle_{\Z_l}
+                       \subset\Z_l\oplus L_l .
+\]
+They can be chosen independently of the first four, avoiding
+any prescribed finite list of primes. Their tuples are Zariski
+dense in the fifth power of the scaled radial graph closure.
+\item Write $p y=\sum p_i y_i$, $V y=\sum v_i y_i$ for
+the five columns. Choose $b\in\Z^5$ with $p b=1$. Then
+\[
+ y\in b+\ker_{\Z}p,\qquad K(p y,V y)=0
+ \tag{**}\label{eq:jointheight}
+\]
+maps by $y\mapsto P_0+V y$ onto \emph{all} integral zeros
+on $P_0+U$. The image of the linear condition alone consists
+entirely of integral vectors. After removing one free kernel
+coordinate the smooth locus of the resulting equation still
+has only constant Brauer classes. Every smooth integral local
+point of the original section lifts to the linear condition
+and the equation over $\Z_l$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The selection in \cite[\S16]{radial} uses the directions in
+Theorem~\ref{thm:tern}, adding finitely many Frobenius conditions
+before choosing them. The original three marks make every
+$\mathcal D_l$ nonempty. From now on we keep their span, with
+no new section selection. The radial chart is dense in $S$:
+the two forms are coprime, and homogenization is primitive
+linear in $m$. On this chart $d$ is determined by $[d]$.
+The origin is singular and all nonzero rational points are
+in the chart by the six-point action. This proves part one
+directly by Section~\ref{sec:moving}.
+
+For part two the graph $(1,d)$ spans four dimensions at
+every place since a nonempty local direction patch is
+Zariski dense and $S$ is not planar. In an integral basis
+of the direction lattice the span modulo $l$ is full almost
+everywhere. Indeed to escape any hyperplane with row $(c,a)$
+avoid
+\[
+             B(w)H(w)\big(cH(w)-B(w)a(w)\big)=0 .
+\]
+This is a nonzero polynomial of bounded degree for every
+nonzero row at good primes, by coprimality. Thus the local
+lattices patch, and $\Lambda$ has rank four. Every pair
+$(m,d)\in\Lambda$ has $mP_0+d$ integral by the local
+definition. Projection to height is onto $\Z$ since it is
+onto at every prime.
+
+Repeat the induction of Theorem~\ref{thm:saturate} with
+$(1,d)$ instead of $d$. At each rank defect, choose an
+allowed local graph point escaping the old span modulo $l$
+in $\Lambda_l$. This is an open condition on directions.
+The prime construction multiplies it by a local unit and
+at its own new pole gives an integral pair in the ordinary
+lattice. After four independent choices the rank is at least
+three everywhere, so one more choice gives index one.
+Successive density is unchanged.
+
+For part three every integral zero gives a radial displacement
+$d$ and $(1,d)\in\Lambda$ by the definition at every place.
+Conversely the integrality assertion just proved and $K(1,d)=f(d)$
+give the reverse implication. At a smooth local point one may
+approach by radial points inside the integral patch, by local
+smoothness and density of the chart. The lattice is closed
+and the surjection onto it remains onto after localization.
+Finally the kernel of the column map is primitive of rank one
+and lies in $\ker_{\Z}p$. Splitting it off leaves a rational
+affine isomorphism onto $U$ on the height-one slice. Thus
+the Brauer assertion is preserved on the smooth locus.
+\end{proof}
+
+The two saturation statements need not use the same generators.
+In fact the five height columns already project onto $L$.
+The choice of $b$ removes the height error exactly, but the
+cubic error at $b$ need not vanish. In the basis of the five
+columns the cubic has zero pure cubes, since every column
+lies on $K=0$. The linear equation prevents using any single
+axis over $\Z$. Thus this construction does not turn a
+B\'ezout identity for heights into an integral zero.

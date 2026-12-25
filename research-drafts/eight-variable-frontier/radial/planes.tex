@@ -1,0 +1,96 @@
+\section{When all three coordinate planes fail}\label{sec:planes}
+
+There is a finite test on each rational binary plane of
+directions in Section~\ref{sec:six}. Assume the stated
+$S_6$ condition. Take a saturated integral basis of the
+plane and write $e,q$ for the restricted cubic and
+quadratic after clearing denominators. They have no
+common geometric projective zero. Indeed a rational line
+containing one of the six points would contain the whole
+orbit, impossible on a smooth conic. Thus at a primitive
+pair $(s,t)$ giving an integral solution by the quotient
+test we have
+\[
+                 0\ne e(s,t)\mid\operatorname{Res}(e,q).
+\]
+Here use the binary resultant identities for powers of
+both variables, obtained by the adjugate of the Sylvester
+matrix. Primitivity in the saturated basis is equivalent
+to primitivity in the ambient lattice.
+
+Each resulting nonzero level of $e$ is decidable with
+the congruence. In the irreducible case use effective
+Thue theory, for example Baker's effective bound. Otherwise normalize integral primitive
+factors and enumerate the finitely many signed divisor
+choices for their values. A linear factor fixes a line of
+integer parameters. Substitution in the other factors
+leaves univariate equations. If these are identities,
+primitivity on the line only requires testing primes
+dividing the nonzero prescribed linear value. Divisibility
+and the quotient congruence are periodic modulo
+$p_0|e(s,t)|$ for each prescribed cubic value. This also
+handles a cube of a linear form.
+
+\begin{proposition}\label{prop:planes}
+There are smooth integral quaternary cubics with the
+four prime marks and full $S_6$ configuration of
+Section~\ref{sec:six}, anisotropic over $\Q_2$ at
+infinity, for which \eqref{eq:single} is soluble but
+has no solution with any one coordinate zero.
+\end{proposition}
+\begin{proof}
+For any integer $n\equiv1\bmod10$ set
+\[
+\begin{aligned}
+ L&=3x+17y+5z,\quad T=7X_0+L,\quad q=x^2+y^2+z^2,\\
+ e&=-3x^3-17y^3-5z^3-xy^2-xz^2-yz^2-15xyz,\\
+ D&=T^3+2n(Tq+e).
+\end{aligned}
+\]
+On the axes the values are the cubes of $7,3,17,5$.
+At $(X_0,x,y,z)=(-2,1,1,-1)$ we have $T=1$ and
+$q+e=0$. For a primitive $2$-adic zero of $D$, reduction
+first forces $T$ even. At least one of $x,y,z$ is then
+odd, and $e$ is odd since its reduction as a function
+is the sum of all nonempty squarefree monomials. Thus
+$D\equiv2\bmod4$, impossible.
+
+Here are reproducible finite certificates, also checked in
+\texttt{check\_radial.py}. In the independent coordinates
+$T,x,y,z$ the gradient ideals of $D$ and of $e$ reduce
+to the unit ideal over $\mathbb F_5$ on each projective
+coordinate chart (set that coordinate to one after
+differentiating). This proves smoothness. For the six
+points, at $x=1$ the resultant in $z$ of $q,e$ is
+\[
+ 281y^6-150y^5+268y^4-236y^3+301y^2-154y+29 .
+\]
+Its squarefree factor degrees at $13,7,53$ are respectively
+$(6),(1,5),(1,1,1,1,2)$. Thus there are six distinct
+projected points and by B\'ezout these account for the
+whole intersection. The permutations give $S_6$ as before.
+
+On the three coordinate planes in order $xy,xz,yz$ write
+$(a,b)=(3,17),(3,5),(17,5)$ respectively. The restricted
+forms and resultant up to sign are
+\[
+ q=s^2+t^2,\qquad e=-as^3-st^2-bt^3,\qquad
+          R=(a-1)^2+b^2=293,\ 29,\ 281
+\]
+respectively. These primes are all $\pm1\bmod7$. Thus
+the possible primitive cubic values are $\pm1\bmod7$.
+But the quotient congruence requires
+\[
+        0\equiv e+q(as+bt)=st(bs+(a-1)t)\pmod7 .
+\]
+On the three lines use representatives $(1,0),(0,1)$
+and $(1,-b/(a-1))$. The cubic residues in the three
+cases are $(4,4,4),(4,2,5),(4,2,5)$. Scaling by a unit
+only multiplies by a sign modulo seven. This excludes
+every permitted primitive value.
+\end{proof}
+
+The exclusion is on the tangent $T=1$. It says nothing
+about other values of $T$ on a coordinate section of
+$D=1$. Even for the tangent, the three exact negative
+tests coexist with the exhibited integral point.

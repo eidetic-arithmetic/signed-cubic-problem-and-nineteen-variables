@@ -1,0 +1,63 @@
+PUB30 · PI-13 · independent execution on 23 December 2026
+Source links, scope and interpretation in ../fifth-window.md
+Compiler g++ 14.2.0, Python 3.12.14, PARI/GP 2.17.2.
+Temporary filenames below are byte copies. No source edits.
+
+Public fd6d009e20f3b788bc24809a0f34b9ebcc7c0fe9
+https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/blob/fd6d009e20f3b788bc24809a0f34b9ebcc7c0fe9/drafts/check_benchmark_window.cpp
+g++ -std=c++17 -O3 public30.cpp -o public30
+python3 -I character53.py
+./public30 400 7
+./public30 400 8
+./public30 100000000
+./public30 1000000000
+./public30 10000000000 0 fast
+./public30 10000000000
+SHA-256 of source, followed by outputs
+fc823612abcd080ad9542e691c3861a9a657778419e40e1028f31970d4a30b80  public30.cpp
+x = 898: x mod 16 = 2 | x mod 3 = 1 | (x/53) = -1 | ((3x-1)/53) = 1
+positive x <= 10^6 with x = 2 mod 16, x = 1 mod 3 that the public filter drops but the corrected test keeps: 4716 | first: [562, 898, 946, 1090, 1186]
+limit 400 shift 7 primitive rows 42 positive tests 21 negative tests 23 hits 2
+-94 54 8
+2 2 0
+limit 400 shift 8 primitive rows 42 positive tests 21 negative tests 23 hits 1
+2 2 1
+limit 100000000 shift 0 primitive rows 10511910 positive tests 5256255 negative tests 5255661 hits 0
+limit 1000000000 shift 0 primitive rows 105112183 positive tests 52555456 negative tests 52556733 hits 0
+limit 10000000000 shift 0 primitive rows 262787735 positive tests 131392265 negative tests 131395470 hits 0
+limit 10000000000 shift 0 primitive rows 1051139309 positive tests 525567649 negative tests 525571667 hits 0
+
+Private 4ab63998fc4622348c6abc355fe97bb1258c5102
+https://github.com/Jason1649/Math/blob/4ab63998fc4622348c6abc355fe97bb1258c5102/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/what-forces-eid/eisenstein-divisors/quadratic-conjunction-logarithmic-mass-and-curvature/check_fifth_annulus.cpp
+g++ -std=c++17 -O3 -fopenmp private30.cpp -o priv30
+./priv30 0 100000000 3
+./priv30 0 10000000000 3
+./priv30 0 10000000000 3 --without-53
+./priv30 0 100000000000 3
+./priv30 0 100000000000 3 --without-53
+SHA-256 of source, followed by outputs
+204f1be91885d85475f0406929433315a3836c9949bd9bb1df3a0d1a4405a8f4  private30.cpp
+abs(x) in (0,100000000] primitive rows 2678516 positive tests 1314161 negative tests 1364355 hits 0
+abs(x) in (0,10000000000] primitive rows 267839380 positive tests 131392208 negative tests 136447172 hits 0
+abs(x) in (0,10000000000] primitive rows 525571718 positive tests 262784075 negative tests 262787643 hits 0
+abs(x) in (0,100000000000] primitive rows 2678398578 positive tests 1313929901 negative tests 1364468677 hits 0
+abs(x) in (0,100000000000] primitive rows 5255726247 positive tests 2627858196 negative tests 2627868051 hits 0
+
+Independent residue checks and separate public rank step
+https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/blob/fd6d009e20f3b788bc24809a0f34b9ebcc7c0fe9/drafts/check_fifth_column_rank.gp
+SHA-256 of GP source 5bebf5657ca9eb5845c6185f81801144a9a1436774aa9729d7542fe83735ca19
+python3 -I column53.py
+gp -f -q pub30col.gp
+mod 16 (x, y mod 4) [(2, 2), (5, 1), (5, 3), (6, 0), (13, 1), (13, 3)]
+mod 9 allowed x [1, 4, 7]
+x = 898, exceptional local checks passed
+A = 30, B = 1, y candidates [-30] nonsquare target 803705
+corrected residue rule misses no expected class on either sign
+positive candidates off both divisibility cases 4716 [562, 898, 946, 1090, 1186]
+minimal model = [0, 0, 0, -2249367, 1298468726]
+certified descent field class group = [18]
+rank interval and Cassels pairing correction = [1, 1, 0]
+
+Public archive SHA-256 ef2a09942e7182ed087b5c332d89a556caa8781b04b35a078b9b6b2a033dc980
+What-Forces-Eid.tex member and private Git blob 1cf32f2a67f076bbe838f355d5e1390d0cf4742e
+https://github.com/Jason1649/Math/blob/c8c83fc89c38bfefd169939bb7f76cb70cde4663/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/what-forces-eid/What-Forces-Eid.tex#L2610-L2610

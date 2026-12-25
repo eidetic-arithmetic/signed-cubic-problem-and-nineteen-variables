@@ -1,0 +1,105 @@
+\section{When loss of information eliminates a variable}
+Here we also allow translated cones. Write $F=C+Q+L+b$ in
+eight variables in descending degree and assume $k(C)\le2$,
+as in the parallel section reduction of the companion
+\emph{After PUB30} thread (Radial, Section 7).
+Use the rational rank-space bound recorded in the eight-variable
+reduction, Section 2: for a radical-free cubic with $k\le2$
+a rational vector space on which the Hessian has rank at most
+$r$ has dimension at most $r$, and the generic Hessian is
+invertible. The distinction between rational and geometric
+spaces is essential in the next proof.
+
+\begin{lemma}\label{observe}
+For a general rational four-space $W$, the kernel of
+\[
+             v\longmapsto (\partial_v C)|_W
+\]
+is precisely the translation radical $R$ of $C$.
+\end{lemma}
+\begin{proof}
+Quotient by $R$. The quotient dimension $m$ is between six
+and eight, the image of $W$ is general, and $k$ cannot increase.
+Suppose a kernel persists. On the open of constant kernel
+dimension take its projectivization over the Grassmannian.
+This irreducible rational incidence has dense rational points
+by a basis of the kernel over a rational chart. Let $Y$ be the
+closure of its image in the projective space of directions $v$,
+and $r$ the general rank of the Hessian $M(v)$. At a general
+rational smooth point of the affine cone on $Y$, every tangent
+vector $h$ satisfies
+\[
+             M(h)|_{\ker M(v)\times\ker M(v)}=0 .
+\]
+Differentiate the constant-rank kernel, or take the linear terms
+of the bordered minors at an invertible $r$-minor. Hence the
+whole rational tangent space has rank at most $2r$, and
+$\dim Y\le 2r-1$ by the rank-space bound.
+
+For fixed $v$, $W$ is totally isotropic for $M(v)$. If the
+image of $W$ modulo its radical has dimension $i$, the cost
+in Grassmannian dimension is
+\[
+               (4-i)(r-i)+i(i+1)/2 .
+\]
+Indeed choose the intersection of dimension $4-i$ in the
+radical, the isotropic $i$-plane in the nonsingular quotient,
+and a graph into the remaining radical. The symmetric
+conditions in the quotient are independent by pairing with
+a dual isotropic space. For $r=1,\ldots,8$ the lower bounds
+obtained for $0\le i\le\min(4,\lfloor r/2\rfloor)$ are
+$4,4,7,7,9,9,10,10$. Ranks one through three are excluded
+by the tangent bound. Rank four costs seven but $\dim Y\le6$
+by the nonzero Hessian determinant and $m\le8$. Higher ranks
+cost more than the entire parameter space of directions.
+This contradicts dominance over $W$.
+\end{proof}
+
+\begin{theorem}\label{decode}
+For general rational $W$ choose an integral saturated basis and
+complement, writing sections $f_t(x)=F(x,t)$.
+Observe these polynomials up to translation of $x$ and addition
+of an arbitrary constant. The precise ambiguity in $t$ is
+the projection of
+\[
+                      U=R\cap\operatorname{rad} Q .
+\]
+The observed data recover $t$ modulo that ambiguity by rational
+polynomials of degree at most two. If two distinct parameters
+are indistinguishable, the original decision reduces effectively
+to at most seven variables.
+\end{theorem}
+\begin{proof}
+Use vector representatives $z$ of the parameters. The quadratic
+part on $W$ is $Q|_W+(\partial_z C)|_W$. Internal translation
+by $w$ replaces $z$ by $z+w$. The preceding lemma recovers
+the class modulo $W+R$ by a linear left inverse. Choose a
+linear complement to $W+R$ and write the recovered representative
+as $y$. Translate the observed section to the unique quadratic
+part $Q|_W+(\partial_y C)|_W$ in this normalization. The
+translation vector is unique because $W\cap R=0$.
+The normalized polynomial is $F(x+y+v)$ for some $v\in R$.
+From its linear row subtract the row of $F(x+y)$ to obtain
+$(\partial_v Q)|_W$. A general $W$ detects the full space
+of these rows, of dimension at most two, by elementary linear
+algebra. This recovers $v$ modulo $U$. The operations on the
+quadratic and linear coefficients have degree at most two.
+Conversely translating by any element of $U$ changes only
+the constant. All the required generic tests are finite rank
+tests, so enumerate rational frames until they hold.
+
+For a primitive integral $u\in U$ extend it to a unimodular
+basis. The equation reads $B(y)+sL(u)=0$. When $L(u)=0$
+use the seven-variable oracle on $B$. Otherwise test the
+finite congruence $B(y)=0\bmod |L(u)|$ and recover $s$ by
+division. The same proof applies after parametrizing a coset.
+\end{proof}
+
+Thus a failure in the undecided active branch propagating
+through the progression of Radial, Theorem 7.1, is forced to
+give genuinely different normalized sections. Even ignoring
+constant terms, a box of parameter radius $H$ in that progression
+contains $\gg H^4$ distinct observations after the proper closed
+exception is removed. The argument is an inverse theorem for
+loss of section information. It does not assert that absence of
+integral points produces such loss.

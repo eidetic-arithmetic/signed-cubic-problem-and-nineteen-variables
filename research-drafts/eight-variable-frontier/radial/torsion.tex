@@ -1,0 +1,240 @@
+\section{Choosing a tangent without the reciprocity obstruction}
+\label{sec:torsion}
+
+The counterexample in Section~\ref{sec:conic} need not occur
+on the sections we choose. The following strengthens the
+reduction for noncones in the companion paper \cite{pencils}.
+Write $J_E$ for the Jacobian of the plane cubic $E=0$.
+
+\begin{theorem}\label{thm:clean}
+Assume the hypotheses of the ternary reduction of
+\cite{pencils}, with no rational projective line in the
+singular locus of the boundary. A failure of integral
+existence still forces failures of \eqref{eq:single}
+with all four prime marks as there and with
+\[
+             \operatorname{Hom}_{\Q}(\mu_r,J_E[r])=0
+                       \qquad\text{for every prime }r .
+\]
+Here the homomorphisms are of group schemes. For each
+such ternary failure the smooth locus $U$ of the affine
+surface $Q+E=0$ satisfies
+$\operatorname{Br} U=\operatorname{im}\operatorname{Br}\Q$.
+\end{theorem}
+
+\subsection{A smooth cubic surface inside the tangent top}
+
+Use the notation $C_8$ for the original top, $X$ for the
+closure, $D_8$ for its boundary and $G$ for its equation
+in nine coordinates. In the residual case $k(G)\le2$.
+By the space and tangent lemmas of \cite{pencils},
+$\dim\Sing D_8\le3$ and for a general smooth affine center
+$P$ the quadratic form on $V=\ker dF_P$ has rank at
+least five. Thus the spatial hyperplanes $V$ vary in a
+family of dimension at least four. Indeed the differential
+of $P\mapsto[dF_P]$ on the tangent space is the Hessian
+modulo the gradient row, identified by restriction with
+the bilinear form on $V$.
+
+\begin{lemma}\label{lem:radical}
+For general $P$ the restriction $H=C_8|_V$ has zero
+translation radical. For such rational $P$ there is a
+smooth projective cubic surface section of $H$.
+\end{lemma}
+\begin{proof}
+A radical vector $a\ne0$ lies on $D_8$. If it is smooth
+there, $V$ must be its tangent hyperplane, with zero
+second fundamental form. The Gauss map on the smooth
+locus is constant on each irreducible component of the
+locus of zero differential, by characteristic zero.
+This gives only finitely many hyperplanes.
+
+At a singular $a$, the quadratic $\partial_a C_8$
+vanishes on $V$. If nonzero, it has at most two linear
+factors, so such hyperplanes vary in dimension at most
+three. Finally the radical of $C_8$ has dimension at
+most one, since it is rational and a two-space would
+give a singular rational line. A fixed nonzero vector
+in it cannot lie in every $V$, since then the directional
+derivative of $F$ vanishes on the geometrically integral
+affine hypersurface and hence identically by degree.
+This contradicts activity.
+
+For rational $P$ we have $k(H)\le2$. The zero-radical
+singular dimension estimate of \cite[\S2]{eight} gives
+affine critical dimension at most
+$\lfloor(2\cdot7-3)/3\rfloor=3$. Thus a general projective
+three-space in $\mathbb P^6$ misses the singular locus
+and cuts smoothly by Bertini.
+\end{proof}
+
+\subsection{Torsion on plane sections}
+
+\begin{lemma}\label{lem:generic}
+Let a rational cubic hypersurface admit a smooth cubic
+surface section over $\C$. In the family of smooth plane
+sections the geometric monodromy on the Jacobian $r$-torsion
+fixes no nonzero vector for any prime $r$.
+\end{lemma}
+\begin{proof}
+Restrict to the smooth cubic surface $S$ and consider
+only planes through a fixed point $a\in S(\C)$ off the
+27 lines. They are parametrized by a projective plane $B$.
+Blow up $a$ on $S$, obtaining $S'$. The corresponding
+linear system on $S'$ has no base points. The incidence
+of points on its members is a projective line bundle
+$Z\to S'$. In particular its Picard group is the direct
+sum of $\operatorname{Pic} S'$ and a free generator given
+by pullback of $\mathcal O_B(1)$, since the latter has
+degree one on each projective line fiber.
+
+Over the other projection $Z\to B$ all fibers have
+dimension one. Outside finitely many points they are
+integral. Indeed the only plane tangent at $a$ is fixed,
+and a reducible plane section must contain one of the
+27 lines, each determining just one plane with $a$.
+Thus every vertical prime divisor is the full pullback
+with multiplicity one of a curve in $B$. Restriction to
+the generic fiber consequently gives
+\[
+          \operatorname{Pic}(Z_{\C(B)})
+                \simeq\operatorname{Pic} Z/\operatorname{Pic} B
+                \simeq\operatorname{Pic} S'.
+\]
+Here take closures of divisors on the smooth total space
+and use the vertical divisors for the kernel.
+This group is torsion free since a smooth complex cubic
+surface is a plane blown up at six points. The generic
+curve has the point coming from $a$, so its degree-zero
+Picard group gives all rational points of its Jacobian
+over $\C(B)$. There is thus no nonzero invariant torsion
+in this subfamily. An invariant of the full smooth family
+would restrict to one here, since a fixed vector of the
+finite local system gives a section.
+\end{proof}
+
+\begin{proof}[Prime selection in Theorem~\ref{thm:clean}]
+Choose the first prime center as in the ternary theorem
+of \cite{pencils}, imposing also the open in
+Lemma~\ref{lem:radical}. This is allowed by density there.
+On the open Grassmannian of plane sections of $H$ use the
+joint finite Galois cover given by the six intersection
+points and the Jacobian torsion of orders $2,3,5,7$,
+including the corresponding roots of unity. By Hilbert
+irreducibility specialize to a rational plane with full
+arithmetic image on this finite data. One can use an affine
+chart and the connected cover corresponding to the kernel
+of the joint representation, even with a constant field
+extension. The six points retain $S_6$ by the monodromy
+argument of \cite{pencils}. For each of the indicated primes
+the image contains a subgroup acting trivially on the
+roots of unity and fixing no nonzero torsion vector, by
+Lemma~\ref{lem:generic}. Hence there is no indicated
+homomorphism from $\mu_r$.
+
+Keep this entire finite image during selection of the
+three directions. Choose by Chebotarev one large good prime
+for each conjugacy class of the joint image at the
+specialization, avoiding the fixed exceptions of the
+basis and radial values as in Section~\ref{sec:six}.
+In the finite cover the Frobenius class is unchanged in a
+sufficiently small neighborhood at that prime, by good
+finite étale reduction. Every resulting specialization
+therefore meets every conjugacy class in the original
+arithmetic image, up to conjugacy inside that image.
+It must be the whole group. Indeed in the action on
+cosets of a proper subgroup some element fixes no coset,
+since the mean number fixed is one and the identity fixes
+more. Impose these finite direction neighborhoods in
+Lemma~\ref{lem:onepole} exactly as in Section~\ref{sec:six}.
+All later scalings of the basis preserve the curves and
+their Jacobians up to rational isomorphism.
+
+Finally a nonzero homomorphism from any $\mu_r$ embeds it.
+Quotient the elliptic curve by that subgroup. The dual
+isogeny has constant kernel of order $r$, so the quotient
+has a rational point of order $r$. Mazur's rational torsion
+theorem gives $r\in\{2,3,5,7\}$, all already excluded.
+\end{proof}
+
+\subsection{The two affine Brauer groups}
+We use the cohomological Brauer group. The next argument
+compares the ternary surface with the smooth affine
+threefold in the other sufficient problem.
+
+\begin{proof}[Brauer assertion of Theorem~\ref{thm:clean}]
+Projection from the node identifies $U$ with the blowup
+$Y$ of the direction plane at the six points minus the
+strict transforms of the conic and cubic. Indeed the
+projective equation along direction $w$ is
+$tQ(w)+sE(w)=0$ in the coordinates $[t:sw]$ after removing
+the double root. This graph is locally the blowup of
+$(Q,E)$, with the strict conic above the node and the
+strict cubic at infinity. Those boundary curves are
+smooth and disjoint by transversality.
+
+Over $\ol\Q$ the Picard group of $Y$ has basis the
+line class $h$ and the six exceptional classes $b_i$.
+Deleting the boundary kills $2h-\sum b_i$ and $3h-\sum b_i$.
+These are independent, so geometric units on $U$ are
+constant. The geometric Picard group is the permutation
+lattice $\Z^6$ modulo its diagonal. Its Galois $H^1$ is
+zero. Indeed one may compute on $S_6$ since the kernel
+has no continuous homomorphism to a free lattice.
+By Shapiro and the diagonal exact sequence the possible
+group is the kernel of restriction of characters
+$S_6\to\Q/\Z$ to $S_5$, which is zero.
+
+The geometric Brauer group of the rational smooth
+projective surface $Y$ vanishes. Purity for the disjoint
+smooth boundary gives an injection
+\[
+ \operatorname{Br} U_{\ol\Q}\ \hookrightarrow\
+ H^1_{\rm et}((E=0)_{\ol\Q},\Q/\Z)
+\]
+since the conic has no geometric $H^1$. For each prime
+$r$ the $r$-torsion on the right is
+$J_E[r](-1)$ by Kummer theory. The first part excludes
+any Galois invariants there, hence also in the full torsion
+group. Hochschild--Serre with the unit and Picard
+calculations proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:affinebr}
+For any smooth cubic threefold $X\subset\mathbb P^4$
+over $\Q$ and smooth hyperplane section $D$,
+the affine complement $W=X\setminus D$ has
+$\operatorname{Br} W=\operatorname{im}\operatorname{Br}\Q$.
+\end{proposition}
+\begin{proof}
+Over $\ol\Q$, Lefschetz gives the Picard group of $X$
+generated by $D$ and gives $H^2(X,\mu_n)$ generated by
+the same class modulo $n$ for every $n$. Thus the geometric
+Brauer group is zero by Kummer theory. The smooth cubic
+surface $D$ has no geometric $H^1$ with $\Q/\Z$ coefficients,
+so purity gives the same vanishing on $W$. Geometric
+units are constant and the Picard group of $W_{\ol\Q}$
+is zero by the divisor sequence. Apply Hochschild--Serre.
+\end{proof}
+
+Accordingly the new negative examples do not refute
+the remaining eight-variable implication. Even after
+the choice in Theorem~\ref{thm:clean} the existence of
+integral points still requires an arithmetic argument.
+
+\paragraph{Locating the class of Section~\ref{sec:conic}.}
+In the counterexample the conic over the direction plane
+gives a nonconstant class on $U$. Work in the original
+$w$ coordinates, before the invertible change $A$. Away
+from $e=0$ its fibers are smooth, giving the conic class
+there. The only divisors left to check on $U$ are the
+exceptional curves over the six points. On each, $d$
+in local projective coordinates specializes to a nonzero
+square by the resultant calculation and $q=0$. Thus the
+upper binary form splits over the henselian field at the
+divisor by simple lifting. The conic class has zero residue
+and extends by purity. At $l$ its evaluation on the radial
+output above $u$ is nontrivial, whereas at the output over
+$(1,0,0)$ it is trivial by the second coordinate axis in
+the conic. This also distinguishes the two constructions
+intrinsically.

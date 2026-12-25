@@ -1,0 +1,218 @@
+\section{Cancellation along three different parameter directions}
+\label{sec:triangle}
+
+The two scalar parameters can serve three sums at once.
+The cancellation below uses a cubic term which survives
+taking differences along a fiber of the third parameter.
+
+\begin{theorem}\label{thm:triangle}
+Let $u,v$ be scalars and $x,y,z$ three nonempty blocks
+of total size six, each of size at most three. Consider
+\[
+ F=G(x,u)+H(y,v)+J(z,u+v)+M(u,v)
+\]
+over $\Q$, of total degree at most three. At fixed
+parameter each block is either a ternary polynomial
+with smooth projective ternary top, or a sum of separate
+univariate cubics with nonzero cubic coefficients. All
+lower coefficients of the individual scalar cubics may
+depend on the indicated parameter. Write the mixed
+cubic part of $M$ as
+$au^2v+buv^2$ and suppose $a\ne b$.
+On every full lattice coset smooth integral solubility at
+all finite primes implies Zariski dense integral points
+with simultaneous finite approximation. Solubility is
+decidable including singular points. In suitable real
+boxes on a scalar subprogression in the smooth local case,
+the weighted count at scale $B$ is
+\[
+          B^5\mathfrak S\mathfrak J+O(B^{5-\eta}),
+                   \qquad \mathfrak S\mathfrak J>0,\quad\eta>0.
+\]
+\end{theorem}
+
+The three linear forms can be any three distinct rational
+projective directions in two variables, by rescaling and
+changing coordinates. The invariant condition is that
+the residual binary top be outside the span of their
+three cubes. Absorbing a multiple of $(u+v)^3$ changes
+$a,b$ by the same amount.
+
+\begin{proof}
+Clear denominators and use equal-step scalar progressions
+as in Section~\ref{sec:sf}. For fixed $u,v$ the leading gradient equations in each
+private block have finite zero set: their highest parts
+in that block have no common projective zero. Hence the full critical cone has
+codimension at least six. There is a smooth real leading
+zero by taking $u=v=0$ and matching three nonzero values
+with sum zero. The major arcs of \cite{bridge} therefore
+give the asserted main term on small smooth product
+weights, with $\delta=1/40$ in that reference.
+
+\paragraph{A trilinear estimate.}
+Off these major arcs let $A_u,D_v,E_t$ be arbitrary
+complex sequences supported in fixed multiples of
+$[-B,B]$. Norms below are counting norms. We claim
+\[
+ \left|\sum_{u,v} A_u D_v E_{u+v}\e(\alpha M(u,v))\right|
+ \ll B^{3/4-\lambda}\|E\|_2\|A\|_4\|D\|_2
+ \tag{*}\label{eq:tripleop}
+\]
+for some fixed $\lambda>0$. Apply Cauchy--Schwarz at
+fixed sum $t=u+v$, leaving $\|E\|_2^2$ times the sum of
+squares of the inner convolutions as a bound for the
+square. Expand with the second pair $(u+h,v-h)$.
+The mixed part of $M(u+h,v-h)-M(u,v)$ is exactly
+$2(b-a)huv$. Absorb all one-variable phases into
+the differenced sequences. If $L_h$ is the operator
+norm on the two intervals of the matrix with entries
+$\e(2(b-a)\alpha huv)$, the sum of squares is at most
+\[
+ \sum_{|h|\ll B} L_h\|A_u A_{u+h}\|_{\ell^2_u}
+                        \|D_v D_{v-h}\|_{\ell^2_v}
+ \le \left(\sum_h L_h^2\right)^{1/2}\|A\|_4^2\|D\|_2^2 .
+\]
+Here we bounded the first correlation uniformly and
+summed the squares of the second exactly.
+
+Row sums of the absolute Gram matrix give
+\[
+ \sum_h L_h^2\ll_\epsilon B^2+B^\epsilon
+       \sum_{1\le l\ll B^2}\min(B,\|\alpha l\|_{\R/\Z}^{-1}).
+\]
+Indeed the zero shift and the diagonal cost $O(B^2)$,
+and every other frequency is the fixed nonzero multiple
+of a product of two nonzero increments. Take a Dirichlet
+approximation with denominator $q\le B^{3-\xi}$ and
+error at most $2B^{-3+\xi}/q$, where $\xi=\delta/4$.
+On the minor arcs $q>B^\delta$ for large $B$. The usual
+spacing estimate, splitting into intervals of length
+$q/4$, bounds the last sum by
+$O((1+B^2/q)(B+q\log(2q)))$. This proves
+$\sum_h L_h^2\ll B^{3-4\lambda}$ for small $\lambda>0$
+and hence \eqref{eq:tripleop}.
+
+\paragraph{Paying for all three sequences.}
+In fact \eqref{eq:tripleop} implies
+\[
+ \left|\sum_{u,v} A_u D_v E_{u+v}\e(\alpha M(u,v))\right|
+ \ll B^{1/2-\lambda/2}\|E\|_2\|A\|_2\|D\|_2 .
+\]
+For $|A_u|\le B^{-1/2+\lambda}\|A\|_2$ use
+$\|A_{\rm small}\|_4\le B^{-1/4+\lambda/2}\|A\|_2$.
+The remaining terms have $\ell^1$ norm at most
+$B^{1/2-\lambda}\|A\|_2$ and we use Cauchy--Schwarz
+on the other two sequences at each $u$.
+
+Now take the private weighted exponential sums at fixed
+parameter as the sequences, incorporating scalar weights
+into the first two and cutting the third to the needed
+range. For each block of size $r$ the corresponding
+sequence $S_t$ satisfies
+\[
+ \sup_t\|S_t\|_{L^{6/r}_\alpha}\ll_\epsilon B^{r/2+\epsilon},
+ \qquad
+ \big\|\|S\|_{\ell^2_t}\big\|_{L^{6/r}_\alpha}
+                     \ll_\epsilon B^{(r+1)/2+\epsilon}.
+\]
+Indeed the sixth moment of one scalar sum counts a single
+equation in six variables with smooth diagonal leading
+form, hence is $O_\epsilon(B^{3+\epsilon})$ by
+\cite{fourcount} (a smooth cubic in six variables has no
+projective three-space, by imposing the two normal
+partials). Use H\"older for products. For an unsplit
+triple use the second moment directly by the same
+six-variable argument. Minkowski gives the second bound
+since $6/r\ge2$.
+
+The three reciprocal exponents sum to one. Thus the
+integral on the minor arcs costs
+$O_\epsilon(B^{1/2-\lambda/2+9/2+3\epsilon})$, saving a
+power. Shrinking the real weights and using the
+singular-prime decision as in Section~\ref{sec:sf}
+proves the other assertions.
+\end{proof}
+
+\begin{proposition}\label{prop:triangle}
+Put
+\[
+\begin{aligned}
+ T&=x^3+2y^3+4z^3-6xyz+7(x^2y+y^2z+xz^2),\\
+ C&=T+7(X^3+2Y^3)+49(Z^3+2u^3)+2058v^3\\
+ &\quad+1715\big(u^2v+u(x^2+2y^2+3z^2)
+                    +v^2(X+3Y)+Z(u+v)^2\big).
+\end{aligned}
+\]
+For every integer $k$, $C+v=k$ has Zariski dense integral
+points with finite approximation. The top is smooth, has
+no projective line over $\Q_7$, and cannot be transformed
+even over $\C$ into either eight-variable shape of
+Theorem~\ref{thm:sf}.
+\end{proposition}
+\begin{proof}
+The blocks have sizes $3,2,1$ and the mixed difference
+is $1715$. Modulo five the leading ternary $T$ is smooth
+by the gradient check below and all remaining cubes are
+separate with unit coefficients. On $v=0$ over $\Q_7$
+the first three blocks of sizes $3,2,2$ have valuations
+$0,1,2$ respectively when first nonzero in primitive
+reduction. Indeed $T$ reduces to the norm in the basis
+$1,\theta,\theta^2$ for $\theta^3=2$, and the binary
+form is its restriction. The other terms are multiples
+of $7^3$. An entire line would meet this empty hyperplane
+section.
+
+At $2,3,7$ use $2058v^3+v$ alone, with unit derivative
+and surjectivity modulo the prime. Elsewhere zero residue
+has the smooth origin and every nonzero residue is taken
+by $7(X^3+2Y^3)$ by the Hasse bound on the projective
+plane level for primes at least eleven, and by bijectivity
+of cubing at five. Euler and Hensel finish the local check.
+
+Here are details of the linear exclusion, with
+exact calculations in \texttt{check\_three.py}. Use the
+commutator test of \cite[\S6]{pencils} in coordinate order
+$x,y,z,X,Y,Z,u,v$ with $H$ the Hessian of $C$.
+In the first eight-variable shape the projection $P$ onto
+the first four variables along the second four gives
+\[
+                \rank\big(t\mapsto P^tH(t)-H(t)P\big)\le1
+\]
+since only one mixed matrix entry is allowed. In the
+other shape projection onto the distinguished scalar
+gives the same bound, now with $P$ of rank one.
+
+Subtract the last diagonal entry times the identity.
+The $2$ by $2$ minors of the resulting eight by twenty-eight
+matrix of linear forms in 63 entries span a space of
+dimension 1997 in degree two. The script tests monomials
+in this span by elimination and exact back
+substitution. After excluding entries whose squares are
+in the span, for any surviving off-diagonal entry the
+entries whose products with it survive have rows confined
+to a single one of the groups $(x,y,z),(X,Y),(Z)$.
+Thus if an off-diagonal entry is nonzero the adjusted
+matrix has rank at most three. A scalar translate of a
+rank-four projection cannot have this property. For a
+rank-one projection the scalar subtracted must be zero,
+so its image is in one group. Testing diagonal projections
+directly leaves just the three individual axes $X,Y,Z$.
+
+In the shared-parameter shape the image direction $w$
+of the rank-one projection must also satisfy
+$\rank H(w)\le2$, since the two private triples lie in
+the kernel. In the first group the three-row minors of
+the block on $(x,y,z,u)$ have no common projective zero
+by the chart tests modulo 101. In the second group the
+only possible nonzero entries are diagonal on $X,Y,v$,
+proportional respectively to $w_X,w_Y,w_X+3w_Y$.
+Thus only the three axes above and $3e_X-e_Y$ remain.
+For each the kernel has dimension six. A split into
+the two triples would give a rank-three projection on
+this kernel self-adjoint for every restricted $H(t)$.
+The equations for these maps give just
+scalars for $e_Z,3e_X-e_Y$, and for $e_X,e_Y$ give
+the span of the identity and the coordinate projection
+onto the other of these two axes in the indicated kernel
+basis. Neither space has a rank-three projection.
+\end{proof}

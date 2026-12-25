@@ -1,0 +1,104 @@
+\section{Which errors survive a finite observation?}
+The distinction in \emph{Eidetic Arithmetic}, Chapter 3, between
+closing the full set and closing its projection matters here.
+The methods self-audit distinguishes the real versus finite
+place comparison from comparisons between two finite places.
+The final revision of \emph{Why Eidetic Methods Lack Bite}
+also asks separately what an observation identifies and which
+consistent records have no witness. We compute the first
+question exactly on a branch of Section 16.
+
+Assume its hypotheses with $k(C)=1$. Fix $B>0$ and put
+\[
+ D_B=\max_{\|y\|_\infty\le B}|C(y)|.
+\]
+For clarity take $D_B$ nonintegral. At finitely many primes
+$\ell$ fix integral zeros $a_\ell$ of $F$ with a unit partial
+derivative, precisions $m_\ell\ge1$ and scale valuations
+$e_\ell\ge0$. Define
+\[
+           M_*=\prod_\ell \ell^{\max(0,m_\ell-3e_\ell)}.
+\]
+\begin{theorem}\label{precision}
+The nonzero integer errors occurring for arbitrarily large
+positive integral scales in
+\[
+ F(x)=d s^3,\quad \|x\|_\infty\le Bs,\quad
+ x\equiv a_\ell\bmod\ell^{m_\ell},\quad v_\ell(s)=e_\ell
+\]
+are exactly the nonzero multiples of $M_*$ of absolute value
+less than $D_B$. Each occurs $\gg P^6$ times at $P<s<2P$
+for all large $P$, with constants depending on the fixed data.
+One may prescribe the unit parts of the scales at the tested
+places to any fixed finite precision.
+\end{theorem}
+\begin{proof}
+The congruences force $M_*\mid d$. Dividing by $s^3$ gives
+$|d|\le D_B+O_{F,B}(1/s)$, which proves necessity.
+For the converse the top $C(x)-ds^3$ now has a rational
+zero already at $s=0$ and no zero space of dimension above
+two. Thus the argument in Theorem~\ref{imitate} works for
+\emph{every} nonzero $d$, without needing $d=C(w)$.
+At a tested place fix a local scale of the specified valuation
+and unit part. The target $ds^3$ vanishes modulo
+$\ell^{m_\ell}$, so varying the unit-derivative coordinate
+lifts $a_\ell$ to a point at that exact target in the same
+residue class. At untested places take scale zero locally.
+Encode the scale prescriptions by congruences to sufficiently
+many digits. At infinity scale a maximizer of the appropriate
+sign inward by $(|d|/D_B)^{1/3}$, using oddness. This gives
+an interior real patch as in Theorem~\ref{imitate}. Apply the
+same weighted nine-variable count.
+\end{proof}
+
+The count of surviving nonzero labels is therefore exactly
+$2\lfloor D_B/M_*\rfloor$. For example fix an integer $N>0$
+and $N<D_B<N+1$. If $s$ absorbs every tested modulus to
+at least a third of its precision, all $2N$ errors occur.
+If one instead insists that $s$ be a unit at a good test
+prime larger than $N$, none occurs. The latter assertion
+does not give a zero: the whole observed set may be empty.
+Indeed the auxiliary scale direction becomes dead at $d=0$,
+so the nine-variable theorem ceases to apply at precisely
+the surviving label.
+
+\paragraph{A test at the original binary scale.}
+In the notation of Section 3 let the frame and entries be
+bounded by $Ap$, and write $E=p^3 b$ with $b$ an integral
+coefficient vector. The four entries of $b$ have a fixed
+computable bound $J$ by homogeneity. A fixed modulus $m>J$
+coprime to $p$ therefore gives
+\[
+                   E\equiv0\bmod m\quad\Longleftrightarrow\quad b=0.
+\]
+Another sufficient test for the original scalar problem is
+to enforce just $b(K)=0$. For frames with unbounded $K$ one
+can implement this with a finite menu of directions: for
+each nonzero $b$ in the box list its rational projective
+roots by factoring a univariate cubic and checking infinity.
+Outside that fixed list even this scalar equality requires
+$b=0$. Moreover a primitive $K$ in any listed direction has
+only two choices, so all large frames avoid the list.
+One must not apply the fixed bound $J$ to the scalar $b(K)$.
+
+There is nevertheless a single fixed scalar congruence on a
+positive proportion of frames. Let $N=(2J+1)^4-1$, rounding
+$J$ up first. Choose a fixed prime $r>\max(J,6N)$.
+Outside at most $3N$ directions in $\mathbb P^1(\mathbb F_r)$,
+no nonzero label in the box vanishes, by the binary root bound.
+Hence for $p\ne r$ and such $K$,
+\[
+                 F(K_1X+K_2Y)\equiv0\bmod r
+                    \quad\Longleftrightarrow\quad E=0
+                 \qquad (p^3\mid E).
+\]
+This covers more than half the determinant-one frames modulo
+$r$, since their first columns are uniform on nonzero vectors.
+The prime depends on the box and the input; no practical size
+claim is intended.
+
+Thus local separation can be bought at a fixed price in the
+binary coefficients. The open question is simultaneous
+realization in the small centered box with that additional
+congruence. Neither the translation mean nor the fixed-data
+asymptotic above supplies it.

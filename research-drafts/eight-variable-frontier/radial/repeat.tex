@@ -1,0 +1,158 @@
+\section{Iterating the ternary problem on one smooth threefold}
+\label{sec:repeat}
+
+Call $c$ a successor of $b$ if it is an ordinary output on
+$S_b$ in the terminology of Section~\ref{sec:motion}. We
+work in the affine chart and keep its integral structure fixed.
+
+\begin{theorem}\label{thm:repeat}
+Under the failure hypothesis of Theorem~\ref{thm:clean}
+there is a smooth affine four-variable failure with smooth
+closure $X$ and smooth boundary, and a Zariski dense set
+$\mathcal M$ of rational affine points on it, with the following
+properties.
+\begin{enumerate}
+\item Every member has exact prime denominator. On its tangent
+the quadratic and cubic in the three displacement variables
+are projectively smooth with transverse six-point intersection
+of group $S_6$. The smooth affine tangent locus has only
+constant Brauer classes.
+\item From each member, successors in $\mathcal M$ with
+denominator avoiding any finite list are Zariski dense in its
+tangent section. Three independent ones with distinct new
+primes give \eqref{eq:single} with no integral solution.
+\item Even from a fixed member, two successive steps are
+Zariski dense in $X$.
+\end{enumerate}
+Thus for the residual noncone branch it would suffice to
+rule out indefinite iteration of these failures on one fixed
+equation. All primes in a countable finitely branching tree
+of choices can be taken distinct.
+\end{theorem}
+
+\begin{proof}
+Start with the marked projective three-space $J$ of
+Corollary~\ref{cor:fixed}, before choosing the extension.
+Write $a=P_0$ and $b_i=P_i$ for the three other marks.
+Use the original eight-variable integral coordinates.
+We may require the ambient second form at each $b_i$ to
+have rank at least five: the open of that rank contains
+$a$, so meets the radial chart at $a$ densely, and the
+three directions can be chosen Zariski generally by
+Lemma~\ref{lem:onepole}. Keep the finite Frobenius tests
+of Section~\ref{sec:torsion} at primes where the ternary
+second form at $a$ is isotropic. Indeed they were imposed
+using good reduction of a nonsingular conic before the
+column scalings, so this follows by finite field isotropy
+and lifting. These tests persist for nearby tangent sections
+on any fixed smooth extension having tangent $J$ at $a$.
+Here one uses a local frame of tangent directions agreeing
+at $a$ with the good frame for each test. The finite data
+can be compared within the original family of planes for
+the tests at $a$; for varying centers we justify the group
+comparison below.
+
+Let $T$ consist of the denominator prime of $a$ and the
+finitely many primes of anisotropy of its ternary second
+form, disjoint from the tests. At each $l\in T$ take an
+$l$-integral $b_i$. We choose a local extension of $J$
+to a four-space so that its second form at $b_i$ has a
+smooth isotropic vector. Indeed the ambient tangent
+direction space there has dimension seven. Its intersection
+$W$ with the directions of $J$ has dimension two by
+ordinariness. Write $M$ for the ambient second form there.
+Some $w\in W$ is outside its radical if the restriction to
+$W$ is nonzero. In fact if the restriction were zero, the
+projective tangent plane of the surface in $J$ at $b_i$
+would cut a binary cubic cone with vertex $b_i$. This
+condition can be excluded in choosing the three marks:
+the second form on the smooth locus of that surface is
+generically nonzero, since otherwise the Gauss map would
+have zero differential and the surface would be a plane.
+For clarity, although $J$ moves with the marks, first
+take a general three-space of directions at $a$ with the
+stated smoothness and transversality. Three general radial
+outputs on its surface recover that same space and avoid
+the exclusion. This proves nonemptiness of the joint open
+in the three directions.
+
+The quadric $M=0$ has a smooth local point by rank at
+least five over $\Q_l$ and the local quadratic form theorem.
+Its smooth local points are Zariski dense. Take such a
+vector $v$ outside the directions of $J$, pairing nontrivially
+with $w$, and outside the ambient tangent directions at
+$a$. The last exclusion is proper since $b_i-a$ is tangent
+at $a$ but not at $b_i$. Adjoin $v$ to $J$. On the
+resulting tangent $W+\Q_l v$ the vector $v$ is a smooth
+zero. This persists under small changes of extension.
+
+By weak approximation in the projective space of extensions
+and the geometric argument of Corollary~\ref{cor:fixed},
+choose one rational extension with all these properties
+and both smoothness conditions. Use the \emph{full}
+intersection of its affine space with the ambient integral
+lattice. This is a translate of a saturated rank-four lattice:
+an integral base point is obtained by combining the
+$p_iP_i$ with integral coefficients of weighted sum
+$\sum p_i t_i=1$. Thus local integrality is exactly ambient
+integrality and all exact denominators are preserved.
+There is no integral zero.
+
+Choose a finite set $S$ containing $T$, the tests, and
+all small and bad primes needed for the uniform tangent
+argument of Theorem~\ref{thm:motion}. Outside $S$ every
+rational affine center with nonsingular second form and
+smooth tangent top has an ordinary integral output locally,
+even at its own pole, by that argument. At each prime of
+$S$ fix an open neighborhood on $X$ of the selected
+$b_i$ for primes in $T$, and of $a$ otherwise. Shrink to
+integral points with smoothly isotropic second form,
+retaining the tests. Every center inside such a neighborhood
+has ordinary outputs in the same neighborhood provided
+its tangent top is smooth. Indeed in its radial formula
+take directions approaching a smooth quadratic zero where
+the cubic is nonzero, possible by local density on a
+quadric component and absence of linear or quadratic
+factors of the smooth ternary cubic. The outputs approach
+the center. The original $a$ also has ordinary outputs
+in all the neighborhoods, by the chosen marks at $T$
+and the same limiting argument elsewhere.
+
+Here is a detail about retaining the tests without any
+assumption on the generic monodromy over $X$. For the six
+points retain cycle types $6$, $5+1$ and $2+1+1+1+1$,
+which suffice as in \cite{pencils}. For each torsion prime
+$r=2,3,5,7$ retain a Frobenius trivial on $\mu_r$ with
+no eigenvalue one on $J_E[r]$. Such an element exists
+in the geometric image used in Section~\ref{sec:torsion}.
+Indeed it is a subgroup of $\mathrm{SL}_2(\mathbb F_r)$
+without a common fixed nonzero vector. If every element
+had eigenvalue one, every element would be unipotent,
+so by Cauchy's theorem the group would be an $r$-group,
+fixing a nonzero vector by orbit counting. The tests
+therefore suffice even up to independent conjugation in
+the full linear groups. Mazur and the Brauer calculation
+apply unchanged.
+
+Take $\mathcal M$ to consist of the prime points outside
+$S$ (meaning their pole lies outside $S$) in these local
+neighborhoods with smooth tangent top, nonsingular second
+form and transverse intersection. These geometric open
+conditions hold at $a$. Apply Lemma~\ref{lem:onepole}
+first at $a$ and then at any member. Its local requirements
+were just verified and its outputs are dense on the
+tangent section. The geometric open contains the center,
+hence cuts a dense open there. This gives the successor
+assertion. For three independent successors $c_i$ of $b$
+use columns $p_i(c_i-b)$ as in \cite{pencils}. The
+congruence modulo the denominator of $b$ makes the
+resulting point integral, which is impossible.
+
+Finally the tangent sections at a dense set of successors
+of any fixed member are infinitely many distinct integral
+surfaces by finiteness of the Gauss map of $X$ and
+integrality of its tangent sections. Their union is dense
+in the threefold. This proves the last assertion and
+density of $\mathcal M$. Enumerating a tree by increasing
+depth permits all earlier primes to be excluded at each step.
+\end{proof}

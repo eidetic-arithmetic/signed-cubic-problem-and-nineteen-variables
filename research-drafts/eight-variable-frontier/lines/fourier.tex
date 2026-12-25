@@ -1,0 +1,162 @@
+\section{Complete sums with the height row held fixed}
+Write $F$ for the integral affine cubic in eight variables, $G$ for
+its homogenization, $[A,T]=A_1T_2-A_2T_1$. The system of
+\emph{Prime denominators and moving sections}, \S27 (Pencils), is
+$[K,D]=1$, $E=0$, where
+\[
+ E(T)=G(XT_1+YT_2,[T,D])-c[R,T][R+D,T][K,T].
+\]
+Here $X,Y$ are integral eight-columns, $D,R,K$ integral two-columns,
+and $c$ a fixed nonzero integer chosen there. We study the second
+term without averaging the first. Pair a coefficient frequency
+$\xi$ with $c[A,T][B,T][C,T]$ to obtain a symmetric trilinear
+form $f(A,B,C)$. Write $g(A)=f(A,A,A)$,
+$M_A=f(A,-,-)$, $H(A)=\det M_A$.
+
+Let $q=p^n$, $p\ge5$, $p\nmid c$, $\xi$ primitive modulo $p$.
+For each primitive $D$ choose $[K_0,D]=1$ modulo $q$. With
+$K=K_0+sD$, define
+\[
+ S_D=q^{-3}\sum_{s,R\bmod q} e_q(f(K,R,R+D)),\qquad
+ e_q(t)=\exp(2\pi i t/q).
+\]
+All averages below are uniform. Write $v$ for valuation capped at $n$.
+
+\begin{theorem}\label{cancel}
+If $g$ has three distinct geometric roots modulo $p$, then for $n\ge2$
+\[
+ |S_D|\ll p^{-n-(n-r-1)_+/2},\qquad
+ \mathbb E_{D\ {\rm primitive}} |S_D|\ll p^{-3n/2},
+ \qquad r=v(g(D)).
+\]
+For $n-r\ge2$ replace $(n-r-1)_+$ by $n-r$. For arbitrary primitive frequencies and all $n\ge1$,
+the average is $\ll(n+1)p^{-n}$ for a double and a simple root,
+and $\ll p^{-n/2}$ for a triple root. For distinct roots it is
+$\ll p^{-n}$ also at $n=1$.
+\end{theorem}
+\begin{proof}
+Shift $R$ by $D/2$. Each summand after averaging in $R$ becomes
+\[
+ e_q(-f(K,D,D)/4)\, A(K),\qquad
+ A(K)=q^{-2}\sum_V e_q(M_K(V,V)).
+\]
+For diagonal valuations $i,j$ its absolute value is
+$p^{-n+(i+j)/2}$. Indeed split off an entry of minimal valuation
+by a basis change and completing the square. For a unit $b$ the
+normalized one-variable sum at exponent $m$ satisfies
+$G_m(b)=p^{-1}G_{m-2}(b)$ for $m\ge2$ by summing the last digit,
+with $G_0=1$ and $G_1(b)=\chi(b)G_1(1)$ of modulus $p^{-1/2}$
+by counting squares and differencing. Here $\chi$ is the quadratic
+character.
+
+Except for cubes $M_K$ is primitive for primitive $K$ (take $K$
+as first basis vector). Over the algebraic closure the models
+$xy(x-y),x^2y,x^3$ show that $H$ respectively has distinct
+roots, a double root, or vanishes modulo $p$. Averaging over
+$D,s$ gives uniform primitive $K$ by symmetry of the determinant
+condition. For distinct roots $\Pr(v(H(K))\ge t)\ll p^{-t}$
+by simple lifting in projective charts. For a double root the
+bound is $O(p^{-\lceil t/2\rceil})$: complete the square in
+the root chart, and if $x_0$ solves $x^2=b$, one of $x\pm x_0$
+must vanish modulo $p^{\lceil t/2\rceil}$ for any other solution.
+Sum the magnitude formula with $i=0,j=v(H)$.
+For cubes use just one diagonal entry linear and primitive in
+$K$, whose valuation tail is $O(p^{-t})$, and bound the other
+factor by one.
+
+Now assume distinct roots. In the shear chart $H(K_0+sD)$
+has only simple finite roots modulo $p$ and is nonzero as a
+polynomial. Put $m=n-r$. For $m\le1$ the absolute bound
+$O(p^{-n})$ follows as before uniformly in $D$. For $m\ge2$
+on $v(H)=j<m-1$ the amplitude depends only on $s\bmod p^{j+1}$
+by the diagonal formula, while the additive factor has conductor
+$p^m$ in $s$. These terms sum to zero. The tail $j\ge m$
+costs $O(p^{-n-m/2})$. At $j=m-1$ write $s=s_*+p^j z$
+around each lifted root. A unit diagonal pivot is fixed modulo
+$p$. The second diagonal unit modulo $p$ is a fixed unit times
+$z$ for $z$ a unit. The last digit average over $z\bmod p$
+with zero omitted is a nontrivial additive sum, twisted either
+by $1$ or $\chi$, saving at least $p^{-1/2}$. This gives
+$O(p^{-n-m/2})$ here as well. Finally
+$\Pr(r\ge t)\ll p^{-t}$ by simple lifting of $g$.
+For $m=1$ the loss of $\sqrt p$ in the absolute estimate is
+absorbed in the average since $r=n-1\ge1$.
+\end{proof}
+
+\section{Absolute Fourier summability at ordinary primes}
+\begin{lemma}
+For distinct roots $\mathbb E_D |S_D|\ll p^{-3/2}$ also at $n=1$.
+\end{lemma}
+\begin{proof}
+Replace $D$ by $uD$, $K$ by $K/u$, $R$ by $uR$ for $u\ne0$.
+After shifting and summing the shear,
+\[
+ S_{uD}=p^{-2}\sum_{M_D(V,V)=g(D)/4}
+ e_p\big(u(M_{K_0}(V,V)-f(K_0,D,D)/4)\big).
+\]
+The conic has $O(p)$ points as $M_D$ is primitive.
+Each phase value occurs at most four times by B\'ezout:
+the two leading quadratics have no common projective zero,
+since that would annihilate the gradient of $g$. A common
+curve would meet infinity. Orthogonality over $u$ including
+the extra term defined by the right side at zero bounds the
+mean square by $O(p^{-3})$.
+\end{proof}
+
+\begin{theorem}\label{prime}
+Suppose the geometric projective singular dimensions of both
+$C=G(-,0)$ and $G$ are at most three, as in Pencils \S25.
+Let $\mu_p$ be the distribution of the four coefficients of $E$
+for uniform independent $X,Y,R$ and a uniform determinant-one
+frame modulo $p$. At sufficiently large primes
+\[
+ \sum_{\xi\ne0}|\widehat\mu_p(\xi)|\ll_G p^{-3/2}.
+\]
+Every target has probability $p^{-4}(1+O_G(p^{-3/2}))$.
+For squarefree $q$ supported on these primes the sum over
+primitive frequencies is $O_{\epsilon,G}(q^{-3/2+\epsilon})$.
+\end{theorem}
+\begin{proof}
+Use Deligne's smooth leading form bound as stated on the first
+page of N.~Katz, \emph{Estimates for Singular Exponential Sums},
+IMRN (1999). For $N$ variables with leading gradient zero set
+of affine dimension $b$, the normalized bound is
+$O(p^{-(N-b)/2})$. Indeed a general $(N-b)$-space avoids
+projective singularities and cuts smoothly by Bertini.
+The resultant of restricted derivatives has bounded degree,
+so a good frame exists for large $p$. Sum along translates.
+The dimension hypotheses persist at good primes.
+
+For fixed $D$ the spatial factor has leading cubic given by
+pairing $\xi$ with $C(XT_1+YT_2)$. The bracket identifies
+the dual with binary cubics up to invertible change and scalar.
+For three distinct roots the leading cubic becomes
+$C(X)+C(Y)$ geometrically by transitivity on ordered triples.
+Its gradient zero set has dimension at most eight. These
+$O(p^4)$ frequencies cost $O(p^4p^{-4}p^{-3/2})$ by the lemma.
+
+For a double and a simple root both directions are rational.
+After a parameter change the spatial phase is a nonzero multiple
+of $dG_{(X,a)}(Y,b)$ for fixed $a,b$. Summing in $Y$
+requires $\nabla_x G(X,a)=0$. There are $O(p^4)$ such $X$:
+at infinity the partials of $C$ vanish, bounding affine
+dimension by four, with bounded degree by B\'ezout.
+These $O(p^3)$ frequencies cost $O(p^3 p^{-4}p^{-1})$
+by Theorem~\ref{cancel}.
+
+A cube evaluates at one nonzero parameter $T$ up to scalar.
+Put $a=[T,D]$. If $a\ne0$ the shear forces $[R,T]$ to one
+of two distinct roots and the phase there is zero. Hence
+$S_D=2/p$. If $a=0$ the multiplier has size $p^{-1/2}$.
+Write $B(a)=\mathbb E_X e_p(\lambda G(X,a))$, $\lambda\ne0$.
+Then $|B(0)|\ll p^{-2}$ and $|\mathbb E_a B(a)|\ll p^{-5/2}$.
+Each nonzero $a$ has $p$ preimages among the $p^2-1$ rows.
+Keeping the sign gives
+\[
+ \frac{2}{p^2-1}\left|\sum_{a\ne0} B(a)\right|
+ +\frac{p-1}{p^2-1}p^{-1/2}|B(0)|\ll p^{-7/2}.
+\]
+There are $O(p^2)$ cubes. Fourier inversion and the Chinese
+remainder theorem finish the proof.
+\end{proof}
+This includes singular solutions, without asserting uniform lifting.

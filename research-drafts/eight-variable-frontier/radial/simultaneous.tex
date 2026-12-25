@@ -1,0 +1,137 @@
+\section{Fresh prime factors in a balanced pencil}
+\label{sec:fresh}
+
+For a primitive witness direction $w$ write
+$\Lambda_w=w^\perp\cap\Z^3$, $W=|w|_\infty$,
+$h=\log W$, $d=|E(w)|$. As in \cite[\S VII]{last} put
+\[
+ R(n)=\operatorname{Res}_x(Q(x),E(x),n\cdot x),\qquad
+ U(n)=|R(n)|/d\quad(n\in\Lambda_w\text{ primitive}).
+\]
+Use integral coefficients throughout. The integer $U(n)$
+is nonzero: a rational line cannot contain a member of the
+transitive orbit of six on a smooth conic. Divisibility
+follows by putting $w$ first in a unimodular basis and
+using the resultant identity at that vector.
+
+\begin{theorem}\label{thm:fresh}
+Assume the hypotheses of Theorem~\ref{thm:slopes} with
+the transitive six-point orbit. Along any sequence of
+witnesses with $W\to\infty$ and second successive minimum
+of $\Lambda_w$ equal to $W^{1/2+o(1)}$, fix $k\ge2$ and
+a finite set of primes $S$. One can select $k$ primitive
+relations $n_i$ of size $W^{1/2+o(1)}$ such that
+\[
+ \log U(n_i)=3h-\log d+o(h),\qquad
+ \sum_{\substack{p\notin S,\ v_p(U(n_i))=1\\
+ p\nmid Q(w)\prod_{j\ne i}U(n_j)}}\log p
+                 =3h-\log d+o(h).
+\]
+Thus each relation has its own simple primes of product
+at least $W^{1-o(1)}$ after removing the common divisor.
+The selected rows can be taken from a fixed finite list
+of combinations of a reduced basis for each fixed error
+tolerance.
+\end{theorem}
+
+\begin{proof}
+On $Y$ retain only the strict cubic $D$ as in
+Section~\ref{sec:slopes}. Form the smooth fourfold $V$
+of two ordered independent choices of projective row
+annihilating the direction, allowing coincident rows in
+the compactification. This is the fiber product of two
+projective line bundles over $Y$. Denote the pulled back
+plane, row and exceptional classes by $H,N_1,N_2,A$,
+with $A$ the sum over the six points. For the smooth
+boundary $D_V$ pulled back from $D$ we have
+\[
+                 K_V+D_V=2H-2N_1-2N_2
+\]
+by relative adjunction in each incidence factor.
+For pairs of rows of the indicated size this height is
+$o(h)$, and truncated contact with $D_V$ outside fixed
+places is zero by integrality. An ample height is $O(h)$
+by the fixed graph formulas for $Y$ and the row heights.
+
+Here and below an estimate with error $o(h)$ on the
+fourfold means that for each tolerance it holds with
+that multiple of $h$ plus a constant outside a fixed
+proper closed subset, which we remove at the end.
+Proximity to any fixed codimension at least two subset
+of $V$ is $o(h)$. Indeed principalize its ideal by smooth
+blowups meeting the boundary normally, retaining reduced
+inverse boundary. The log discrepancy divisor dominates
+a positive multiple of the ideal divisor: every exceptional
+valuation centered in codimension at least two has strictly
+positive log discrepancy for a single smooth boundary.
+Apply Theorem A of \cite{vojta} upstairs, with the same
+zero contact and big error height pulled back from $V$.
+This argument also bounds the height of any fixed
+exceptional divisor over $V$ by $o(h)$.
+
+In the $i$th factor the resultant divisor consists of
+$A$ with multiplicity one and a reduced divisor
+$L_i$ of class $6N_i-A$. Indeed over a splitting field
+each factor is $n_i\cdot P_j$ for one base point $P_j$.
+It vanishes simply over $P_j$ after blowing up the
+direction plane, as seen from
+$n_i\cdot P_j=n_i\cdot(P_j-w)$ in a common affine chart
+with normalized representatives. The generic row does
+not annihilate the first displacement. Off the exceptional
+curves each factor specifies one section generically,
+and they are distinct. Hence $L_1,L_2$ have no common
+component and neither contains a vertical divisor.
+Write $Q'$ for the strict conic. The reduced divisor
+\[
+                 D_V+L_1+L_2+A+Q'
+\]
+may be resolved with all exceptional heights $o(h)$
+by the preceding argument. Theorem A now gives a lower
+bound for the truncated contact of $L_1+L_2+A+Q'$
+outside fixed primes equal to its height minus $o(h)$.
+Indeed the strict transforms differ from pullbacks only
+by exceptional terms and the reduced inverse boundary
+has no new contact away from the original union.
+The reverse bound holds by effectivity. Consequently
+the entire loss to fixed places, real proximity,
+multiplicities and shared primes is $o(h)$, using
+$m\le2(m-1)$ for total order $m\ge2$.
+
+For clarity, the height of $A$ is $\log d+o(h)$.
+At good finite primes its order is the minimum of the
+two orders of $Q(w),E(w)$, hence the latter. At fixed
+places the conic proximity and the fixed-prime part
+of $d$ are $o(h)$ by Section~\ref{sec:cover}.
+Therefore $h_{L_i}=3h-\log d+o(h)$ and at good primes
+its order is precisely $v_p(U(n_i))$. Contact with
+$A+Q'$ is contact with $Q(w)$. These facts prove the
+claimed simple-prime lower bound for a pair. The upper
+bound for the whole value follows directly from
+$|R(n_i)|\ll |n_i|^6$.
+
+Finally every fixed proper exceptional subset has
+proper fibers over all but finitely many witness directions:
+apply the fixed-curve finiteness used in
+Section~\ref{sec:cover} to the locus where a whole
+fiber is contained. The fiber exclusions have bounded
+bidegree in any basis, by fixed projective equations.
+For a reduced basis $a,b$ of $\Lambda_w$ take candidate
+rows $a+j b$, $1\le j\le M$. Their lengths for fixed
+$M$ have the required size by the hypothesis and
+Minkowski's second theorem, since the Euclidean covolume
+is the Euclidean length of $w$. They are primitive by
+saturation. Only $O(M)$ ordered pairs are excluded by
+the polynomial grid bound, also counting equal rows.
+Choosing $M$ sufficiently large, some $k$ distinct rows
+avoid every pair exclusion, by averaging over $k$-tuples.
+Sum the losses over the fixed number of pairs, then let
+the tolerance decrease to zero sufficiently slowly along
+the sequence, keeping $\log M=o(h)$. This proves the
+assertions.
+\end{proof}
+
+The new primes divide a resultant on a chosen binary
+plane. They need not divide $E(w)$, and in fact the
+display deliberately excludes them from that support.
+So these independent prime sets do not themselves
+supply the divisibility required for a first witness.
