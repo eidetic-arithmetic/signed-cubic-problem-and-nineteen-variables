@@ -8,3 +8,14 @@ Passed 6480 CRT cases, 107520 shift cases, and exponent checks.
 ```
 
 This is a finite arithmetic replay, not an independent check of the analytic estimates or the unrestricted three-shift conjecture.
+
+## Later continuation: six additional exact original scripts (26 December 2026 UTC)
+
+- check_cubic_trace.py: 26,235 multiplicative identities, 82,523 local cases, exponent margins; exit 0.
+- check_giant.py: margin 0.0017022790440072548; all inequalities pass; exit 0.
+- full-check-transposition.py: 1,022 derivative identities, local classes and margins; exit 0.
+- full-check-two.py: 2,049 complementary signs, intersection, level and margin checks; exit 0.
+- full-check-pascadi.py: outward constants 0.834483268788, 0.36957421084903264, 0.30476673500159823, positive margin 0.0036367605274480715; exit 0.
+- full-check-inert-parts.py: lower 0.6673094362685301, margin 0.0019283088055905132; exit 0.
+
+Finite arithmetic checks only; not an independent analytic-proof audit.
