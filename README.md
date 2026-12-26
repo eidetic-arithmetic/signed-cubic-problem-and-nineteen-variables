@@ -88,3 +88,7 @@ These check identities and finite examples. They cannot certify the global arith
 
 - [Restricted genuinely coupled octonary decision](research-drafts/noncones/README.md#december-26-continuation-0302-utc-a-restricted-genuinely-coupled-octonary-family): quinary, unary and binary blocks with the specified mixed term, critical Hessian rank and arithmetic input; general eight-to-seven remains open.
 - [Full small-prime readings and adaptive last-prime controls](research-drafts/three-shifts-large-primes/README.md#december-26-continuation-02430300-utc-full-small-prime-readings-and-adaptive-last-prime-controls): weighted profile law and adaptive bounds, not a proof of strict simultaneous cleanliness.
+
+## December 26 later continuation (06:05 UTC)
+
+- [Four prime poles on the same rational cubic surface](research-drafts/marked-rational-pair-prime-poles-2026-12-26/README.md): a new written argument for integral-at-finite-primes density and changing integral presentations with the same rational marked pair, exact denominators and prescribed congruence; the residual octonary consequence is conditional and the general eight-to-seven reduction remains open.
