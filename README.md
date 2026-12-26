@@ -77,3 +77,9 @@ These check identities and finite examples. They cannot certify the global arith
 - [Octonary Hasse principle and translated cones](research-drafts/octonary-hasse-and-translated-cones/README.md) — original dated source, exact proof notes, finite verification and scope limits.
 - [Full-matrix honest Gram compiler obstructions](research-drafts/full-matrix-gram-obstructions/README.md) — original dated source, exact proof notes, finite verification and scope limits.
 - [Weighted three-shift failure law](research-drafts/weighted-three-shift-failure-law/README.md) — original dated source, exact proof notes, finite verification and scope limits.
+
+## December 26, 2026 — further dated research drafts
+
+- [Signed cubic noncone decision frontiers](research-drafts/noncones/README.md) — exact original proof drafts, research dates and computational scope.
+- [Large primes on three fixed cubic shifts](research-drafts/three-shifts-large-primes/README.md) — exact original proof drafts, research dates and computational scope.
+- [U3 polynomial-image and narrow-strip obstructions](research-drafts/u3-polynomial-obstructions/README.md) — exact original proof drafts, research dates and computational scope.
