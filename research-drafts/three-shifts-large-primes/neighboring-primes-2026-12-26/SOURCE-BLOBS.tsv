@@ -57,3 +57,6 @@ research/incident-recovery/volume-ii/three-shifts/dec26/rough-rows.md	87a056670a
 research/incident-recovery/volume-ii/three-shifts/dec26/row-pell.md	03e46f75f9e6760b3310dc32774894b482674cd6	819a4e54b78d9cece8a2a90b58d3def70abfb1c3
 research/incident-recovery/volume-ii/three-shifts/dec26/row-projection.md	9ad5f632d7b30dfe90ab72304bef7167d635354f	819a4e54b78d9cece8a2a90b58d3def70abfb1c3
 research/incident-recovery/volume-ii/three-shifts/dec26/tail-marginals.md	ac06e84a167b87852721a371b9e3f3f1e22b36f9	819a4e54b78d9cece8a2a90b58d3def70abfb1c3
+research/incident-recovery/volume-ii/three-shifts/dec26/affine-tails.md	2d55baae9804465dd20baf864e20ac8ed7713dfa	a4ef9a0ccba50b4703186802d6ab6147781b07ed
+research/incident-recovery/volume-ii/three-shifts/dec26/relaxed-marginals.md	e7c8272c2483d8d389f4efdd1a20c5b4428a2cf4	a4ef9a0ccba50b4703186802d6ab6147781b07ed
+research/incident-recovery/volume-ii/three-shifts/dec26/check_relaxed_marginals.py	91ce48e238a5a0f63eff31371f5b7cfe94bf593f	a4ef9a0ccba50b4703186802d6ab6147781b07ed

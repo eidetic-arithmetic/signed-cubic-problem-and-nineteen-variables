@@ -78,3 +78,7 @@ PASS check_tail_marginals.py
 ```
 
 Finite arithmetic regressions only. The prefix theorem concerns truncated scores with actual field labels; the < .870 comparison is the independent reference. No actual full-list split-weight mean is established. No analytic or Lean audit.
+
+## Later continuation: affine tails and relaxed marginals (26 December 2026 UTC)
+
+`check_relaxed_marginals.py`: Beta moments through degree 24 and all score cases passed, Python 3 -B with assertions enabled. This checks finite identities only, not the analytic transfer or triple avoidance.

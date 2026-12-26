@@ -143,3 +143,13 @@ All seven newly copied finite checkers ran assertion-enabled in memory from pinn
 - [surface.tex](https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/blob/44006730a3d5939e48d3dbdf1f639ac94916f258/research-drafts/simultaneous-cubic-fibres/continuation/Simultaneous-Cubic-Fibres/surface/surface.tex) — exact blob `21c77e7eda46d405970155a6caee312953ac0f5c`.
 
 Earlier proof notes in this same collection are retained. Historical links in the original TeX are unchanged and the exact accessible counterparts are above.
+
+### Affine tails and relaxed marginal tests — 26 December 2026 (later continuation)
+
+The new affine-tail result transfers bounded functions of the large-prime parts of the three actual cubic norms jointly with absolute error o(1). It is not a relative approximation on vanishing-density events. The relaxed-marginals note identifies independent beta laws for the inert logarithmic masses and derives an exact score minorant and small-tail asymptotic in the limiting model, without an unconditional positive proportion of fully clean triples. The analytic conclusions use their stated external prime-distribution inputs. The independent existence problem for triple cleanliness remains open. Exact original source and checker from Math snapshot `a4ef9a0ccba50b4703186802d6ab6147781b07ed`; relevant new source commit `e721eadac1`.
+
+- [affine-tails.md](source/research/incident-recovery/volume-ii/three-shifts/dec26/affine-tails.md)
+- [relaxed-marginals.md](source/research/incident-recovery/volume-ii/three-shifts/dec26/relaxed-marginals.md)
+- [check_relaxed_marginals.py](source/research/incident-recovery/volume-ii/three-shifts/dec26/check_relaxed_marginals.py)
+
+The supplied exact regression checks passed; this does not constitute an independent proof or Lean audit.
