@@ -1,0 +1,657 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.08in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{RGB}{20,75,82}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink} Three consecutive cubic norms}
+\fancyhead[R]{\small Split primes and the remaining divisors}\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{1.15em}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\res}{\mathcal R}
+\newcommand{\om}{\omega}
+\newcommand{\V}{\mathcal V}
+\newcommand{\eul}{\gamma_{\rm E}}
+\newcommand{\link}[2]{\href{https://github.com/Jason1649/Math/blob/628807981edd0bd3dcfe21b6aaac68a5fd11142e/research/incident-recovery/volume-ii/#1}{\textcolor{ink}{#2}}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\small\scshape Incident recovery \quad / \quad Independent research note \hfill 26 December 2026}
+\par\noindent\rule{\linewidth}{.55pt}
+\begin{center}
+{\LARGE\bfseries Split primes at the start of the list}\\[6pt]
+{\large A two-prime test for the remaining divisors of three shifts}
+\end{center}
+\begin{abstract}
+On $\gg X/\log X$ rows of the cubic sieve we prescribe the first two
+positive-sign primes above $X^{1/4}$, taking the first split and the second
+either inert or split. They are the only such primes through $X^{.35}$.
+The result holds with a uniform lower bound on almost every line obtained
+by fixing two of three prime variables. This uses the actual field.
+The complete list can still have four more entries. We reduce the loss from
+these entries to first moments and pairs on \emph{different} shifts with at
+least one prime above $\sqrt{2X}$. In an independent comparison built from
+the actual one-integer law, the loss is below $.87$ in units of the
+population. For the shifted integers the required bound below one remains
+open. We reconstruct the original two scores and distinguish their exact
+split weights from those of their initial segments.
+\end{abstract}
+
+\section{The distinction between the first two and the only two}
+Let $X<t\le 2X$, $t\equiv3\bmod108$, $L=\log X$,
+$w_i=t-i$, $n_i=w_i/(3-i)$ for $i=0,1,2$. Then $n_i$ is congruent to one modulo $Q_i=108/(3-i)$. For $p>3$ put $T=\{p\equiv2\bmod3\}$ and
+\[
+ I=\{p\equiv1\bmod3:2^{(p-1)/3}\not\equiv1\bmod p\},\quad
+ S=\{p\equiv1\bmod3:2^{(p-1)/3}\equiv1\bmod p\}.
+\]
+These are the inert, totally split and transposition classes of
+$\mathbb Q(\sqrt[3]2)$, of densities $1/3,1/6,1/2$. Put $\PP=I\cup S$.
+An integer is clean if it has no divisor in $I$. With $y=X^{1/4}$ put
+\[
+ V_j(v)=\prod_{\ell\le v,\,\ell\in I}(1-j/\ell),\qquad
+ H=\frac X{108}V_3(y)\asymp X/L.
+\]
+Write $\A$ for the rows with no inert divisor through $y$ on any shift.
+List in increasing order all distinct primes in $\PP$ above $y$ dividing
+$\prod_i n_i$. A prime occurs at a unique site since the nonzero differences of the
+$w_i$ divide two. Denote the length by $R$. For small fixed $\gamma>0$
+let $\B\subset\A$ have $R\le2$, simple entries with exponents
+$\log p/L\in[1/4+\gamma,1-\gamma]$ and gap at least $\gamma$ if $R=2$.
+
+For $p\in\PP$ above $y$ the original scores are
+\begin{align*}
+ V(p)&=\#\{t\in\B:\text{list }(p,q),\ p<q\},\\
+ U(p)&=\#\{t\in\B:\text{list }(p)\text{ or }(q,p),\ q<p,\ q\in S
+                   \text{ in the second case}\}.
+\end{align*}
+We write $W_*=\sum_p W(p)$ and $W_S=\sum_{p\in S}W(p)$ for either score.
+Truncating the list at $X^{.35}$ \emph{before} applying the same rules
+gives $V^{\le},U^{\le}$. In particular the power gap is checked on the
+retained list. Take $\gamma<.005$ throughout, decreasing it as needed.
+
+\begin{theorem}[Two prescribed entries]\label{thm:prefix}
+For either $\tau=I$ or $\tau=S$ there are $\gg H$ distinct rows in
+$\A$ with truncated list exactly $(p,q)$, both simple, where
+\[
+ X^{.26}\le p\le X^{.27},\quad p\in S,\qquad
+ X^{.30}\le q\le X^{.31},\quad q\in\tau .
+\]
+Both divide $n_0$, and $n_0$ has no other entry even in the full list.
+Consequently $(V^{\le})_S\gg H$ and $(U^{\le})_S\gg H$, each a positive
+proportion of the respective total. The conclusion for $V^{\le}$ persists
+when the second entry is required to be inert.
+\end{theorem}
+
+The last restriction separates the problems. When $q$ is inert,
+the exact $V$ can succeed without making any triple clean. When $q$ splits, excluding every further entry gives one unit each of
+$V_S$ and $U_S$ and a clean triple. Section~\ref{sec:loss} gives a
+sufficient inequality for each choice of $\tau$.
+
+\section{Independent reconstruction of the two scores}\label{sec:rebuild}
+We reconstruct the reduction of \cite{forecast} with its numerical margin because the choice of population
+matters for the inverse assertion. The sieve ingredients used below are
+specified in Section~\ref{sec:sieve}. In particular we use $1.210$ in
+place of the slightly sharper upper multiplier in the source.
+
+\subsection{Counting positive-sign primes}
+The dimension-one lower sieve, with three roots at every inert prime and
+level $X^{1-o(1)}$ (first take a fixed exponent loss), gives
+\[
+ |\A|/H\ge f(4)-o(1),\qquad f(4)=e^{\eul}\log(3)/2>.978 .
+\]
+Indeed the remainder per squarefree modulus is $O(3^{\om(d)})$ by the
+Chinese remainder theorem. For a single normalized site, in units
+$(X/108)V_1(y)$, the masses with exactly $j$ large inert prime factors
+and no small one tend to
+\[
+ B_j=\frac{e^{\eul/3}4^{-1/3}}{\Gamma(2/3)\,3^j j!}
+ \int_{\substack{u_l>1/4\\\sum u_l<1}}
+       (1-\textstyle\sum u_l)^{-1/3}\prod_{l=1}^j\frac{du_l}{u_l}.
+\]
+Here $j=0$ means the prefactor alone. To see the formula, separate the $j$
+primes and use the clean mean in their complementary unit class. A cofactor
+of exponent $v$ contributes $e^{\eul/3}(4v)^{-1/3}/\Gamma(2/3)$ after
+normalization. Chebotarev partial summation gives $du/(3u)$ for a removed
+prime. Restrict first to $v\ge\eta$ where all means are uniform.
+For $v<\eta$ fix the cofactor and all but one prime. The ordinary prime
+upper bound and $\sum_{a\le 2X^\eta,\ a\ {\rm clean}}1/a\ll
+(\log(2X^\eta))^{2/3}$ give $O(\eta^{2/3})$ in the same units.
+This also accounts for the zero-volume fourth term. Repeated large primes
+cost $O(X/y+\sqrt X)$ rows. We use the outward one-site bounds in
+\cite{old}, namely
+\[
+ B_1<.382712,\qquad B_2<.052427,\qquad B_3<.000949.
+\]
+
+Mark a single $p>y$ in $n_i=ap$ with $a$ avoiding inert divisors through
+$y$. Before the neighboring sieves, split marks supply half the mass of
+inert marks. Indeed for fixed $a$ the prime is in a fixed unit class
+modulo $Q_i$. Either both counts vanish or their main terms are in ratio
+$1:2$. The abelian intersection of the splitting field with the cyclotomic
+field is $\mathbb Q(\sqrt{-3})$, since the commutator of $S_3$ is $A_3$.
+The error $O_N((X/a)L^{-N})$ sums at logarithmic cost.
+
+For $p\le X^{1-\eta}$ both variables have power length. The marked
+distribution lemma below and the dimension $2/3$ upper sieve on
+the other sites cost at most $1.210+o(1)$ times
+$\prod_{\ell\in I,\ell\le y}(1-2/(\ell-1))=V_3(y)/V_1(y)$.
+For $p>X^{1-\eta}$, $\eta<1/4$, the cofactor is clean. Sieve in $p$
+for primality and the two neighboring inert exclusions through a small
+fixed power. At an inert sieve prime $a$ is a unit, so the three roots
+are distinct. This gives $O(X/(aL^{5/3}))$. Summing as before and
+letting $\eta\downarrow0$ gives
+\[
+ \limsup H^{-1}\sum_{t\in\A}R(t)
+ \le 3(1.210)(3/2)(B_1+2B_2+3B_3).
+\]
+Subtracting a third of this from $.978$ leaves more than $.087$ for
+$R\le2$.
+
+\subsection{The separation loss}
+For $y<p\le X^{1-\eta}$ the number of rows of $\A$ with $p\mid w_i$
+is $\ll_\eta H/p$ by an upper sieve through $X^{\eta/100}$ on the
+progression of multiples at level $X^{\eta/3}$. Thus, after the preceding
+terminal deletion, intervals of exponent width $2\delta$ about $1/4$
+and $1/2$ cost $O_\eta(\delta H)+o(H)$. If two remaining exponents
+differ by at most $\sigma<\delta$, they are on the same side of $1/2$.
+Below it the progression of step $108pq$ has power length, so the
+same sieve bounds the cost by $\ll_\delta H/(pq)$ per pair. The
+reciprocal prime sums give $O_\delta(\sigma H)+o(H)$.
+
+Above it write $w_i=ap,w_j=bq$ at different sites. Now
+$(a,b)\mid i-j$, and $X^\eta/2\le a,b\le2X^{1/2-\delta}$.
+On the progression of step $[a,b]\asymp ab$ sieve both quotients for
+primality and the remaining shift against inert primes. Outside $6ab$
+the $2+\ind_{\ell\in I}$ roots are distinct. Omitting primes dividing
+$ab$ costs at most $h(a)h(b)$, $h(a)=\prod_{\ell\mid a,\ell>3}(1+10/\ell)$.
+The resulting upper bound is
+$\ll_\delta Xh(a)h(b)/(abL^{7/3})$. On each dyad $a\asymp A$,
+the sum of $h(a)/a$ over cofactors avoiding small inert primes is
+$\ll_\eta L^{-1/3}$. Expand $h$ over squarefree $d$ with coefficients
+$10^{\om(d)}/d$, sieve $a/d$ for $d\le\sqrt A$ and sum the tail by
+$\sum_{d>\sqrt A}10^{\om(d)}/d^2$. There are $O(L)$ first dyads and
+$O(1+\sigma L)$ second dyads per first. This costs
+$O_{\eta,\delta}((\sigma+1/L)H)$. Choosing $\eta,\delta,\sigma$ in that
+order and then $\gamma$ sufficiently small proves $|\B|\ge .08H$.
+
+\subsection{Exact accounting}
+Let $N_0,N_1,N_2$ count list lengths in $\B$, and $C_X$ count all clean
+rows. We have the following exact accounting.
+\[
+ V_*=N_2,\qquad U_*=N_1+V_S,\qquad
+ C_X\ge N_0+U_S,\qquad |\B|=N_0+U_*+V_*-V_S .
+\]
+The inequality is equality for clean rows restricted to $\B$.
+In particular if $V_S\ge b_V V_*-o(H)$ and
+$U_S\ge b_U U_*-o(H)$ with $0<b_U,b_V\le1$, then
+\[
+ C_X\ge b_U b_V|\B|-o(H).
+\]
+Indeed $U_*\ge b_V(N_1+N_2)-o(H)$. This avoids counting a successful
+smaller entry twice.
+
+Conversely, on any sequence with $C_X=o(H)$ take a subsequence on
+which $U_*/H$ converges. A positive limit gives $W=U$. A zero limit
+gives $W=V$ since $V_S\le U_*$. Either way $W_*\gg H$ and $W_S=o(H)$.
+Since $W(p)\ll_\gamma H/p$ and the eligible reciprocal mass is bounded,
+$\{p:W(p)\ge cH/p\}$ has reciprocal mass $\gg1$ and split mass $o(1)$
+for small fixed $c>0$. Each dyad carries $O(1/L)$, so $\gg L$ dyads
+carry $\gg1/L$ each, with split mass $o(1/L)$ uniformly after dropping
+$o(L)$ dyads by Markov's inequality. The scores use ordinary
+factorizations, labels through $y$ and, only for $U$, possibly one
+label at most $pX^{-\gamma}$. This is a deterministic implication.
+Neither information bounds nor random permutations of the labels
+give its converse on the field.
+
+\section{Sieve estimates and their precision}\label{sec:sieve}
+Here are details of the analytic tools so that the scope of the
+conditioning is explicit.
+
+\begin{lemma}[One prime left free]\label{lem:bv}
+Let $a\asymp A$, $r\asymp P$, $AP\asymp X$, $A,P\ge X^\epsilon$.
+Use coefficients $|\alpha_a|\le1$ and the indicator $\beta_r$ of primes
+in a subinterval, in one Frobenius class and one fixed unit progression
+of modulus dividing 108. Set $c_n=\sum_{ar=n}\alpha_a\beta_r$.
+For fixed $B,K>0$,
+\[
+ \sum_{\substack{d\le X^{.4999}\\(d,6)=1}}\tau(d)^K
+ \max_{(v,d)=1}\left|\sum_{n\equiv v(d)} c_n-
+ \frac1{\varphi(d)}\sum_{(n,d)=1}c_n\right|\ll_{\epsilon,B,K} X L^{-B}.
+\]
+A product interval on $ar$ is allowed.
+\end{lemma}
+\begin{proof}
+This is the marked estimate of \cite{records,sign}. For the rectangular
+version, expand in characters and write $d=kf$ with primitive conductor
+$f>1$. Coprimality to $k$ stays on both variables. For
+$f\le L^M$ the prime Siegel--Walfisz estimate for the fixed compositum
+applies since $(f,6)=1$. Deleting primes dividing $k$ costs $O(L)$
+per prime sum. Sum the extra factors from conductors and $1/\varphi(k)$
+with arbitrary spare logarithmic savings. For $f\asymp F>L^M$ the
+primitive large sieve and Cauchy give for fixed $k$, before divisor
+weights, at most
+\[
+ \frac{L^{O(1)}}{\varphi(k)F}
+ \sqrt{(A+F^2)A(P+F^2)P}
+ \ll \frac{L^{O(1)}}{\varphi(k)}
+ (X/F+X/\sqrt A+X/\sqrt P+\sqrt X F).
+\]
+Sum over $k$ and dyads, choosing $M$ sufficiently large.
+The unrestricted discrepancy is $O_\epsilon(X/\varphi(d))$ because
+the number of possible prime marks per integer is bounded. Cauchy
+with this trivial estimate and the divisor moment bound restores the
+weights. For a product interval an alternative to Perron separation
+is to divide the $a$ dyad into $O(L^D)$ intervals of relative width
+$L^{-D}$, sandwich the positive counts by rectangles and apply the
+same estimate to the boundary rectangles. Their total unrestricted
+mass is $O(XL^{-D}+A)$ and principal sums cost at most logarithmic
+factors. Split signed coefficients into positive parts. This proves
+the claimed precision.
+\end{proof}
+
+\paragraph{Two roots at inert primes.}
+For a marked site already avoiding the inert primes through $y$,
+the other positions exclude two distinct unit residues of the marked
+integer at each such prime. Put $d_0=2/3$. At sieve parameter $s$
+(level equal to the cutoff to power $s$), write $\mathcal L(s)$ and
+$\mathcal U(s)$ for available lower and upper multipliers relative
+to the survival product. We use
+\begin{align}
+ \mathcal L(1.99)&>.813,\qquad \mathcal U(3199/1600)<1.210,
+ &\mathcal U(s)&\le1.920s^{-2/3}\quad(0<s\le1). \tag{S}\label{eq:sieve}
+\end{align}
+The limiting inequalities allow arbitrarily small errors as $X$ grows.
+Here and below these estimates are for the summed sequences, with
+errors bounded by the absolute distribution remainders, including
+when a sequence has very small mass.
+
+For clarity we describe the finite iteration used in \cite{sieve,giant}.
+Write $l=1-\mathcal L$, $u=\mathcal U-1$. Start with $l=1$ and the
+Selberg square upper bound $1+u=1/F_{d_0}(s/2)$, where $F_d$ is the
+distribution function of the sum of points with intensity $d\,dv/v$
+on $(0,1]$ in a Poisson process. Indeed the Selberg denominator times
+the survival product is the probability that the product of primes
+independently selected with the local densities lies below the square
+root of the level. Its log divided by log cutoff has this limiting
+law by the Euler product for its Laplace transform. For $0<x\le1$,
+$F_d(x)=C(d)x^d$ with $C(d)=e^{-\eul d}/\Gamma(1+d)$, by excluding
+points above $x$, scaling, and comparing the Laplace transform at
+infinity. Use monotonicity beyond one.
+
+With $\mathcal T f(s)=s^{-d_0}\int_s^\infty f(v-1)\,d(v^{d_0})$
+take six passes, in order,
+\begin{gather*}
+ l\gets\min(l,\mathcal Tu)\ (s>1),\qquad
+ u\gets\min(u,\mathcal Tl)\ (s\ge1),\\
+ 1+u(s)\gets\min(1+u(s),s^{-d_0}(1+u(1)))\ (s<1).
+\end{gather*}
+These are upper bounds on deficits and excesses. Indeed sieve first
+to a much smaller power, then subtract rows according to their least
+offending prime. At exponent $\log D/\log p=v$ for level $D$, the
+remaining level has parameter $v-1$. The survival ratio is
+$(v/s)^{d_0}$ and the offending-prime measure is $d_0\,dv/v$.
+The main terms telescope. Start at large fixed $v$ by the fundamental
+lemma and then send that parameter to infinity. The last operation
+just drops tests above the level. At fixed depth one may round
+parameters down on a fixed mesh, using monotonicity in the level.
+The lower bound near one can be taken zero, and the upper singularity
+at zero is integrable. Equivalently one may use the continuous
+iteration and bound its values by mesh sums as below. Each remainder
+is charged at most a fixed divisor power by the finitely many choices
+of distinguished primes and the Selberg square. These arguments need
+only the displayed dimension and the usual product estimate, here
+given by the fixed-field prime theorem.
+
+\paragraph{Numerical enclosures.}
+The accompanying integer check uses mesh $1/1600$ and scale $10^{12}$.
+In $C(d)=\prod_{n\ge1}(1+d/n)e^{-d/n}$ use the odd Taylor polynomial
+of degree 13 for each exponential through $10^4$ and the lower tail
+factor $1-d^2/(2\cdot10^4)$. The exponential moment at three is
+$\exp(d\sum_{k\ge1}3^k/(k\,k!))<300$. Thus the initial upper excess
+is at most $600 e^{-3s/2}$ for $s\ge 8$. The same bound for the first
+lower update for $s\ge15$ follows by integrating from $s-1$ and using
+$d_0 e^{3/2}/(1.5s)<1$. It persists under improvement. The tail of
+the unnormalized integral beyond 16 is at most $10^5(2.71)^{-24}$.
+The two error functions decrease in $s$ (substitute $v=st$ in
+$\mathcal T$), so left endpoints and upward-rounded increments
+suffice. The check gives a lower multiplier above $.81324$ at $1.99$
+and an upper multiplier below $1.918$ at one.
+
+\section{A sieve for the first two entries}\label{sec:box}
+We now prove Theorem~\ref{thm:prefix} with the stronger uniformity
+asserted in the abstract. Set $z=X^{.35}$. Take powers of two $B,P,Q$
+whose intervals $[D,1.05D)$ are contained respectively in the exponent
+ranges
+\[
+ [.115,.120],\qquad [.26,.27],\qquad [.30,.31].
+\]
+Use these intervals for $b,p,q$, put $R_0=X/(3BPQ)$ and take
+$r\in(R_0,1.05 R_0)$. Require
+\[
+ \begin{array}{c|cccc}
+ & b & p & q & r\\ \hline
+ \text{condition}&\text{clean}& S &\tau&T\\
+ \text{class modulo }36&5&1&1&29 .
+ \end{array}
+\]
+The last three variables are prime. Here $5\cdot29\equiv1\bmod36$,
+so $t=3bpqr$ has the required progression and height since $1.05^4<2$.
+The exponent of $r$ lies in $[.30-o(1),.325+o(1)]$.
+All primes of $b$ are below $y$. Thus $p,q$ are exactly the two
+positive-sign entries of $n_0$ above $y$, whatever their cubic labels.
+Unique factorization recovers each variable and its box, since $r$
+is the sole transposition above $y$ and $p,q$ have disjoint ranges.
+
+In this collection let $\res_\tau$ consist of the tuples for which
+both neighbors avoid $I$ through $y$ and avoid $\PP$ in $(y,z]$.
+No conditions at larger primes on the neighbors are imposed.
+A line fixes a box, $b$, and two of $p,q,r$, leaving the third free
+within its specified prime set. Let $m_e$ be the number of choices
+on line $e$ before neighboring tests and $N_e$ the number afterwards.
+Put
+\[
+ D_y=\prod_{\ell\in I,\,\ell\le y}(1-2/(\ell-1)).
+\]
+
+\begin{theorem}[Three choices of the free prime]\label{thm:lines}
+In each of the three directions and for every fixed $A>0$,
+\[
+ \sum_e\left[(.058D_y m_e-N_e)_++(N_e-1.22 D_y m_e)_+\right]
+       \ll_A X L^{-A}.                                      \tag{1}
+\]
+The conclusion holds with $p$ of type $I$ as well. In particular
+$|\res_\tau|\asymp H$ for both choices of $\tau$.
+\end{theorem}
+\begin{proof}
+Fix a direction and box. Give the lines arbitrary weights in $[0,1]$.
+Their fixed products are distinct by the same factorization argument,
+and their weights are coefficients $\alpha_a$ in Lemma~\ref{lem:bv}.
+Write $M$ for the weighted mass before the two neighboring tests.
+First sieve the inert primes through $y$. The principal sum is
+unrestricted since $n_0$ is already a unit there. The level $X^{.4999}$
+gives parameter $1.9996$. Thus the count lies between
+$.813 D_yM$ and $1.210 D_yM$ up to arbitrary logarithmic errors
+for sufficiently large $X$, using the strict margins in
+\eqref{eq:sieve}.
+
+Subtract, for each $\ell\in\PP$ with $y<\ell\le z$, both possible
+neighboring hits, keeping the inert sieve. This is an upper bound
+on the number removed. For each hit the local principal mass is
+$M_\ell/\varphi(\ell)$ with $M_\ell$ the mass coprime to $\ell$.
+Keep this restriction in the sieve, then bound $M_\ell\le M$ by
+positivity. The remaining level is $X^{.4999}/\ell$, of parameter
+$4(.4999-v)$ for $v=\log\ell/L$. Each combined modulus has a
+unique distinguished prime above $y$. Thus all errors together
+are covered by the same lemma. Using \eqref{eq:sieve} and the
+prime theorem in the class one modulo three, the upper loss in
+units $D_y M$ is at most
+\[
+ 1.920\int_{.25}^{.35}
+       \left(\frac{.25}{.4999-v}\right)^{2/3}\frac{dv}{v}
+       +o(1)<.754 .                                          \tag{2}
+\]
+The two roots cancel the density $1/2$. To verify the strict
+inequality bound the power at right endpoints and $1/v$ at left
+endpoints on cells of length $10^{-4}$. This gives less than $.752$.
+Uniformity follows also by first subdividing into fixed intervals
+and using the smaller residual level on each. Hence the net lower
+multiplier exceeds $.058$. Select the lines of positive deficit or
+excess as the arbitrary coefficient, separately. The $O(L^3)$ boxes
+cost only extra logarithms in the error.
+
+Finally the number of $b$ in a box is $\asymp B L^{-1/3}$ by the
+fixed progression clean mean \cite{records}. Each prime set has
+cardinality comparable to its scale divided by $L$, by Chebotarev
+with the given compatible classes. Thus the initial mass per box is
+$\asymp X L^{-10/3}$ and $D_y\asymp L^{-2/3}$. Summing over
+$\asymp L^3$ boxes proves the assertion and Theorem~\ref{thm:prefix},
+since the linear upper sieve gives $|\A|\ll H$.
+\end{proof}
+
+\paragraph{What the uniformity buys.}
+For example, even after an arbitrary selection of $(b,q,r)$ lines
+of nonvanishing initial mass fraction, the split choices of $p$ carry
+a positive proportion of all the surviving choices. Indeed the split
+count before the neighbor tests is asymptotically one third of the two
+positive classes on each line. Apply (1) to the two types separately.
+The result holds simultaneously for all selections, with a lower
+proportion greater than $.015$ for large $X$. A selection depending
+on the newly tested neighboring factorizations as $p$ varies is
+outside this argument.
+
+\section{What can disqualify a row?}\label{sec:loss}
+From here on use the split choice for $p$. For $i=1,2$, write
+\[
+ a_i=\#\{\ell\in\PP:\ell>z,\ \ell\mid n_i\},\qquad
+ s_i=\#\{\ell\in\PP:z<\ell\le\sqrt{2X},\ \ell\mid n_i\}.
+\]
+Then $0\le a_i\le2$ and $g_i=a_i-s_i\in\{0,1\}$. These counts
+use no large cubic labels. Each $\res_\tau$ is a population of
+distinct rows, with a unique tuple for each row. Put
+\[
+ Q(t)=a_1+a_2-a_1a_2+s_1s_2
+     =a_1+a_2-g_1g_2-g_1s_2-s_1g_2,\qquad
+ \overline Q_\tau=\frac1{|\res_\tau|}\sum_{t\in\res_\tau}Q(t).
+\]
+Thus no pair of primes on one neighbor, and no pair of primes both
+below the square-root cutoff, needs to be counted in $Q$.
+
+\begin{theorem}[A sufficient estimate of order two]\label{thm:loss}
+For each $\tau$ write $E_\tau$ for the number of rows of $\res_\tau$
+whose \emph{full} list is $(p,q)$. Then
+\[
+ V_S\ge E_I+E_S,\qquad U_S\ge E_S,\qquad
+ E_\tau\ge (1-\overline Q_\tau)|\res_\tau|.
+\]
+In particular $\limsup\overline Q_I<1$ suffices for $V_S\gg H$.
+The bound $\limsup\overline Q_S<1$ suffices for both exact split
+proportions and for $C_X\gg X/\log X$.
+\end{theorem}
+\begin{proof}
+We have $\ind_{a_1+a_2=0}\ge (1-a_1)(1-a_2)-s_1s_2$.
+With one zero count this follows immediately. With both counts
+positive the only positive product occurs at $(2,2)$, when both
+$s_i\ge1$. This proves the numerical bound. If the counts vanish,
+the two displayed primes satisfy every original condition, including
+simplicity and separation. The scores count these rows as stated.
+\end{proof}
+
+There is a reason for keeping the mixed terms $g_1s_2$ and $s_1g_2$.
+An upper bound using just the two marginal probabilities of nonempty
+tails already fails in the independent comparison below. The correction
+here has coefficient one for \emph{every} pair containing a giant.
+It is maximal in the following narrow sense. In a majorant with the
+same single costs and constant discounts for the four ordered types of
+pairs, no discount can exceed one by testing one entry on each side.
+If the three discounts involving giants are one, the fourth must be
+nonpositive by testing two entries on each side, one giant each.
+
+\subsection{An arithmetic consequence if the exact score is small}
+Suppose $V_S=o(H)$ along a sequence. Fix either $\tau$. The following
+assertion also follows for $\tau=S$ alone from $U_S=o(H)$.
+In any of the three directions, with the lines weighted by $m_e$,
+all but a fraction $o(1)$ have at least $.05 D_y m_e$ choices blocked
+by a prime in $\PP$ above $z$ at a neighbor. Indeed (1) bounds the
+weighted proportion with $N_e<.055 D_y m_e$ by $o(1)$, and
+$E_\tau=o(H)$ controls the proportion with more than $.005 D_y m_e$
+unblocked choices. These conclusions hold separately for each
+direction on the same sequence.
+
+If the fixed product on such a line is $a$ and the variable prime is $v$,
+a blocker $\ell$ on site $i$ satisfies
+\[
+                         3av\equiv i\pmod\ell .
+\]
+It is a unit equation, and the whole interval of $v$ has length less
+than $z$. Hence any one prime accounts for at most one choice per
+site. There are at least $.025D_y m_e$ \emph{distinct} large primes
+on each of these lines. No local randomness assumption enters this
+statement.
+
+One may strengthen this to simultaneous configurations. For every
+fixed $k\ge2$ there are boxes and fixed $b$ with $k$ choices of
+each of $p,q,r$ such that \emph{every} one of the $k^3$ resulting
+rows is blocked at the same neighbor, with $k^3$ distinct blocking
+primes. In fact a positive fraction of the initial mass in boxes
+with fixed $b$ has this property. To prove it, (1) and Markov's
+inequality give such a fraction with blocked density
+$\gg D_y$ among the three prime sets. Color each blocked tuple by
+one blocking site and keep a most frequent color. Choose a single
+blocking prime there for every retained tuple. For a subset of a
+threefold product of density $d$, the probability that all entries
+of an independently sampled $k$ by $k$ by $k$ array belong to it
+is at least $d^{k^3}$. Indeed duplicate the first coordinate $k$
+times using Jensen on the average in that coordinate, and repeat
+for the second and third. Coincident values within a coordinate cost
+$O_k(1/m_{\min})$, where $m_{\min}$ is the smallest prime set size.
+For two different cells fix all variables except one occurring only
+in the second cell. The color and prime at the first cell then
+determine at most one value of this last variable by the congruence.
+Thus repeated primes cost $O_k(1/m_{\min})$ as well. Since
+$m_{\min}$ has power size and $d\gg L^{-2/3}$, the desired array
+exists. The argument proves a necessity of failure, without excluding
+these arrays.
+
+\section{Calibration on the actual one-integer distribution}
+We compute a reference value for Theorem~\ref{thm:loss}. Here the
+two neighbors are drawn independently, each from its own normalized
+one-site interval and progression, subject to avoiding $I$ through
+$y$ and $\PP$ in $(y,z]$. This reference keeps the prime-size
+constraint at each integer. It is a different probability space
+from $\res_\tau$.
+
+For thresholds in exponent units put $P_0=1/4$, $Z_0=7/20$, $G_0=1/2$.
+For a list $A=(a_1,\ldots,a_j)$ write
+\[
+ J_A(x)=\int_{\substack{v_i>a_i\\\sum v_i<x}}
+        (x-\textstyle\sum v_i)^{-1/3}\prod_i\frac{dv_i}{v_i},
+ \qquad J_\varnothing(x)=x^{-1/3}.
+\]
+In subscripts abbreviate the three thresholds to $P,Z,G$ and evaluate
+at $x=1$. In units of the unrestricted \emph{clean} mean, the limiting
+masses for zero, one and two tail entries and for the presence of a
+giant positive-sign prime are, respectively,
+\begin{align*}
+ d_0&=1-J_P/6+J_{PP}/72-J_{PPP}/1296,\\
+ d_1&=J_Z/2-J_{ZP}/12+J_{ZPP}/144,\\
+ d_2&=J_{ZZ}/8-J_{ZZP}/48,\\
+ d_G&=J_G/2-J_{GP}/12+J_{GZ}/4 .
+\end{align*}
+
+To verify the formulas start with a clean cofactor; exclude every
+split prime above $y$ in it by inclusion and exclusion. Each selected
+split factor contributes $-dv/(6v)$. Insert exactly $j$ positive-sign
+primes above $z$ outside the cofactor with density $dv/(2v)$ and
+divide by $j!$. Thus small split primes and arbitrary transpositions
+are still allowed. For $d_G$ distinguish the unique prime above
+$\sqrt{2X}$ of positive sign and insert at most one further prime
+above $z$. Terms of total threshold at least one have zero limiting
+mass. The cofactor formula and the endpoint argument from
+Section~\ref{sec:rebuild} apply unchanged: all distinguished primes
+have exponent at least $1/4$ and the cofactor remaining after each
+inclusion-exclusion term is clean. Products with repeated large
+primes contribute $o(X/L^{1/3})$ by the square bound. The fixed
+multipliers in $n_i$ and $\sqrt{2X}$ alter the limiting exponents
+by $O(1/L)$, harmless by integrability at the boundary.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Mass relative to the clean mean & Lower bound & Upper bound\\
+\midrule
+No entry, $d_0$ & .68307 & .68435\\
+One entry, $d_1$ & .73978 & .74286\\
+Two entries, $d_2$ & .07286 & .07368\\
+A giant, $d_G$ & .61792 & .62054\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the integer verification use cells of width $1/n$, $n=2000$.
+The recursion is
+$J_{(a,A)}(x)=\int_0^{x-a}J_A(t)\,dt/(x-t)$, with zero for
+an empty range. On the $i$th output cell, numbering from zero,
+all cells $j<i-na$ occur fully and cell $i-na$ at most partially.
+Bound the kernel below by $n/(i+1-j)$ on full cells, above by
+$n/\max(na,i-j-1)$ on all included cells. Use the exact first
+integrals $\tfrac32[( (j+1)/n)^{2/3}-(j/n)^{2/3}]$ with outward
+cube roots, then the previous cell bounds times the cell width.
+The final cell includes the endpoint one.
+
+With $D=d_0+d_1+d_2$, the one-site mean counts are
+$\mu=(d_1+2d_2)/D$ and $\sigma=\mu-d_G/D$ for all and short
+entries. Thus
+\[
+ \lim \E_{\rm independent} Q=2\mu-\mu^2+\sigma^2<.870 .
+\]
+Indeed $\mu<.59516$ and $\sigma<.18204$ by the unrounded enclosures,
+and the expression increases in both coordinates here. In contrast
+$2(d_1+d_2)/D>1$. One can therefore state the missing arithmetic
+estimate with fixed tolerance: an upper excess at most $.130$ in
+the limit over this reference value for the single statistic $Q$
+suffices. No individual asymptotic is required.
+
+\section{Boundary of the argument}
+The subsequent sampled-multiple argument in \cite{later} reduces the
+number of labels a test needs. The rectangle and row arguments there
+instead force large signed averages under failure. The transfer used
+here is the freedom to choose all the cofactor coefficients after
+one prime is removed, combined with the alternating sieve on the
+remaining two positions. It gives (1) because the extra prime in (2)
+leaves a positive distribution level. A prime above the square root
+in $Q$ already exceeds that level on its own. The two-clean-site
+comparison in \cite{pair} permits a third sieve through
+$X^{\exp(-C\sqrt{\log\log X})}$, which does not reach $y$.
+Replacing the two neighbors by independent copies at this step would
+assume precisely the type of control being sought.
+
+The outstanding task for $V$ can be attacked with $q$ inert, keeping
+the marked site deliberately unclean. For the simultaneous conclusion
+take $q$ split. Neither the estimate $\limsup\overline Q_\tau<1$
+nor the original positive split proportions are established here.
+
+\clearpage
+\noindent{\large\bfseries Reproduction and scope of the checks}\par
+Run \texttt{python3 -B check\_split\_prefix.py} with standard Python 3.
+The companion uses integers and rational numbers for the bounds.
+It checks the pointwise majorant, the alternating multipliers, the
+upper sum in (2), the margin in the two-score reconstruction and
+the convolution bounds. Decimal output is for readability. The
+distribution estimates are analytic inputs and arguments in the text.
+No random labels or simulated triples enter the certificate.
+
+\medskip
+\noindent The named repository references below link to the source texts.
+The original reduction is cited at its introducing commit. The remaining
+local references are pinned to the later opposite-twist revision
+\texttt{628807981e}.
+
+\begin{thebibliography}{9}\small
+\bibitem{forecast} \href{https://github.com/Jason1649/Math/commit/21f0c2c5b0eab3ce3c8f29c7b352c43c7cb123c9}{\textcolor{ink}{A test for inert primes using only smaller primes}},
+26 December 2026, Theorems 1 and 2. Original reduction.
+\bibitem{old} \link{Three-Consecutive-Cubic-Norms.tex}{Three Consecutive Cubic Norms},
+last-window theorem and the one-site numerical bounds in the section
+on two clean positions. See also
+\link{Simultaneous-Cubic-Fibres/advance/fixed-spacing.tex}{One remaining inert prime at fixed spacing}, (2), (4).
+\bibitem{records} \link{Arithmetic-Records.tex}{Arithmetic Records},
+prime and integer means (3a) and marked estimate (5). The analytic
+inputs are the Chebotarev progression bound of Murty--Petersen for
+logarithmic moduli and the Selberg--Delange mean theorem.
+\bibitem{sign} \link{three-shifts/sign-transfer.md}{A divisor weight on one shift and prime factors on another}, proof of (2);
+\link{three-shifts/dec26/refresh.md}{Changing a large prime while prescribing both neighboring factorizations}, Theorem 1.
+\bibitem{sieve} \link{Simultaneous-Cubic-Fibres/surface/surface.tex}{Surface supplement}, alternating upper and lower sieve;
+H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS, 2004,
+Chapters 7 and 11, for the large sieve and combinatorial sieve.
+\bibitem{giant} \link{three-shifts/dec26/giant.md}{Two completely clean sites with a prescribed site carrying a prime above the square root}, final section on sieve constants.
+\bibitem{later} \link{three-shifts/dec26/one-multiple.md}{One sampled multiple per prime suffices};
+\link{three-shifts/dec26/prime-rectangles.md}{A four-cycle test with disjoint large prime factors};
+\link{three-shifts/dec26/rough-rows.md}{Two readings of a multiplicative function on one rough row};
+\link{three-shifts/dec26/inert-ratios.md}{A single opposite twist at logarithmic multipliers}.
+\bibitem{pair} \link{three-shifts/dec26/third-centers.md}{A third sieve through a vanishing power}, first theorem.
+\end{thebibliography}
+\end{document}

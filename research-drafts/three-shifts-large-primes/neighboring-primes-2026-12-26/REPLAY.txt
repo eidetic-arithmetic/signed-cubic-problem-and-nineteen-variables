@@ -40,3 +40,41 @@ Original bytes checked against private Git SHA-1 and SHA-256. All scripts execut
 - check_one_multiple.py: 2339 prime lists, 1484 query sets, 2039 common seeds; exit 0.
 
 The exact scripts were run assertion-enabled Python 3 -B in memory from the pinned GitHub source; these are finite regressions, not verification of analytic or cited arithmetic inputs.
+
+## Later continuation: seven fresh exact original checks (26 December 2026 UTC)
+
+All seven scripts passed with exit 0 in assertion-enabled Python 3 -B (in-memory original blobs; no file writes). check_tail_marginals imports the unchanged check_split_prefix module during execution.
+
+```
+RUN check_inert_ratios.py
+5414 pairs (b,m), 350 ordered off-diagonal pairs, 3260 inert ratios, 10828 CRT checks
+PASS check_inert_ratios.py
+RUN check_prime_rectangles.py
+5159 edges, 100 ordered cycles, 60 distinct-mark cycles, 39996 local cases
+PASS check_prime_rectangles.py
+RUN check_rough_rows.py
+1782 rough rows, 2085 parameters, 638 ordered pairs, 5 coefficients checked
+PASS check_rough_rows.py
+RUN check_row_pell.py
+{'tuples': 23828, 'nonsquare': 22890, 'disjoint': 8291, 'equal complements': 175, 'square': 78}
+PASS check_row_pell.py
+RUN check_row_projection.py
+{'pairs': 1869, 'subtracted': 1130, 'direct': 13113, 'complement': 7975, 'active': 739, 'shared divisor': 1394, 'square': 3}
+PASS check_row_projection.py
+RUN check_split_prefix.py
+Removal upper bound 751982996077/1000000000000
+C, lower at 1.99, upper at 1 753899944943 813247430356 1917876106110 in units of 10^-12
+zero [0.6830799512252121, 0.684340085052189]
+one [0.7397874776964166, 0.7428564654601875]
+two [0.072867893172625, 0.0736702001995]
+giant [0.6179201810644167, 0.6205302310956666]
+upper means and loss 0.5951566782636237 0.1820353379189726 0.8692387490967315
+PASS check_split_prefix.py
+RUN check_tail_marginals.py
+y, beta, mesh index: 203/500 4999/10000 1970 supply > 0.4923879273837828 reference > 0.5009399672724146 error < 0.0003660969245259334
+y, beta, mesh index: 39/100 99/200 2050 supply > 0.5560362131282556 reference > 0.5182907930319866 error < 0.009652561262361805
+y, beta, mesh index: 19/50 493/1000 2104 supply > 0.5449776320602233 reference > 0.5131518951271804 error < 0.010998344265501519
+PASS check_tail_marginals.py
+```
+
+Finite arithmetic regressions only. The prefix theorem concerns truncated scores with actual field labels; the < .870 comparison is the independent reference. No actual full-list split-weight mean is established. No analytic or Lean audit.

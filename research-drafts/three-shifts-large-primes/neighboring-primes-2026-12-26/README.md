@@ -105,3 +105,41 @@ Original Markdown proofs and finite checkers (no manuscript PDF supplied). Exact
 - [fixed-spacing.tex](https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/blob/e8bf11484cec7274c7c036b43623640e7799ffce/research-drafts/simultaneous-cubic-fibres/continuation/Simultaneous-Cubic-Fibres/advance/fixed-spacing.tex) — `a5b7d68fd68c88120b2bf1580e742bc755d961ff`.
 
 New computation files: [check_cubic_selections.py](source/research/incident-recovery/volume-ii/three-shifts/dec26/check_cubic_selections.py), [check_prime_forecast.py](source/research/incident-recovery/volume-ii/three-shifts/dec26/check_prime_forecast.py), [check_one_multiple.py](source/research/incident-recovery/volume-ii/three-shifts/dec26/check_one_multiple.py). All three exact original finite checkers passed; [replay](REPLAY.txt) does not constitute a full analytic, Vojta, or Lean proof audit. No general signed-cubic decision is asserted.
+
+## Later continuation — 26 December 2026, 16:57–18:24 UTC
+
+At pinned source `819a4e54b78d9cece8a2a90b58d3def70abfb1c3`, the new independent note [Split-Prefix.tex](source/research/incident-recovery/volume-ii/three-shifts/dec26/Split-Prefix.tex) prescribes **actual cubic Frobenius labels** in a truncated prime list through (X^{.35}) on a positive proportion of the small-sieved population: first split and second inert or split, both at the first site. Its lower bounds are for the truncated scores, not the original complete-list scores. The first-site tail is empty; the two neighboring tails remain. The exact comparison to first moments and cross-site pairs (at least one prime above the square root) has loss below .870 in the independent one-integer reference only. The corresponding estimate for the actual neighboring shifts remains open.
+
+A second route in [tail-marginals.md](source/research/incident-recovery/volume-ii/three-shifts/dec26/tail-marginals.md) reduces the three-clean-shift lower bound to two single-neighbor means on one actual sieve population, avoiding cross-site pairs of large primes. Version B would suffice with lower limit .510, accessing prime powers only through (X^{.495}); its independent one-integer reference exceeds .51829. Version A uses cubic labels only through (X^{.406}). These are sufficient tests, not estimates of the actual means or a proof of strict triple avoidance.
+
+The other new notes give a four-corner signed sum obstruction under the failed triple hypothesis; force maximal rough-row variance and opposite-inert-ratio twisted variance on most prescribed dyads under that hypothesis; prove unconditional mean-square projection onto the clean entries after an auxiliary phase, uniformly for arbitrary bounded entry weights independent of the phase; and give a Pell spacing bound for nonzero matrix entries followed by a pure-twist projection over intervals of length at least (X^{1/2+\epsilon}). The clean-pair row variance is still not controlled at the required scale. No unrestricted three-shift lower bound, signed-cubic decision or transfer to the fixed eight-variable problem is asserted.
+
+### Exact sources and checks
+
+- [Split-Prefix.tex](source/research/incident-recovery/volume-ii/three-shifts/dec26/Split-Prefix.tex) — `084e819001aa4fae0c9e97f3007841324a9b5ad0`. 
+- [check_inert_ratios.py](source/research/incident-recovery/volume-ii/three-shifts/dec26/check_inert_ratios.py) — `0d27a95bd4107738eed7ee751cb5c372a82833e4`. 
+- [check_prime_rectangles.py](source/research/incident-recovery/volume-ii/three-shifts/dec26/check_prime_rectangles.py) — `988ddd596afb8291e01f03a42c594f8d88900764`. 
+- [check_rough_rows.py](source/research/incident-recovery/volume-ii/three-shifts/dec26/check_rough_rows.py) — `866648d0b851656b4e9f6b6acf70661985124a2a`. 
+- [check_row_pell.py](source/research/incident-recovery/volume-ii/three-shifts/dec26/check_row_pell.py) — `35f48668e66558c87947a9f23ed3184df52992b3`. 
+- [check_row_projection.py](source/research/incident-recovery/volume-ii/three-shifts/dec26/check_row_projection.py) — `6529662755e4cb80beb8adde77b21109e283c87e`. 
+- [check_split_prefix.py](source/research/incident-recovery/volume-ii/three-shifts/dec26/check_split_prefix.py) — `6241c3357941cf2652e6035eb6d5877bb6215174`. 
+- [check_tail_marginals.py](source/research/incident-recovery/volume-ii/three-shifts/dec26/check_tail_marginals.py) — `558ef48e6744302f33cf25ca0119b70c1072ec84`. 
+- [inert-ratios.md](source/research/incident-recovery/volume-ii/three-shifts/dec26/inert-ratios.md) — `ce781e9c1d004701677ddae49e7853150c989f64`. 
+- [prime-rectangles.md](source/research/incident-recovery/volume-ii/three-shifts/dec26/prime-rectangles.md) — `bf0f6ddb5a2fd2512deb0f505fed0502d4f71171`. 
+- [rough-rows.md](source/research/incident-recovery/volume-ii/three-shifts/dec26/rough-rows.md) — `87a056670ab9bcac53142ea2b54abb62ab2149a9`. 
+- [row-pell.md](source/research/incident-recovery/volume-ii/three-shifts/dec26/row-pell.md) — `03e46f75f9e6760b3310dc32774894b482674cd6`. 
+- [row-projection.md](source/research/incident-recovery/volume-ii/three-shifts/dec26/row-projection.md) — `9ad5f632d7b30dfe90ab72304bef7167d635354f`. 
+- [tail-marginals.md](source/research/incident-recovery/volume-ii/three-shifts/dec26/tail-marginals.md) — `ac06e84a167b87852721a371b9e3f3f1e22b36f9`. 
+
+All seven newly copied finite checkers ran assertion-enabled in memory from pinned exact source, no source edits. See [REPLAY.txt](REPLAY.txt); in particular the comparison-loss bound .869239 and the three single-site reference margins were checked by exact rational enclosures. The TeX manuscript is the original source; no separate source PDF was present at this pin. No new analytic specialist or Lean audit.
+
+### Existing exact public dependencies
+
+- [Three-Consecutive-Cubic-Norms.tex](https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/blob/44006730a3d5939e48d3dbdf1f639ac94916f258/research-drafts/three-consecutive-cubic-norms/Three-Consecutive-Cubic-Norms.tex) — exact blob `1a5f59951d8dff2efa9635b19888d3659400f1d5`.
+- [fixed-spacing.tex](https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/blob/44006730a3d5939e48d3dbdf1f639ac94916f258/research-drafts/simultaneous-cubic-fibres/continuation/Simultaneous-Cubic-Fibres/advance/fixed-spacing.tex) — exact blob `a5b7d68fd68c88120b2bf1580e742bc755d961ff`.
+- [Arithmetic-Records.tex](https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/blob/44006730a3d5939e48d3dbdf1f639ac94916f258/research-drafts/arithmetic-records/Arithmetic-Records.tex) — exact blob `fe608a2ee0b21cbc41bfa4b22647c972cec3d026`.
+- [sign-transfer.md](https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/blob/44006730a3d5939e48d3dbdf1f639ac94916f258/research-drafts/three-shifts-large-primes/source/research/incident-recovery/volume-ii/three-shifts/sign-transfer.md) — exact blob `96960aa066f3731accf33eaa5d9c43e9185b5990`.
+- [sign-profile.md](https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/blob/44006730a3d5939e48d3dbdf1f639ac94916f258/research-drafts/three-shifts-large-primes/source/research/incident-recovery/volume-ii/three-shifts/sign-profile.md) — exact blob `126c58f3a89ae1f06c03589a2cf42dd8d5768fb6`.
+- [surface.tex](https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/blob/44006730a3d5939e48d3dbdf1f639ac94916f258/research-drafts/simultaneous-cubic-fibres/continuation/Simultaneous-Cubic-Fibres/surface/surface.tex) — exact blob `21c77e7eda46d405970155a6caee312953ac0f5c`.
+
+Earlier proof notes in this same collection are retained. Historical links in the original TeX are unchanged and the exact accessible counterparts are above.
