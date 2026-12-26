@@ -92,3 +92,8 @@ These check identities and finite examples. They cannot certify the global arith
 ## December 26 later continuation (06:05 UTC)
 
 - [Four prime poles on the same rational cubic surface](research-drafts/marked-rational-pair-prime-poles-2026-12-26/README.md): a new written argument for integral-at-finite-primes density and changing integral presentations with the same rational marked pair, exact denominators and prescribed congruence; the residual octonary consequence is conditional and the general eight-to-seven reduction remains open.
+
+## December 26, 2026 — further dated research drafts (08:42 UTC)
+
+- [Two structured coupled eight-variable decisions](research-drafts/noncones/coupled-octonary-2026-12-26/README.md) — exact sources, provenance, earlier public inputs and scope limits.
+- [Prime repairs and multiplicative tests beyond the square root](research-drafts/three-shifts-large-primes/neighboring-primes-2026-12-26/README.md) — exact sources, provenance, earlier public inputs and scope limits.
