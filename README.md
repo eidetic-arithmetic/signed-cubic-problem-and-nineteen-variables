@@ -97,3 +97,8 @@ These check identities and finite examples. They cannot certify the global arith
 
 - [Two structured coupled eight-variable decisions](research-drafts/noncones/coupled-octonary-2026-12-26/README.md) — exact sources, provenance, earlier public inputs and scope limits.
 - [Prime repairs and multiplicative tests beyond the square root](research-drafts/three-shifts-large-primes/neighboring-primes-2026-12-26/README.md) — exact sources, provenance, earlier public inputs and scope limits.
+
+## December 26, 2026 — further dated research drafts (10:42 UTC)
+
+- [Arbitrary fixed-degree honest Gram compiler obstruction](research-drafts/full-matrix-gram-obstructions/README.md#december-26-continuation--research-checkpoints-08560911-utc) — partition-rank proof and chain-length counterconstruction; arbitrary verdict reductions remain open.
+- [U3 all-degree bounds, elliptic sections and Cartier tests](research-drafts/u3-polynomial-obstructions/README.md#december-26-continuation--research-checkpoints-09451018-utc) — unconditional polynomial degree restrictions; integral counts use stated arithmetic input; global existence open.

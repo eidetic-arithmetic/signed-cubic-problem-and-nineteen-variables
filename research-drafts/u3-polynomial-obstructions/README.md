@@ -27,3 +27,13 @@ Source snapshot [14d4cf83792073c86fa94f1c0b28b3d5bb182447](https://github.com/Ja
 - [check_flex7.py](source/papers/10-Signed-Cubic-Equations/descent/u3-next/check_flex7.py)
 - [tangent.cpp](source/papers/10-Signed-Cubic-Equations/descent/u3-next/tangent.cpp)
 - [scan.txt](source/papers/10-Signed-Cubic-Equations/descent/u3-next/scan.txt)
+
+## December 26 continuation — research checkpoints 09:45–10:18 UTC
+
+- [Degree bounds for every polynomial parameterization](source/papers/10-Signed-Cubic-Equations/descent/u3-next/elliptic-contact/contact.md): for least slot degree ell and gap g, ell does not divide g, and g ≤ 8 ell − 3. These degree/trace bounds are unconditional as stated; height consequences for integral points use the cited effective truncated Vojta input.
+- [Cubic-slot exclusion at seven](source/papers/10-Signed-Cubic-Equations/descent/u3-next/elliptic-contact/finite-seven/cubic-slot.md): no cubic slot on the specified finite-field degree pattern, and every nonconstant rational polynomial solution has all three slot degrees at least six. The count of ordered integral solutions with a bounded least slot, O(B^(1/6)), depends on the cited effective truncated Vojta theorem.
+- [Cartier eigenvector test](source/papers/10-Signed-Cubic-Equations/descent/u3-next/elliptic-contact/cartier.md): two necessary independent eigenspaces, with eigenvalues 3 and −1 and explicit bounds, for the specified finite-field leading configuration. This is a restriction, not a decision on existence of an integral U3 point. No solution/nonexistence of U3 claimed.
+
+Research checkpoints `ad52abcfb8`, `2da0314313`, `a740db3d87`; exact sources at `7d33ba0673d4e027c8ffe1d0657c0d049c215332`. The copied four earlier TeX dependencies match the already-public [rigidity and descent collection](../rigidity-integral-descent/README.md). The original contact proof includes a historical link to the working Tangent-Tensors manuscript for the Picard group; the relevant X3 calculation is already public in [the three pencils proposition](../rigidity-integral-descent/inputs/threeflexes.tex). The full internal manuscript is not included.
+
+Fresh independent exact integer replay of the recorded traces reconstructed the base polynomial (1,14,147,686,2401) and all eight complementary ranks, orders 0 or 2 and leading coefficients. The original scripts and C++ source are included, but the F7^8 enumeration and original Python/SymPy scripts were not newly replayed. No claim of full proof or Lean audit. Source text is preserved exactly.

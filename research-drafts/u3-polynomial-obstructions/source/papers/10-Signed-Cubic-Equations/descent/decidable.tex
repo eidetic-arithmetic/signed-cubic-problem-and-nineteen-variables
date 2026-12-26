@@ -1,0 +1,73 @@
+
+\begin{theorem}[Deciding the existence of a decreasing move]\label{decrease}
+Assume V. Give a finite list of formulas on either benchmark
+using rational operations and successive choices of rational
+$n$th roots for specified integers $n\ge2$. Allow polynomial
+sign tests and congruences on the integral input and output.
+Suppose that on every generic rational branch giving a self-map
+the map is dominant. There is an algorithm deciding whether an
+integral input and integral output on that surface exist with
+$|x_{\rm out}|<|x_{\rm in}|$ via the list. This concerns a
+single step and does not require that the moves act everywhere.
+\end{theorem}
+\begin{proof}
+Refine an $n$th root into successive prime-degree roots. For an
+odd prime the intermediate and final rational choices are unique
+when defined. For an even exponent the composition allows
+precisely the rational roots, by taking powers in reverse order.
+Over $\Q(U)$ each prime root either splits off a rational choice
+or gives an irreducible binomial. In the former case every rational
+specialization away from the excluded loci is accounted for
+by the rational choice and, for square roots, its negative.
+In the latter case, if the exponent is $p$ and some affine
+order is not divisible by $p$, Theorem~\ref{private} gives a
+proper closed exception containing every success. Otherwise
+the function is a constant times a $p$th power by the preceding
+Picard argument. The constant cannot have a rational $p$th root.
+These calculations are effective by factoring the binomial in
+the function field and computing the affine divisor.
+Thus the argument of Corollary~\ref{list} leaves only a
+computable union of curves and points in the source, since all
+generic rational self-maps considered here are dominant.
+
+For completeness we explain how to test the original formulas
+even on these exceptional sets. Keep all branches over them.
+On each component write affine coordinates for a root already
+chosen as rational expressions in integral variables. To adjoin
+a rational $n$th root of $A/B$ with $A,B$ integral polynomial
+expressions and $B\ne0$, add an integer $z$ with
+\[
+                         z^n=A B^{n-1}.
+\]
+The desired root is $z/B$. Conversely $B$ times any such rational
+root is integral since its $n$th power is integral. For the final
+integral coordinates impose the cleared output equations and
+keep all denominators nonzero. Impose the surface equations and
+strict decrease. Taking closures after saturating by the
+denominators leaves dimension at most one, since these steps have
+finite fibers on the required open. Keep the inequations in the
+test. Congruences can be imposed by affine substitution.
+
+Apply the integral curve procedure of \cite[\S516]{tools} under V
+alone. Briefly, on smooth complete normalizations with marked
+poles, positive log canonical degree gives a height bound by V
+on the curve, as the lifted smooth integral points avoid the
+marks outside fixed bad primes. Singular points are checked
+separately. In genus zero the remaining one- and two-pole cases
+give finite lists, polynomial progressions and real quadratic
+unit orbits. Polynomial sign tests on these lists are effective.
+On the infinite families they reduce to signs of univariate
+polynomials in an integer parameter or Laurent polynomials in a
+positive unit power, tested by real root isolation and monotonicity
+of the parameter. Zero tests are included. Hence existence is
+decidable.
+\end{proof}
+
+This argument also decides the existence of an integral base point
+with a rational lift in Theorem~\ref{poles}(2) for a finite cover
+on the full affine chart. Embed the normalization using integral
+generators over the affine coordinate ring over $\Q$.
+Their monic equations after evaluation at integral inputs give
+a fixed denominator bound for rational lifts, so scaling them
+gives integral coordinates on a finite cover of the exceptional
+curves. The same curve test applies.

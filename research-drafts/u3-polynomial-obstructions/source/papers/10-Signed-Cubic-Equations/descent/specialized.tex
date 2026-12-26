@@ -1,0 +1,80 @@
+\subsection{Detect every affine order with one set of primes}
+Here is a stronger version for multiplicative tests. It extends
+the private valuation argument of \cite[\S516]{tools} from selected
+polynomial lists to arbitrary rational functions, including divisors
+through the crossings. Write $\mathcal T$ for any fixed finite
+collection of distinct rational prime divisors of the affine
+surface. The height coefficient $\alpha_T$ of each closure is
+as in \eqref{ht}.
+
+\begin{theorem}\label{private}
+Assume V. Given a finite set of primes $S$ and $\epsilon>0$
+rational, outside an effective proper closed exception, for each
+$T\in\mathcal T$ the product of the primes outside $S$ at which
+$P$ meets $T$ simply and meets none of the other members is at least
+\[
+                  \exp((\alpha_T-\epsilon)h(P)-O(1)).
+\]
+One may require smooth reduction on $T$. For any specified
+finite list of rational functions $f_j$ with affine divisors
+supported on $\mathcal T$, the primes can be required to satisfy
+$v_p(f_j(P))=\operatorname{ord}_T(f_j)$ simultaneously.
+\end{theorem}
+\begin{proof}
+Enlarge $S$ to spread out all data. Resolve the union of $D$
+and all the $T$ by point blowups. Write $\Gamma_0$ for the
+reduced inverse image of $D$ and $\Gamma$ for $\Gamma_0$ plus
+the strict transforms of the $T$. Put
+$R_0=\operatorname{div}(\pi^*\omega)+\Gamma_0$. Just as for
+\eqref{div}, $R_0$ is effective, and the sum of all exceptional
+curves is bounded coefficientwise by $b(R_0+\pi^*L)$ for some $b$.
+The first application of V, to $\Gamma_0$, therefore bounds the
+sum of their heights by $b\eta h(P)+O(1)$ for arbitrarily small
+positive $\eta$, with the usual omission of $L$ on $U_3$.
+A second application to $\Gamma$ gives
+\[
+ N^{(1)}_S(\Gamma,\widetilde P)
+     \ \ge\ \sum_T\alpha_T h(P)-O(\eta)h(P)-O_\eta(1)
+\]
+by subtracting the exceptional terms in the total transforms.
+The multiplier of $\eta$ depends only on the fixed resolution.
+Every counted prime meets some $T$ downstairs. At all finite
+places outside $S$ the total sum of the local intersection
+orders with the $T$, weighted by $\log p$, is at most
+$\sum_T\alpha_T h(P)+O(1)$, by local lower bounds at the
+remaining places. Thus the loss to primes of total order at
+least two is $O(\eta)h(P)+O_\eta(1)$ even with multiplicities,
+since $j\le 2(j-1)$ for $j\ge2$. Order one on a possibly
+singular integral model need not by itself imply smoothness.
+To remove the finitely many generic singular and collision points,
+include blowups of these points in the resolution at the outset.
+Reduction to any such center costs at least $\log p$ in the
+height of its total exceptional divisor, already bounded by
+the first application. Enlarge $S$ so the other points reduce
+smoothly and the divisor identities of the functions hold.
+Subtracting the upper bounds for every other $T$ now proves
+the claim for each one separately.
+\end{proof}
+
+For example write $A_{ij}=\operatorname{ord}_{T_i}f_j$ for
+the complete affine order matrix. At every remaining point
+of sufficiently large height, for every $n\ge2$ and every
+integer vector $a$,
+\[
+  \prod_j f_j(P)^{a_j}\in\Z[S^{-1}]^\times(\Q^\times)^n
+       \quad\Longrightarrow\quad Aa\in n\Z^{\#\mathcal T}.
+\]
+If the columns form a primitive independent family, the converse
+holds as well, since $a$ must then be divisible by $n$.
+If all that is known is $Aa\in n\Z^{\#\mathcal T}$, there is
+still a precise generic conclusion. The function $\prod_j f_j^{a_j}$
+is a constant times an $n$th power in $\Q(U)$.
+Indeed $\Pic(U_{\C})$ is torsion free, as it is the free
+Picard group of $X_i$ modulo the primitive class $D_i$, primitive
+by intersection with a line. A rational divisor class becoming
+principal on $U_{\C}$ is principal on $U$ by descent since
+the only geometric units are constants (the boundary $D_i$ is
+irreducible). Thus the divided divisor is principal. Evaluating
+at $P$ leaves just the constant to test, wherever the functions
+are nonzero and finite. This generic test uses a single exception
+independent of both $a$ and $n$.

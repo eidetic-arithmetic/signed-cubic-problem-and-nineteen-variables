@@ -6,3 +6,10 @@ source/papers/10-Signed-Cubic-Equations/gram/check_fixed.py	papers/10-Signed-Cub
 source/papers/10-Signed-Cubic-Equations/eight/eight.tex	papers/10-Signed-Cubic-Equations/eight/eight.tex	6de52ec3778c20f8bacfa24f60171e177590f1da
 source/papers/10-Signed-Cubic-Equations/lines/values.tex	papers/10-Signed-Cubic-Equations/lines/values.tex	4b846cd1d1efd0dc4ad1f53a694c55dd4caaf461
 source/research/cubic-norm-strips/definite.md	research/cubic-norm-strips/definite.md	60a7daa2fb7944c2b91cf942805a18a69596a15a
+source/papers/10-Signed-Cubic-Equations/gram/collapse.md	papers/10-Signed-Cubic-Equations/gram/collapse.md	b64220d534f5a7bc7533580a16143b520a37fe33
+source/papers/10-Signed-Cubic-Equations/gram/faithful.md	papers/10-Signed-Cubic-Equations/gram/faithful.md	511aaa5da30ec56e09527ed5f9c03d6f42db2414
+source/papers/10-Signed-Cubic-Equations/gram/forget.md	papers/10-Signed-Cubic-Equations/gram/forget.md	9753fecd6b6cb32e92632f2dddc4c3d0f157fa73
+source/papers/10-Signed-Cubic-Equations/gram/partial.md	papers/10-Signed-Cubic-Equations/gram/partial.md	026c74fd543c148006d9ba59807b169dfb597ce6
+source/papers/10-Signed-Cubic-Equations/gram/products.md	papers/10-Signed-Cubic-Equations/gram/products.md	cb340758f95af45e9ff02ef97d6267c27d851c89
+source/papers/10-Signed-Cubic-Equations/gram/tensors.md	papers/10-Signed-Cubic-Equations/gram/tensors.md	b497be56993de2941bc99938c1f2cceb76b2db93
+source/papers/10-Signed-Cubic-Equations/gram/check_products.py	papers/10-Signed-Cubic-Equations/gram/check_products.py	a721f7aa99a7ae7974eb09ff5f8c5881f5e63955
