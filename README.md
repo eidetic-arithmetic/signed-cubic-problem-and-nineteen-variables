@@ -106,3 +106,5 @@ These check identities and finite examples. They cannot certify the global arith
 ## December 26, 2026 — further dated research drafts (11:55 UTC)
 
 - [Two fully clean shifts and a growing third sieve](research-drafts/three-shifts-large-primes/neighboring-primes-2026-12-26/README.md#later-continuation--26-december-2026-10501155-utc) — explicit asymptotic, independently labeled partition laws, conditional residue and shift profiles, two-height individual-prime repairs under the failed-triple hypothesis. Strict simultaneous cleanliness of all three shifts remains open.
+
+- [Pooling cubic polynomial selections and forecasting large prime labels](research-drafts/three-shifts-large-primes/neighboring-primes-2026-12-26/README.md#later-continuation--26-december-2026-15141631-utc) — conditional X^(1/3) asymptotic for the polynomial family, and a bounded-query inverse obstruction to strict triple failure. Strict three-shift avoidance remains open.

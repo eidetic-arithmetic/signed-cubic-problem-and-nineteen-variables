@@ -31,3 +31,12 @@ Finite arithmetic checks only; not an independent analytic-proof audit.
 - check_two_heights.py: Exponents checked, 231 substitutions and 25068 root pairs; exit 0.
 
 Original bytes checked against private Git SHA-1 and SHA-256. All scripts executed assertion-enabled Python 3 -B with in-memory source; no analytic or full proof audit.
+
+
+## Later continuation: three fresh exact original finite checkers (26 December 2026)
+
+- check_cubic_selections.py: conic, section, contact and real-bound checks pass (3989 rational and 12686 irrational cases); exit 0.
+- check_prime_forecast.py: 5218 root checks, 256 tables, 1251 actual rows; exit 0.
+- check_one_multiple.py: 2339 prime lists, 1484 query sets, 2039 common seeds; exit 0.
+
+The exact scripts were run assertion-enabled Python 3 -B in memory from the pinned GitHub source; these are finite regressions, not verification of analytic or cited arithmetic inputs.
