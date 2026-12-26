@@ -32,3 +32,7 @@ Original relative links in the preserved source point into the original working 
 - [surface.tex](https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/blob/45d055d3669a3a42c1bd06d063350ed4a77553ab/research-drafts/simultaneous-cubic-fibres/continuation/Simultaneous-Cubic-Fibres/surface/surface.tex) — `21c77e7eda46d405970155a6caee312953ac0f5c`.
 - [balanced-ranges.tex](https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/blob/45d055d3669a3a42c1bd06d063350ed4a77553ab/research-drafts/simultaneous-cubic-fibres/continuation/Simultaneous-Cubic-Fibres/balanced/balanced-ranges.tex) — `338caee01592184027285c3d691f059bae99bae2`.
 - [Iterating-Prime-Replacement.md](https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/blob/45d055d3669a3a42c1bd06d063350ed4a77553ab/research-drafts/three-consecutive-cubic-norms/Iterating-Prime-Replacement.md) — `74e27be29899dc0b4260ec5bebdf7630ca9c2905`.
+
+## Fresh verification
+
+[Finite exact replay](REPLAY.txt) passed all provided checks. The verification is scoped to those identities, not an independent audit of the main proof.

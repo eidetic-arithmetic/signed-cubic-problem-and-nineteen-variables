@@ -1,0 +1,10 @@
+# Fresh finite regression replay — 26 December 2026
+
+The two exact scripts in `source/` ran with Python 3 `-B` against the pinned original blobs. Exit status zero.
+
+```
+Checked 32496 CRT phases and all exponent margins.
+Passed 6480 CRT cases, 107520 shift cases, and exponent checks.
+```
+
+This is a finite arithmetic replay, not an independent check of the analytic estimates or the unrestricted three-shift conjecture.
