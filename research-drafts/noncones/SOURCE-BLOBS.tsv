@@ -15,3 +15,4 @@ source_commit	source_path	source_blob_sha1	destination
 14d4cf83792073c86fa94f1c0b28b3d5bb182447	papers/10-Signed-Cubic-Equations/eight-next/noncones/trace-norm.md	3b8103154360e30ac7a302b42a0a5815fcc16fcc	source/papers/10-Signed-Cubic-Equations/eight-next/noncones/trace-norm.md
 14d4cf83792073c86fa94f1c0b28b3d5bb182447	papers/10-Signed-Cubic-Equations/eight-next/noncones/transfer.md	3bd5bddbb30f0626d97ba17c9ff84b76da2f6c74	source/papers/10-Signed-Cubic-Equations/eight-next/noncones/transfer.md
 14d4cf83792073c86fa94f1c0b28b3d5bb182447	papers/10-Signed-Cubic-Equations/eight-next/noncones/two-quadrics.md	bd5d9112c1cf88d5d58db88720207b44a2b0e56f	source/papers/10-Signed-Cubic-Equations/eight-next/noncones/two-quadrics.md
+1c17c31dc86d8bd8aa60877ddbe7d28ecd139631	papers/10-Signed-Cubic-Equations/eight-next/noncones/mixed-proof.md	1d98cb4db7c40b22c901446bcaeb3529ae602c14	source/papers/10-Signed-Cubic-Equations/eight-next/noncones/mixed-proof.md

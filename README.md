@@ -83,3 +83,8 @@ These check identities and finite examples. They cannot certify the global arith
 - [Signed cubic noncone decision frontiers](research-drafts/noncones/README.md) — exact original proof drafts, research dates and computational scope.
 - [Large primes on three fixed cubic shifts](research-drafts/three-shifts-large-primes/README.md) — exact original proof drafts, research dates and computational scope.
 - [U3 polynomial-image and narrow-strip obstructions](research-drafts/u3-polynomial-obstructions/README.md) — exact original proof drafts, research dates and computational scope.
+
+## December 26 later continuation (02:43–03:02 UTC)
+
+- [Restricted genuinely coupled octonary decision](research-drafts/noncones/README.md#december-26-continuation-0302-utc-a-restricted-genuinely-coupled-octonary-family): quinary, unary and binary blocks with the specified mixed term, critical Hessian rank and arithmetic input; general eight-to-seven remains open.
+- [Full small-prime readings and adaptive last-prime controls](research-drafts/three-shifts-large-primes/README.md#december-26-continuation-02430300-utc-full-small-prime-readings-and-adaptive-last-prime-controls): weighted profile law and adaptive bounds, not a proof of strict simultaneous cleanliness.

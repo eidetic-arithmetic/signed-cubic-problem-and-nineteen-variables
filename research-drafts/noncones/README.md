@@ -3,7 +3,7 @@
 **Research drafts, Jason Gray · original research 26 December 2026 UTC · public release 26 December 2026 UTC.** This collection is a continuation of the [octonary Hasse and translated cones draft](../octonary-hasse-and-translated-cones/README.md), not a replacement for that edition.
 
 The working proofs concern:
-- Every additive five-plus-three split, including rational singular planes; the general mixed bilinear term is outside this result.
+- Every additive five-plus-three split, including rational singular planes; the general mixed bilinear term is outside that earlier result; see the restricted coupled continuation below.
 - Every eight-active and seven-active signed cubic with missing leading direction, including the seven- and six-coordinate cubic plus square cases, respectively.
 - Restricted smooth-top cases using two polar quadrics; specified division-algebra trace/norm families including locally anisotropic leading norm at a division prime; rational double-point radial transfers for the stated top and perturbation hypotheses.
 - Negative results on regular/finite rational transfers from nonary witnesses into eight-variable locally anisotropic smooth tops. They exclude specified polynomial/rational map models, not arbitrary decision reductions.
@@ -33,3 +33,13 @@ Source snapshot [14d4cf83792073c86fa94f1c0b28b3d5bb182447](https://github.com/Ja
 - [check_trace_norm.py](source/papers/10-Signed-Cubic-Equations/eight-next/noncones/check_trace_norm.py)
 - [check_transfer.py](source/papers/10-Signed-Cubic-Equations/eight-next/noncones/check_transfer.py)
 - [check_two_quadrics.py](source/papers/10-Signed-Cubic-Equations/eight-next/noncones/check_two_quadrics.py)
+
+## December 26 continuation (03:02 UTC): a restricted genuinely coupled octonary family
+
+The new written proof treats $F=G(x,u)+auv+R(v)+D(w)$ with four coordinates in $x$, two in $w$, and $a\ne0$. It requires a cubic $R$, squarefree binary leading form $D_3$, smooth projective $G_3(x,0)$, and critical Hessian rank at least two at every geometric critical point of $G_3(x,1)$. The claimed integral decision works on full rational lattice cosets; smooth integral local points at every prime give a weighted asymptotic of order $P^5$, approximation and density. The binary collision input invokes the cited OpenAI effective Vojta theorem. Arbitrary mixed octonary forms and a general reduction to seven variables remain open. The original source is Markdown, with no companion PDF or new checker; no independent proof or Lean replay.
+
+Public exact dependency editions for the relative links in this file are the [affine-nine](../eight-variable-reduction/affine-nine/) and [nonary](../eight-variable-reduction/nonary/) sources; [binary collision](../eight-variable-frontier/inputs/cubic-norm-strips/four-count.md), [major arcs](../eight-variable-frontier/inputs/cubic-norm-strips/bridged.md), and [local decision](../eight-variable-reduction/inputs/useful-tools-on-cubic/localdecision.tex). The earlier exploratory handoff and incomplete calculation are not copied.
+
+Original research and public release **26 December 2026 UTC**; continuation source snapshot `1c17c31dc86d8bd8aa60877ddbe7d28ecd139631`.
+
+- [mixed-proof.md](source/papers/10-Signed-Cubic-Equations/eight-next/noncones/mixed-proof.md) — 2026-12-26T03:02:03Z, [9a701e985e](https://github.com/Jason1649/Math/commit/9a701e985e2ff8e38ce1401234ecc1e69544895f)

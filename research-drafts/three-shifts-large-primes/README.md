@@ -21,3 +21,18 @@ Source snapshot [14d4cf83792073c86fa94f1c0b28b3d5bb182447](https://github.com/Ja
 - [check_moments.py](source/research/incident-recovery/volume-ii/three-shifts/check_moments.py)
 - [check_prefix.py](source/research/incident-recovery/volume-ii/three-shifts/check_prefix.py)
 - [check_prescribed.py](source/research/incident-recovery/volume-ii/three-shifts/check_prescribed.py)
+
+## December 26 continuation (02:43–03:00 UTC): full small-prime readings and adaptive last-prime controls
+
+The new written proofs include signed divisor transfer at the half level, a total-variation joint small-prime law with one fully clean site and nonnegative quadratic divisor weight at another, an exact-profile one-exception inequality and an adaptive exceptional-prime upper estimate allowing a different set of discarded primes per observed profile. In the latter two results the last inert prime is not eliminated; the strict fixed-three-shift simultaneous matching lower bound remains open. The partial law uses $Z=\exp((\log X)^{1/100})$ with total-variation error $O((\log X)^{-1/150})$, in the tilted law specified in the source, not under uniform unweighted counting. Finite checker `check_partial.py` freshly passed the exact strip/truncation margins, rational local factors and CRT classes at nine primes 5–31, loading the prior exact `check_moments.py`. It does not establish analytic distribution estimates. Original Markdown proofs; no source PDF or independent Lean/analytic audit.
+
+The public exact dependency editions are [Arithmetic Records](../arithmetic-records/Arithmetic-Records.tex), [Three Consecutive Cubic Norms](../three-consecutive-cubic-norms/Three-Consecutive-Cubic-Norms.tex), and the [surface](../simultaneous-cubic-fibres/continuation/Simultaneous-Cubic-Fibres/surface/surface.tex) and [direct](../simultaneous-cubic-fibres/continuation/Simultaneous-Cubic-Fibres/direct/direct.tex) sources. Exploratory handoffs are not copied.
+
+Original research and public release **26 December 2026 UTC**; continuation source snapshot `1c17c31dc86d8bd8aa60877ddbe7d28ecd139631`.
+
+- [sign-hyperbola.md](source/research/incident-recovery/volume-ii/three-shifts/sign-hyperbola.md) — 2026-12-26T02:43:25Z, [b7f4ace3a1](https://github.com/Jason1649/Math/commit/b7f4ace3a10507732486447d0aa55ee692b493a8)
+- [sign-transfer.md](source/research/incident-recovery/volume-ii/three-shifts/sign-transfer.md) — 2026-12-26T02:43:25Z, [b7f4ace3a1](https://github.com/Jason1649/Math/commit/b7f4ace3a10507732486447d0aa55ee692b493a8)
+- [partial-law.md](source/research/incident-recovery/volume-ii/three-shifts/partial-law.md) — 2026-12-26T02:54:11Z, [c20960ea3d](https://github.com/Jason1649/Math/commit/c20960ea3d350d17c43d7c6c7f862099d0da3b26)
+- [sign-profile.md](source/research/incident-recovery/volume-ii/three-shifts/sign-profile.md) — 2026-12-26T02:51:07Z, [6d16283364](https://github.com/Jason1649/Math/commit/6d1628336404de75994189aabdf4dde0082b851b)
+- [sign-menus.md](source/research/incident-recovery/volume-ii/three-shifts/sign-menus.md) — 2026-12-26T03:00:38Z, [a0bd38c4cc](https://github.com/Jason1649/Math/commit/a0bd38c4ccc8e7267a65459fa9ad026ed17d4b5b)
+- [check_partial.py](source/research/incident-recovery/volume-ii/three-shifts/check_partial.py) — 2026-12-26T02:54:11Z, [c20960ea3d](https://github.com/Jason1649/Math/commit/c20960ea3d350d17c43d7c6c7f862099d0da3b26)
