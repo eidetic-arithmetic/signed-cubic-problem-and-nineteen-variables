@@ -102,3 +102,7 @@ These check identities and finite examples. They cannot certify the global arith
 
 - [Arbitrary fixed-degree honest Gram compiler obstruction](research-drafts/full-matrix-gram-obstructions/README.md#december-26-continuation--research-checkpoints-08560911-utc) — partition-rank proof and chain-length counterconstruction; arbitrary verdict reductions remain open.
 - [U3 all-degree bounds, elliptic sections and Cartier tests](research-drafts/u3-polynomial-obstructions/README.md#december-26-continuation--research-checkpoints-09451018-utc) — unconditional polynomial degree restrictions; integral counts use stated arithmetic input; global existence open.
+
+## December 26, 2026 — further dated research drafts (11:55 UTC)
+
+- [Two fully clean shifts and a growing third sieve](research-drafts/three-shifts-large-primes/neighboring-primes-2026-12-26/README.md#later-continuation--26-december-2026-10501155-utc) — explicit asymptotic, independently labeled partition laws, conditional residue and shift profiles, two-height individual-prime repairs under the failed-triple hypothesis. Strict simultaneous cleanliness of all three shifts remains open.

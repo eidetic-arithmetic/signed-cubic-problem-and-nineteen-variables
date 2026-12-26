@@ -19,3 +19,15 @@ This is a finite arithmetic replay, not an independent check of the analytic est
 - full-check-inert-parts.py: lower 0.6673094362685301, margin 0.0019283088055905132; exit 0.
 
 Finite arithmetic checks only; not an independent analytic-proof audit.
+
+## Later continuation: seven freshly executed exact original finite checkers
+
+- check_pair_partitions.py: 78732 truncations, 1024 conditional tests, 1296 density changes; exit 0.
+- check_pair_residues.py: 301 prime coefficients, 1024 row products, 11664 ratios; exit 0.
+- check_pair_transfer.py: 90000 ratios, 400 unit groups, 34860 period tests, 1524 truncations; exit 0.
+- check_third_centers.py: 12058 residue laws, 180 omission tests, 864 raw rows; exit 0.
+- check_third_length.py: 720 exact trace inequalities; exit 0.
+- check_third_profiles.py: 1058 compatible walks, 598 retained edges, 1536 centerings; exit 0.
+- check_two_heights.py: Exponents checked, 231 substitutions and 25068 root pairs; exit 0.
+
+Original bytes checked against private Git SHA-1 and SHA-256. All scripts executed assertion-enabled Python 3 -B with in-memory source; no analytic or full proof audit.
