@@ -1,0 +1,298 @@
+\section{Hessian and singular dimensions}\label{sec:ranks}
+
+Write $M(x)=\nabla^2 C(x)$, $g(x)=\nabla C(x)$ and
+$\Phi(x,y,z)=y^t M(x)z$. Use the same notation with a
+subscript for other leading forms. Write
+$\sigma(G)=\dim\{\nabla G=0\}$ for a form on $m$ coordinates.
+We record the inputs from \cite{tools} for $k(G)\le2$.
+\begin{enumerate}
+\item If $R_G=0$, then $\det M_G\ne0$ and
+\begin{equation}\label{eq:rc}
+    \#\{x\in\Z^m:|x|\le L,\ \rank M_G(x)=u\}
+                          \ll_\eps L^{u+\eps}\quad(L\ge1).
+\end{equation}
+This is the theorem on top forms with no rational three-space,
+section \emph{Which top forms supply the rank counts?}
+It also shows that any rational linear space of rank at most
+$u$ has dimension at most $u$.
+\item At a component of the singular cone with general Hessian
+rank $u$ and positive dimension $s$, in zero radical,
+\[
+ s\le m-u,\qquad
+ s\le 2u-3,\ 2u-1,\ 2u
+         \quad\text{for } k(G)=0,1,2\text{ respectively}.
+\]
+Use the section \emph{Keep the distinguished singular point}.
+In dimension $m\ge5$ with zero radical,
+$\sigma(G)\le\lfloor(2m-3)/3\rfloor$, by the section
+\emph{Too many singular points expose a thin coefficient}.
+If a radical of dimension $d$ is removed, subtract $d$
+from $m$, $k(G)$ and $\sigma(G)$.
+\item We use the convex weight descent of \cite{tools}
+following \cite[\S3]{bbgw}. Admissible coordinate weights
+give nonnegative weight to every occurring monomial.
+An admissible geometric list descends in some rational basis
+to an admissible list in the convex hull of its permutations.
+In particular the total is preserved and the sum of the
+smallest $j$ entries does not decrease, for every $j$.
+At most $k(G)$ entries of the descended list can be negative.
+\end{enumerate}
+If the radical vanishes and the weight total is negative,
+write $-u,-v$ for the negative weights in descending order of
+magnitude, putting $v=0$ when necessary. With $P$ the positive
+mass, $P<u+v\le2u$. Thus the first coordinate $x$ appears only
+linearly, with nonzero quadratic coefficient in the nonnegative
+coordinates. Its rank $b$ satisfies $bu\le2P$, by a nonzero
+term of a maximal minor, so $b\le3$. In particular with
+minimum weight at least $-2$ a total at most $-3$ is impossible.
+In fact $P\ge u/2$ would force $u=v=2$, $P=1$.
+Both negative coordinates could then multiply only the square
+of the same single coordinate, giving a radical direction.
+
+\subsection{A six-dimensional endpoint}
+
+\begin{lemma}\label{lem:six}
+For an anisotropic cubic form $G$ in six variables,
+$\sigma(G)\le2$.
+\end{lemma}
+\begin{proof}
+If the dimension is three, the general rank there is three.
+Use the calculation of \cite[Proposition 2.1]{nonary} in
+block sizes $1,2,3$. We give the details which change.
+At a general singular point the Hessian kernel is the whole
+tangent to the singular cone. The weights $-4,-1,2$ on the
+distinguished line, the other two tangent coordinates and
+a complement are admissible and sum to zero. Thus
+\[
+          G=xQ(w)+R(t)\cdot w+B(t,w)+D(w)
+\]
+with $Q$ nonsingular quadratic, $R$ a triple of binary
+quadratics, $B$ of bidegree $(1,2)$ and $D$ cubic.
+In the chart $x=1$, $G_w=0$ gives a smooth graph equal
+locally to the singular component. Its quadratic term
+$w_0=-(\nabla^2Q)^{-1}R(t)$ lies on $Q=0$ by $G_x=0$.
+
+The weight-zero part admits no further admissible weight
+of negative sum in bases of the blocks, by perturbation
+and descent for the anisotropic form. Thus $R$ is nonzero
+and does not have constant projective direction. Indeed
+in the latter case choose $Q=w_1w_3-w_2^2$ with the
+pairing using $w_1$ only. Use weights $1,0,-1$ on these
+three variables and a small negative weight on both $t$
+variables. The nonconstant map into the smooth dual conic
+is the quadratic parametrization in some coordinates.
+This follows by factoring through the isomorphism of the
+conic with $\mathbb P^1$ and comparing degrees after removing
+a common factor. Consequently in symmetric two by two matrix
+coordinates $W$ we can take
+\[
+                    G_0=x\det W+t^tW t .
+\]
+In particular $\operatorname{adj}(W_0)=-t t^t$ and
+$W_0 t=0$.
+
+Write $B=t^t P(W)$. In the value on the critical graph the
+term of degree five is $t^tP(W_0)$, since the correction to
+$W_0$ begins in degree three and $W_0$ is critical for $G_0$.
+Thus $\operatorname{adj}(W)P(W)$ vanishes on the symmetric
+rank-one cone, filled by $W_0$. Dividing by $\det W$ gives
+$P(W)=WA(W)$ with $A$ linear. Completing the square by
+a linear translation of $t$ removes $B$. The graph argument
+still applies with the same quadratic term. Its correction
+now begins in degree four, so the degree-six value forces
+the new $D(W_0)=0$. A linear translation of $x$ removes
+this multiple of $\det W$. The result is the determinant
+of a symmetric three by three matrix, by the bordered
+determinant formula.
+
+Normalize at a rational point of nonzero value, mapping
+it to the identity by a geometric congruence. The stabilizer
+of the determinant and the identity acts by orthogonal
+congruence. Indeed it preserves the rank-one Veronese
+surface and hence acts projectively there by a linear
+change of the three parameters. The surface spans and
+is irreducible, so this determines the ambient action up to
+scalar. Fixing the identity gives an orthogonal representative,
+unique after imposing determinant one in odd size.
+The semilinear descent therefore lifts to the three-dimensional
+vector space. A nonzero fixed vector $a$ exists by ordinary
+vector space descent, and $aa^t$ is a nonzero rational singular
+matrix. This contradicts anisotropy.
+\end{proof}
+
+\begin{lemma}\label{lem:sigma}
+The following bounds hold.
+\begin{enumerate}
+\item For $k(G)\le1$ in dimension seven,
+$\sigma(G)\le3$, even with a radical.
+\item For $k(G)\le2$ in dimension eight,
+$\sigma(G)\le4$, even with a radical.
+\item For $1\le k(C)\le2$ in dimension nine and zero radical,
+$\sigma(C)\le4$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first two follow by the zero-radical bound, removing
+radicals as needed and applying Lemma~\ref{lem:six}.
+For the last assertion suppose first there is an admissible
+negative total. We have rational coordinates
+$C=xQ(y)+G(y,z)$, $\dim y=\rank Q=b\le3$, by descent.
+Then $G_0(z)=G(0,z)$ has $k(G_0)\le1$, by adjoining $x$,
+and
+\[
+              \sigma(C)\le \sigma(G_0)+\max(1,b-1).
+\]
+At $y=0$ only $x$ is free over the singular locus of $G_0$.
+Otherwise $Q(y)=0$ costs a dimension, the $y$ derivatives
+determine $x$, and the $z$ equations have dimension at most
+$\sigma(G_0)$ by intersection at infinity. For $b=1,2,3$
+the respective bounds on $\sigma(G_0)$ are $3,3,2$,
+using the first assertion and the zero-radical bounds
+also in dimensions four through six. For an anisotropic
+form in four variables use the rank inequalities above.
+This proves the claim in this case.
+
+Otherwise the weight inequality with total at least zero
+holds in every geometric basis. If $\sigma(C)=5$,
+the geometric part of \cite[Proposition 2.1]{nonary}
+identifies $C$ with the determinant of a three by three
+matrix. That part uses only this weight inequality.
+The descent there gives a central simple algebra of degree
+three or the fixed vectors of a unitary involution on such
+an algebra over a quadratic field. A nonzero rational zero
+forces the algebra to be split in either case, since
+a nonsplit algebra of prime degree is division. In the
+ordinary case the matrices with zero last row give a rational
+zero space of dimension six. In the unitary case a rational
+linear identification with Hermitian matrices up to a fixed
+invertible multiplier gives a zero space of dimension five,
+by making the bottom right two by two block zero. Both
+contradict $k(C)\le2$.
+\end{proof}
+
+\subsection{The local tables}
+
+Throughout the rest of the proof assume Theorem~\ref{thm:new}'s
+hypotheses. The active quotient of the leading form, denoted
+$G_3$, has dimension $9-d$ with $d=\dim R_C\le2$.
+It is absolutely irreducible. Indeed a rational linear factor
+or three conjugate geometric linear factors would give
+a rational zero space of dimension at least four in the
+quotient. These exhaust geometric reducibility. In particular
+$F$ is absolutely irreducible too. Write $H(x)=\nabla^2 F(x)$.
+
+\begin{proposition}\label{prop:ranks}
+The following statements hold in characteristic zero and the
+dimension bounds hold in all sufficiently large characteristics.
+\begin{enumerate}
+\item On $C=0$ the generic Hessian rank is at least six,
+and at least seven for $d=0$. On $F=0$ it is at least seven.
+The ambient generic rank of $M$ is $9-d$.
+\item The dimensions of the loci $\rank H\le u$ and
+$\{F=0,\rank H\le u\}$ are at most $u+2$. For the second
+one use also the cap seven for $u\le6$, eight for all $u$.
+The locus $\{F=0,\nabla F=0,\rank H=u\}$ has dimension
+at most $u/2+5/2$, and at most four.
+\item In the later digits of the Taylor mass calculation of
+\cite[\S4]{nonary}, the dimension cost for an updated rank
+$h$ is at most $h+3$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For zero radical apply the argument of
+\cite[Lemma 3.1]{nonary}. It uses nonvanishing of the
+Hessian determinant and $\sigma(C)\le4$. In brief, rank six
+would force $\det M=c C^3$. The four-dimensional Gauss
+spaces would carry nonsingular quadratic forms describing
+their gradients. For a general pair of a singular point
+on such a quadric and its Gauss direction, the dimension
+count in that lemma forces $s+r=9$, with $s$ the dimension
+of the cone of these points and $r$ their Hessian rank.
+The induced map from the symmetric square of the tangent
+space modulo the point then has rank $r$ and kernel dimension
+at least two, impossible for $s\le4$. This proof needs
+no assumption about rational zeros beyond the rank inputs.
+An order-seven leading minor nonzero on the leading
+hypersurface gives the same assertion on $F=0$.
+
+For $d>0$ complete the square in the radical coordinates,
+giving in rational affine coordinates
+\begin{equation}\label{eq:pas}
+                    F=Q(t)+G(z),\quad \dim t=d,
+                        \qquad Q\text{ nonsingular}.
+\end{equation}
+The affine hypersurface projects dominantly onto the $z$
+space. Its Hessian has generic rank nine there by \eqref{eq:rc}
+on the quotient. On $G_3=0$ use the generic rank
+$2\lceil(9-d)/3\rceil$ or larger of \cite{tools}, section
+\emph{A simple factor tests a high multiplicity}. This is
+at least six in both cases.
+
+We detail the geometric excess bound for the active quotient.
+Let $m=9-d$. At a smooth point of the leading hypersurface,
+on a conical stratum of dimension $s$ and general rank $u$,
+the weight list in \cite[Lemma 3.2]{nonary} has minimum at
+least $-2$ and total at most $m-3-3(s-u)$.
+For $d=0$ this excludes $s-u\ge3$ by the weight observation
+above. For $d=1$ the total is at least $-1$ since only one
+negative coordinate can remain and the positive mass is
+at least half its magnitude. For $d=2$ the total is
+nonnegative. The resulting bounds on $s-u$ are $2,2,1$,
+respectively. On singular strata apply the rank inequalities
+at the start of this section and $\sigma\le4,4,3$ in
+the three cases. The same bounds follow. All the singular
+weight arguments apply also to strata of specified rank,
+by differentiating the rank condition along the stratum.
+
+The gradient-pair argument in \cite[Lemma 3.2]{nonary}
+transfers these excess bounds to the entire space.
+Cutting at infinity then gives the same bounds for the
+active Hessian with any constant matrix added. For $d>0$
+the $t$ block adds $d$ both to rank and to ambient dimension,
+and on $F=0$ the $t$ fibres have dimension $d-1$.
+This and the generic rank assertions give the first
+dimension bounds on $H$.
+
+On the affine singular locus in \eqref{eq:pas} the passive
+coordinates are fixed. For either value of $d$, including
+zero, intersect at infinity on the active space, imposing
+the leading gradient equations and rank at most $u-d$.
+In addition to $\sigma\le4$, for $d>0$ we can use
+$\max(0,2(u-d)-1)$ from the active singular weights.
+For $d=0$ use $\max(0,2u)$. The only outstanding possibility
+for the required $u/2+5/2$ is a four-dimensional leading
+singular locus of general rank two when $d=0$.
+In that case the singular weights of \cite{tools} have
+total $2\cdot2-3-4=-3$ and the two smallest sum to $-5$.
+Write the descended magnitudes as $u_1\ge v_1\ge0$.
+Then $P\le u_1+v_1-3$, $v_1\le5/2$, so
+$2P/u_1<2$. Thus
+\[
+                C=x y^2+y Q_1(z)+G_0(z),\qquad \dim z=7
+\]
+after rescaling, with $k(G_0)\le1$. At a singular point
+$y=0$ and $z$ is singular for $G_0$, giving at most three
+dimensions by Lemma~\ref{lem:sigma}. Where the $zz$ rank
+is two, the Schur complement fixes $x$ by its nonzero
+slope in the $yy$ entry. Where that rank is at most one,
+the singular $z$ locus has dimension at most one by the
+rank inequalities, removing any radical line first.
+This excludes the outstanding possibility.
+
+Finally the later rank calculation uses the dimension of
+a lower symmetric block with linear part restricted to the
+old kernel modulo $p$. In \eqref{eq:pas} this is inside
+the active coordinates after the unit block has been split
+off. For a kernel $W$ of the new lower block let $J$
+annihilate $\Phi_{G_3}(W,W,\cdot)$ in the active space.
+Weights $-2,1,4$ on $W\cap J$, the rest of $W+J$ and
+a complement have total $m-3(\dim W-\codim J)$.
+The preceding bounds on this total give
+$\dim W-\codim J\le3$. Since $\dim W=9-h$ and the
+tangent in the active variables lies in $J$, the
+dimension cost including the passive coordinates is at
+most $h+3$. The inequality for arbitrary $W,J$ spreads
+out by the corresponding finite list of Grassmannian
+incidences. The fixed rank loci spread out by dimension,
+as in \cite{nonary}.
+\end{proof}

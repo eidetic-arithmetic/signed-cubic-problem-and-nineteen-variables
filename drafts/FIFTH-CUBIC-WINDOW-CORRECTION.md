@@ -48,3 +48,6 @@ python3 -I check_column53.py
 The [public replay excerpt](fifth-window-public-replay.txt) records the actual counts and shifted control runs. The [finite checker](check_column53.py) was freshly replayed when preparing this notice; the 10¹⁰ run was not freshly repeated on this publication turn. Its source is preserved from the December 23 independent audit. The 4,716 residue figure in the small checker refers only to candidate `x` through 10⁶ off both divisibility cases; it is not a count of solutions or locally soluble fibres.
 
 The separate local column rank and saturation calculations in §1 and the conditional signed-variable reductions do not depend on the obsolete fast screen. The original sparse checks beyond the window do not extend the covered range.
+
+
+**Status update — December 26, 2026:** [Eugene Go’s December 20 point](../research-drafts/fifth-cubic-extended-window/EXISTENCE-CORRECTION-2026-12-26.md) settles global existence. The finite-window correction above remains valid.

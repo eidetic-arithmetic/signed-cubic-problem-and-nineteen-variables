@@ -4,7 +4,7 @@
 
 [Corrected annulus program](check_fifth_annulus.cpp) · [Replay transcript](pub30-window.txt) · [Residue checker](column53.py) · [Source identities](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS)
 
-The equation is `(3x−1)y² + xz² = x³−2`. At x=0 the equation requires y²=2 and has no integral point. The global existence question remains open. The extended exact census finds no solutions for both signs with `|x| <= 10^11`. The earlier public default independently covered `10^10` without the optional mod-3 or mod-53 screen. Primitive rows and square tests count parameterizations with multiplicity.
+The equation is `(3x−1)y² + xz² = x³−2`. At x=0 the equation requires y²=2 and has no integral point. **Status correction (December 26):** Eugene Go published an integral point on December 20, beyond this search window. [Exact witness and attribution](EXISTENCE-CORRECTION-2026-12-26.md). The extended exact census finds no solutions for both signs with `|x| <= 10^11`. The earlier public default independently covered `10^10` without the optional mod-3 or mod-53 screen. Primitive rows and square tests count parameterizations with multiplicity.
 
 | Program/range | Primitive rows | Positive tests | Negative tests | Hits |
 |---|---:|---:|---:|---:|

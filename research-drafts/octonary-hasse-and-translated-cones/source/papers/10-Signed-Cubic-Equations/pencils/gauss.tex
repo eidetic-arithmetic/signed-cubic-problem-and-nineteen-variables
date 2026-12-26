@@ -1,0 +1,187 @@
+\section{Full Gauss rank and weaker local hypotheses}
+\label{sec:gauss}
+
+\begin{theorem}\label{thm:gauss}
+Let $C$ be an octonary rational cubic with $k(C)\le1$,
+zero radical, no rational singular point and geometric projective
+singular dimension at most two. The Gauss map of $X=(C=0)$
+has rank six generically. In Theorem~\ref{thm:pairs} and
+Corollary~\ref{cor:pairdecision} for these cones the Gauss
+rank condition may be dropped and both ranks in the local
+pair test may be lowered to four.
+\end{theorem}
+\begin{proof}
+We use the weight criterion of \cite[\S10]{radial} as in
+Section~\ref{sec:curve}. Suppose the general contact space
+has positive dimension. As in Section~\ref{sec:curve} it is
+linear and the polar rows on it equal one fixed nonzero row
+times a nonzero quadratic form. If the quadratic has rank
+at least two, its zero locus spans the space and its secants
+fill it (intersect with a general line). This puts a general
+point of $X$ on a secant of the singular locus, impossible
+since pairs of singular points cost at most four parameters
+and their joining line adds only one.
+
+Thus the quadratic is a square up to scale. For a singular
+point $z$ on this contact space and a general contact point
+$x$, polarization gives $T(z,x,-)=0$. Stratify the singular
+locus by Hessian rank, taking smooth irreducible strata of
+dimension $d\le2$ and rank $r$. Write $K_z=\ker T(z,-,-)$.
+The singular flag weights give
+\[
+                          2r-4-d\ge0 .
+\]
+Indeed the affine tangent to the stratum cone lies in $K_z$,
+and $T$ vanishes with one argument in this tangent and two
+in $K_z$, by differentiating the kernel identity along
+the stratum. Use weight $-4$ on $z$, $-1$ on the other
+$d$ tangent directions, zero on the rest of $K_z$ and two
+on a complement. These facts give nonnegative monomial weights.
+
+Now the union of $\PP K_z$ over the stratum has dimension
+at most $d+7-r$. For $d=0,1$ this is at most five.
+For $d=2$ the only possible covering case is $r=3$.
+Then the incidence has dimension six and is irreducible
+over the stratum. To cover a dense subset of $X$, it must
+have $C|_{K_z}=0$ identically for general $z$ (otherwise
+imposing $C(x)=0$ drops the dimension). In that case use
+weight $-4$ on $z$, $-1$ on all four remaining kernel
+coordinates and two on the three complementary coordinates.
+Monomial weights remain nonnegative but the total is $-2$.
+This contradiction proves full rank.
+
+For the local deformation in Section~\ref{sec:pairs}, rank
+four leaves rank at least two on $\ker l$. In rank two
+split the binary quotient over a quadratic step. Smooth
+null vectors on the two hyperplanes together span, so their
+row images span a two-space modulo $l$. Choose one nonzero
+image for the first form and then one outside its span for
+the second. All four required derivatives remain independent.
+The rest of the proof applies unchanged.
+\end{proof}
+
+There is also a useful descent of the local hypothesis.
+\begin{corollary}\label{cor:conjugate}
+With the preceding hypotheses and a rational point, it suffices
+at a requested place to have a pair of singular points as in
+the improved test \emph{or} a line over a quadratic tower on
+which the three polar rows are independent. At a place with
+a geometrically integral singular component defined over such
+a tower, a smooth point of the component over that tower
+suffices if its generic rank is at least four and its span
+is not annihilated in pairs by $T$.
+\end{corollary}
+\begin{proof}
+The line is precisely the input after the deformation step.
+For a component, take two general points in its smooth local
+patch, using Zariski density as at the end of Section~\ref{sec:pairs}.
+\end{proof}
+
+\begin{theorem}\label{thm:rankthree}
+Under the hypotheses of Theorem~\ref{thm:gauss} a local pair
+with $l=T(a,b,-)\ne0$ and both ranks at least three suffices.
+Consequently on a positive-dimensional singular component
+the generic rank condition of Corollary~\ref{cor:conjugate}
+is automatic.
+\end{theorem}
+\begin{proof}
+By the flag inequality only isolated strata can have rank
+below three. Suppose $a$ has rank three. Write $K_a$ for
+its Hessian kernel. The form $C$ is nonzero on $K_a$ by
+the negative weight calculation of Theorem~\ref{thm:gauss}.
+Choose $u\in K_a$ with $C(u)\ne0$. On $\ker l$ the form
+$T(a,-,-)$ has rank one, since $b$ is null and nonradical.
+Choose $h$ there with $T(a,h,h)\ne0$. Fix $e$ with $l(e)=1$.
+Use the displacement
+\[
+                  A=a+s^2u+s^3\alpha h+s^4\beta e .
+\]
+If $b$ has rank three use the same construction at $b$ with
+independent parameters. If its rank is larger put
+$B=b+s^3v+s^4\delta e$ with $v\in\ker l$ variable near
+a smooth null vector for $T(b,-,-)|_{\ker l}$.
+The four line equations extend polynomially after dividing
+the pure ones by $s^6$ and the mixed ones by $s^4$.
+At $a$ their initial terms are
+\[
+ C(u)+3\alpha^2 T(a,h,h),\qquad
+                 2\beta+T(u,u,b).
+\]
+Indeed the term involving the other displacement paired
+with $a,u$ vanishes by the kernel identity. At $b$ the
+same formulas apply with exchanged data, or in larger
+rank they are $3T(b,v,v)$ and $2\delta$. Choose a nonzero
+root for each rank-three parameter after quadratic extension.
+The four derivatives are independent, so these choices
+lift analytically for small $s$.
+
+The end rows divided by $s^3$ start at $2\alpha T(a,h,-)$
+and its counterpart, while the middle row starts at $l$.
+If the second rank exceeds three choose the smooth null
+vector as in Theorem~\ref{thm:gauss} to ensure independence.
+For two ranks three the only problem is coincidence of the
+two leading directions modulo $l$. In that event the Hessian
+row spaces share a plane, so $K=K_a\cap K_b$ has dimension
+at least four. Since $a\notin K_b$, we have
+$K_a=K+\langle a\rangle$, and likewise at $b$.
+Thus $C|_K\ne0$ since translation by $a$ preserves $C$ on
+$K_a$. Use the same $u\in K$ with $C(u)\ne0$ at both ends.
+Choose the two signs of the square roots so that the
+proportionality factor between the leading end rows modulo
+$l$ differs from one. On $u$ each divided end row now
+evaluates to $sC(u)+O(s^2)$, while the middle row evaluates
+to $O(s^4)$ by the common kernel identity. Subtract the
+appropriate constant multiples of the first and middle
+rows from the second to cancel its constant term. Its
+linear coefficient evaluates nontrivially on $u$, unlike
+both independent constant rows. This proves full row rank
+for sufficiently small nonzero $s$ and completes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:component}
+In the cone setting of Theorem~\ref{thm:gauss} with a rational
+point, finite-place replacement at $p$ follows if the singular
+set has a positive-dimensional geometrically integral component
+defined over a quadratic tower over $\Q_p$ with a smooth point
+of that component over the tower. There is no rank or mixed
+polar condition on this component.
+\end{corollary}
+\begin{proof}
+Take two distinct general points there using local density.
+If their mixed row is nonzero apply Theorem~\ref{thm:rankthree}.
+Otherwise their joining line is singular throughout. Work
+over the tower, writing the cubic in the coordinates of this
+line as
+\[
+                xQ(z)+yR(z)+P(z)
+\]
+with $z$ senary. The quadrics are independent by zero radical
+and coprime since a common linear factor would give rank at
+most two along the whole line, contrary to the flag inequality.
+On a general vector two-space of $z$ they restrict to coprime
+binary quadrics by avoidance. Thus there are unique linear
+$x,y$ there canceling $P$, since multiplication by the two
+quadrics gives four independent binary cubics. The resulting
+graph line $L$ avoids the singular set, and its polar rows
+contain at least a pencil as seen in the $x,y$ derivatives.
+
+Here is why this pencil suffices in the proof of
+Theorem~\ref{thm:pairs}. Every tangent section at a smooth
+point is integral: its singular set is contained in the base
+and one polar fiber, of dimension at most three since the
+fiber closure meets the base in a quadric. Reducibility would
+give singular dimension at least four. At a general point
+of $L$ the Hessian has rank at least four, since the first
+two rows in the off-diagonal block $dQ_z,dR_z$ are independent
+already on the chosen two-space (the binary quotient is
+nonconstant and separable), and the leading two by two block
+is zero. Thus the tangent second form is nonzero. The polar
+system on $L$ has no base point and contains a squarefree
+member, so the discriminant test for the target still works.
+The map of $L$ to the dual is nonconstant, hence has finite
+fibers. After choosing the simple root $B$, choose the
+starting image $R_0$ generally so $L\cap H_{R_0}$ avoids
+the entire fiber of $B$ as well as the finite exceptional
+set. These are all the line properties needed in the three
+tangent operations. Coalescence and descent are unchanged.
+\end{proof}

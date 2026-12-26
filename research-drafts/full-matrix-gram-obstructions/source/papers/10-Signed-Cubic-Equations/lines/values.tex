@@ -1,0 +1,69 @@
+\section{Selecting a value with five controls}
+\begin{lemma}\label{values}
+Let $A$ be a quadratic polynomial in five variables with
+nonsingular quadratic part, or of rank four with a nonzero
+linear term along its radical. Prescribe open neighborhoods
+of finitely many integral local arguments with nonzero gradient
+over the local field, including all small and bad primes.
+There is a progression of values specified by sufficiently
+close approximation to those local values. Every sufficiently
+large integer in it of a sign taken by the quadratic part
+is attained in the prescribed neighborhoods.
+\end{lemma}
+\begin{proof}
+In the second case split off the primitive radical and use CRT
+at primes dividing its constant coefficient, then divide,
+retaining enough precision for the last coordinate.
+
+For completeness here are details for rank five. Restrict
+to a diagonalizing integral sublattice of finite index, using
+a single coset containing the prescribed local arguments at
+the exceptional primes. More explicitly, choose the basis
+first, include the primes of its index, approximate the
+arguments by one integral vector, and multiply the basis by
+a product of powers of these primes and the other prescribed
+primes so the coset stays in the neighborhoods. Outside these
+primes require the original polar determinant and two to be
+units. At the chosen primes local densities are uniformly
+bounded below for close target values by the implicit function
+theorem at a lift in this coset (a fixed ball of the four
+free variables and a fixed inverse branch in the fifth).
+In the new variables write the polynomial as $f=\sum f_i+c$
+with $f_i=a_i x_i^2+b_i x_i$, $a_i\ne0$.
+
+For target $N$ set $P=\sqrt{|N|}$ and use a product of
+nonnegative smooth compact weights at scale $P$, positive
+near a regular point of $\sum a_i x_i^2=\operatorname{sgn} N$.
+The integral of the product of the five weighted exponential
+sums times $e((c-N)\alpha)$ counts representations.
+Use arcs $|\alpha-h/q|\le P^{-2+\eta}$ about reduced fractions
+$q\le P^\eta$ with $\eta=1/20$. Off these arcs Dirichlet
+approximation with denominator at most $P^{2-\eta}$ and the
+quadratic Weyl inequality give $O_\epsilon(P^{1-\eta/2+\epsilon})$
+for one sum (varying linear coefficient is harmless).
+Each fourth moment is $O_\epsilon(P^{2+\epsilon})$:
+$f_i(x)-f_i(y)=(x-y)(a_i(x+y)+b_i)$ has $O(P)$ zero
+pairs and $O_\epsilon(P^\epsilon)$ pairs for each nonzero
+difference. H\"older gives $o(P^3)$.
+
+On the arcs sum each variable by residue classes and replace
+the progression by its integral divided by $q$. Total variation
+gives error $O(q(1+P^\eta))$ per variable after summing
+residues, hence $O(P^{2+5\eta})$ in the integrated product.
+Rescale the offset by $P^2$. After division by $P^3$ the
+main term separates into the truncated singular series and
+real integral. The latter tends to a positive limit by Fourier
+inversion at the regular level, since each factor is
+$O((1+|\beta|)^{-1/2})$ by quadratic oscillation uniformly
+in the rescaled linear term. The series has terms
+\[
+ q^{-5}\sum_{h\bmod q}^{*}\sum_{x\bmod q}
+                       e_q(h(f(x)-N))=O_f(q^{-3/2})
+\]
+by squaring each quadratic sum and summing its linear
+difference. Thus truncation is uniform, CRT gives the Euler
+product, and orthogonality through each prime power gives the
+local densities. At ordinary primes these are $1+O(p^{-3/2})$
+with absolute constant, by the same bound with unit
+coefficients. This proves positivity uniformly and the lemma.
+\end{proof}

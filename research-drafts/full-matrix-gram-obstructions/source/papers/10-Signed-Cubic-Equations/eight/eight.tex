@@ -1,0 +1,154 @@
+\input{preamble}
+\hypersetup{pdftitle={Reducing a single cubic equation over the integers to eight variables},pdfauthor={OpenAI Codex, research notes for Jason Gray}}
+\title{Reducing a single cubic equation over the integers\\to eight variables}
+\author{Research notes by OpenAI Codex for Jason Gray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proof for review of a reduction of the decision problem
+for one integral cubic equation in any number of signed integer
+variables to the same problem with at most eight variables.
+The new cases are nine-variable polynomials whose cubic part
+vanishes on a rational line or plane but on no rational
+three-space. The principal difficulty is a possible seven-dimensional
+cone of exceptional Fourier frequencies. We rule out all quadratic
+relations on that cone by differentiating a relation on the
+gradient of the cubic. A degree bound and a count on surface
+sections then give a strict saving away from a finite list of
+linear spaces. On these spaces we sum first along singular
+directions of the cubic part. We also treat the loss of one or
+two variables from the leading form.
+\end{abstract}
+
+\section{The result and its inputs}\label{sec:main}
+
+Let $I_m$ ask whether a polynomial over $\Z$ of total degree at
+most three in at most $m$ variables has a zero in $\Z^m$, with
+no sign restrictions. Write $I_\infty$ for the unrestricted
+number of variables. A dead direction is a direction of
+translation preserving the entire polynomial. These form a
+rational vector space computable by differentiating. Its
+saturated lattice splits off in a unimodular basis. Call the
+dimension left after deletion the active dimension.
+
+\begin{theorem}\label{thm:main}
+Integral solubility is decidable in active dimension at least
+nine. In particular $I_\infty\equiv_T I_8$, with at most one
+oracle query in the forward direction.
+\end{theorem}
+
+This reduction leaves the decision problem through eight
+variables open. To describe the new part, for a rational cubic
+form $C$ let $k(C)$ be the maximum vector dimension of a
+rational subspace on which $C$ vanishes identically. Write
+$R_C$ for its translation radical. For a cubic polynomial $F$
+with top $C$ write $Q_F$ for its homogeneous quadratic part.
+We refer to linear spaces in the cone $\nabla C=0$ as
+singular spaces.
+
+\begin{theorem}\label{thm:new}
+Let $F$ be a cubic in nine variables over $\Z$, without dead
+directions, and $1\le k(C)\le2$. Make two assumptions.
+\begin{enumerate}
+\item The quadratic form $Q_F|_{R_C}$ is nonsingular, with
+the zero space allowed.
+\item On every rational singular two-space of $C$, the
+restriction of $Q_F$ is nonzero.
+\end{enumerate}
+Then on any full lattice coset there is an integral zero
+if and only if there is a zero in the corresponding coset
+over every $\Z_p$. If nonempty, the integral zeros are
+Zariski dense on $F=0$.
+\end{theorem}
+
+A rational affine change with invertible linear part preserves
+these two assumptions. Indeed translation changes the quadratic
+part by a directional derivative of $C$, which vanishes on
+every singular space. In particular we can parametrize the
+lattice coset at the outset.
+
+\subsection{How the reduction uses previous work}
+
+Here and in the bibliography we identify the paper inputs
+by fixed versions. Several are recent research manuscripts.
+The argument uses their mathematical statements, without
+assuming any effective conjecture on heights or logarithms.
+In particular this is a paper reduction. It does not assert
+a formal verification of its dependencies.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} given Theorem~\ref{thm:new}]
+Delete dead directions. For degree at most two use the
+decision for an integral quadratic equation as in \cite{tools}.
+Use the ten-variable closure theorem of \cite{tools},
+section \emph{Locate possible encodings in active coordinates},
+for active dimension at least ten. Its other assertion gives
+a decision at nine when a rational zero three-space is supplied.
+That theorem includes the lower-rank alternatives, in particular
+the moving ternary problem. These are separate inputs here.
+
+Suppose the remaining dimension is nine. Decide whether
+$k(C)=0$ by \cite[Theorem 1.1]{nonary}. In that case
+use \cite[Theorem 1.1]{affine}, including its separate test
+for a translated cone. For the remaining instances interleave
+the following searches.
+\begin{itemize}
+\item Search for an integral zero and for a modulus admitting
+no zero.
+\item Search for a rational zero three-space of $C$ and use
+the preceding decision if one is found.
+\item Test the first assumption of Theorem~\ref{thm:new}
+by linear algebra. If it fails, a primitive vector in the
+quadratic kernel on the radical gives a coordinate $y$ with
+$F=A(x)y+B(x)$, $A$ nonzero affine. Use the affine coefficient
+decision of \cite{tools}. A nonzero constant needs only a
+congruence.
+\item Search for a rational singular plane where the second
+assumption fails. Extend its saturated lattice to a basis.
+In the two resulting coordinates the entire polynomial
+is jointly linear, since the cubic part is jointly linear
+by polarization and the quadratic part has zero restriction.
+The coefficients are independent over $\Q$ by the absence
+of dead directions. Use the theorem on two independent
+witnesses in \cite{tools}, section \emph{Two independent
+linear witnesses, even with a common factor}.
+\end{itemize}
+All the exits are sound independently of the order of discovery.
+If none of the special cases occurs, Theorem~\ref{thm:new}
+and compactness give termination of the first search.
+Smaller instances can be passed unchanged to $I_8$ after
+deletion, proving the reduction.
+\end{proof}
+
+\subsection{Analytic outline}
+
+We use geometric dimensions over the algebraic closure, counting
+the radial dimension of a cone. The complete sums and their
+normalization are
+\[
+ S_q(v)=\sum_{\alpha\bmod q}^{*}\sum_{x\bmod q}
+              \e_q(\alpha F(x)+v\cdot x),\qquad
+ a_q(v)=q^{-5}S_q(v),\qquad
+ A_q(v)=\max_{\lambda\bmod q}^{*}|a_q(\lambda v)| ,
+\]
+where $\e_q(t)=\exp(2\pi i t/q)$ and stars require units.
+For $q\asymp X$ the frequency boxes have radius $B=X^{1/3}$.
+At the upper end of the circle method the scale is critical:
+$XB^9 X^{-4}=1$. We use the estimates with the actual CRT
+units at ordinary primes from \cite{affine}. Their proof of
+cancellation works for arbitrary geometrically integral
+affine hypersurfaces in this dimension once the bounds on
+exceptional factors, the point count and a smooth local patch
+are available. In particular their linear-shift estimate
+for a rational phase does not restrict its Hessian or its
+denominator. We give the necessary changes to the arithmetic
+and real bounds of \cite{nonary,affine} below.
+
+\input{ranks}
+\input{dual}
+\input{projection}
+\input{levels}
+\input{estimates}
+\input{limit}
+\input{references}
+\end{document}

@@ -1,0 +1,115 @@
+\section{Removing the rank restriction on the singular curve}
+\label{sec:low}
+
+\begin{theorem}\label{thm:low}
+Theorem~\ref{thm:curve} holds without its Hessian rank
+hypothesis. In fact it suffices in place of the curve span
+hypothesis that there be no geometric planar singular curve and that
+$\dim\Sing(C|_D)\le2$ for every vector six-space $D$.
+\end{theorem}
+\begin{proof}
+As before exclude rational singular points. The six-space
+condition follows from the original span condition by the
+threefold argument of Section~\ref{sec:curve}, which applies
+to arbitrary $D$. The same condition gives the fiber bound
+there. The incidence of $x\in\PP K_a$ as $a$ varies through
+the singular set has dimension at most five by
+Theorem~\ref{thm:gauss} and its proof. This handles the
+radical exception in the lines-through-a-moving-point argument
+regardless of rank. Off the radical the same lift to the
+singular locus works as before. Only the avoidance count
+through singular points of rank below five remains.
+
+Write $C=tQ_a+P_a$ as in Section~\ref{sec:iso} and put
+$r=\rank Q_a$. For $r=3,4$ each null three-space $W$
+lies in a maximal null five-space $M$ in the seven projected
+variables, with at most one parameter of choices for $M$.
+On the six-space obtained by adjoining the $t$ axis the
+restriction is $P_a|_M$ independent of $t$. Thus this
+quinary cubic is nonzero with projective singular set of
+dimension at most one. We show that for general $M$ at most four parameters
+of $W$ in $M$ have separable binary restriction.
+
+Stratify by the unique radical point $y\in\PP W$ of that
+binary. If $y$ is singular on the quinary cubic, there are
+four parameters of $W$ through it. If the Hessian vanishes along a curve of such points,
+their span
+would be in the translation radical, giving at least a line
+of vertices. We treat this vertex case separately below.
+For a nonzero Hessian, nullity on $W$ cuts the four
+parameters to at most three since the form descends modulo
+$y$ and does not vanish on every two-space. Thus the total
+is at most four except in the vertex case.
+
+At a smooth $y$ the two directions in the three-dimensional
+tangent quotient must be null for the second form. For
+positive rank this costs at most zero parameters (a plane
+in a three-space killed by a nonzero quadratic is a linear
+factor). For rank zero it costs two. The rank-zero stratum
+has dimension at most two: otherwise the Gauss map is
+constant on a component by separability, forcing a hyperplane
+component, impossible by the singular dimension bound.
+This gives at most four in all smooth cases.
+
+Suppose then that a one-parameter family of $M$ has a
+vector two-space $J_M$ of vertices of $P_a|_M$. It is
+exactly two-dimensional by the singular bound, so varies
+algebraically on an open. Write $\dot M:M\to\overline{\Q}^7/M$
+for a nonzero tangent motion, using $\overline{\Q}$ for the algebraic
+closure. Its kernel is $\operatorname{rad}Q_a$. Indeed modulo
+the radical the rank-three family is the conic of null lines
+and the rank-four families are the rulings of the smooth
+quadric surface, with motion an isomorphism from a ruling
+two-space to its quotient in the latter case (use the two
+tensor factors of a two by two matrix).
+
+At $z\in J_M$ both $dP_a(z)$ and $dQ_a(z)$ annihilate $M$.
+Differentiating the identities on moving $z$ shows they
+annihilate $\dot M(z)$ too. If general $z$ is outside the
+radical the two rows are therefore dependent in the
+two-dimensional normal space. The resulting singular points
+$[t:z]$ as $[z]$ varies fill a curve in the plane spanned
+by $a$ and $J_M$. It cannot be a line by hypothesis, so it
+spans that plane. There are only finitely many curve components
+of the singular set. Consequently one fixed plane occurs for
+infinitely many $M$, placing its projected line in their common
+intersection, which is the radical. This is a contradiction.
+
+Otherwise $J_M$ lies in the fixed radical for general $M$.
+Differentiate $dP_a(z)(w)=0$ for moving $z\in J_M$ and
+$w\in M$. The term involving $\dot z$ is zero since
+$\dot z$ belongs to the radical, hence to $M$, and $z$ is
+a vertex on $M$. Thus $dP_a(z)$ annihilates the entire
+image of $\dot M$. It belongs to a fixed space of dimension
+at most one for all $z$ on this line, so vanishes somewhere
+by homogeneity. Together with $dQ_a(z)=0$ this gives a
+singular line through $a$, impossible. The exceptional
+$M$ therefore cost zero parameters and at worst five
+for $W$ by the earlier counts. This proves the bound five
+for fixed $a$ at ranks three and four.
+
+Finally rank one is excluded by the weights, and rank two
+occurs only at finitely many points. For rank two use either
+null hyperplane $M$ of $Q_a$. The singular set of the
+senary $P_a|_M$ has dimension at most one: outside the
+radical its points lift to singular points of $X$, and
+on the radical a component of dimension at least one would
+meet the zero of the remaining normal derivative, giving
+a singular line.
+A singular radical point of $P_a|_W$ which is singular
+on $P_a|_M$ costs at most one parameter and six more for
+$W$. On every curve of such points the Hessian of $P_a|_M$
+is generically nonzero. Otherwise the vertex space contains
+a line, and lifting this line as above gives a singular
+curve in a plane through $a$. This contradicts the planar
+exclusion. Thus for general points on a curve the nonzero
+Hessian saves one parameter as before. For a smooth point
+of $P_a|_M$ the null two-space counts in Section~\ref{sec:iso}
+cost at most two except at second rank zero. At rank zero
+the Gauss map is constant on each stratum by separability,
+so the point costs at most two parameters by the polar
+fiber bound with base dimension one (a fiber closure meets
+the base in a quadric). Adding four for the directions
+gives six again. This completes the avoidance proof and
+hence the theorem by the same specialization and descent.
+\end{proof}

@@ -1,0 +1,8 @@
+Public relative path	Source path	Git blob SHA
+source/papers/10-Signed-Cubic-Equations/gram/README.md	papers/10-Signed-Cubic-Equations/gram/README.md	c2824a2e8a97c032cee648f429a962c501da2854
+source/papers/10-Signed-Cubic-Equations/gram/active.md	papers/10-Signed-Cubic-Equations/gram/active.md	e969a40b06e9a3121625c917d9e6f7a33ef79688
+source/papers/10-Signed-Cubic-Equations/gram/fixed.md	papers/10-Signed-Cubic-Equations/gram/fixed.md	2d48d5e55b8b01463b2df0c09278b3d4dda6c19c
+source/papers/10-Signed-Cubic-Equations/gram/check_fixed.py	papers/10-Signed-Cubic-Equations/gram/check_fixed.py	b2dcd72579dc82573e1db082a39b3b5f28a5b45d
+source/papers/10-Signed-Cubic-Equations/eight/eight.tex	papers/10-Signed-Cubic-Equations/eight/eight.tex	6de52ec3778c20f8bacfa24f60171e177590f1da
+source/papers/10-Signed-Cubic-Equations/lines/values.tex	papers/10-Signed-Cubic-Equations/lines/values.tex	4b846cd1d1efd0dc4ad1f53a694c55dd4caaf461
+source/research/cubic-norm-strips/definite.md	research/cubic-norm-strips/definite.md	60a7daa2fb7944c2b91cf942805a18a69596a15a

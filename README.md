@@ -22,7 +22,7 @@ Jason Gray.
 
 - [Three consecutive cubic norms](research-drafts/three-consecutive-cubic-norms/README.md): surface geometry, arithmetic sieve and divisor-history results, plus fixed-depth failed prime-replacement trees and collision constraints. Exact manuscript and finite checker; unrestricted three-shift matching lower bound remains open.
 
-- [Pell contact primes and two signed cubic benchmarks](research-drafts/pell-contact-primes/README.md): nine simultaneous moving prime-support tests, an explicit empty level passing every tested prime, effective-abc simple-prime bounds, a shared approximate-root exactness criterion under effective Vojta, a sharp truncated nine-support sieve and conditional infinite false full passes under Schinzel H. Written-proof drafts; first integral witness remains open.
+- [Pell contact primes and two signed cubic benchmarks](research-drafts/pell-contact-primes/README.md): nine simultaneous moving prime-support tests, an explicit empty level passing every tested prime, effective-abc simple-prime bounds, a shared approximate-root exactness criterion under effective Vojta, a sharp truncated nine-support sieve and conditional infinite false full passes under Schinzel H. Written-proof drafts; U3 first-witness and general height cutoff remain open, while Go's U4 point settles existence.
 
 ## December 25, 2026 — signed-cubic frontier research drafts
 
@@ -31,16 +31,16 @@ These snapshots preserve the original research dates and prior editions. The pub
 - [Eight-variable frontier: tangent sections, prime denominators and integral lines](research-drafts/eight-variable-frontier/README.md), original research **December 23–25**. Three complete manuscript PDFs and source trees; residual local-everywhere negative inputs force many smooth ternary counterexamples in the stated class, including the conditional Theorem 47.6 lower count $E(H)\gg_F H^{193/24}$ (December 25 at 05:20 UTC). An opposing $O(H^8)$ upper bound would suffice for the remaining reduction. Not proved here.
 - [Plane-cubic cones: a terminating test in every rank](research-drafts/plane-cubic-cones/README.md), **December 20**. Given the cited December 19 finiteness theorem for Tate–Shafarevich groups, this decides rational points and joint finite local images on smooth plane cubics, hence the smooth-base translated ternary cone class on lattice cosets. It does not decide arbitrary affine cubic surfaces.
 - [Adjacent minima and sparse two-product obstructions](research-drafts/adjacent-minima/README.md), **December 16**, consolidated December 20. Strengthens the obstruction to retaining even one selected optimal lift per output under the stated finite auxiliary menu. It does not remove the Gram guard or prove bare signed cubic undecidability.
-- [The fifth cubic: extended signed window through $10^{11}$](research-drafts/fifth-cubic-extended-window/README.md). Original corrected census **December 7**, independent exact replay **December 23**: no integral hit in the full extended signed window. Global existence remains open.
+- [The fifth cubic: extended signed window through $10^{11}$](research-drafts/fifth-cubic-extended-window/README.md). Original corrected census **December 7**, independent exact replay **December 23**: no integral hit in the full extended signed window. Global existence was settled by [Go's December 20 point](research-drafts/fifth-cubic-extended-window/EXISTENCE-CORRECTION-2026-12-26.md).
 - [Simultaneous local selection, continuation through §17](research-drafts/simultaneous-cubic-fibres/continuation/README.md), original research **December 22**. At-most-six large inert-prime exception count, positive proportion of varying extra shifts/constants with strict avoidance, fixed-spacing one-exception lower bound and signed discrepancy estimates. The strict general fixed-three-shift lower bound remains open. This is an exact-source continuation alongside the earlier PDF.
 - [The simultaneous reduction of two integral quadratic forms](research-drafts/pell-contact-primes/fiber166/SIMULTANEOUS.md) · [PDF](research-drafts/pell-contact-primes/fiber166/SIMULTANEOUS.pdf), **December 24**. Exact complementary-scale rank-one conservation law, conditional joint height inequalities and sharp relaxation countermodels; finite searches with a supplied cap, but no unconditional first integral witness or uniform cap.
 
 
-- [Rigidity of integral descent on two cubic surfaces](research-drafts/rigidity-integral-descent/README.md) · [complete manuscript PDF](research-drafts/rigidity-integral-descent/descent.pdf), original research **December 15–16**. Both the product (varying-base) and conic benchmarks: unconditional regular self-map rigidity and exclusion of translated-power polynomial families; under the cited Vojta input, effective count expansions for all points and for occupied base levels, with subpower errors, and restricted first-witness stopping tests. Varying-base existence and the unrestricted first-witness problem remain open. The sharp degree-six computational appendix is provided but was not freshly replayed (python-flint missing).
+- [Rigidity of integral descent on two cubic surfaces](research-drafts/rigidity-integral-descent/README.md) · [complete manuscript PDF](research-drafts/rigidity-integral-descent/descent.pdf), original research **December 15–16**. Both the product (varying-base) and conic benchmarks: unconditional regular self-map rigidity and exclusion of translated-power polynomial families; under the cited Vojta input, effective count expansions for all points and for occupied base levels, with subpower errors, and restricted first-witness stopping tests. U3 varying-base existence and unrestricted effective search remain open; U4 has the cited point. The sharp degree-six computational appendix is provided but was not freshly replayed (python-flint missing).
 
 ## Correction to the fifth-cubic finite-window census
 
-[December 23 correction notice](drafts/FIFTH-CUBIC-WINDOW-CORRECTION.md): the historical optional mod-53 fast screen used the wrong character. The unchanged public default-mode rerun through $10^{10}$ has zero hits on both signs and supplies the replacement finite-window evidence. Do not rely on the original optional `fast` mode for exhaustiveness. The full surface remains open.
+[December 23 correction notice](drafts/FIFTH-CUBIC-WINDOW-CORRECTION.md): the historical optional mod-53 fast screen used the wrong character. The unchanged public default-mode rerun through $10^{10}$ has zero hits on both signs and supplies the replacement finite-window evidence. Do not rely on the original optional `fast` mode for exhaustiveness. Global existence is settled by the December 20 point above.
 
 ## Where nineteen comes from
 
@@ -69,3 +69,11 @@ python3 drafts/check_dimension_collapse.py
 ~~~
 
 These check identities and finite examples. They cannot certify the global arithmetic inputs.
+
+## December 26, 2026 — dated research-draft continuation
+
+**Correction:** [Eugene Go's December 20 integral U4 point](research-drafts/fifth-cubic-extended-window/EXISTENCE-CORRECTION-2026-12-26.md) settles existence on the fifth cubic. Earlier finite-window results are preserved.
+
+- [Octonary Hasse principle and translated cones](research-drafts/octonary-hasse-and-translated-cones/README.md) — original dated source, exact proof notes, finite verification and scope limits.
+- [Full-matrix honest Gram compiler obstructions](research-drafts/full-matrix-gram-obstructions/README.md) — original dated source, exact proof notes, finite verification and scope limits.
+- [Weighted three-shift failure law](research-drafts/weighted-three-shift-failure-law/README.md) — original dated source, exact proof notes, finite verification and scope limits.

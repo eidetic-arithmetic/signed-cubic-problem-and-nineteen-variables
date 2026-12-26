@@ -1,0 +1,153 @@
+\section{From singular pairs to prescribed residues}
+\label{sec:pairs}
+
+\begin{theorem}\label{thm:pairs}
+Let $X$ be a rationally defined cubic in $\PP^7$ of zero
+radical, with singular locus of dimension at most two, a
+rational point and generic Gauss rank at least five.
+At a finite place $p$ suppose there are two singular points
+$a,b$ over a common tower of quadratic extensions of $\Q_p$
+such that
+\[
+        T(a,b,-)\ne0,\qquad
+        \rank T(a,-,-),\ \rank T(b,-,-)\ge5 .
+\]
+Then one can replace the $p$ component in the closure of
+rational points at any finite list of smooth places by any
+smooth target, retaining the other smooth components.
+Here smooth places means that the points considered are smooth,
+with no condition on reduction.
+\end{theorem}
+
+\begin{proof}
+The hypersurface is geometrically integral by dimension.
+A rational singularity gives the assertion by projection.
+We first produce a line with three independent polar rows
+over a possibly enlarged quadratic tower. The line $ab$
+itself has just one row. Put $l=T(a,b,-)$ and choose
+\[
+ l(u)=l(v)=0,\qquad T(a,u,u)=T(b,v,v)=0
+\]
+such that $l,T(a,u,-),T(b,v,-)$ are independent.
+Indeed restriction of each form to $\ker l$ has rank at
+least three. After a quadratic extension its smooth null
+vectors are dense by quadric parametrization and span the
+hyperplane. Thus their row images modulo $l$ span at least
+three dimensions, allowing successive choice.
+For $A=a+t u$, $B=b+t v$ impose
+\[
+ C(A)/t^2,\quad T(A,A,B)/t,\quad
+ C(B)/t^2,\quad T(B,B,A)/t
+\]
+equal to zero. These are polynomials at zero with initial
+values $3T(a,u,u),2l(u),3T(b,v,v),2l(v)$.
+The two independent pairs of derivatives in $u,v$ give
+solutions tending to the chosen vectors for small nonzero
+$t$. The three rows after dividing the end rows by $t$
+tend to $2T(a,u,-),l,2T(b,v,-)$. This gives the desired
+line, entirely in the smooth locus.
+
+We detail why the replacement proof of \texttt{tower-lines.md}
+works despite the singularities. Lines near this one can
+be chosen to meet any prescribed dense geometric open of
+$X$. Indeed at the constructed line the line scheme is
+smooth by multiplication of the full binary quadrics by
+linear forms. The pointed line incidence is submersive
+to $X$ there: variation of the marked point in a tangent
+direction leaves a binary cubic error vanishing at the
+mark, which can be canceled by a variation vanishing at
+the mark since the rows fill the quadrics. Thus local
+points sweep an open. Choose such a line $L$ meeting the
+open where the second form has rank at least five and
+the tangent section is integral. The latter holds there
+for general points since the Gauss fiber has dimension
+at most one and the base has dimension at most two.
+
+Start with a dominant rational map over $\Q$ obtained from
+the smooth rational seed by the conjugate tangent argument
+of \texttt{smooth-secants.md}. To check its hypotheses,
+a general chord through the seed is ordinary by degree
+and zero radical. Its two other points $x,y$ each range
+dominantly. For general $x$ the tangent section is integral
+and parametrized by tangent lines. Its Gauss image has
+dimension at least four: its general point is in the
+generic Gauss rank open, since general tangent sections
+cannot all be contained in a fixed proper closed subset
+(they are distinct integral divisors). Thus the four
+independent normals and transverse chord differential
+argument there applies to the two conjugate sections.
+
+Append three tangent operations to this map. For general
+local target $P$ solve $T(B,B,P)=0$ on $L$. The full rows
+give a nonzero discriminant polynomial of degree two, so
+the roots are simple for general $P$. One fixed further
+quadratic tower suffices by adjoining square roots of all
+square classes of the finite local stage. Avoid the finite
+bad set on $L$ by excluding its tangent hyperplanes. The
+normal at $P$ avoids the Gauss image of $L$ by dimension.
+Choose a general starting image $R$ and set $A=L\cap H_R$
+where $H_R$ is the tangent hyperplane. This point varies
+dominantly on $L$ by zero radical and degree, so can avoid
+the bad set and $B$. The normals at $A,B$ are distinct
+since the line maps by the complete quadratic system.
+The normal at $R$ also avoids the Gauss image of the line.
+Consequently in the three steps
+$R\to A\to B\to P$ each arrival is smooth on the preceding
+tangent section. Tangent parametrization is dense at each
+such point by local smoothness and integrality. Taking
+successive limits gives a whole neighborhood of the general
+target in the upper local image closure, since the simple
+root persists.
+
+Finally the coalescing and two-center arguments of
+\texttt{tower-lines.md} descend this image and preserve all
+other components. Specifically the second form at general
+$P$ has a nonsingular isotropic direction already over
+$\Q_p$ by the five-variable quadratic theorem applied to
+a nonsingular summand. Such directions are dense on the
+irreducible quadric, and one can require $C(w)\ne0$ by
+integrality of the tangent section. Thus the two direction
+equations in the coalescence argument have independent
+derivatives even for rank five. At each quadratic step
+$K(\sqrt d)/K$, solve $T(P,h,h)=0$ and
+$dC_P(h)+d\rho^2 C(h)=0$ near $w$ for small nonzero $\rho$.
+The conjugate points $P\pm\sqrt d\,\rho h$ have third
+intersection $P$, also for nearby targets. Realize the tower
+by quadratic number field steps and take conjugate chords
+of the parametrization at each step. The resulting rational
+map has dense image at smooth local points. Two third-point
+involutions with centers from this map move a given smooth
+point via a general intermediate point to the target. At
+other places use the same general center twice and approximate
+the two parameter tuples independently. The ordinary chord
+conditions are open and available by degree and zero radical.
+\end{proof}
+
+\begin{corollary}\label{cor:pairdecision}
+In Theorem~\ref{thm:curve} the translated problem on a full
+coset is decidable if the pair condition holds at each prime
+where the homogeneous coset does not contain the local origin.
+For singular surfaces the same conclusion holds given a rational
+point, generic Gauss rank at least five and the same local
+condition.
+\end{corollary}
+\begin{proof}
+The curve case supplies the rank by the contact calculation
+and the first point under smooth local solubility. Apply
+Theorem~\ref{thm:pairs} successively at the indicated finite
+list and approximate the vector scalings independently by CRT.
+Clear remaining denominators by a multiplier close to one
+there. Elsewhere the coset is a lattice, so the multiplier
+can include any further required factors. Interleave with
+the singular-prime decision as in Section~\ref{sec:remaining}.
+\end{proof}
+
+In particular a geometrically integral singular component
+defined over the local field with a smooth local point suffices
+if it has generic Hessian rank at least five and its span
+is not totally annihilated in the first two arguments of $T$.
+Indeed pairs of local points are Zariski dense on its square.
+For such a component defined over $\Q$ the local test is
+therefore automatic at all sufficiently large primes by
+Lang--Weil and smooth lifting. This leaves a genuine issue
+at small primes and for components permuted by Galois.

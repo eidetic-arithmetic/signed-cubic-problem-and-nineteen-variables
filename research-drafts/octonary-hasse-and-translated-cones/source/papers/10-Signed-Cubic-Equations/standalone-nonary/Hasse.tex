@@ -1,0 +1,2158 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{bookmark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}{\overline}
+\newcommand{\e}{\mathrm e}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Sing}{Sing}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\sym}{Sym}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\hypersetup{pdftitle={The Hasse principle for nonary cubic forms},pdfauthor={OpenAI Codex, research notes for Jason Gray}}
+
+\title{The Hasse principle for nonary cubic forms}
+\author{Research notes by OpenAI Codex for Jason Gray}
+\date{December 2026 --- standalone review edition}
+\begin{document}
+\maketitle
+\begin{abstract}
+We present an argument that every cubic form in nine variables
+over the rationals with a nontrivial zero in every completion has a
+nontrivial rational zero. The argument includes singular cubics.
+In the case of a maximal singular locus we recover the determinant
+from the local critical equations. In the remaining cases we develop
+versions of the geometric sieve and singular support argument of Bonolis,
+Browning, Glas and Wang. At the critical scale the ordinary prime
+factors admit a bounded second moment on average. Marking a prime
+divisor and summing over the remaining factors gives the necessary
+little-oh estimate. The conclusion decides the homogeneous
+nine-variable problem. An arbitrary lower-degree perturbation
+changes the cancellation step.
+\end{abstract}
+
+\section{The local criterion}
+
+\begin{theorem}\label{thm:main}
+Let $C$ be a cubic form over $\Q$ in nine variables. The following
+are equivalent.
+\begin{enumerate}
+\item $C$ has a nonzero rational zero.
+\item $C$ has a nonzero integral zero.
+\item For every prime $p$, $C$ has a nonzero zero in $\Q_p^9$.
+\end{enumerate}
+\end{theorem}
+
+On the connected real unit sphere the values at antipodes are opposites, giving a real zero. Clearing denominators
+allows us to use integral coefficients. Only the implication from
+the third assertion to the first needs proof.
+
+\begin{corollary}
+There is an algorithm deciding existence of a nonzero integral zero
+for a cubic form in nine or more variables. On every negative
+instance in nine variables it returns a prime power modulo which
+every zero is divisible by its prime.
+\end{corollary}
+\begin{proof}
+For nine variables run the integral search alongside a search over
+prime powers $p^e$ for absence of a primitive zero modulo $p^e$.
+Compactness of $\Z_p^9\setminus p\Z_p^9$ and homogeneity give
+termination by Theorem~\ref{thm:main}. Indeed at a fixed prime the primitive solution sets lifted to that compact set are nested and closed, and a nonzero local solution scales to a primitive one. For more variables use the
+Artin--Davenport theorem \cite{bbgw}.
+\end{proof}
+
+Hooley's work \cite{hoo} treats the nonary case with at worst
+ordinary double points. The recent solution of Artin--Davenport
+by Bonolis, Browning, Glas and Wang \cite{bbgw} proves automatic
+solubility from ten variables on. We adapt two ideas from their proof, the stratified geometric sieve and the
+construction of strata from singular support. We also use and
+develop the estimates on contact families, arbitrary Hessian
+blocks and extra frequency digits in \cite{tools}. We give the
+arguments for the bounds used here. No effective height conjecture
+enters the proof.
+
+\paragraph{The critical scale.}
+At spatial radius $P$, Poisson summation leads to moduli
+$q\asymp X=P^{3/2}$ and frequencies of size $B=X^{1/3}$.
+The complete sums have expected size $q^5$ and weight $q^{-9}$.
+Thus even the expected size leaves $XB^9X^{-4}=1$.
+Our approach first proves uniform summability of the contributions
+of high powers and exceptional directions. This requires strict
+inequalities on the contact strata and a second, shorter sum for
+some fifth powers. We then use the signed ordinary prime factors
+themselves, exploiting homogeneity. A fixed set of marked primes
+can be completed in the frequency variables independently of
+the size of the remaining modulus. Its harmonic mass can be taken
+arbitrarily large after passing to the limit.
+
+\paragraph{Scope.}
+The zero vector is always a solution of a homogeneous equation.
+The criterion here decides the projective question. This is a
+separate step in studying the leading form of an integral
+polynomial. The proof does not give a decision procedure for one
+affine cubic equation over the integers.
+
+\section{The largest singular locus}\label{sec:det}
+
+Throughout the paper, dimensions of cones include the radial
+dimension. A cubic form $C$ in nine variables over $\Q$ is
+\emph{anisotropic} if $C(x)=0$ has only the zero solution in
+$\Q^9$. Under this assumption $C$ is absolutely irreducible. A
+rational factorization gives a linear factor. If irreducible over
+$\Q$ but geometrically reducible, it is a product of three conjugate
+linear factors up to scalar, so vanishes on a rational space of
+codimension at most three (intersect their kernels and descend the invariant intersection). Its translation radical vanishes as well, since $M(x)=0$ is a rational linear system and any nonzero rational solution would give $6C(x)=x^tM(x)x=0$. Write $V$ for the vector space, $M(x)=\nabla^2 C(x)$,
+$\Phi(x,y,z)=y^t M(x)z$ and $g(x)=\nabla C(x)$. We use geometric
+points in characteristic zero unless a ground field is specified.
+
+We recall two consequences of the weight argument of Bonolis,
+Browning, Glas and Wang \cite[Section~3]{bbgw}. In any geometric basis,
+assigning weights to the coordinates so that every monomial occurring
+in the form has nonnegative weight gives
+\begin{equation}\label{eq:semistable}
+                       \sum w_i\ge0 .
+\end{equation}
+Here is a direct version of the descent needed on every rational
+subspace. Suppose a negative total is possible. Among admissible
+weights of sum $-1$ in all bases over $\overline{\Q}$ choose one
+of minimum squared norm. There are finitely many monomial supports
+and each gives a closed polyhedron, so a minimum exists. Regard
+the weights as an increasing filtration, each step spanned by
+the vectors of weight at most its index. Admissibility is intrinsic:
+the polarization vanishes on triples of filtration steps with
+negative index sum. Two minimizing filtrations can be split in
+one basis, by taking complements of the two preceding intersections
+in each intersection of steps. In this basis the averaged weights
+are admissible, so strict convexity forces the weights on each
+vector to agree. Thus the minimizing filtration is unique. All
+Galois conjugates preserve it, hence its first nonzero step is
+rational by descent (or unique reduced row echelon form). Its
+weight is negative, so the entire step consists of zeros, a
+contradiction. On a rational subspace of dimension $b$ the singular cone of
+the restriction has dimension at most
+\begin{equation}\label{eq:sing}
+                 \max(0,\lfloor(2b-3)/3\rfloor).
+\end{equation}
+For clarity, at a general point $x$ of a positive dimensional
+component of dimension $s$ and generic restricted Hessian rank $i$,
+let $T$ be its tangent space and $K$ the Hessian kernel. We have
+$x\in T\subseteq K$, $\Phi(x,K,V')=0$ on the subspace $V'$, and
+$\Phi(T,K,K)=0$ by differentiating the Schur complement of a
+nonsingular block along the component. The weights $-4,-1,0,2$
+on the line of $x$, the rest of $T$, the rest of $K$, and a
+complement of $K$ are admissible. Thus $s\le2i-3$ and
+$s\le b-i$, proving \eqref{eq:sing}. The same argument applies to
+any conical subvariety of the singular locus with specified generic
+rank. Here and below take reduced components. In detail,
+at a smooth point of constant rank on a dense open of a stratum,
+split off an invertible symmetric block on a complement to $K$.
+The remaining Schur complement vanishes on that open. Its
+differential is the restriction of $M(\delta x)$ to $K$,
+since both cross blocks vanish at the chosen point.
+For the stated flag, negative triples either involve $x$ and
+a kernel vector or lie in $T,K,K$ up to permutation. The total
+weight is $-4-(s-1)+2i$.
+
+\begin{proposition}\label{prop:seg}
+Suppose $C$ is anisotropic. If $\dim\{g=0\}=5$, then $C$ is
+geometrically equivalent to the determinant of a $3$ by $3$
+matrix. In that case $C$ is anisotropic over some $\Q_p$.
+\end{proposition}
+\begin{proof}
+At a general point of a dimension-five component, the preceding
+inequalities give $i=4$ and $T=K$. Use coordinates $(x,t,w)$ of
+sizes $(1,4,4)$ in the three nonempty parts of the flag. The
+nonvanishing terms have the form
+\[
+ C=xQ(w)+w^t R(t)+B(t,w)+D(w),
+\]
+with $Q$ nonsingular quadratic, $R$ a vector of quadratics, $B$
+of bidegree $(1,2)$, and $D$ cubic. In the chart $x=1$ around
+the chosen point, $C_w=0$ defines a smooth graph over $t$,
+and agrees locally with the singular component by equality of
+dimensions. Its formal expansion begins with
+$w=-(\nabla^2 Q)^{-1}R(t)+O(t^3)$. Since $C_x=0$ on that graph,
+\[
+                       Q^\vee(R(t))=0
+\]
+for the dual quadratic form.
+
+The initial form $C_0=xQ(w)+w^t R(t)$ for the above weights
+also satisfies \eqref{eq:semistable} in any basis respecting the
+three blocks. Indeed add a small positive multiple of any proposed
+weights to the original ones in that basis. The other terms have
+strictly positive weight and the original sum is zero. In particular
+$R$ uses all four $t$ directions, since an unused coordinate could
+be given weight $-1$ with all others zero.
+
+Over the algebraic closure identify the dual quadric with the
+determinant on $2$ by $2$ matrices. The rank-one matrix of
+quadratics $R(t)$ is an outer product of polynomial columns, by
+unique factorization (divide a nonzero column by its gcd and use
+primitivity). These factors may be chosen homogeneous. Neither
+factor can have constant direction. Otherwise the values lie in a
+totally isotropic two-space, and in hyperbolic coordinates
+$Q=w_1w_3+w_2w_4$ the pairing uses just $w_1,w_2$. Give these
+variables weight $1$, give $w_3,w_4$ weight $-1$, and the other
+variables weight zero. Perturb with a small negative weight on the
+$t$ variables. This contradicts the preceding weight test. Hence
+both columns are linear, and their four entries are independent
+by the assertion on unused directions. We can therefore write
+\[
+             C_0=x\det W+U^t W V_1
+\]
+with $U,V_1$ independent pairs of variables and $W$ a two by two
+matrix of variables. Here $W$ represents the pairing dual to the
+rank-one matrices, with a scalar absorbed into $x$.
+
+We check that higher terms do not change the equivalence. At $x=1$
+the quadratic part $W_0$ of the critical graph solves
+$\operatorname{adj}(W_0)=-V_1 U^t$. It satisfies
+$W_0 V_1=0$ and $U^tW_0=0$. Write
+$B=U^t P(W)+P'(W)^t V_1$. Since $W_0$ is critical for $C_0$ and
+$W-W_0$ starts in degree three in the two pairs, the degree-five
+term of $C$ on the graph is $B(U,V_1,W_0)$. The two summands
+vanish separately by bidegree. The matrices $W_0$ fill the
+rank-one cone, so $\operatorname{adj}(W)P(W)$ vanishes there.
+Dividing by $\det W$ gives a linear column $A(W)$ with
+$P(W)=WA(W)$. Likewise $P'(W)=W^t A'(W)$. Translating the two
+pairs by these linear columns removes $B$, changing only $D$.
+Indeed the new pairs are $U+A'(W),V_1+A(W)$ and the new
+cubic in $W$ is $D-A'(W)^tWA(W)$. This triangular change
+fixes the point and acts identically on its singular tangent
+space $W=0$. In the new coordinates the $W$ Hessian there
+is still invertible, so the dimension argument identifies
+the new critical graph with the transformed singular germ.
+Now the critical graph satisfies $W-W_0=O(t^4)$ by its equation.
+The degree-six part of the value on the graph is $D(W_0)$, so
+$D$ is a linear multiple of $\det W$ and a translation of $x$
+removes it. The resulting form is the bordered determinant, using
+the linear adjugate operation on two by two matrices and changing
+one sign. Explicitly use the matrix with top row $(x,-U^t)$ and lower blocks $(V_1,\operatorname{adj}W)$.
+
+For the algebraic descent (see \cite{brauer}) choose a rational vector $e$ with $C(e)\ne0$ and
+normalize by $C(e)$. A geometric identification with determinant
+can be chosen to send $e$ to the identity. Every determinant
+preserver fixing the identity is conjugation or conjugation
+followed by transposition. Indeed it preserves the singular
+rank-one locus and hence either preserves or exchanges the two
+rulings of the Segre variety. After possible transposition its
+action on the two factors comes from projective linear maps, and
+the ambient linear map is determined up to scalar since rank-one
+matrices span and their projectivization is irreducible. Fixing the
+identity gives the assertion.
+
+If the Galois action preserves the rulings, ordinary descent of the
+matrix algebra gives a central simple algebra of degree three over
+$\Q$ with its reduced norm. If the action exchanges them, use the
+quadratic field $K$ of the two rulings. Descent over $K$ gives an
+algebra of degree three with a unitary involution, and the rational
+form is the reduced norm on its fixed vectors. This follows since
+the remaining semilinear action is an anti-automorphism and squares
+to the identity on the descended algebra. In the split algebra
+case a nonzero singular rational vector exists. Indeed in the ordinary split case take a rank-one
+matrix. In the unitary split case choose a rank-one matrix
+$A$ over $K$ and write $\tau$ for the involution. It preserves
+rank, since it exchanges the left and right ideals generated
+by a matrix, each of dimension three times its rank.
+Then $A+\tau A$ is fixed and has rank at most two.
+If it vanishes, replace $A$ by $\theta A$ for a nonzero
+trace-zero $\theta\in K$, giving fixed sum $2\theta A$.
+This constructs a nonzero fixed vector of zero norm in either
+case.
+
+In all other cases some local invariant is nonzero by
+Brauer--Hasse--Noether. It occurs at a finite place by the odd
+degree, and in the unitary case must lie over a split prime,
+since conjugation carries the class to its opposite.
+Indeed the Brauer class has order dividing three by the
+degree bound. Complex places have trivial Brauer group
+and real places have exponent two. At a finite place fixed
+by conjugation the local invariant in $\Q/\Z$ is unchanged
+under field isomorphism, hence equals its negative by the
+anti-isomorphism. Being killed by both two and three it is
+zero. At a nonsplit algebra place the matrix size times
+the division degree is three, so the matrix size is one. At this
+prime the local algebra of degree three is division. In the
+unitary case the fixed subspace projects bijectively onto either
+of the exchanged factors. In both cases there is no nonzero local
+zero.
+\end{proof}
+
+\section{Hessian ranks and contacts}\label{sec:geom}
+
+Assume from now on that $C$ is anisotropic and
+$\dim\{g=0\}\le4$. We collect the rank information for use
+at prime powers and at the real place.
+
+\begin{lemma}\label{lem:rank}
+The Hessian determinant is nonzero. The generic Hessian rank
+on $C=0$ is at least seven.
+\end{lemma}
+\begin{proof}
+The rank count for a form with no rational zero
+\cite[Section~3]{bbgw} gives, for $L\ge1$,
+\begin{equation}\label{eq:rat}
+ \#\{x\in\Z^9:|x|\le L,\ \rank M(x)=i\}\ll L^i.
+\end{equation}
+Indeed on each component of the closure of rational rank-$i$
+points take a general rational point. Such points are dense on each component after removing the other components, so each component is Galois invariant and the tangent at a smooth rational point is rational. Its tangent $T$ and
+the kernel $K$ of the Hessian there satisfy $\Phi(T,K,K)=0$
+by the Schur complement argument. If $\dim T>i$, then
+$T\cap K$ contains a rational zero direction. Indeed a nonzero rational $z\in T\cap K$ would satisfy
+$6C(z)=\Phi(z,z,z)=0$. For the count, the closures are cones.
+Choose as many rational linear forms as the dimension with
+no common projective zero on the cone, by successive general
+hyperplane cuts. Clear denominators. The projection has finite
+fibres of bounded size since their projective closures miss
+infinity and their degrees are bounded by the cone degree.
+Each coordinate takes $O(L)$ integer values. Summing over
+ranks below nine cannot account for all lattice points, proving
+nonvanishing.
+
+At the height-one prime $(C)$ the elementary divisors of $M$
+show that generic rank at most six on $C=0$ requires rank
+exactly six and $\det M=cC^3$ with $c\ne0$. We rule this out.
+Indeed the localization is a discrete valuation ring.
+Each missing rank costs at least one factor $C$, and the
+determinant has degree nine. Hence in this case all three
+positive valuations are one. For a general smooth $x$ on the cone put
+\[
+        v=g(x),\qquad K_x=\ker M(x),\qquad L=K_x+\langle x\rangle .
+\]
+Differentiation on the cone gives $\Phi(K_x,K_x,v^\perp)=0$,
+and $x\notin K_x$ since $M(x)x=2v\ne0$.
+The mixed terms with $x$ and $K_x$ vanish and
+$\Phi(x,x,\cdot)=2v$, hence
+\[
+                 \Phi(a,b,\cdot)=q_L(a,b)v \quad(a,b\in L).
+\]
+The symmetric form $q_L$ on this four-space is nonsingular.
+For a direction $w$ with $v(w)\ne0$, $\det M(x+\lambda w)$
+has order three in $\lambda$. In a splitting with $K_x$
+last, the Schur complement starts with
+$\lambda M(w)|_{K_x}$, so this restriction is nonsingular.
+The vector $x$ is orthogonal to $K_x$ for $q_L$ and has
+nonzero square.
+
+The projective Gauss image has dimension four. On $v^\perp$
+the derivative to the projective dual has kernel $L$, since $M(x)z\in\langle v\rangle$ exactly for $z\in L$.
+Thus the differential from the eight-dimensional affine
+smooth cone to the projective image has rank four, equal
+to the image dimension by separability. Moreover the
+tangent annihilator of the affine cone of the image at $v$
+is $L$, since the affine differential image is
+$M(x)v^\perp$ and contains the radial vector $2v$. Thus $L$
+depends only on the general projective direction $[v]$.
+Over these directions take the pairs $([u],[v])$ in which
+$[u]$ belongs to the smooth quadric $q_L(u,u)=0$ in $\mathbb P L$.
+Shrink the image to its smooth open where the tangent
+annihilators form a vector bundle and the form obtained by
+trivializing the line of $v$ is nonsingular. These conditions
+hold generically by the calculation above. The relative
+quadric is smooth with geometrically irreducible surface
+fibres, giving an irreducible six-dimensional family. Each $u$ is
+singular for $C$ and $M(u)L=\langle v\rangle$.
+
+Write $s$ for the affine dimension of the cone of $u$'s and
+$r$ for their generic Hessian rank. For fixed general $u$,
+$[v]$ belongs to the dual quadric of the form induced by $M(u)$
+on $V/\ker M(u)$. In fact $M(u)z=v$ for some $z\in L$ and
+$v(z)=0$. Consequently
+\[
+       6\le(s-1)+(r-2)\le6
+\]
+by the tangent inclusion at $u$. Equality gives $s+r=9$ and
+the $v$'s are dense in that quadric, which spans
+$\mathbb P(\im M(u))$ since $r\ge5$. Indeed $s\le4$ by hypothesis, and the fibre closure has dimension $6-(s-1)=r-2$, the full dimension of this irreducible nonsingular quadric. No hyperplane contains it.
+
+Now $K=\ker M(u)$ is the whole tangent space of the cone
+of $u$'s. Indeed the cone tangent lies in the kernel by differentiating
+$g(u)=0$, and equality follows by dimension at a general
+smooth point. Apply the constant-rank Schur calculation along
+this same cone to obtain $\Phi(K,K,K)=0$. Since
+$\Phi(u,K,V)=0$ the pairing descends, giving the map
+\[
+   \sym^2(K/\langle u\rangle)\ \longrightarrow\
+      K^\perp=\im M(u),\qquad ab\longmapsto\Phi(a,b,\cdot).
+\]
+For each of the above $v$, $K\cap L$ has dimension three
+and contains $u$. Here $M(u)|_L$ as a map to $V^*$ has rank one since $q_L(u,\cdot)$ is nonzero. Its kernel in $L$ cannot be totally isotropic for $q_L$.
+Thus the map on the symmetric square of
+$(K\cap L)/\langle u\rangle$ has image exactly $\langle v\rangle$.
+Indeed a totally isotropic subspace of a nonsingular four-space
+has dimension at most two. The two-dimensional quotient thus
+contributes a three-dimensional symmetric square with a
+two-dimensional kernel. Varying $v$ spans the target by the
+quadric calculation, even though this one quotient suffices
+for the lower bound on the kernel.
+The whole map has rank $r$ and kernel of dimension at least two.
+This requires $s(s-1)/2\ge r+2$, impossible for $s\le4$.
+\end{proof}
+
+\begin{lemma}\label{lem:bounds}
+Write $\tau(i)$ for the dimension of the locus $\rank M\le i$
+and $\Delta(i)$ for that of its intersection with $C=0$. Then
+\[
+ \tau(i)\le i+2,\qquad
+ \Delta(i)\le
+ \begin{cases}
+    \min(i+2,7)&0\le i\le6,\\
+    8 &7\le i\le9 .
+ \end{cases}
+\]
+For any geometric subspace $K$ of codimension $u$ and any
+symmetric matrix $A$ on it,
+\begin{equation}\label{eq:block}
+ \dim\{z:\rank(A+M(z)|_{K\times K})\le i-u\}
+                         \le\min(9,i+3),\qquad i\ge u .
+\end{equation}
+These bounds persist in all sufficiently large characteristics.
+\end{lemma}
+\begin{proof}
+For $\Delta(i)$, at singular points use the dimension bound four
+and $s\le 2i-3$ on positive dimensional cones of rank $i$.
+At smooth points of a conical stratum of dimension $s$ and
+generic rank $i$, with Hessian kernel $K$ and tangent $T$ at
+a general $x$, the weight calculation of
+\cite{bbgw} gives
+\[
+      0\le-3+\dim(K\cap T)-3s+4i\le6-3s+3i.
+\]
+Indeed use weights $-2,0,1,4$ on
+$(K\cap T)+\langle x\rangle$, the rest of $K$, the rest of
+$T$, and a complement of $K+T$. Here $\Phi(T,K,K)=0$,
+$\Phi(x,K,V)=0$ and $\Phi(x,x,T)=0$. More explicitly $x\in T$ by conicity and $x\notin K$
+by smoothness. If $d=\dim(K\cap T)$, the block sizes are
+$d+1,9-i-d,s-d-1,i-s+d$. A negative triple has one
+first-block entry and two entries from $K+T$, at least
+one of which has weight at most zero. Expanding first-block
+entries into $x$ and $K\cap T$ gives exactly the stated
+vanishings. The last inequality uses $d\le9-i$.
+Apply this on each reduced component with its actual generic
+rank. Lemma~\ref{lem:rank} and irreducibility of $C$
+exclude dimension eight for $i\le6$.
+
+For $\tau$ we give the incidence argument of \cite{bbgw}. The incidence
+$M(x)y=0$ has the same dimension with or without $C(x)=0$.
+In the variables $y+x,y-x$ this compares equality of gradients
+with equality both of gradients and of values. On each
+irreducible component of a fixed gradient fibre the value is
+constant by differentiating Euler's identity. For dimension one
+can take the two points in the same maximal component of each
+fibre. Indeed $g(y+x)-g(y-x)=2M(x)y$ and under this
+condition $g(y)\cdot x=0$, so $C(y+x)-C(y-x)=2C(x)$.
+On a fibre $g(z)=a$, Euler gives $3C(z)=a\cdot z$ and
+differentiating along its smooth locus gives
+$3a\cdot dz=a\cdot dz$. In characteristic zero this forces
+constancy on each irreducible component. Stratify the image
+by fibre dimension $d$. Above each point both pair spaces
+have dimension $2d$, since the square of a largest component
+already lies in the equal-value locus. Projecting the restricted
+incidence instead to $x$ gives dimension at most
+$\max_i(\Delta(i)+9-i)\le11$. Over a component of the rank
+at most $i$ locus the unrestricted fibres have dimension at
+least $9-i$, proving $\tau(i)\le i+2$.
+
+For \eqref{eq:block} we recall the restriction argument
+of \cite[section on arbitrary lower blocks]{tools}.
+For any subspace $W$, let $H$ annihilate
+$\Phi(W,W,\cdot)$. Use weights $-2,1,4$ on $W\cap H$, the rest
+of $W+H$, and a complement. They are admissible by symmetry,
+since a negative triple contains two entries from $W\cap H$ and the third from $W+H$. The total is $9-3\dim(W\cap H)+3\codim(W+H)$, so $\dim W-\codim H\le3$. At a general point of a component
+of the block rank locus, use the kernel of that block for $W$.
+At the actual generic block rank $j\le i-u$ this gives
+$\dim W=9-u-j\ge9-i$. The constant matrix has zero
+derivative, so the Schur calculation places the tangent
+inside $H$. Hence its dimension is at most
+$9-\dim W+3\le i+3$.
+The inequality on $W,H$ spreads out by the finite list of
+incidences on Grassmannians. Indeed for each forbidden dimension pair the closed condition $\Phi(W,W,H)=0$ has empty geometric generic fibre, hence its proper image in the integer base consists of finitely many primes. The block argument then works
+uniformly even for varying $A,K$. The fixed rank loci spread
+out by dimension, and all degrees used in the point counts
+are bounded.
+\end{proof}
+
+\subsection{The frequency strata}
+
+Write $\e_q(x)=\exp(2\pi i x/q)$ and
+\[
+ S_q(v)=\sum_{\alpha\bmod q}^{*}\ \sum_{x\bmod q}
+                  \e_q(\alpha C(x)+v\cdot x).
+\]
+The star means a unit scalar. A change of variables shows
+$S_q(\lambda v)=S_q(v)$ for every unit $\lambda$, so $S_q(v)$
+is multiplicative in $q$ for fixed $v$.
+
+\begin{proposition}\label{prop:levels}
+There are nested closed cones $Z_j$, $0\le j\le6$, in frequency
+space, with $Z_0$ the whole space. Give nonzero vectors their
+largest level $j$, and give zero level six. Outside a fixed finite
+set of primes and for $v$ of level $j$ modulo $p$,
+\begin{equation}\label{eq:level}
+                    |S_{p^e}(v)|\ll p^{e(5+j/2)},\qquad e=1,2.
+\end{equation}
+The following are lower bounds on the geometric codimension $c_j$
+and on the codimension $\rho_j$ of the closure of the nonzero
+rational points. An infinite entry means that set is empty.
+\[
+\begin{array}{c|rrrrrrr}
+ j&0&1&2&3&4&5&6\\ \hline
+ c_j&0&1&2&3&5&6&8\\
+ \rho_j&0&3&5&6&8&\infty&\infty
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+Use a singular support incidence as in \cite[Appendix A]{bbgw}, constructed explicitly below. In characteristic zero this
+is a finite union of projective conormals to subvarieties
+of the projective cubic, including its own conormal. In the
+notation $([y],[v])$ all its components satisfy
+\[
+        y\cdot v=0,\qquad \nabla C(y)\wedge v=0,
+             \qquad y\cdot dv=0 .
+\]
+The differential assertion holds generically over every
+subvariety. It follows on a conormal by differentiation,
+and persists on subvarieties by pulling back to a smooth
+resolution and lifting a dominant subvariety above the one in
+question. Take $Z_j$ to be the affine cone on the locus where
+the projective fibre over $[v]$ has dimension at least $j-1$.
+Include the origin even when the projective locus is empty.
+For clarity use the same fibre definition provisionally for all
+$j\ge1$. The projective incidence is proper over the dual space,
+so the fibre-dimension conditions are closed. After localization
+they agree set-theoretically with the spreads of the corresponding
+generic loci: the constructible difference has image missing the
+generic point of the base. The same argument preserves all
+geometric dimension upper bounds, including emptiness for $j>6$.
+The rational closure bounds below are only in characteristic zero.
+
+For nonzero reduction the bound at $p$ follows from
+the Fourier argument below, since
+$S_p(v)=p\sum_{C(x)=0}\e_p(v\cdot x)$. At $p^2$ split
+$(\alpha,x)$ modulo $p$ and sum the lifts. This bounds
+$|S_{p^2}(v)|$ by $p^{10}$ times the number of pairs over
+$\mathbb F_p$ with $C(x)=0$ and $\alpha g(x)=-v$,
+$\alpha\ne0$. They project to the smooth conormal fibre with
+the additional radial parameter, so there are $O(p^j)$ pairs.
+For zero reduction, the projective point bound \cite{hk,gl} in
+dimension seven with singular dimension at most three gives
+$S_p(0)=O(p^{15/2})$. The stationary count at $p^2$ has at most
+$O(p^5)$ pairs by the singular bound, as required.
+
+Let $B\subseteq Z_j$ be a positive dimensional irreducible cone
+of codimension $c$. At a general $v\in B$ the contact cone of
+dimension at least $j$ is contained in $L=(T_vB)^\perp$.
+Indeed lift tangent vectors along a component dominating $B$
+with the required relative dimension and use $y\cdot dv=0$.
+Thus $c\ge j$. Also $L\subset v^\perp$, so the contact lies
+in the singular cone of $C|_L$. On a component of the rational
+closure use a general rational point and \eqref{eq:sing}.
+This gives $\rho_j\ge\lceil(3j+3)/2\rceil$ for $j>0$.
+
+If $c=j\ge4$ the contact fills $L$ and $g(L)\subseteq\langle
+v\rangle$. It cannot vanish on $L$ since weights $-2,1$
+on $L$ and its complement would have negative sum. The family
+of $([v],y)$ with $y\in L$, $g(y)\ne0$, has dimension
+$8-j+j=8$. The projection to $y$ is injective on these
+pairs. Hence at a general point of $C=0$ the Hessian carries
+a $j$-space into a line, contrary to Lemma~\ref{lem:rank}.
+This is the contact family argument of \cite{tools}.
+
+Finally, if $c=j+1$ with $j\ge6$, then $C|_L$ cannot vanish
+identically by weights $-1,2$ on $L$ and its complement.
+Its singular hypersurface component must be a repeated linear
+factor by degree. The contact therefore fills a $j$-space
+$W$ with $\Phi(W,W,v^\perp)=0$. Weights $-2,1,4$ on $W$,
+the rest of $v^\perp$, and a complement have sum $12-3j<0$.
+This also rules out nonzero frequencies of level seven or
+higher. The asserted table follows.
+\end{proof}
+
+\subsection*{The prime estimate and its uniformity}
+
+We verify the input independently of the numbering of
+\cite{bbgw}. Fix $\ell$ and exclude $p=\ell$. All singular
+supports and perversity arguments below are geometric, over
+$k=\overline{\mathbb F}_p$, with \emph{finite} coefficients.
+Let $E=\Q_\ell(\mu_p)$, $\mathcal O$ its integer ring,
+$\varpi$ a uniformizer and $\Lambda$ its residue field.
+The additive character with complex value $\e_p(1)$ at one
+(after choosing an identification of roots of unity) reduces
+to a nontrivial character $\bar\psi$ in $\Lambda$ since
+$p\ne\ell$. Use Artin--Schreier sheaves with the geometric
+Frobenius trace convention. The extension $E$ need not be
+uniform in $p$.
+
+\paragraph{Perversity and Fourier normalization.}
+Put $V=\mathbb A^9$, $Y=\{C=0\}$, $i:Y\hookrightarrow V$,
+$K=i_*\Lambda_Y[8]$. We use middle perversity. For clarity
+the affine vanishing theorem \cite[4.1.1]{bbd} gives
+$Rf_!({}^pD^{\ge0})\subset{}^pD^{\ge0}$ for affine maps,
+by duality from the upper bound for $Rf_*$. All schemes here
+are of finite type over $k$ and $\ell$ is invertible.
+For the principal open immersion $u:V\setminus Y\to V$,
+$u_!\Lambda[9]$ is therefore perverse: the other half follows
+from the stalk support condition. In the localization triangle
+its map to $\Lambda_V[9]$ is surjective in the perverse heart
+since the cone $i_*\Lambda_Y[9]$ lies in ${}^pD^{\le-1}$ by
+$\dim Y=8$. The kernel is $K$, by the
+triangle. In particular no smoothness of $Y$ was used.
+
+On $V\times V^*$ with projections $\pi_i$ set
+\[
+ P=R\pi_{2!}\big(\pi_1^*K\otimes
+ \mathcal L_{\bar\psi(\langle x,v\rangle)}\big)[9].
+\]
+This normalization is perverse exact \cite{laumon}. Indeed
+smooth pullback shifted by nine and rank-one lisse tensor
+are perverse exact. The affine projection gives the lower
+bound above, and the same holds for the inverse. To see
+inversion, compose with the opposite character. Integration
+in the middle variable vanishes off the diagonal, since the
+compact cohomology of a nontrivial linear character on the
+line vanishes (split the Artin--Schreier cover into characters;
+translations act trivially on the top compact cohomology
+of the covering affine line). On the diagonal it gives
+$\Lambda(-9)[-18]$, cancelling the shifts up to a Tate twist.
+This proves the assertion over the finite coefficient field.
+The cohomology sheaves of $K$ are constant or zero on each
+scaling orbit, hence tame there, including the fixed point.
+By \cite[Definition 2.1 and Corollary 4.2]{zhou} singular
+support is exchanged by Fourier transform, identifying
+$(x,v)$ with $(v,-x)$ up to the harmless sign on a conic fibre.
+
+\paragraph{One incidence for all sufficiently large primes.}
+Write $X=\mathbb P(Y)$. First work over $\Q$. The constant
+complex on $X$ is built by triangles from proper direct
+images of constants on smooth projective sources. Indeed
+resolve a reduced projective variety by a projective map
+$f:D\to X$ isomorphic over a dense smooth open, taking the
+components separately. If $B$ is the closed complement and
+$A=f^{-1}B$, the triangle has terms
+\[
+ \Lambda_X\longrightarrow Rf_*\Lambda_D\oplus\Lambda_B
+       \longrightarrow R(f|_A)_*\Lambda_A\longrightarrow
+       \Lambda_X[1]
+\]
+with closed extensions understood and difference of restrictions
+in the middle. This follows on stalks by proper base change.
+Both $A$ and $B$ have smaller dimension and reductions suffice.
+Use characteristic-zero resolution only to choose this finite
+diagram. Spread out its projective maps, smooth sources, open
+isomorphisms and closed complements over a localization of
+$\Z$. The same stalk proof applies in every remaining fibre.
+Reductions in the construction suffice since the closed sets
+agree up to nilpotents after further localization.
+
+In using \cite{beil} one may forget from $\Lambda$ to
+$\mathbb F_\ell$: a test pair is acyclic exactly when it is
+so after this faithful restriction of scalars, since the
+specialization maps are unchanged on underlying vector spaces.
+Thus the same micro-support bounds apply.
+For each composite $g:D\to\mathbb P^8$ from a smooth source,
+take the image of covectors annihilating $dg$. Beilinson
+\cite[Lemmas 2.1(iii),(iv) and 2.2(ii)]{beil} bounds the
+singular support of the projective constant complex extended
+by zero by the union of these images: constants have zero-section
+bound and each map is proper. In characteristic zero partition
+each source by smooth pieces mapping smoothly onto smooth
+locally closed images, by generic smoothness and induction.
+A covector killing the full differential kills the tangent
+of the corresponding image. Use the closures of the resulting
+projectivized conormals, including also that of the smooth
+locus of $X$. One can take the strata over $\Q$ or include
+all conjugates. The containment persists after deleting
+finitely many primes: projectivize the differential kernels
+and apply constructibility to the locus outside the chosen
+closed union. Its image misses the generic point of the
+one-dimensional base. This does not presume that singular
+support commutes with specialization.
+
+Off the vertex $K$ is, up to shift, the smooth pullback along
+$V\setminus0\to\mathbb P^8$ of that extended complex.
+Lemma 2.2(i) of \cite{beil} applies since this map is smooth.
+A nonzero pulled-back covector annihilates the radial line
+and projectivizes to the corresponding hyperplane through
+$[x]$. Hence for nonzero $v$ of level $j$ the fibre of
+$\operatorname{SS}(P)$ at $v$ has dimension at most $j$:
+the nonzero part has one radial parameter over the projective
+contact fibre, and the old vertex contributes at most the
+zero covector. An empty projective fibre is allowed.
+
+\paragraph{From a fibre bound to a stalk bound.}
+Let $d=9-j$. Choose a $d$-space of linear differentials
+meeting the singular-support fibre only at zero. This follows
+by projective dimension over $k$, with no rational flag needed.
+The resulting linear projection to $\mathbb A^d$ is transversal
+on an open neighbourhood $U$ of $v$ by \cite[Lemma 1.2]{beil}.
+The test pair consisting of the open immersion and this
+projection is transversal, so $P|_U$ is universally locally
+acyclic over $\mathbb A^d$ by \cite[Lemma 2.1(ii)]{beil}.
+
+Apply Hansen--Scholze \cite[Theorem 1.9]{hs} in setting (B).
+The projection from $U$ is separated of finite presentation,
+the base regular equidimensional of dimension $d$, and
+$\Lambda$ a regular finite field of characteristic $\ell$.
+Bounded constructible complexes here are perfect-constructible.
+The inclusion of universally locally acyclic objects followed
+by shift $[d]$ is perverse exact from relative to absolute
+perversity. It is conservative, so reflects membership in
+the heart by commuting with perverse cohomology. Consequently
+$P|_U[-d]$ is relatively perverse. Its restriction to the
+geometric fibre through $v$ is perverse, with ordinary stalk
+cohomology zero in positive degrees. Thus $H^a(P_v)=0$ for
+$a>j-9$. Compact-support base change, with total shift
+$8+9=17$, gives
+\[
+ H_c^m(Y_k,\mathcal L_{\bar\psi(v\cdot x)})=0
+                    \qquad(m>8+j).
+\]
+
+\paragraph{Lifting, weights and uniformity.}
+For $v$ rational over $\mathbb F_p$ use the finite \'etale
+cover $t^p-t=v\cdot x$ of $Y$. Its character idempotents
+are integral over $\mathcal O$ since $p$ is a unit.
+Filter the character sheaf modulo $\varpi^r$ by powers
+of $\varpi$. Every successive quotient is the character
+sheaf over $\Lambda$ above, so the same vanishing follows
+by induction from the long exact sequences. The cohomology
+groups at each finite stage are finite \cite[Tag 0GLH]{stacks}.
+Thus the inverse systems satisfy Mittag--Leffler, with no
+derived-limit term, and the vanishing holds over $\mathcal O$
+and $E$.
+No reduction assertion about rational singular support is
+required. By \cite[Theorem 3.3.1]{weil} applied to the constant
+sheaf on this separated finite-type cover, each eigenvalue
+in degree $m$ has absolute value at most $p^{m/2}$, also on
+our summand. Thus the exponent is at most $4+j/2$.
+
+Here are two checks on uniformity. Write $b(T)$ for total
+geometric Betti number with $E$ coefficients. The trace formula
+and constructibility used below are \cite[Tags 03V2 and 0GL0]{stacks}.
+For the character summand over $E$ use the ordinary point formula on the twists
+$t^p-t=v\cdot x+b$ for $b\in\mathbb F_p$: after translation
+over $k$ their Frobenius actions differ by deck translations.
+Over extensions use $b$ in the extension field with prescribed
+field trace. Indeed for $c^p-c=b$ we have
+$c^{p^a}-c=\operatorname{Tr}(b)$. A base point with phase
+trace $s$ has $p$ lifts exactly at twist trace $-s$ and none
+otherwise. Averaging the twisted counts against
+$\psi(-\operatorname{Tr}(b))$ thus gives the phase sum and
+on cohomology selects the corresponding character idempotent.
+
+For every extension $q'=p^a$ the alternating trace on that
+summand equals, by the trace formula and radial summation,
+\[
+ 1+q'\#(X\cap H_v)(\mathbb F_{q'})-\#X(\mathbb F_{q'}),
+ \qquad H_v=\{v\cdot x=0\}.
+\]
+Indeed the character composed with field trace stays
+nontrivial. A projective point contributes $q'-1$ on
+the hyperplane and $-1$ otherwise. The two projective
+families over $\Z[1/\ell]$ and the dual projective space
+over it are proper. Constructibility and proper base change
+for fixed $\mathbb F_\ell$ coefficients bound the sum of
+their fibre Betti numbers uniformly, hence also the rational
+Betti numbers by the following argument.
+The inverse limit of finite compact cohomology groups with
+$\Z/\ell^r$ coefficients is compact, and its quotient by
+$\ell$ injects into the mod-$\ell$ group by the multiplication
+triangle. Lifts of a basis of that quotient generate: successive
+approximation converges since $\ell^r$ kills the $r$th stage. Extension
+of scalars to $E$ does not change ranks. The right side
+is therefore a signed power sum of bounded total multiplicity,
+with the factor $q'$ multiplying the corresponding eigenvalues
+by $p$. Equality for every $a\ge1$ identifies signed
+multiplicities of nonzero eigenvalues by Vandermonde inversion.
+After cancellation the trace at $a=1$ is $O(p^{4+j/2})$
+uniformly. 
+Alternatively the entire compact Betti number of the twisted
+cone is at most $1+b(X)+b(X\cap H_v)$. Indeed apply proper
+excision at the vertex to the tautological line bundle on $X$
+mapping to $Y$ (a closed incidence in $X\times Y$), pulling
+back the character sheaf. The exceptional fibre is $X$. On
+integrating along the bundle with compact supports the result
+vanishes off $X\cap H_v$ by character orthogonality on a line
+as above. On the section locus it is the constant sheaf with
+twist $(-1)$ and shift $[-2]$ by bundle trivializations and
+the canonical trace on the affine line. Base change for
+compact supports and localization give the asserted bound
+from the long exact sequence.
+
+Multiplication by $p$ proves \eqref{eq:level}
+at exponent one for nonzero reduction.
+
+\section{Two estimates at high powers}\label{sec:powers}
+
+Enlarge the exceptional set $S$ of primes to include $2,3$ and
+all primes required in the geometric arguments. We explain the
+minor change at $S$ once. Fix a coset $x_0+W\Z^9$, with $W$
+supported on $S$, on which some first derivative and some order-seven
+Hessian minor of $C$ have fixed finite valuation at each prime of $S$.
+The choices can differ between primes. The local hypothesis and
+Lemma~\ref{lem:rank} permit this choice, as detailed in
+Section~\ref{sec:circle}. Put
+\[
+      F(x)=C(x_0+Wx),\qquad H(x)=\nabla^2 F(x).
+\]
+The same fixed-valuation conditions hold for $F$. Write
+$S_q(v;F)$ for the sums with $C$ replaced by $F$, and use
+\[
+        a_q(v)=q^{-5} S_q(v),\qquad
+        A_q(v)=q^{-5}\max_{\lambda\bmod q}^*|S_q(\lambda v;F)|.
+\]
+Here $A_q$ is multiplicative, and $A_q=|a_q|$ when $q$ is
+prime to $S$, by the change of variables and homogeneity.
+In local estimates we work with $C$ at good primes and with
+$F$ at the remaining ones.
+
+\subsection{Taylor expansion and the mass on classes}
+
+For $q=A^2T$ with $\rad T\mid A$ the Taylor estimate
+in the spirit of \cite{bbgw} is
+\begin{equation}\label{eq:taylor}
+ q^5 A_q(v)\le A^{10}T\sum_{\alpha\bmod A}^*
+     \sum_{\substack{y\bmod A,\ F(y)\equiv0\bmod A\\
+                 \alpha\nabla F(y)\equiv-v\bmod A}} G(y),
+\end{equation}
+where $G(y)$ is the maximum over $d$ and unit $\gamma$ of
+\[
+ \left|\sum_{z\bmod T}\e_T\left(d\cdot z+
+       \gamma\big(\tfrac12 z^t H(y)z+A F_3(z)\big)\right)\right|
+\]
+and $F_3$ is the top form. We use the local convention above
+also in this formula. For a composite modulus use $F$
+throughout. To verify the estimate before taking the unit
+maximum, fix the twist $\lambda$. Write the scalar and point as
+\[
+ \beta+ATs,\quad y+Az+ATw,\qquad
+ \beta\bmod AT,\quad y\bmod A,\quad z\bmod T,\quad
+ (s,w)\bmod A .
+\]
+The quadratic and higher terms in the last lifts disappear
+since $q\mid (AT)^2$. Summing in $(s,w)$ gives zero unless
+$F(y)=0$ and $\beta\nabla F(y)+\lambda v=0$ modulo $A$,
+and gives $A^{10}$ otherwise. The unit condition on $\beta$
+depends only on its reduction modulo $A$. Put
+$\beta=\lambda\alpha+A k$ modulo $AT$, with $k\bmod T$.
+Using fixed lifts, the remaining phase in the exponential,
+modulo one, is exactly
+\[
+ \frac{\beta F(y)+\lambda v\cdot y}{q}
+ +\frac{d\cdot z+\beta(\tfrac12 z^tH(y)z+A F_3(z))}{T},
+ \qquad
+ d=\lambda\frac{\alpha\nabla F(y)+v}{A}+k\nabla F(y).
+\]
+The numerator quadratic is integral also at two, by the
+even diagonal of the Hessian. Taking absolute values after
+the $z$-sum and bounding each of the $T$ scalar lifts proves
+\eqref{eq:taylor} with a right side independent of $\lambda$.
+At odd primes if $A=p^a$ and
+$T=p^t$, $t\ge2$, each term can also be restricted to
+\begin{equation}\label{eq:extra}
+       \frac{v+\alpha\nabla F(y)}{p^a}\bmod p
+                \ \in\ \im H(y)+\langle\nabla F(y)\rangle.
+\end{equation}
+Indeed average the $z$-sum over translations by $p^{t-1}w$.
+Orthogonality retains only $z$ with
+$d+\beta H(y)z=0\bmod p$, since $p\mid A$. Substituting $d$
+proves necessity. Changing the lifts of $\alpha,y$ changes
+the quotient modulo $p$ by a multiple of the gradient plus
+a vector in the Hessian image. This is the extra digit
+argument in \cite{tools}. For the homogeneous convention
+$2\nabla C(y)=M(y)y$, so the gradient line can even be
+omitted at good primes. We retain the weaker form for clarity.
+
+Take now a good prime and $e=3a+j\ge3$, $j=-1,0,1$. Put
+$t=a+j$ so that $2a+t=e$. Each term on the right of
+\eqref{eq:taylor} belongs to a unique class of $v$ modulo
+$p^a$. Its mass is the full term including $A^{10}T$, counted
+once, even when we retain \eqref{eq:extra}. We record bounds
+for sums of these masses.
+
+\begin{lemma}\label{lem:mass}
+Up to a factor $K^e$ for a fixed $K$, the masses divided by
+$p^{9e}$ are bounded as follows. Write $u=\rank H(y)\bmod p$,
+meaning the rank over the residue field.
+\[
+ \begin{array}{c|c|c}
+ \text{terms}&\text{normalized mass}&\text{support in the next digit}\\\hline
+ e=5 & p^{-1/2} &\\
+ j=-1,\ e\ge8 &p^{-1}&\\
+ j=0 &p^{-3/2}&\\
+ j=1,\ u\ge6 &p^{-4}&\\
+ j=1,\ u\le5 &p^{-3}&\text{at least three equations}
+ \end{array}
+\]
+For terms singular modulo $p$ one may use $p^{-2},p^{-4},p^{-5}$
+for $j=-1,0,1$, respectively, still up to $K^e$.
+\end{lemma}
+\begin{proof}
+Let $h_i$ count the elementary divisors of $H(y)$ with valuation
+at most $i$ for $0\le i<a$, so $h_0=u$. Then
+\[
+     G(y)\le p^{9t-\frac12\sum_{i<a}h_i-jh_{a-1}/2}.
+\]
+For an integral quadratic polynomial $Q$ in nine variables
+with Hessian $H_Q$, differencing the square of its sum modulo
+$n$ and completing the linear sum gives
+\[
+ \left|\sum_{x\bmod n}\e_n(Q(x))\right|^2
+ \le n^9\,|\ker(H_Q\bmod n)|.
+\]
+Indeed the only surviving increments $k$ have $H_Q k=0$
+modulo $n$. This inequality includes even $n$. For $n=p^t$
+and $H_Q=\gamma H(y)$ the kernel size is
+$p^{9t-\sum_{i<t}h_i}$ when $t\le a$, since a Smith entry
+of valuation $s$ contributes $p^{\min(s,t)}$. This proves
+the bound when the cubic term drops out, including the omission
+of $h_{a-1}$ for $j=-1$.
+
+For $t=a+1$ write $z=w+p x$ with $w\bmod p$. The term
+$p^a F_3(z)$ is constant on this class modulo $p^{a+1}$.
+The inner sum modulo $p^a$ has quadratic matrix $\gamma pH(y)$
+and linear coefficient $d+\gamma H(y)w$. At an odd prime the
+quadratic part vanishes on the kernel of the matrix modulo
+$p^a$. Translation in that kernel therefore forces the linear
+coefficient into its annihilator, precisely the image of
+$pH(y)$ by symmetry and Smith form. For a Smith entry
+$p^s$ with $s<a$, reduction modulo $p^{s+1}$ fixes the
+corresponding transformed coordinate of $w$ modulo $p$
+if there is a solution. Hence at most $p^{9-h_{a-1}}$
+classes contribute. The extra $p$ in the matrix shifts every
+valuation up by one, so differencing each inner sum gives
+\[
+ G(y)\le p^{9-h_{a-1}}p^{9a-\frac12\sum_{i<a-1}h_i},
+\]
+also for $a=1$ with the empty sum. This is the claimed
+last-rank correction.
+
+Count $y$ with a fixed profile. The first digit costs
+$O(p^{D_0(u)})$ and each subsequent digit with $h_i=h$ costs
+$O(p^{D(h)})$, with
+\[
+ \begin{array}{c|cc}
+           &D_0(u)&D(h)\\ \hline
+  \text{smooth}&\Delta(u)&\min(8,h+3)\\
+  \text{singular}&\min(4,9-u,\max(0,2u-3))&\min(9,h+3).
+ \end{array}
+\]
+For the singular row use the proof of \eqref{eq:sing}, with
+the origin included. All fixed strata spread out. For the
+later digits, diagonalize the old symmetric matrix by
+congruence over $\Z_p$ at any chosen lift. At an odd prime
+one can split off a vector of minimal valuation, testing sums
+of two vectors as well. On adding $p^i z$, eliminate the
+$h_{i-1}$ entries of valuation below $i$. In the diagonal basis the old upper
+block $D$ is replaced by $D+p^i B=D(1+p^iD^{-1}B)$.
+The parenthesis is unimodular since every valuation in $D$
+is below $i$. The inverse thus has entries of valuation at
+least $1-i$, and elimination of the off-diagonal block
+divisible by $p^i$ is integral. The correction on
+the lower block vanishes modulo $p^{i+1}$ since $2i-(i-1)>i$.
+After division by $p^i$, this block modulo $p$ is a constant
+plus the restriction of $M(z)$ to the remaining space.
+Its rank is $h_i-h_{i-1}$. Apply \eqref{eq:block}, and for
+smooth points also the nontrivial equation from lifting $C=0$.
+We take the smaller of these two separate bounds, so no
+independence between the rank and lifting conditions is required.
+The point bounds are uniform: the rank loci are cut out by a
+bounded number of minors of bounded degree, hence have bounded
+degree by B\'ezout. A variety of dimension $d$ and total degree
+$D$ has at most $Dp^d$ rational points: on each positive-dimensional
+geometric component slice by a nonconstant coordinate, use the
+degree bound for each of its $p$ fibres and induct on dimension.
+
+After summing over $\alpha$ and dividing by $p^{9e}$ the
+base exponent before the ranks and digit counts is
+$10a+t+a+9t-9e=-6a+j$. The total exponent is bounded by
+\[
+    -6a+j+ f(u)+\sum_{i=1}^{a-1}g_1(h_i)-j h_{a-1}/2,\qquad
+ f(u)=D_0(u)-u/2,\quad g_1(h)=D(h)-h/2 .
+\]
+In the smooth row we have $f\le9/2$ and $g_1\le11/2$.
+In the singular row $D_0(u)$ is bounded successively by
+$0,0,1,3,4,4,3,2,1,0$ for $u=0,\ldots,9$.
+Thus $f\le2$, $D_0(u)-u\le0$ and $g_1\le6$.
+For $j=0$ the exponents are at most $-1-a/2$ and $-4$,
+respectively. For $j=-1$ necessarily $a\ge2$. The last
+digit costs $D(h_{a-1})\le8$ or $9$ after correction.
+The resulting bounds are $(1-a)/2$ and $-2$.
+For $j=1$ and $a=1$ the exponent is $-5+D_0(u)-u$,
+at most $-3$ in the smooth row and at most $-4$ there
+if $u\ge6$. In the singular row it is at most $-5$.
+For $j=1$ and $a\ge2$ the corrected last digit costs
+$D(h_{a-1})-h_{a-1}\le3$, at most two in the smooth
+row if $u\ge6$. This gives at most $-(5+a)/2$ for smooth
+terms, one less for $u\ge6$, and at most $-6$ for singular
+terms. For $j=1$ and $u\le5$,
+\eqref{eq:extra} imposes at least $9-u-1\ge3$ independent
+affine equations in the next digit. The number of profiles
+and all implied constants are absorbed by $K^e$.
+\end{proof}
+
+At the finitely many primes of $S$ take $a=\lceil e/3\rceil$,
+$t=e-2a$ for $e\ge3$. The first derivative condition gives
+$O_p(p^{8a})$ choices of $y$ with $F(y)=0\bmod p^a$ by fixing
+eight coordinates and splitting the last into classes modulo
+$p^{k+1}$ for the fixed derivative valuation $k$. Two solutions
+in one class agree modulo $p^{a-k}$ by Taylor expansion.
+For $a\le k+1$ increase the fixed constant.
+If the selected minor has valuation $b_p$, the first seven
+Smith valuations sum to at most $b_p$. Hence the kernel modulo
+$p^t$ has size at most $p^{2t+b_p}$, giving
+$G(y)\ll_p p^{(9-7/2)t}$ by differencing, also at $p=2$.
+Here $0\le a-t\le2$, with $T=1$ allowed.
+Thus the normalized mass is
+\begin{equation}\label{eq:bad}
+               \ll_p p^{a-(5/2)t}\ll_p p^{-e/2}.
+\end{equation}
+Here and below a fixed prime subscript allows constants
+depending on the coset as well. For exponents one and two
+at $S$, use a constant bound and no class restriction.
+
+\subsection{The shorter dual sum}
+
+Let $r$ have only exponents at least three away from $S$,
+with arbitrary factors at $S$. Temporarily delete the factors
+of exponent one or two at $S$, a bounded change. Write
+\[
+ r=c^2 b,\qquad b\ \text{squarefree},\quad b\mid c,\qquad
+ b=b_1 b_2,\qquad b_1=\prod_{p^3\Vert r}p,\qquad m'=c/b.
+\]
+Here primes of $b_2$ occur to exponent at least five in $r$.
+
+\begin{lemma}\label{lem:gauss}
+For a box of radius $B\gg r^{1/3}$ about any centre, put
+$D=B^3/r$. Then
+\[
+ \frac{1}{B^9}\sum_{v\text{ in box}} A_r(v)
+ \ll_\eps r^{1/2+\eps}
+ \min\left\{ b_2,\
+        1+(m'/D)^{2/3}+b_2 D^{-3/2}\right\}.
+\]
+Both bounds hold on a progression $v\equiv v_1\bmod d$
+with $(d,r)=1$, using $B/d$ in place of $B$ in the
+normalization, the definition of $D$, and the lower bound
+on the radius.
+\end{lemma}
+\begin{proof}
+The deleted part $r_0$ divides $\prod_{p\in S}p^2$.
+Multiplicativity and $A_{r_0}(v)\le r_0^5$ reduce to the
+retained modulus. Replacing $D$ by $r_0D$ only decreases the
+second majorant. We now call the retained modulus $r$.
+
+Apply \eqref{eq:taylor} with $A=c$, $T=b$ and
+$G(y)\le b^{9/2} N_b(y)^{1/2}$, where $N_b(y)$ counts the kernel
+of $H(y)$ modulo $b$. Here one may work with the same $F$ at
+all primes, since the good prime estimates are unchanged by the
+invertible affine substitution. We have $b\mid c$, so the
+cubic in the auxiliary sum drops out even at two. Replace
+$F(y)=0\bmod c$ by $F(y)=0\bmod b$ \emph{before} Poisson
+summation, while all terms are nonnegative. The only remaining
+$v$-condition is $v\equiv-\alpha\nabla F(y)\bmod c$.
+For a class $v\equiv s\bmod c$ and box centre $v_0$, Poisson
+summation gives
+\[
+ B^{-9}\sum_{v\equiv s\bmod c}\exp(-|v-v_0|_2^2/B^2)
+ = \pi^{9/2} c^{-9}\sum_{h\in\Z^9}e^{-\pi^2|h|_2^2B^2/c^2}
+               \e\big(h\cdot(v_0-s)/c\big),
+\]
+where $\e(x)=\exp(2\pi i x)$. This Gaussian is at least
+$e^{-9}$ on the box. Insert the class above and sum over $y$
+before taking the triangle inequality in $h$. For the sum
+over the original box this gives
+\begin{align*}
+ B^{-9}\sum_v A_r(v)
+ &\ll r^{-5} c^{10} b^{11/2} c^{-9}
+   \sum_{\alpha\bmod c}^* \sum_{h\in\Z^9}
+       e^{-\pi^2 |h|_2^2 B^2/c^2}|\sigma(h,\alpha)|,\\
+ \sigma(h,\alpha)&=\sum_{\substack{y\bmod c\\ F(y)=0\bmod b}}
+       N_b(y)^{1/2}\e_c(\alpha h\cdot\nabla F(y)).
+\end{align*}
+The centre contributes only a phase. For a progression put
+$v=v_1+d z$ first. The same inequality holds with scale $B/d$
+and $\alpha$ multiplied by the inverse of $d$ modulo $c$.
+Indeed the new residue of $z$ is $d^{-1}(s-v_1)$ and the
+translation contributes only another phase independent of $y$.
+All ensuing estimates are uniform in the scalar unit.
+
+For every $h$ the trivial bound on $\sigma$ is $O_\eps(c^{9+\eps})$.
+Indeed $\Delta(i)+(9-i)/2\le9$ for all ranks by
+Lemma~\ref{lem:bounds}, so the first digit with its kernel weight
+costs at most $O(p^9)$, and the remaining digits cost $p^9$ each.
+Small primes in $S$ require only a fixed factor.
+There is also the bound
+\begin{equation}\label{eq:sigma}
+ |\sigma(h,\alpha)|\ll_\eps
+    (cb)^{9/2} b_2 c^\eps\, |\ker(M(h)\bmod m')|^{1/2}.
+\end{equation}
+Since $(b_1,c_2)=1$ for $c_2=c/b_1$, CRT splits $\sigma$
+into two factors, with the additive scalar multiplied by local
+units. Use the trivial bound $O_\eps(b_1^{9+\eps})$ at $b_1$.
+Write $f_h(y)=h\cdot\nabla F(y)$ and $\beta$ for the
+resulting scalar unit modulo $c_2$. Put
+\[
+ U_s=\sum_{\substack{y\bmod c_2\\y\equiv s\bmod b_2}}
+                   \e_{c_2}(\beta f_h(y)).
+\]
+Both the indicator and the weight in this factor of $\sigma$
+are constant on the class $s$. Cauchy--Schwarz bounds the
+square of the factor by
+\[
+ \left(\sum_{s\bmod b_2}N_{b_2}(s)\right)
+ \left(\sum_{s\bmod b_2}|U_s|^2\right).
+\]
+At rank $i$ the first factor costs locally
+$O(p^{\tau(i)+9-i})=O(p^{11})$ by Lemma~\ref{lem:bounds}.
+Thus it is $O_\eps(b_2^{11+\eps})$. For the second use
+$c_2=b_2m'$ to write it exactly as
+\[
+ \sum_{z\bmod m'}\sum_{y\bmod c_2}
+    \e_{c_2}\big(\beta(f_h(y+b_2z)-f_h(y))\big).
+\]
+There is no remaining congruence on $y$. The linear part of
+the difference in $y$ is $b_2y^t W^3 M(h)z$ by symmetry
+of the third derivatives. Thus only $W^3 M(h)z=0\bmod m'$
+survives. The constant phases can be discarded for an upper
+bound, at cost $c_2^9$ per surviving $z$. Multiplication by
+$W^3$ on the image increases the kernel size by at most
+$\gcd(W^3,m')^9\le W^{27}$. Finally
+$b_1^9 b_2^{11/2}c_2^{9/2}=(cb)^{9/2}b_2$,
+which proves \eqref{eq:sigma}.
+
+For $|h|\le L$, $L\ge1$, and rational rank $i$, a nonvanishing
+minor has size $O(L^i)$. If $s_1,\ldots,s_i$ are the
+nonzero integral Smith factors, their product divides this
+minor. Hence
+\[
+ |\ker(M(h)\bmod m')|=(m')^{9-i}\prod_{j=1}^i\gcd(s_j,m')
+                      \ll (m')^{9-i}L^i,
+\]
+including rank zero with empty product. Thus by
+\eqref{eq:rat} the total of \eqref{eq:sigma} at this rank is
+\[
+              \ll_\eps c^{9+\eps} b_2 (L^3/m')^{i/2}.
+\]
+Put $L_0=c/B$. When $L_0\ge1$, apply this bound first with
+$L=L_0$ and then with $L=2^k L_0$, $k\ge1$, on successive
+shells. The loss $2^{3ki/2}$ is summable against
+$\exp(-\pi^2 4^{k-1})$. Since $L_0^3/m'=1/D$ and $D\gg1$,
+the total costs $O_\eps(c^{9+\eps}b_2)$ at all ranks and
+$O_\eps(c^{9+\eps}b_2D^{-3/2})$ at ranks at least three.
+For the second estimate use the trivial bound at ranks zero
+through two, costing $O_\eps(c^{9+\eps}(1+L_0^2))$ by the
+same shells and \eqref{eq:rat}. If $L_0<1$ the trivial bound
+summed over the full Gaussian costs $O_\eps(c^{9+\eps})$.
+Finally $L_0^2=(m'/D)^{2/3}$ and the common prefactor after
+counting the scalar units is at most
+\[
+ r^{-5}c^{10}b^{11/2}c^{-9}\cdot c\cdot c^9=c b^{1/2}=r^{1/2}.
+\]
+This proves both assertions.
+\end{proof}
+
+\section{A uniform estimate for the cube-free part}\label{sec:sieve}
+
+We isolate the contributions for which a small power can be
+saved. This will leave only a product of ordinary prime sums.
+Throughout, $D\ge1$ is a scale for cube-free $l$ prime to $S$.
+A frequency is nonzero over $\Z$, though its reduction may vanish.
+The letter $J$ denotes its rational level in
+Proposition~\ref{prop:levels}. Define
+\[
+ E(l,v)=\prod_{\substack{p^e\Vert l\\ e=2\ \text{or}\ v\bmod p\in Z_1}}p^e .
+\]
+Thus $E(l,v)=l$ for $J>0$. We allow $l=1$. Dyadic sizes include
+one and are understood up to absolute constant factors. In this
+section all parameters, including the original centre of the
+frequency box, are bounded by fixed powers of a parameter $P_0\ge2$.
+We write $\lll$ for an upper bound up to $O_\eps(P_0^\eps)$
+for every $\eps>0$.
+
+Fix an integer $m\ge1$ and take $v=v_1+m z$ with $z$ in any box of radius
+$Y\ge1$. Require $(l,m)=1$. For a squarefree $Q_0\mid m$
+impose three independent affine equations on
+$z\bmod p$ for every $p\mid Q_0$. Their coefficients can
+depend on the prime and on the progression, and are fixed
+independently of $l$. Take $Q_0=1$ when imposing none. Set
+\[
+     Z=Y^3/D,\qquad H_0=\min(Q_0,Z)\quad\text{when }Z\ge1 .
+\]
+
+\begin{proposition}\label{prop:sieve}
+With $\delta=1/6$ and any dyadic size $E$,
+\[
+ \frac1{DY^9}\sum_{l\asymp D}\ 
+     \sum_{\substack{z\text{ as above},\ v\ne0\\E(l,v)\asymp E}}
+              |a_l(v)|
+     \lll E^{-\delta}
+        \begin{cases}
+           Z^{-13/6} & Z\le1,\\
+           H_0^{-1} & Z\ge1 .
+        \end{cases}
+\]
+For one fixed nonzero $v$ of size $P_0^{O(1)}$ we also have
+\begin{equation}\label{eq:single}
+     D^{-1}\sum_{\substack{l\asymp D\\ E(l,v)\asymp E}}
+                      |a_l(v)|\lll E^2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For each level $i>J$ and exponent $e=1,2$ group the primes
+at that level and exponent into a squarefree product $r_k$
+of size $R_k$. Write $d_k=R_k^e$ and $b_k=c_i-1$. Use the lower
+bounds $c_i,\rho_J$ in Proposition~\ref{prop:levels} as
+numerical values. Products not present have size one.
+Only logarithmically many choices of sizes per group occur.
+We use integral homogeneous equations for the nested cones
+in Proposition~\ref{prop:levels}, enlarging $S$ in advance so
+that these equations cut out their reductions set-theoretically.
+Thus no prime in $l$ can have level below $J$.
+
+After fixing the products, the remaining moduli have size
+$D_*=D/\prod d_k$ and all their primes have level $J$.
+By \eqref{eq:level}, counting the remaining moduli and dividing
+by $D$, the cost before counting the products and the vectors is
+\begin{equation}\label{eq:cost}
+                D_*^{J/2}\prod_k d_k^{i_k/2-1}.
+\end{equation}
+Fixed constants per prime and the dyadic subdivisions are absorbed
+in $\lll$. At $J=0$ specify also the size $D_{\rm sq}$ of the
+square part in the residual cube-free modulus. Summing over square roots of size $D_{\rm sq}^{1/2}$
+and at most $O(D_*/D_{\rm sq})$ complementary factors saves $D_{\rm sq}^{-1/2}$ in \eqref{eq:cost}.
+Here $E\asymp D_{\rm sq}\prod d_k$. For each fixed $v$ the
+products $r_k$ have at most $O_\eps(P_0^\eps)$ choices since
+each divides a nonzero defining equation evaluated at $v$.
+Thus any group can be left out of the vector and product count
+while still paying its exponent in \eqref{eq:cost}. In particular
+\eqref{eq:single} follows since $J\le4$ and $i_k\le6$.
+
+\subsection*{A simultaneous progression sieve}
+
+We give a direct variant of the stratified sieve of \cite{bbgw}.
+The gain from the extra equations will come from the same
+coordinate count as the geometric savings. In particular we
+will never need to assume that the two savings are independent.
+
+Write $\rho=\rho_J$. Omit groups with $b_k\le\rho$ from the
+count using the fixed-vector divisor bound, retaining their
+prices in \eqref{eq:cost}. For the remaining groups proceed as
+follows.
+Let $U$ be the rational closure of dimension at most $n=9-\rho$,
+and write $V_k$ for the fixed closed reduction locus of dimension
+at most $8-b_k$. The points being counted belong to $U$ and
+avoid all $V_k$ in characteristic zero. Empty loci can be removed
+after excluding finitely many primes.
+
+Use finitely many fixed integral linear coordinate systems, each
+invertible over $\Q$, with the following properties. Projection to
+the first $n$ coordinates is finite on $U$. For each $k$, projection
+to the first $8-b_k$ coordinates is finite on $V_k$, and the first
+$9-b_k$ coordinates of the particular point being counted lie
+outside the closure of the corresponding projection of $V_k$.
+Indeed the first two requirements are simultaneous generic linear
+Noether normalizations. Indeed for a cone of dimension at
+most $a$ the common kernel of $a$ general linear forms misses
+its projectivization by dimension. Modulo these forms the
+graded coordinate ring is finite-dimensional: the radical of
+their ideal contains the positive-degree ideal by the
+Nullstellensatz. Lifting a homogeneous basis of that quotient
+and inducting on degree gives finite generation as a module
+over the selected forms. This proves finiteness, including
+for reducible cones. For a fixed point
+outside $V_k$, a general affine fibre of codimension $9-b_k$
+through it misses $V_k$: projectivize the directions from that
+point to $V_k$, of dimension at most $8-b_k$, and avoid their
+closure with the kernel. Adding another coordinate to a finite projection preserves
+finiteness, hence the larger projection has closed image.
+All requirements thus hold on a nonempty open of flags, with
+rational choices dense. The opens of points separated by each
+such fixed flag cover the indicated locally closed set and admit
+a finite subcover by Noetherianity. Clear denominators and discard
+finitely many primes so the defining equations and monic integral
+dependence relations specialize. Alternatively primes in this
+fixed finite set can be deleted from each squarefree product at
+bounded cost.
+
+Write $M$ for a chosen coordinate matrix and $w=Mz$.
+The image box lies in a box of radius $O(Y)$ and we can ignore
+the sublattice condition for an upper bound. Work in the order
+$w_1,\ldots,w_n$. The corresponding coordinates of $v$ are
+$(Mv_1)_i+mw_i$. The last $9-n$ coordinates have boundedly
+many completions by finiteness, uniformly in the first $n$.
+At primes of $Q_0$ dividing $\det M$ drop the equations at
+bounded cost (the product so dropped divides a fixed integer).
+At every other prime of $Q_0$ row reduce the three equations
+in $w$ with columns ordered from last to first. A pivot in
+column $i$ now prescribes $w_i$ in terms of earlier coordinates.
+Let $q_i$ be the product of primes using that pivot, including
+pivots in columns beyond $n$. Thus
+\[
+ \prod_{i=1}^9q_i\asymp Q_0^3,\qquad q_i\mid Q_0.
+\]
+
+For each retained group, immediately after coordinate $9-b_k$
+(which is at most $n$), enumerate $r_k$ among divisors of
+a nonzero value of a defining polynomial of the projected
+closure evaluated on the chosen prefix of $Mv$. Use a fixed
+finite list of integral equations and take the first nonzero
+one. If all vanish this flag need not count the point.
+The polynomial values have size $P_0^{O(1)}$, so the branching
+cost is $\lll 1$. For each subsequent coordinate a monic
+relation over the first $8-b_k$ coordinates gives boundedly
+many residues modulo each prime of $r_k$. Multiplication by
+$m$ is invertible at these primes. Thus the cost of coordinate
+$i\le n$ by CRT is
+\[
+ \lll \max(1,Y/A_i),\qquad
+ A_i=q_i\prod_{k:\,9-b_k<i}R_k .
+\]
+Indeed the $r_k$ are pairwise coprime and prime to $Q_0$,
+and the bounded number of roots per prime costs $\lll1$.
+Here and above the divisor estimates follow by bounding
+$a+1$ by $p^{\eps a}$ for sufficiently large $p$ and absorbing
+the finite remaining primes into constants, with $\eps$
+rescaled for the bounded number of steps.
+
+Let $I\subseteq\{1,\ldots,n\}$ consist of coordinates for which
+$Y/A_i\ge1$, and put $t=9-|I|$. The set need not be an initial
+segment. At most $t$ pivots per prime can be lost and at least
+$(b_k-t)_+$ of the last $b_k$ coordinates remain in $I$.
+Here $x_+=\max(x,0)$. In particular a prime may spend all
+its pivots outside $I$ only if $t\ge3$. Multiplication and division by $Y^9$
+give the following bound for the tuple count $N$ on this flag:
+\begin{equation}\label{eq:geo}
+  N/Y^9\lll Y^{-t} Q_0^{-(3-t)_+}
+       \prod_k R_k^{-(b_k-t)_+},\qquad \rho\le t\le9 .
+\end{equation}
+Omitted groups have exponent zero. This also covers an empty
+group list and the case of no remaining free coordinates.
+
+\subsection*{Paying the local prices}
+
+Put $s=\min(t,13/2)$. As $Y\ge1$,
+$Y^{-t}\le D^{-s/3}Z^{-s/3}$. For every group of level $i$
+and exponent $e$, its saving per power of $d_k$ after
+\eqref{eq:cost} is at least
+\[
+ \frac{s}{3}+\frac{(b_k-t)_+}{e}-(i/2-1)
+ \ \ge\ \frac{\min(b_k,13/2)}{3}-(i/2-1)
+ \ \ge\ \frac16 .
+\]
+The first inequality uses $e\le2$ if $t<13/2$, and otherwise
+uses just the cap. The six $b_k$ values in order are
+$0,1,2,4,5,7$. When $J>0$, the residual saving on $D_*$
+is at least $\min(\rho_J,13/2)/3-J/2\ge1/6$ by the rational
+table. When $J=0$ the residual modulus has price one before
+the square saving $D_{\rm sq}^{-1/2}$. Consequently the saving
+on $E$ is at least $E^{-1/6}$ throughout. The unused factor is
+\[
+ Z^{-s/3}Q_0^{-(3-t)_+}
+ \le\begin{cases}
+ Z^{-13/6}&Z\le1,\\
+ H_0^{-1}&Z\ge1,
+ \end{cases}
+\]
+since $s/3+(3-t)_+\ge1$. Summing the bounded number of flag
+and coordinate choices and the logarithmic subdivisions proves
+the result.
+\end{proof}
+
+\section{Removing the exceptional factors}\label{sec:mixed}
+
+Write $q=rl$ where $r$ contains the full factors at $S$ and the
+prime powers of exponent at least three elsewhere. The remaining
+$l$ is cube-free. For $v\ne0$ put
+\[
+             b(q,v)=r E(l,v),\qquad B=X^{1/3},\quad q\asymp X .
+\]
+We will need a bound with no arbitrary small power of $X$ in it.
+Throughout, a box has sides parallel to the coordinate axes and
+$|v|$ is the maximum norm.
+
+\begin{lemma}\label{lem:large}
+With $\kappa=1/500$, for every $R,E\ge1$
+and every box $\mathcal V$ of radius $B$ and centre $v_0$,
+\[
+ \frac1{X B^9}
+  \sum_{\substack{q\asymp X\\r\asymp R}}\ 
+   \sum_{\substack{0\ne v\in\mathcal V\\ E(l,v)\asymp E}} A_q(v)
+    \ll_\eps (2+X+|v_0|)^\eps(RE)^{-\kappa}.
+\]
+\end{lemma}
+\begin{proof}
+Use $\lll$ as above with $P_0=2+X+|v_0|$. Put $D=X/R$,
+so $l\asymp D$. Replacing scales less than one by one when
+they are within a fixed factor is harmless. By \eqref{eq:single}
+and the first estimate of Lemma~\ref{lem:gauss}, the expression
+is
+\begin{equation}\label{eq:roughG}
+       \lll E^2 \sum_{r\asymp R}r^{-1/2} b_2
+                     \lll E^2 R^{-1/20}.
+\end{equation}
+Indeed the Euler series with an extra weight $r^{1/20}$
+converges. Away from $S$ the local excess is
+$O(p^{-27/20}+p^{-5/4})$ from the geometric tails starting
+at exponents three and five, respectively. The factors at
+$S$ are finite geometric sums or convergent series.
+We shall prove a complementary bound $\lll R^\eta E^{-\delta_0}$
+for $\delta_0=1/8$ and $\eta=1/10000$.
+
+Write $m$ for the product of the class moduli $p^a$ in
+Section~\ref{sec:powers} (factor one for powers below three at $S$), and set $T=m^3/r$. Among the good
+prime powers in $r$ use the following squarefree products
+of their primes:
+\[
+ \begin{array}{c|c}
+ P_5&e=5\\
+ P_-&e=3a-1\\
+ Q_+&e=3a+1\\
+ Q_0&e=3a+1,\quad u\le5\\
+ Q_c&e=3a .
+ \end{array}
+\]
+Here $P_5\mid P_-$ and $Q_0\mid Q_+$. Only $Q_0$ depends on the particular Taylor term.
+For clarity, the local right sides of \eqref{eq:taylor}
+and their bounded analogues at small powers in $S$, divided
+by $p^{9e}$, give after multiplication
+\[
+ A_r(v)\le r^4\sum_\lambda \mu_\lambda
+       {\bf1}_{v\equiv v_\lambda\bmod m}
+       {\bf1}_{\mathcal E_\lambda((v-v_\lambda)/m)} .
+\]
+Here $\lambda$ indexes a tuple of local terms,
+$\mu_\lambda$ is the product of their nonnegative normalized
+masses and the second indicator is evaluated only in the
+specified class. At each $p\mid Q_0$, substitute
+$v=v_\lambda+mz$ into \eqref{eq:extra}. Its coefficient
+$m/p^a$ is a unit modulo $p$. Retain any three independent
+equations in $z$ there, dropping any others, to obtain
+$\mathcal E_\lambda$. All choices precede the sum over $l$.
+The unit maximum can be taken locally because CRT identifies
+units with tuples of units. Dividing the gradient congruence
+by a unit just relabels the scalar, and changing a scalar lift
+adds a multiple of the gradient in \eqref{eq:extra}. We have $T\gg P_-/Q_+$
+because the factors of $T$ at $S$ lie between fixed positive constants. In summing over $r$ we split all products
+into dyadic sizes, and use their names for those sizes as well.
+With $r_S$ denoting the part supported on $S$, the total of
+the normalized masses in each block is
+\begin{equation}\label{eq:totalmass}
+     \lll R^\eta r_S^{-1/2}\,P_5^{1/2} Q_c^{-1/2}
+                              Q_+^{-3} Q_0 .
+\end{equation}
+For this rule we sum each prime at cost one power of that
+prime beyond the cost in Lemma~\ref{lem:mass}. Thus the local exponents after this charge are
+$1/2,0,-1/2,-3,-2$ for fifth powers, other minus powers,
+central powers, and plus powers of high and low rank respectively.
+Formally, after factoring out the displayed bound, sum the remaining weights $1/\rad(r/r_S)$. Here we have included
+in $S$ the primes with $p^\eta<K$ so that the factors $K^e$
+have already been paid by $O(R^\eta)$. The remaining sum with weight
+$r^{-\eps}$ converges by Euler products, with the finite
+set $S$ costing constants. In fact a good prime contributes
+at most $1+2p^{-1-3\eps}/(1-p^{-\eps})$, allowing the two
+possible rank groups. The factor two is per prime, not per
+Taylor term, since each row already sums its masses. We set aside $R^\eta$ in the following comparisons and
+restore it at the interpolation step.
+
+For each fixed $r$ use the actual scale $D_r=X/r\asymp D$.
+Then $Y=B/m$ gives $Y^3=D_r/T$ exactly. When $Y\ge1$,
+the normalizing factor multiplying each mass after applying
+Proposition~\ref{prop:sieve} is
+\[
+ \frac{r^4D_rY^9}{XB^9}=\frac{r^3}{m^9}=T^{-3}.
+\]
+As usual scales slightly below one may be rounded at bounded
+cost. The proposition applies with $P_0=2+X+|v_0|$ since
+$m$ is polynomially bounded in $X$, the residue representative
+can be chosen of size $O(m)$, and $(l,m)=1$.
+For $T\ge1$, Proposition~\ref{prop:sieve} costs
+$E^{-\delta}T^{13/6}$. The remaining factor in
+\eqref{eq:totalmass} times $T^{-5/6}$ is bounded since it is at most a constant times
+$P_-^{-1/3}Q_+^{-7/6}$ by $P_5\le P_-$ and $Q_0\le Q_+$. For $T\le1$ retain the extra
+equations at $Q_0$. The sieve costs
+$E^{-\delta}\max(Q_0^{-1},T)$ up to constants. For the first
+option the remaining factor is bounded by
+$P_5^{1/2} P_-^{-3}$, and for the second by
+$P_5^{1/2}P_-^{-2} Q_0/Q_+$. Comparisons within constant
+factors of $T=1$ use either bound without the extra equations.
+
+If $Y<1$ there are boundedly many vectors per class. Apply
+\eqref{eq:single} using $E\ll D$. The conversion factor is
+now $r^4D_r/(XB^9)=D_r^{-3}$, giving
+\begin{equation}\label{eq:short}
+      \lll P_5^{1/2} Q_+^{-2} Q_c^{-1/2} D^{-1}.
+\end{equation}
+The short-box split must be made on the original sum.
+Indeed $Y$ and the following threshold depend only on $r$.
+On the subset
+$D\ge P_5^{4/7}Q_+^{-3/2}$ use \eqref{eq:short}:
+$P_5^{1/2}\le D^{7/8}Q_+^{21/16}$, leaving at most
+$D^{-1/8}$. On the complementary subset start afresh with
+$A_r(v)$, before Taylor expansion. No rank condition or class
+is retained. For each $v\ne0$ use \eqref{eq:single} on $l$,
+at cost $E^2\ll D^2$, then sum $A_r$ over the entire box
+using the second estimate of Lemma~\ref{lem:gauss}. Its
+radius hypothesis holds because $B^3=X\gg r$. This gives
+\begin{equation}\label{eq:shortG}
+ \lll \sum_{r\asymp R} r^{-1/2}
+      \left(D^2+(m')^{2/3}D^{4/3}+b_2 D^{1/2}\right).
+\end{equation}
+For explicit verification replace $D$ by its upper bound.
+After charging one power per prime, the three exponents at
+a good $p^e$ before including the powers of $D$ are
+\[
+  1-e/2,\qquad 1-e/2+\tfrac23(\lfloor e/2\rfloor-(e\bmod2)),
+    \qquad 1-e/2+\mathbf 1_{e\ge5,\ e\ {\rm odd}} .
+\]
+At $e=5$ they become $-5/14,-1/14,-3/14$ after the substitution.
+At $e=4$ the positive $1/3$ in the middle is more than covered
+by $Q_+^{-2}$. At $e=6$ the middle is zero. All other entries
+are nonpositive. More explicitly the middle exponent before substitution is
+$1-e/6$ for even $e$ and $-e/6$ for odd $e$.
+The other two decrease on each parity class after exponent five.
+At $S$ remove the prime charge and make no threshold
+substitution there, so all exponents are nonpositive.
+Sum with the same reciprocal radical weight as above.
+Thus \eqref{eq:shortG} is $\lll P_5^{-1/14}\ll D^{-1/8}$.
+In both short cases $E\ll D$. This is where the second
+Gaussian estimate is needed.
+
+Combining, the complementary bound is
+$\lll E^{-1/8}R^\eta$. Take weight $1/20$ on
+\eqref{eq:roughG} and $19/20$ on this bound. The net savings
+in $R,E$ are respectively
+$1/400-19\eta/20$ and $19/160-1/10$, both exceeding $1/500$.
+All finite exclusions, including those needed below for
+\eqref{eq:G}, are made before choosing the local coset.
+The good-prime mass constant is for $C$ alone.
+\end{proof}
+
+\subsection{The ordinary prime factors}
+
+At good primes define $G_p(v)=a_p(v)\mathbf 1_{v\bmod p\notin Z_1}$.
+Write $\mathbb E_p$ for averaging on $\mathbb F_p^9$.
+We have
+\begin{equation}\label{eq:G}
+  |G_p|\le K,\quad
+  \mathbb E_p |G_p|^2\le1,\quad
+  |\mathbb E_p G_p|\ll p^{-1/2}.
+\end{equation}
+Indeed, writing $N_p$ for the number of zeros in $\mathbb F_p^9$,
+Parseval and the projective estimate used above give
+\[
+ \mathbb E_p|a_p|^2
+   =p^{-10}\big((p^2-2p)N_p+p^9\big)
+   =1-1/p+O(p^{-3/2}).
+\]
+Here $N_p=p^8+O(p^{13/2})$ by the projective estimate
+and $S_p$ is the Fourier transform of
+$p{\bf1}_{C=0}-1$. Thus the negative term dominates the
+error after the initial finite exclusions. The mean before truncation is
+$p^{-5}(p-1)$. The removed set has density $O(1/p)$, so
+Cauchy--Schwarz suffices. For squarefree $k$ prime to $S$
+put $G_k=\prod_{p\mid k}G_p$, with $G_1=1$.
+
+\begin{lemma}\label{lem:ordinary}
+Let $k\le 2X$ be squarefree and prime to $S$. In a box
+of radius $L$ in $z$ with $L\ge X^\nu$, $\nu>0$, and with
+$(d,k)=1$,
+\[
+      L^{-9}\sum_z |G_k(v_1+d z)|^2 \ll C_\nu(k,X)
+      \quad\text{where}\quad
+      \sum_{k\le U} C_\nu(k,X)\ll_\nu U
+                     \quad(1\le U\le2X).
+\]
+Here one can use the same positive majorants for all progressions
+and boxes.
+\end{lemma}
+\begin{proof}
+Order the prime divisors increasingly and stop just before the
+product would exceed $X^\nu$. For the included primes complete
+the average by CRT and \eqref{eq:G}, covering the box by complete
+boxes of that period at bounded relative cost. For the $h$ remaining
+primes use $K^{2h}$, which suffices for $C_\nu(k,X)$.
+We verify the required bounded mean, extending this rule to
+all integers using distinct prime divisors.
+
+If $h\ge t$, the first omitted prime is at most
+$y=(2X)^{1/t}$, and the product of primes up to $y$ dividing $k$
+exceeds $X^\nu$. For large $t$ with this event possible,
+$y\gg t$ since $t$ distinct primes have product at least $t!$. Put $\lambda=(\log t)/(2\log y)$.
+Indeed $(2X)^{1/t}\ge(t!)^{1/t}\gg t$. Expand
+$\prod_{p\le y,\,p\mid k}p^\lambda$ with nonnegative
+coefficients $p^\lambda-1$ on the divisibility indicators.
+Each squarefree divisor $d$ has frequency
+$\lfloor U/d\rfloor/U\le1/d$, even for short initial
+intervals. This gives
+\[
+ \frac1U\#\{k\le U:h\ge t\}
+ \le X^{-\nu\lambda}
+       \prod_{p\le y}\left(1+\frac{p^\lambda-1}{p}\right).
+\]
+The logarithm of the product is
+$O(\lambda y^\lambda\sum_{p\le y}(\log p)/p)
+ =O(\sqrt t\log t)$, whereas the first factor is
+$\exp(-\Omega_\nu(t\log t))$. Here $\sum_{p\le y}(\log p)/p\le2\log y$ follows from
+$\sum_{p\le y}\lfloor y/p\rfloor\log p\le\log(\lfloor y\rfloor!)$
+and $\lfloor y/p\rfloor\ge y/(2p)$. We also used
+$p^\lambda-1\le\lambda y^\lambda\log p$ and
+$\log X/\log(2X)\ge1/2$ for $X\ge2$.
+The resulting tail is summable against $K^{2t}$ for every
+fixed $K$. One can replace $2X$ by any fixed multiple of $X$
+throughout, with the corresponding change of constants.
+\end{proof}
+
+\begin{proposition}\label{prop:tight}
+Let $\mathcal V$ be a box of radius $B=X^{1/3}$ and centre
+$v_0$. For $\sigma=1/20000$ and any $U\ge1$,
+\[
+ \frac1{XB^9}\sum_{q\asymp X}
+      \sum_{\substack{0\ne v\in\mathcal V\\b(q,v)>U}} A_q(v)
+ \ll_\eps U^{-\sigma}
+          +X^{-\sigma}(1+|v_0|/B)^\eps .
+\]
+The same bound holds with $U=1$ and no restriction on $b$.
+In a concentric box of radius $0<L\le B$ the latter estimate
+can be replaced by
+\begin{equation}\label{eq:smallbox}
+            \ll_\eps (L/B)^9+X^{-\sigma}(1+|v_0|/B)^\eps .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $b>X^{1/20}$ use Lemma~\ref{lem:large} on the original
+box. There are $O(\log^2(2X))$ dyadic pairs. Use loss exponent
+$\xi=\min(\eps,1/40000)$ there. Since
+$2+X+|v_0|\ll X(1+|v_0|/B)$ and the logarithms cost
+$O(X^{1/40000})$, the saving is at least
+$\kappa/20-2/40000=1/20000$ in $X$.
+In the remaining case fix the actual product $b=r d$ where
+$d=E(l,v)$ and write $q=b k$. For each $p^e\Vert d$ use
+$B_{p^e}(v)=|a_{p^e}(v)|$ with the additional indicator
+$v\bmod p\in Z_1$ if $e=1$. Then the weight is
+\[
+           A_r(v)\prod_{p^e\Vert d} B_{p^e}(v)\ |G_k(v)|.
+\]
+Keep $k$ squarefree, prime to $S$ and $b$, and allow all nonzero $v$ in the box.
+For an upper bound include zero as well in this last expression.
+The first two factors are periodic modulo $b$.
+Use a radius $L'=\max(L,X^{1/4})$. For each class modulo $b$
+apply Lemma~\ref{lem:ordinary} with $\nu=1/5$ and
+Cauchy--Schwarz in the box and in $k$. Indeed $L'/b\ge X^{1/5}$, and for each class the bound is
+\[
+ \ll (L'/b)^9\sum_{k\le 2X/b} C_{1/5}(k,X)^{1/2}
+ \ll (L'/b)^9 X/b .
+\]
+We take $X\le q<2X$ here. Other fixed dyadic conventions
+change only the constants. The bound
+after normalization is therefore at most a constant times
+\[
+       (L'/B)^9\,\frac1b\,
+                 \mathbb E_r A_r\prod_{p^e\Vert d}\mathbb E_{p^e}B_{p^e},
+\]
+using complete averages on the indicated residue spaces.
+Lemma~\ref{lem:gauss} bounds $\mathbb E_r A_r$ by
+$O_\eps(r^{1/2+\eps} b_2)$ by using a full box.
+The other means are $O(p^{-1/2})$ for $e=1$ and $O(1)$
+for $e=2$, by \eqref{eq:level} and $c_i\ge i$.
+Indeed at level $i$ the reduction density is $O(p^{-c_i})$
+at either exponent. For $e=1$ only $i\ge1$ occurs and
+$i/2-c_i\le-1/2$; for $e=2$ use $i-c_i\le0$.
+There is only one split into $r,d$ for a given admissible
+$b$. Weight the displayed bound by $b^{1/40}$. The prime
+and square contributions to the Euler product are then
+$O(p^{-3/2+1/40}+p^{-2+2/40})$, and the higher powers
+converge by \eqref{eq:roughG}, taking the loss in
+Lemma~\ref{lem:gauss} at most $1/100$ since
+$1/40+1/100<1/20$. The fixed primes again cost a constant.
+Dropping the weight costs at most $U^{-1/40}$ on $b>U$.
+Without a cutoff use $(L'/B)^9\le (L/B)^9+X^{-3/4}$.
+This proves all assertions.
+\end{proof}
+
+\section{Cancellation by marking a prime}\label{sec:cancel}
+
+At the critical dimension, bounding every ordinary prime factor
+in absolute value would discard useful cancellation. We need
+only a qualitative limit. We take the large-box limit before
+letting the range of the marked prime grow.
+
+\begin{proposition}\label{prop:cancel}
+For $B=X^{1/3}$ and any continuous compactly supported $\psi$
+on $(0,\infty)\times\R^9$,
+\[
+ \lim_{X\to\infty}\frac1{XB^9}
+       \sum_q\sum_{v\in\Z^9\setminus\{0\}}
+        q^{-5}S_q(v;F)\psi(q/X,v/B)=0 .
+\]
+This also holds with fixed box restrictions on the scaled
+variables and with weights converging uniformly on such boxes.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:tight} we can approximate uniformly by
+step functions and truncate to $b(q,v)\le U$ at error tending
+to zero with $U$. Fix one such $b$. Write $q=b k=q_0 l_1$
+where $q_0$ is the part supported on $S$ (fixed by $b$).
+Multiplicativity and the affine substitution at the primes of
+$l_1$ give
+\[
+ S_q(v;F)= S_{q_0}(\ol{l_1}v;F)
+      \e_{l_1}(-\ol{Wq_0}\,v\cdot x_0)\,S_{l_1}(v).
+\]
+A bar indicates the inverse at the modulus of that factor.
+The phase equals
+$\e_{Wq_0}(\ol{l_1}\, v\cdot x_0)\e(-v\cdot x_0/(Wq))$
+by reciprocity, with $\e(t)=\exp(2\pi i t)$.
+The last phase tends uniformly to one on the boxes considered.
+All fixed factors, including the level conditions for primes of
+$b$, are bounded for fixed $b$ and periodic in $v,k$ with
+fixed period. After separating residue classes we are left with
+a sum of $G_k(v)$ over squarefree $k\asymp X/b$ prime to $b$
+and $S$, in an interval and fixed residue class, and $v$
+in a box of radius $O(B)$ and fixed residue class. We may
+include zero if desired since $G_k(0)=0$ for $k>1$.
+
+More explicitly, write $b=q_0 b'$ and $l_1=b'k$.
+The change $x\mapsto x_0+Wx$ on $l_1$ gives the displayed
+phase and a unit multiple of the frequency. Scaling the
+summation variable removes this unit by permuting the scalar
+through its cube. The same observation splits the homogeneous
+factor after normalization into $a_{b'}(v)a_k(v)$.
+Among the primes dividing $b'$ only those of exponent one
+require a level test. Outside $b$ all level exclusions are
+exactly the indicators in $G_k$. Thus a common period for
+the fixed factors can be taken to be $Wq_0 b'\prod_{p\in S}p$.
+In particular the progression modulus in $v$ is coprime to
+every permitted $k$. The discarded phase differs from one
+by $O(X^{-2/3})$, harmless by the unrestricted absolute
+bound of Proposition~\ref{prop:tight}.
+
+Let $\mathcal P$ be a finite set of good primes not dividing
+$b$ or the fixed period, and put
+\[
+         M_0=\sum_{p\in\mathcal P}p^{-1},
+    \qquad \omega(k)=\sum_{p\in\mathcal P}\mathbf1_{p\mid k}.
+\]
+Take $\mathcal P$ to include all eligible primes through a
+cutoff, so $M_0$ tends to infinity. For fixed cutoff the
+limiting mean square of $\omega(k)-M_0$ over all integers is
+at most $M_0$ by CRT. Consequently replacing the summand
+by $\omega(k)G_k(v)/M_0$ costs $O_b(M_0^{-1/2})$ in the
+limit superior after normalization, by Cauchy--Schwarz and
+Lemma~\ref{lem:ordinary}. In bounding this error one can
+discard all restrictions on $k$ in the variance factor.
+
+For the marked sum group $p\asymp L$ dyadically. Write $k=pm$.
+For each $m\asymp X/(bL)$, the permitted $p$ form a subset
+$\mathcal P_m$ fixed independently of $v$, imposing in
+particular $p\nmid m$. The inner sum is
+\[
+            \sum_v G_m(v)\sum_{p\in\mathcal P_m} G_p(v).
+\]
+For fixed cutoff the second moment over $v$ of the inner
+prime sum, divided by $B^9$, is at most
+\[
+             O\left(N_L+N_L^2/L\right)+o(1)=O(N_L)+o(1),
+          \qquad N_L=\#\{p\in\mathcal P:p\asymp L\}.
+\]
+Indeed each off-diagonal complete average factors by CRT,
+and \eqref{eq:G} bounds it by $O(1/L)$, also on a fixed
+progression prime to these primes. Completion errors tend
+uniformly to zero over the finitely many subsets.
+Cauchy--Schwarz over $v,m$, with Lemma~\ref{lem:ordinary}
+on $m$, gives a normalized contribution before dividing by
+$M_0$ of $O_b(\sqrt{N_L}/L)$ in the limit superior.
+To see the uniformity in $L$, put $H=X/(bL)$. The sums of
+squares over $(m,v)$ of the two factors are respectively
+$\ll_b HB^9$ and $\ll_b HB^9(N_L+o(1))$ for nonempty blocks.
+For the first, keep $X$ as the parameter in
+Lemma~\ref{lem:ordinary}, with $\nu=1/4$. The progression
+box in its free coordinates fits in a box of radius comparable
+to $B$ with constants depending on the fixed period. The
+initial-segment bound applies up to a fixed multiple of $H$.
+The same reasoning with $k$ up to a fixed multiple of $X/b$
+justifies the first Cauchy--Schwarz step, where the variance
+is a sum of $1/p-1/p^2$ by independence. For the second
+square the diagonal complete mean is at most one per prime.
+A pair of distinct primes has complete mean equal to the
+product of one mean and the conjugate of the other. At fixed
+cutoff the boundary error for completion on a period $d$
+is $O_d(B^{-1})$ after normalization, by counting residue
+classes in each coordinate. Thus only the vanishing errors
+need depend on the cutoff.
+These bounds are summable over all dyadic $L$ by $N_L\ll L$.
+The marked bound is therefore $O_b(M_0^{-1})$ after division.
+Divergence of $M_0$ follows by bounding the harmonic sum
+through the cutoff by the finite Euler product over all
+primes through it and removing finitely many primes.
+First take the limit superior in $X$, then let the cutoff
+grow for each fixed $b$, then send $U$ to infinity. Finally
+the uniform approximation error costs at most a constant
+times the sup norm by the unrestricted bound on a fixed
+finite covering by boxes.
+\end{proof}
+
+\section{The real integral and the limit}\label{sec:circle}
+
+Suppose $C$ has a nonzero zero in every completion. At a singular
+nonzero local point $u$, the expansion along a line reads
+\[
+         C(u+t y)=t^2\big(\tfrac12 y^tM(u)y+t C(y)\big).
+\]
+Both coefficients can be made nonzero since the radical vanishes.
+This gives a smooth point by taking the simple root. A smooth local
+patch is Zariski dense by local coordinates and absolute
+irreducibility, so we may take a smooth point of Hessian rank
+at least seven by Lemma~\ref{lem:rank}. At finite places scale
+to integrality. At the primes of $S$ choose sufficiently small
+residue balls and combine them by CRT to give $x_0+W\Z^9$ as
+in Section~\ref{sec:powers}. In particular $F$ has a smooth
+integral point at every prime.
+
+Choose a smooth nonnegative weight $w$ on a small box around a
+smooth real zero of $F_3=W^3 C$ of Hessian rank at least seven.
+Take it positive at that point and supported away from zero.
+On an enlarged box a first derivative stays away from zero.
+Choose seven rows and seven columns giving a nonsingular minor.
+Shrink the box so that for fixed remaining coordinates the
+seven selected gradient components give a uniformly bi-Lipschitz
+map in the seven selected variables, by proximity of the derivative
+to a fixed invertible matrix. These properties persist for
+\[
+             f_P(z)=P^{-3}F(Pz)=F_3(z)+O(P^{-1})
+\]
+as $P\to\infty$, with convergence in every fixed smooth norm.
+
+\subsection{The zero frequency}
+
+The series $\mathfrak S=\sum_q q^{-9}S_q(0;F)$ converges
+absolutely. At good primes the bounds at $p,p^2$ in the proof
+of Proposition~\ref{prop:levels} give respectively
+$O(p^{-3/2})$ and $O(p^{-3})$ after normalization
+(the stationary count costs at most $O(p^{10+1+4})$). At
+higher powers, $v=0$ forces the first digit of $y$ to be singular by
+\eqref{eq:taylor}. Lemma~\ref{lem:mass} with its singular
+improvement gives a summable bound for any finite range of
+exponents. For $e\ge9$, two differencings give uniformly
+for units $\alpha$ modulo $q=p^e$
+\[
+ \left|q^{-9}\sum_{x\bmod q}\e_q(\alpha C(x))\right|^4
+       \le q^{-18}\#\{h,k\bmod q:M(h)k=0\bmod q\}\ll q^{-9/2}.
+\]
+Indeed the squared normalized sum is the mean over $h$ of
+the normalized first-difference sums. Cauchy in $h$ bounds
+its square by the mean of their squared moduli. Expanding
+with increment $k$ leaves a linear character in $x$ with
+coefficient $\alpha M(h)k$, proving the inequality.
+For fixed $k$, subdivide the box for $h$ into boxes of
+side $L=c\sqrt q$ and take differences in each occupied box.
+Subtracting one occupied point is injective within each box
+and preserves the equation by bilinearity. Then do the same
+in $k$ for fixed short $h$. This costs
+$O((q/L)^{18})$ times the number of pairs of size at most $L$
+satisfying the congruence. For sufficiently small fixed $c$ the
+equations are exact. The count is $O(L^9)$ by \eqref{eq:rat}
+and projection on a kernel of dimension $9-i$. Including the
+scalar sum now gives $O(q^{-1/8})$, summable over $p^e$,
+$e\ge9$. At $S$ use \eqref{eq:bad}.
+The series is multiplicative in its coefficients by CRT.
+The local factor at $p$ is
+$\lim_{h\to\infty}p^{-8h}\#\{x\bmod p^h:F(x)=0\bmod p^h\}$
+by orthogonality and is positive by the smooth integral point
+and Hensel lifting. In detail the partial local sum through
+$p^h$ includes the term one and groups all additive characters
+modulo $p^h$ by exact conductor. Orthogonality therefore gives
+the indicated normalized count already at finite $h$.
+At a local zero take a partial derivative of valuation $k$.
+Fix the other eight coordinates arbitrarily in their classes
+modulo $p^{2k+1}$. The old remaining coordinate gives residual
+valuation at least $2k+1$ and the derivative still has
+valuation $k$. Newton iteration converges integrally since
+each correction has valuation at least $k+1$ and a residual
+of valuation $s>2k$ improves to valuation at least $2(s-k)$.
+Thus for $h>2k+1$ the normalized count is at least
+$p^{-8(2k+1)}$. The sum over primes of the absolute deviations
+of the local factors from one is finite by the bounds above,
+so their positive product cannot vanish. Thus $\mathfrak S>0$.
+
+\subsection{A smooth divisor identity}
+
+We include the normalization and the tails of the delta formula,
+since an arbitrary power loss at the largest moduli would be
+problematic. Choose $\omega\in C_c^\infty((1/2,1))$ nonnegative
+of integral one. Put $Q=P^{3/2}$ and
+\[
+  h(x,y)=\sum_{j\ge1}(xj)^{-1}
+                \big(\omega(xj)-\omega(|y|/(xj))\big).
+\]
+For integer $n$,
+\[
+ \mathbf1_{n=0}=\frac{\gamma_Q}{Q^2}
+     \sum_{q\ge1}\sum_{a\bmod q}^*
+          \e_q(a n) h(q/Q,n/Q^2),
+ \qquad \gamma_Q=\frac{Q}{\sum_{k\ge1}\omega(k/Q)}\longrightarrow1 .
+\]
+Indeed group by $k=qj$ to use orthogonality of all characters
+modulo $k$ and pair the divisors of $|n|$ when $n\ne0$.
+Indeed the reduced fractions of denominator dividing $k$
+give each character once, producing $k\mathbf1_{k\mid n}$.
+The two weights left after removing $Q$ are $\omega(k/Q)$
+and $\omega(|n|/(kQ))$. At zero only the first contributes.
+
+Let $\chi$ be a smooth compactly supported cutoff equal to one
+near zero and all the $f_P$ values in the box. Write $p(x,t)$
+for the Fourier transform in $y$ of $\chi(y)h(x,y)$ with
+negative sign. For $x$ in a bounded positive interval,
+\begin{equation}\label{eq:deltabound}
+  |p(x,t)|\ll_A(1+x|t|)^{-A},
+         \qquad \lim_{x\to0}p(x,t)=1\quad(t\text{ fixed}).
+\end{equation}
+For $|y|\le x$, the $k$th derivative of $h$ is $O_k(x^{-1-k})$.
+For $|y|>x$ in the bounded range, compare the two sums to
+their integrals by Poisson summation at scales $1/x$ and
+$|y|/x$. The integrals are equal by inversion, and at derivative
+order $k$ the errors are
+$O_{k,N}(x^{-1-k}(1+|y|/x)^{-N})$ for every $N$.
+This follows by rescaling the second summand using the smooth
+compactly supported function $\omega(1/u)/u$ on $u>0$.
+Integration by parts gives the bound. To see the limit, test
+against any fixed smooth compactly supported $\phi$.
+In the second sum the integrals give $\sum_{j\ge1}H(xj)$ with
+$H(t)=\int_\R\omega(|u|)\phi(tu)\,du$. Its integral term
+cancels the first sum's integral term. The endpoint correction
+in the difference is $H(0)/2=\phi(0)$ by Euler summation.
+Explicitly $H$ is even, smooth and compactly supported, and
+$\int_0^\infty H(s)\,ds=(\int\phi)\int_0^\infty\omega(r)\,dr/r$.
+Poisson on the full line gives the positive half sum as
+$x^{-1}\int_0^\infty H-H(0)/2+O_N(x^N)$.
+Take $\phi(y)=\chi(y)\e(-ty)$.
+
+Poisson summation in residue classes gives exactly
+\begin{align}\label{eq:formula}
+ \frac{\sum_{x\in\Z^9,\ F(x)=0}w(x/P)}{\gamma_Q P^6}
+  &=\sum_{q\ll Q} q^{-9}\int_\R p(q/Q,t)
+                 \sum_{v\in\Z^9} S_q(v;F)J_P(t,Pv/q)\,dt,\\
+ J_P(t,b)&=\int_{\R^9}w(z)\e(t f_P(z)-b\cdot z)\,dz .\notag
+\end{align}
+Here the lattice transform contributes $(P/q)^9$ and the
+divisor identity contributes $Q^{-2}=P^{-3}$. For each
+fixed $P,q$ integration by parts in $z$ gives
+$|J_P(t,Pv/q)|\ll_{P,q,N}(1+|t|)^N(1+|v|)^{-N}$,
+so the rapid decay in $t$ justifies exchanging the integral
+and frequency sum. The support in $q$ follows from the definition of $h$ on the
+bounded $y$ range. The zero frequency tends to
+$\mathfrak S\mathfrak J$, where
+\[
+           \mathfrak J=\int_{F_3=0} w(z)\,\frac{d\sigma(z)}
+                                         {\|\nabla F_3(z)\|_2}>0 .
+\]
+Indeed $J_P(t,0)$ has uniform rapid decay by the first derivative,
+so dominated convergence and Fourier inversion apply.
+Indeed extend by zero beyond the modulus cutoff. A summable
+majorant on counting measure times Lebesgue measure is
+$C q^{-9}|S_q(0;F)|(1+|t|)^{-2}$. For fixed $q,t$ the kernel
+tends to one and the phase to that of $F_3$. Changing one
+coordinate to $F_3$ gives a smooth compactly supported density
+whose value at zero is the surface integral displayed above.
+
+\subsection{Uniform summation away from the main scale}
+
+For $q\asymp X$ set $u=tq/X$, and take $1+|u|\asymp T$ dyadically
+with $T\ge1$. Write
+\[
+    Y=Q/X,\quad B=X^{1/3},\quad V=XT/P,\quad V_0=V/\sqrt T .
+\]
+Thus $Y\gg1$, $V/B=T/Y^{2/3}$. Up to constants the contribution
+of each block of nonzero frequencies in \eqref{eq:formula} is
+bounded by
+\begin{equation}\label{eq:arch}
+ T(1+T/Y)^{-A}\sup_u
+   \frac1{XB^9}\sum_{q\asymp X}\sum_{v\ne0}
+                A_q(v)\,|J_P(uX/q,Pv/q)|.
+\end{equation}
+Here $q^{-4}\asymp(X B^9)^{-1}$. This exact balance is specific
+to nine variables.
+
+For use below, uniformly in the block,
+\begin{equation}\label{eq:stationary}
+ |J_P(uX/q,Pv/q)|
+    \ll_N\int_{\mathcal B}
+       (1+|v-(uX/P)\nabla f_P(z)|/V_0)^{-N}\,dz
+       =: I_N(v),
+\end{equation}
+where $\mathcal B$ is the enlarged box. To obtain the inequality,
+partition the support smoothly into cubes of side $T^{-1/2}$
+of bounded overlap. After rescaling, the derivatives of the phase
+of order at least two are bounded and the first derivative has
+size comparable to the indicated ratio, up to bounded additive
+error and constant factors. Repeated integration by parts on
+each cube and summation give the estimate. More explicitly,
+subtract the affine Taylor polynomial of the phase at the
+cube centre. In scaled coordinates the remainder has bounded
+derivatives of every fixed order, including the first, since
+$|u|=O(T)$. Absorb its exponential into the cutoff and take
+the Fourier transform at the scaled linear coefficient.
+The cost per cube is $O(T^{-9/2})$ times the indicated
+decay, whose argument varies by $O(1)$ on that cube. Using
+a sufficiently small fixed multiple of the stated side keeps
+all cubes inside $\mathcal B$.
+
+For $V\ge B$ tile frequency space with boxes of side $B$.
+The sum of the suprema of $I_N$ in these boxes is
+\begin{equation}\label{eq:boxes}
+          \ll T^{-7/2}(1+V/B)^7(1+V_0/B)^2 .
+\end{equation}
+For $T$ bounded this follows directly from the decay.
+Otherwise fix the complementary two spatial variables and
+first restrict the ratio in \eqref{eq:stationary} to be at most
+$R_1\ge1$. In the seven selected rows there are
+$O((1+(V+R_1V_0)/B)^7)$ projected boxes. Within one, the
+seven spatial coordinates range over a set of diameter
+$O((B+R_1V_0)/V)$ by the inverse Lipschitz estimate. Thus
+the two remaining frequency coordinates meet at most
+$O((1+R_1 V_0/B)^2)$ boxes by the forward estimate. For
+each individual $v$ the volume in the seven spatial coordinates
+is $O((R_1 V_0/V)^7)$. Take suprema before integrating over
+the two fixed coordinates. Summing dyadic shells proves
+\eqref{eq:boxes} and accommodates the additional weight
+$(1+|v_0|/B)^\eps$ on box centres at cost $O_\eps(T^\eps)$.
+
+Apply Proposition~\ref{prop:tight} in \eqref{eq:arch}. Summing
+over $T\ge Y^{2/3}$ costs
+\[
+ \ll\sum_T (1+T/Y)^{-A}T^{-5/2+\eps}
+       (1+T/Y^{2/3})^7(1+\sqrt T/Y^{2/3})^2
+               \ll_\eps Y^{-1/6+\eps}
+\]
+for $A$ large, with dyadic $T$. Indeed for $Y\ge1$ put
+$D=T/Y$. The summand is bounded by
+\[
+ C Y^{-1/6+\eps}D^{9/2+\eps}(1+\sqrt D)^2(1+D)^{-A}
+\]
+since $1+T/Y^{2/3}\le2DY^{1/3}$ in this range.
+For $Y$ bounded the tail in
+$T$ is uniformly small as well.
+
+If $V<B$, the same seven-coordinate inverse estimate in
+\eqref{eq:stationary} gives the pointwise bound
+$O_N(T^{-7/2}(1+|v|/V)^{-N})$ after changing $N$.
+Sum in boxes about the origin with radii $2^j V$, $j\ge0$,
+using \eqref{eq:smallbox} up to radius $B$ and tiling beyond.
+Since $v\ne0$, radii below one contribute nothing. This gives
+for \eqref{eq:arch} a bound
+\[
+         \ll T^{-5/2}\big((V/B)^9+X^{-\sigma}\big)
+                       \min(1,V)
+\]
+by taking sufficiently many integrations by parts. Indeed a
+shell of outer radius $2^j V>B$ costs at most
+$O((2^jV/B)^{9+\eps})$ before decay, by tiling and the
+centre weight. Since $V/B<1$ this is
+$O(2^{j(9+\eps)}(V/B)^9)$. Below $B$ the small-box estimate
+applies directly. In either case the sum starts at
+$2^jV\ge1$, so one spare factor $2^{-j}$ gives the asserted
+minimum. The first
+term summed over $T<Y^{2/3}$ is $O(Y^{-5/3})$. The second
+sums to $o(1)$ over all $X,T$ as $P\to\infty$ by domination by
+the summable $T^{-5/2}X^{-\sigma}$ and $V\to0$ at fixed $X,T$.
+
+\subsection{The remaining frequencies}
+
+For clarity, the dyadic sum over $X<\eta Q$ of the two
+power bounds above is $O_\eps(\eta^{1/6-\eps}+\eta^{5/3})$
+for $0<\eps<1/6$, apart from the dominated error tending to
+zero. At fixed $\eta$ only boundedly many modulus blocks
+remain and $|t|\asymp |u|$ there.
+It now suffices to take $\eta Q\le q\le C_1 Q$ at fixed $\eta>0$
+and $C_1$, with $|t|$ bounded. The frequency tails
+$|v|\ge C_2 Q^{1/3}$ are uniformly small for $C_2$ large
+by the rapid decay of $J_P$ there and Proposition~\ref{prop:tight}
+on boxes. Indeed at fixed time cutoff the bound on the shell
+$|v|\asymp RQ^{1/3}$ is $O_{\eta,N}(R^{9+\eps-N})$ for
+$R\ge1$, by Fourier decay and tiling at scale $X^{1/3}$.
+On the remaining compact range put $s=q/Q$,
+$y=v/Q^{1/3}$. The weight multiplying $q^{-5} S_q(v;F)$,
+after removal of $Q^{-4}$, is
+\[
+               s^{-4} p(s,t)\,J_P(t,y/s).
+\]
+This converges uniformly to a continuous function there
+since $P=Q^{2/3}$. Integrate over the fixed $t$ interval
+and apply Proposition~\ref{prop:cancel} with $X=Q$.
+The contribution tends to zero. Removing the cutoffs in
+the order justified above proves that the full nonzero
+frequency contribution is $o(1)$.
+
+Equation \eqref{eq:formula} therefore gives
+$(\mathfrak S\mathfrak J+o(1))P^6$ integer zeros with the
+specified weight. Since the support is away from zero, the
+coset map gives nonzero integral zeros of $C$ for large $P$.
+This contradicts anisotropy and proves Theorem~\ref{thm:main}.
+
+
+\begin{thebibliography}{99}
+\bibitem{bbd} A.~Beilinson, J.~Bernstein and P.~Deligne,
+\emph{Faisceaux pervers}, Ast\'erisque 100 (1982).
+\bibitem{beil} A.~Beilinson, \emph{Constructible sheaves are
+holonomic}, \href{https://arxiv.org/abs/1505.06768}{arXiv:1505.06768},
+Sections 1.1--1.3 and 2.1--2.2.
+\bibitem{weil} P.~Deligne, \emph{La conjecture de Weil II},
+Publ.\ Math.\ IHES 52 (1980), Theorem 3.3.1.
+\bibitem{laumon} G.~Laumon, \emph{Transformation de Fourier,
+constantes d'\'equations fonctionnelles et conjecture de Weil},
+Publ.\ Math.\ IHES 65 (1987), Section 1.
+\bibitem{hs} D.~Hansen and P.~Scholze,
+\emph{Relative perversity},
+\href{https://arxiv.org/abs/2109.06766}{arXiv:2109.06766},
+Theorem 1.9.
+\bibitem{stacks} The Stacks Project Authors,
+\emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/03V2}{Tag 03V2}
+\href{https://stacks.math.columbia.edu/tag/0GLH}{Tag 0GLH}
+and \href{https://stacks.math.columbia.edu/tag/0GL0}{Tag 0GL0}.
+\bibitem{zhou} T.~Zhou, \emph{The Fourier transform and
+characteristic cycles of monodromic $\ell$-adic sheaves},
+\href{https://arxiv.org/abs/2404.01621}{arXiv:2404.01621},
+Corollary 4.2.
+\bibitem{brauer} P.~Gille and T.~Szamuely,
+\emph{Central Simple Algebras and Galois Cohomology},
+Cambridge University Press, 2nd ed., 2017.
+\bibitem{gl} S.~Ghorpade and G.~Lachaud,
+\emph{\'Etale cohomology, Lefschetz theorems and number of points
+of singular varieties over finite fields},
+\href{https://arxiv.org/abs/0808.2169}{arXiv:0808.2169}, Theorem 6.1.
+
+\bibitem{bbgw} D.~Bonolis, T.~Browning, J.~Glas and V.~Y.~Wang,
+\emph{The Artin--Davenport conjecture on cubic forms},
+\href{https://arxiv.org/abs/2610.08226v2}{arXiv:2610.08226v2},
+14 October 2026.
+\bibitem{hk} C.~Hooley, \emph{On the number of points on a
+complete intersection over a finite field}, with appendix by
+N.~Katz, J.\ Number Theory 38 (1991), 338--358.
+\bibitem{hoo} C.~Hooley, \emph{On nonary cubic forms}, I--IV,
+J.\ reine angew.\ Math.\ 386 (1988), 32--98,
+415 (1991), 95--165, 456 (1994), 53--63,
+680 (2013), 23--39.
+\bibitem{tools} J.~Gray with AI assistance, \emph{Useful tools on cubic}, private research notes, December 2026. The arguments used here are included above.
+\end{thebibliography}
+\end{document}
