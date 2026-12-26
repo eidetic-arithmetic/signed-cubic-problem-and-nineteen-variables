@@ -62,3 +62,12 @@ dbb917b8714dff345b506dba37ad1c0e4ac2092358141edd61ff26e850d4e8ab  ./source/resea
 2c3177e3849c74ace5c08e172bb217d4d3d1b3eb27d46e34b867d4da62bce065  ./source/research/incident-recovery/volume-ii/three-shifts/dec26/third-profiles.md
 f38bacfeb1d142b5a6b675d1423a7f7f80a42cb9a3df195c46a08e9259fee14f  ./source/research/incident-recovery/volume-ii/three-shifts/dec26/two-heights.md
 d849154485bfd46a539e4b57369ed348d3357d9d3efce47dc074b68d7a457606  ./source/research/incident-recovery/volume-ii/three-shifts/dec26/two-neighbors.md
+2218f0668bfc6b78aaeb2ca603f06e50e773d23435a5b8c14ce9bf2f8d5cee0b  source/research/incident-recovery/volume-ii/three-shifts/dec26/band-survival.md
+4d2bd7f33b5a73d06265f32348c5118ddb3a7edec6d5416c33f8d9e585069d2b  source/research/incident-recovery/volume-ii/three-shifts/dec26/band-mixed.md
+a821b3078c5993451457609139244737c432f78a2d645805ea0b1d90b00e7aa1  source/research/incident-recovery/volume-ii/three-shifts/dec26/band-differencing.md
+8a10a92d7b04be9d09c9178731491942c40de65de7f88f974664683401e0e8c0  source/research/incident-recovery/volume-ii/three-shifts/dec26/sifted-tails.md
+f5c977591378ce2d9300077cdc49bd63524ddab35024825553448e19013bea05  source/research/incident-recovery/volume-ii/three-shifts/dec26/opposite-tails.md
+0c153ec51e0ef68ff1280118ddf4865252b64d18d5afb554d98992d3574d8a6b  source/research/incident-recovery/volume-ii/three-shifts/dec26/check_sifted_tails.py
+2bc0af49f0208941916af34f54613d3e6ab37116de6824469764ca083fe2ecbf  source/research/incident-recovery/volume-ii/three-shifts/dec26/check_band_survival.py
+4617047f38edcab0efe23fe7b6d2db804c0c994aba374407cade601c5f774f7a  source/research/incident-recovery/volume-ii/three-shifts/dec26/check_band_mixed.py
+0e166b6166ca2c08391532e15fc82b29a64fbaff5252e415503279f275fb3aef  source/research/incident-recovery/volume-ii/three-shifts/dec26/check_band_differencing.py

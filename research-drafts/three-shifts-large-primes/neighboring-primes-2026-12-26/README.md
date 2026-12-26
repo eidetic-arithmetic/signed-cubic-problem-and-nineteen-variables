@@ -153,3 +153,15 @@ The new affine-tail result transfers bounded functions of the large-prime parts 
 - [check_relaxed_marginals.py](source/research/incident-recovery/volume-ii/three-shifts/dec26/check_relaxed_marginals.py)
 
 The supplied exact regression checks passed; this does not constitute an independent proof or Lean audit.
+
+## New continuation — 26 December 2026, through 23:53 UTC
+
+Exact original source snapshot `b90c8115cb435d7c00607cfddb09f9462dca6359`.
+
+- [Two complete sifted tails](source/research/incident-recovery/volume-ii/three-shifts/dec26/sifted-tails.md): two arbitrary separately bounded tests of the complete large prime parts factor relative to the full joint three-site small sieve uniformly through the stated subpower cutoff. The one conditional mean is uniform over tests chosen for the height, not over separately chosen tests depending on the conditioning value.
+- [Band survival](source/research/incident-recovery/volume-ii/three-shifts/dec26/band-survival.md): if strict triple cleanliness fails, one common transposition-prime band detects an excess of actual first inert hits. Lower total moments below k have negligible absolute variation.
+- [Mixed band moments](source/research/incident-recovery/volume-ii/three-shifts/dec26/band-mixed.md): absolute variation also small with all k marks on one site when the two smaller multiplicities sum to less than k/2.
+- [Balanced differencing](source/research/incident-recovery/volume-ii/three-shifts/dec26/band-differencing.md): the claimed absolute control extends to total order k+floor(k/500) for k=2 or k≥4; k=3 exception stated explicitly. Not all orders through 3k.
+- [Opposite tails](source/research/incident-recovery/volume-ii/three-shifts/dec26/opposite-tails.md): a joint test of two opposite tails is stronger than separate product tests; the pair reconstructs the original row with high probability for small fixed cutoff exponent.
+
+The fixed-shift strict simultaneous avoidance lower bound remains **open**. Prior dependencies in this directory are exact-matched, including Split-Prefix and prior pair and third-center estimates. For original links outside this subdirectory use the earlier public [sign-transfer](../../source/research/incident-recovery/volume-ii/three-shifts/sign-transfer.md) (also pinned above) and [Arithmetic Records](../../arithmetic-records/Arithmetic-Records.tex). Four original finite-check scripts are included; no fresh analytic proof audit, new checker replay or Lean claim at this release. [Provenance](SOURCE-BLOBS.tsv) and [checksums](SHA256SUMS) cover all nine exact new files.
