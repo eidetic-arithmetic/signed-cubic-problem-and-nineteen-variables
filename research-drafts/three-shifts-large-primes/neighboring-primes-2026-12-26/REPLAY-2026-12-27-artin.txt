@@ -1,0 +1,4 @@
+Source b71a940e35119edcd0ad578a45dc7c83e4923d1b; exact pinned script, 27 December 2026 UTC; finite regressions, not asymptotic proof validation.
+S3 character pairings 9
+partitions and assigned pairs (1161, 26570)
+exact replacement inequalities 384

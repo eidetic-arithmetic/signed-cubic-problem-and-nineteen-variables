@@ -1,0 +1,12 @@
+# Compressed multiplication gates, without the seed or spare column
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
+Research drafts — 27 December 2026 UTC. Exact original sources at `b71a940e35119edcd0ad578a45dc7c83e4923d1b`. Both manuscripts carry author credit; [source register](SOURCE-BLOBS.tsv) and [checksums](SHA256SUMS). No source PDF present at the selected paths.
+
+- [Two coordinates per multiplication gate](source/papers/10-Signed-Cubic-Equations/gram/gate-columns.md): composition of sums of squares retains one required product per slot and compresses the others, achieving at most 2N+74 variables for the nine-signed-witness cubic-plus-homogeneous-quadratic guard construction, 2N+162 for a fixed cubic and moving rank-twelve guard, and 2N+165 for a fixed pair of cubics realizing arbitrary c.e. degree, given the stated input gate count N.
+- [Removing seed gates and spare column](source/papers/10-Signed-Cubic-Equations/gram/seed-gates.md): the short-block composition and shared internal gate error preserve the displayed exact pair image, including both tails. For a fixed pair with ten active coordinates the given construction yields 2N+92 variables with the first-gate conditions, 2N+94 on an arbitrary specified list; further independent first-layer linear savings give 2N+84 in the stated full-first-layer case. The count depends on gate count N, possibly very large. The homogeneous guard version removes seed gates at forced scale.
+
+The [rectangular source](https://github.com/eidetic-arithmetic/cubic-minimization-arbitrary-rank/blob/bdf99a780dde6b86d04cb1aa375529266f19bdc5/research-drafts/curved-domains-and-homogeneous-guards-2026-12-27/source/papers/10-Signed-Cubic-Equations/gram/rectangular.md) is already public, with its original source identity exact matched at the new pin. The proof uses Sun's signed-witness encoding as cited. The separate seven-position stencil comparison in the source is outside this package; no new seven-position theorem or underlying held source is published here. No geometric or approximation assertion is inherited solely by compression. Neither manuscript solves one bare signed cubic equation or gives an unconditional small numerical active-variable cutoff independent of N.
+
+[Fresh finite checker replay](VERIFICATION.txt) passed two scripts, 360 gate/scale/four-error identities each, 192 dense-index tests, 728 short blocks, 500 scale/deleted seed, 1600 one-error kernel lifts. This is finite regression only, not a full independent proof audit or Lean check.

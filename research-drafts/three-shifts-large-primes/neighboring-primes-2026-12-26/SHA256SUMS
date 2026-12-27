@@ -1,6 +1,4 @@
-21b5ff1fbd0692422808bdfb69f88aecf65657f6eecf81938147f00c3df70a67  ./README.md
 3a9e0cd2d3a251c67a0235082c79e2840ee8a6fa366d5c935ac65f0ab7d2a662  ./REPLAY.txt
-0d2eece6a1876599a45e83e6a9de0112c36665e9f62e0d08ad771229f08cf4b6  ./SOURCE-BLOBS.tsv
 fded74fdd9dc9a80a735d76746f8a532b868c73aeca335aedd7d9bb67a3c1bc9  ./source/research/incident-recovery/volume-ii/three-shifts/dec26/affine-tails.md
 539d14172ee6ba36cc2cbb828562e7651e4964f4ec025b848c94c75243f9ec26  ./source/research/incident-recovery/volume-ii/three-shifts/dec26/beyond-half.md
 d56340639eab04f056a5eb1e49fbbe5927642572ca3f613156c47200bbcec258  ./source/research/incident-recovery/volume-ii/three-shifts/dec26/check_beyond.py
@@ -126,3 +124,8 @@ bd5929188ad7ba4ddbcc433a7960e7929f1cb993f64106772af8dc59a431e4d4  source/researc
 c4f81ad3c7c05706e6c5c5e5b6a34f592f18418dfe112e16b57bb5c9730b7e06  source/research/incident-recovery/volume-ii/three-shifts/dec26/check_subpower_forecast.py
 135547e410b7dffce119aeaeacee010dd1132b5fbab23eaa09a5fb8b7a3236ed  source/research/incident-recovery/volume-ii/three-shifts/dec26/check_spectral_forecast.py
 b8d63b7213f9f7b4792e00b38e312dc76202cad9647c6878baff6cbe7e146f0c  source/research/incident-recovery/volume-ii/three-shifts/dec26/check_short_forecast.py
+f3954bb35a5dab1224651f02bf30dc954fb723b73d299aa27d7d888e52f2f028  source/research/incident-recovery/volume-ii/three-shifts/dec26/artin-observations.md
+25bec1ed71eeabf3d3316add59eba7a0412494e0f1cb9cb2daf6d3b937cd13d1  source/research/incident-recovery/volume-ii/three-shifts/dec26/check_artin_observations.py
+3e170f0a4a6f49c531f237cd42e9d482343d5093f4bf571c10b3e73bb2eb6910  README.md
+028d3f3cb1f6946dfffd0af6fd31bc0aef1268965686b3f3c6681ab33aabad50  SOURCE-BLOBS.tsv
+08b408097090f7903be399f32b542faeae5a0972ec072c942a145b67590f6f48  REPLAY-2026-12-27-artin.txt

@@ -1,0 +1,10 @@
+Source b71a940e35119edcd0ad578a45dc7c83e4923d1b; 27 December UTC. Fresh exact source regression, no general proof/Lean certification.
+
+check_gate_columns.py
+Gate, scale, and four-error identities: 360 each
+Dense index identifications: 192
+
+check_seed_gates.py
+Short blocks: 728
+Scale and deleted seed identities: 500
+One-error kernel lifts: 1600

@@ -128,3 +128,8 @@ These check identities and finite examples. They cannot certify the global arith
 ## December 27, 2026 UTC — small homogeneous quadratic guards and curved minimization
 
 The related [curved-domain and homogeneous-guard working drafts](https://github.com/eidetic-arithmetic/cubic-minimization-arbitrary-rank/tree/04e51f6dc526ac047cae0645eb5a9bd091c89bd2/research-drafts/curved-domains-and-homogeneous-guards-2026-12-27) are available in the existing minimization repository rather than duplicated here. The new constructions claim hardness at homogeneous cubic level one with a fixed rank-four quadratic guard (rank five for a fixed cubic) and exact optimization at the one-square versus two-square convex-domain boundary. This is a pair of constraints, not a single unconstrained signed cubic. The package includes original finite checks and a fresh replay receipt.
+
+## December 27, 2026 UTC — compressed gates and the three-shift Artin transfer
+
+- [Gate-count compression](research-drafts/full-matrix-gram-obstructions/gate-columns-2026-12-27/README.md) — two coordinates per gate plus fixed overhead; fixed pair exact-image preservation. Not an unrestricted bare single cubic.
+- [Short progression matching and ordinary variation](research-drafts/three-shifts-large-primes/neighboring-primes-2026-12-26/README.md#27-december-2026-utc--artin-transfer-and-constant-accuracy-variation-criterion) — dependent on cited Artin theorem, remaining strict avoidance variation bound open.
