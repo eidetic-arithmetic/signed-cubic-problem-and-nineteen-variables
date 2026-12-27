@@ -124,3 +124,7 @@ These check identities and finite examples. They cannot certify the global arith
 
 - [Common-table and finite-witness arithmetic](research-drafts/full-matrix-gram-obstructions/README.md): c.e.-complete pair constructions, totally real finite-fold quartic definitions under precise arithmetic conditions; not a single-cubic decision theorem.
 - [Forecasting kernels for three shifts](research-drafts/three-shifts-large-primes/neighboring-primes-2026-12-26/README.md): strict simultaneous positivity remains open.
+
+## December 27, 2026 UTC — small homogeneous quadratic guards and curved minimization
+
+The related [curved-domain and homogeneous-guard working drafts](https://github.com/eidetic-arithmetic/cubic-minimization-arbitrary-rank/tree/04e51f6dc526ac047cae0645eb5a9bd091c89bd2/research-drafts/curved-domains-and-homogeneous-guards-2026-12-27) are available in the existing minimization repository rather than duplicated here. The new constructions claim hardness at homogeneous cubic level one with a fixed rank-four quadratic guard (rank five for a fixed cubic) and exact optimization at the one-square versus two-square convex-domain boundary. This is a pair of constraints, not a single unconstrained signed cubic. The package includes original finite checks and a fresh replay receipt.
