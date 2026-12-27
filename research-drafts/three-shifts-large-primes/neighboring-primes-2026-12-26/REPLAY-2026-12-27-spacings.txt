@@ -1,0 +1,9 @@
+Exact source snapshot 4c989cf17f095dfa4f5caf850b7fc9fbb03e8486; December 27 2026 UTC.
+python3 -B check_divisor_separation.py: exit 0
+16496 inverse classes
+19644 reduced denominators
+1364 prime selections
+python3 -B check_planted_spacings.py: exit 0
+6826 14 56 fibers, nontrivial fibers, redraws
+660 subset bounds
+These finite checks do not independently prove the asymptotic estimates.

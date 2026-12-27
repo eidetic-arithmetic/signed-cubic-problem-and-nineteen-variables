@@ -1,0 +1,7 @@
+# Finite compatibility complexes, one signed cubic per item
+
+**Jason Gray and Nick Etz · Eidetic Arithmetic · Research draft, 27 December 2026 UTC**
+
+[Manuscript](One-Cubic-per-Item.md) derives a uniform construction for prescribed finite downward-closed families of simultaneously integral-soluble signed cubic equations, with common X,Y, one private W per item, and smooth local points everywhere. All multiple-equation rational intersections have the stated open-plane description. The source invokes the existing public [Eisenstein Divisors](../../drafts/Eisenstein-Divisors.pdf) theorem and classical fundamental lemma of sieve theory for the polynomial explicit-facet-list size bound. It does not decide arbitrary input constants, prove undecidability of a single bare cubic, or improve the eight-variable reduction.
+
+The source is from Math snapshot 4c989cf17f095dfa4f5caf850b7fc9fbb03e8486, source blob 17dea07a192a9c2793951f31d72855186bcc5ff6. The public edition adds the requested dual byline, makes the existing public certificate link direct, and generalizes an internal archive cross-reference without copying archival contents. The mathematical proof and theorem are otherwise unchanged; original preserved at source pin. [Provenance](SOURCE-BLOBS.tsv). This is a dated working manuscript, no full specialist or Lean audit. [Check](check_compatibility.py) and [replay](REPLAY.txt) are new finite diagnostics of the obstruction and construction for all nonempty antichains on four items; they do not prove the asymptotic sieve statement.

@@ -1,0 +1,2 @@
+Independent finite check, December 27 2026 UTC, Python 3 -B, exit 0.
+167 nonempty antichains on 4 items, 454 maximal-face witnesses, 2001 integer denominator obstructions, 334167 necessary-support checks

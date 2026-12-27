@@ -49,3 +49,5 @@ Original research and public release **26 December 2026 UTC**; continuation sour
 **Later continuation, 26 December 15:14–16:31 UTC:** [all cubic polynomial selections and bounded prime forecasts](neighboring-primes-2026-12-26/README.md#later-continuation--26-december-2026-15141631-utc). Cited-Vojta asymptotic within the polynomial family, two-prime and common-seed inverse tests. Actual strict triples remain open; three finite checkers freshly passed.
 
 **Later continuation, 26 December 16:57–18:24 UTC:** [actual split-prime prefixes and two single-neighbor marginal tests](neighboring-primes-2026-12-26/README.md#later-continuation--26-december-2026-16571824-utc). Actual truncated field labels, explicit open full-list or marginal bound, unconditional twisted projection onto clean pairs, and seven finite checks.
+
+**27 December continuation:** [divisor separation and many anchor spacings](neighboring-primes-2026-12-26/README.md#27-december-2026-utc--divisor-separation-and-many-anchor-spacings). One-anchor resampling only; the centered three-shift correlation remains open.

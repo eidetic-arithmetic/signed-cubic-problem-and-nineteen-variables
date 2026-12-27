@@ -136,3 +136,8 @@ The related [curved-domain and homogeneous-guard working drafts](https://github.
 
 
 - [Nonic determinant sieve, fourth-prime recovery (27 December 2026)](research-drafts/nonic-determinant-sieve-2026-12-27/README.md): >98.712% canonical-height uniqueness density with stated benchmark and companion inputs, direct local certificate >91.904%; exact prior source and finite verification files. Unrestricted uniqueness remains open.
+
+## December 27, 2026 UTC — finite compatibility and anchor spacings
+
+- [One cubic per item: finite compatibility complexes](research-drafts/cubic-compatibility-complexes-2026-12-27/README.md). Prescribed simultaneous integral-solubility family, not a general single-cubic decision result.
+- [Divisor separation and many anchor spacings](research-drafts/three-shifts-large-primes/neighboring-primes-2026-12-26/README.md#27-december-2026-utc--divisor-separation-and-many-anchor-spacings). Retained sparse-population one-anchor resampling; strict three-shift positivity remains open.
