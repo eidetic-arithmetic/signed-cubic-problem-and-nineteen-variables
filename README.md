@@ -110,3 +110,7 @@ These check identities and finite examples. They cannot certify the global arith
 - [Pooling cubic polynomial selections and forecasting large prime labels](research-drafts/three-shifts-large-primes/neighboring-primes-2026-12-26/README.md#later-continuation--26-december-2026-15141631-utc) — conditional X^(1/3) asymptotic for the polynomial family, and a bounded-query inverse obstruction to strict triple failure. Strict three-shift avoidance remains open.
 
 - [Actual split-prime prefixes, clean-row projections, and sub-square-root marginal tests](research-drafts/three-shifts-large-primes/neighboring-primes-2026-12-26/README.md#later-continuation--26-december-2026-16571824-utc) — two prescribed actual field labels through X^.35; independent comparison and remaining actual tail estimates distinguished, and fresh seven finite checkers. Strict triple avoidance remains open.
+
+## December 27, 2026 UTC — latest research draft continuation
+
+[Growing path and prime-cycle reductions](research-drafts/three-shifts-large-primes/neighboring-primes-2026-12-26/README.md) — the actual strict simultaneous three-shift lower bound remains open.

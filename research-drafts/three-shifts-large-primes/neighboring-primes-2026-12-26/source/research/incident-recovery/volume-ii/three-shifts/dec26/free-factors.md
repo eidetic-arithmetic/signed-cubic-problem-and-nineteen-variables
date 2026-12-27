@@ -10,7 +10,7 @@ The construction introduces primality only in the proof of the approximation. Th
 
 Use $X<t\le 2X$, $t\equiv3\bmod108$, $n_i=(t-i)/(3-i)$, $L=\log X$ and $u(n)=\log n/L$. Write $\rho$ for the indicator of avoiding all inert primes outside six of $\mathbb Q(\sqrt[3]2)$. Use $I,S,T$ for inert, completely split and transposition primes respectively outside six. They have densities $1/3,1/6,1/2$ in the fixed-field Mertens estimate. On primes above three the character $\chi=\chi_{-3}$ is $1$ on $I,S$ and $-1$ on $T$. All $n_i$ are units at two and three.
 
-For one site choose $k\ge1$ and ranges $(\delta_j,b_j)$, $1\le j\le k$. Choose smooth functions $V_j$ on positive arguments, zero through $\delta_j$ and from $b_j$ onwards, with values in $[0,1]$. Take $\lambda_j=1$ or $\chi$ and real frequencies $\tau_j$. For $\theta_j(n)=\lambda_j(n)e^{i\tau_j u(n)}$ use the multiplicative coefficient
+For one site choose $k\ge1$ and ranges $(\delta_j,b_j)$, $1\le j\le k$. Choose smooth functions $V_j$ on positive arguments, zero through $\delta_j$ and from $b_j$ onwards, with values in $[0,1]$. Take $\lambda_j=1$ (the constant function, including at three) or $\chi$, and real frequencies $\tau_j$. For $\theta_j(n)=\lambda_j(n)e^{i\tau_j u(n)}$ use the multiplicative coefficient
 $$
  \sum_{a\ge0} K(p^a)Z^a
         =\frac{\prod_{j=1}^k(1-\theta_j(p) Z)}
@@ -201,9 +201,9 @@ $$
                 X^{-1}\sum_{X<n\le2X}|P_i(n)-\rho(n)|
                                       < \varepsilon L^{-1/3}       \tag{17}
 $$
-for all sufficiently large $X$. Indeed use (4) for the one polynomial $n$ and just one factor $\rho$ in the measure for (6), replacing its normalization by $L^{1/3}/X$. In (8) retain just the corresponding site. At two and three the small-prime terms cost bounded factors since all higher coefficients have uniform polynomial bounds. A mark at either prime would require a discarded high power for large $X$. The identical argument gives the one-site version of (13). Choose the error allowances for these finitely many requirements simultaneously.
+for all sufficiently large $X$. Indeed use the one-variable version of (4), given by [Shiu's estimate](https://arxiv.org/pdf/1102.1643#page=1) at modulus one, for the polynomial $n$ and just one factor $\rho$ in the measure for (6), replacing its normalization by $L^{1/3}/X$. In (8) retain just the corresponding site. At two and three the small-prime terms cost bounded factors since all higher coefficients have uniform polynomial bounds. A mark at either prime would require a discarded high power for large $X$. The identical argument gives the one-site version of (13). Choose the error allowances for these finitely many requirements simultaneously.
 
-Use the [single clean mean](../../Arithmetic-Records.tex#L649) to replace $\overline P_i$ by $C_*V(X)$ up to $O(\varepsilon L^{-1/3})+o(L^{-1/3})$. If the strict count is $o(X/L)$ along a sequence, take $\varepsilon$ sufficiently small. Equations (3) and (17) show $|\mathcal D(P_0,P_1,P_2)|\gg X/L$ there. Multilinearity and finiteness give (15) on a subsequence. Conversely take $\varepsilon$ arbitrarily small if every fixed term has discrepancy $o(X/L)$.
+Use the [single clean mean](../../Arithmetic-Records.tex#L649-L688) to replace $\overline P_i$ by $C_*V(X)$ up to $O(\varepsilon L^{-1/3})+o(L^{-1/3})$. If the strict count is $o(X/L)$ along a sequence, take $\varepsilon$ sufficiently small. Equations (3) and (17) show $|\mathcal D(P_0,P_1,P_2)|\gg X/L$ there. Multilinearity and finiteness give (15) on a subsequence. Conversely take $\varepsilon$ arbitrarily small if every fixed term has discrepancy $o(X/L)$.
 
 **Proof of (16).** For any fixed choices in (2), and distinct $l,j,m$, we have
 $$
@@ -223,6 +223,8 @@ $$
 and at larger primes take $|B(p^a)|$. The absolute difference of the products is at most $\eta$ times the majorant, by expansion with at least one change. The local bounds in (4) are uniform for fixed $A,k$ and the extra first-order prime cost is $O_{A,k}(1)$ by $\sum_{p\le X^\eta}u(p)/p\ll\eta$ for large $X$. This also handles the ordinary means. One may use the majorants on both sites simultaneously.
 
 The new functions are exactly $\rho_{X^\eta}(n)$ times a function of the whole part above $X^\eta$, bounded in terms of $\eta,k$ since there are at most $2/\eta$ prime occurrences there. Cap that function outside the required range if needed. Multiplication by $3-i$ now makes no difference, so the theorem cited above applies with $Z=Y$ and third test one. Its uniformity allows integration over the fixed boxes. Take the height limit, then $\eta$ to zero, then the boxes to infinity. This proves (18). Multiply by $\overline F_l/V(Y)$, using the one-site bound $\overline F_l\ll L^{-1/3}$, and subtract from (15). $\square$
+
+[All seven simultaneous centerings](free-centering.md#all-three-subtractions-at-once) retain the same discrepancy. The [joint local law](free-centering.md#local-law-with-an-outside-congruence) also permits arbitrary weights on the cofactor tuple at one site.
 
 ## What remains to be counted
 
