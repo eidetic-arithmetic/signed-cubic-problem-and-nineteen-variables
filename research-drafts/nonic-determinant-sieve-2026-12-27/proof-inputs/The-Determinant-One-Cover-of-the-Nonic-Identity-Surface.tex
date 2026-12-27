@@ -1,0 +1,97 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\PP}{\mathbb P}
+\setlength{\emergencystretch}{1em}
+\title{The determinant-one cover of the nonic identity surface}
+\author{Cubic integer optimization project}\date{December 2, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+On the full primitive nonic identity tuple, affine scaling gives a ramified triple cover of a simple genus-two Jacobian. We compute the Albanese variety of a smooth projective model of the cover, including after every isogeny base change. It is precisely the abelian base. Consequently the cover admits no nonconstant rational map to a curve of positive genus. Its smooth model is of general type with irregularity two and geometric genus 82. Infinitely many rational affine solutions, if they exist, must be Zariski dense. At good primes, denominator exponents for local affine solutions are either all positive integers or absent according to an explicit Frobenius condition. On any nontorsion cyclic subgroup the determinant takes infinitely many independent rational cube classes even inside prescribed local cube neighborhoods. The trivial cube class contains the identity; unrestricted uniqueness remains open.
+\end{abstract}
+
+\section{The affine tuple}
+Keep the input of \cite{Prym}. For clarity, $N=38500001$ and the unnormalized ternary pencil is
+\begin{align*}
+ A&=(N-2)e^3-2(N-1)u^3+u^2f,\\
+ B&=Nf^3+(157-3N)u^3+115u^2e-20ue^2-105e^3-119uef+70e^2f+70uf^2+175ef^2.
+\end{align*}
+For symmetric cubic tensors $a,b$ let $c(a)_k=\sum_{ij}a_{ijk}X_{ij}$ and let
+$2\Phi(a,b)=3c(a)^tXc(b)-\sum a_{ijk}b_{lmn}X_{il}X_{jm}X_{kn}$.
+Here $a_{ijk}$ equals the corresponding third derivative divided by six. Set
+$F=(\det,\Phi(A,A),\Phi(A,B),\Phi(B,B))$, $k=F(I_3)$.
+Write $U$ for the ordinary projective locus $[F(X)]=[k]$, $\det X\ne0$. Its smooth proper abelian model with origin $o=[I_3]$ is a geometrically simple Jacobian $J$ with $J(\Q)_{\rm tors}=0$ \cite{Prym}. For $P=[X]\in U(\Q)$ put $\delta(P)=[\det X]\in\Q^*/\Q^{*3}$. Its triviality is equivalent to a rational lift with $F(X)=k$, and that lift is unique. For $[X]$ with $\det X=d^3$ the affine representative is $d^{-1}X$.
+
+\section{Computing the surface of actual lifts}
+Work first over the algebraic closure. The nine common plane marks of $A,B$ are a transverse $S_9$-orbit. The marked configuration satisfies the base-locus and regularity conditions checked for this pencil in \cite{Prym,Angular}. In the matrix projective space there are nine rank-one marked points. Blow them up and then blow up the 45 disjoint strict transforms of the 36 joining lines and the nine rational normal quintics through eight marks. This is the common resolution of Totaro's modification to the abelian fibration \cite[Theorem 6.1]{Totaro}. At each flip the common exceptional divisor is $\PP^1\times\PP^3$; the new $\PP^3$ maps isomorphically to the parameter space. The identity fiber is smooth in the abelian model. Its common resolution $Z$ is consequently the blowup of $J$ at the 45 distinct section points. Indeed near a section of a smooth family its ideal is given by two relative regular parameters and its blowup commutes with taking a fiber.
+
+Let $E$ be the sum of the 45 exceptional curves on $Z$, and $T$ the sum of the strict transforms of the nine marked boundary curves. Let $H$ be the matrix hyperplane pulled back to $Z$. The map to matrix space is birational onto its projective surface of degree 27 (three cubic equations, \cite{Directions}), so $H$ is nef and big and $H^2=27$. The curves of $T$ are smooth and disjoint on $Z$. In fact on the initial blowup the nine exceptional divisors are disjoint, and their angular fibers on the common resolution are the smooth genus-five curves of \cite{Prym}. A line center meets the exceptional divisors for its two marks in one transverse point each; a quintic center does the same at its eight marks. In the common exceptional product the transforms of these divisors cut the corresponding distinct sets $\{t_i\}\times\PP^3$ with multiplicity one. Restriction to the fiber gives ordinary transverse intersections of $T$ with $E$. Thus there are $36\cdot2+9\cdot8=144$ crossings. Moreover $H\cdot E_l$ is the degree 1 or 5 of the corresponding center, $H\cdot E=81$, $E^2=-45$ and $K_Z\sim E$.
+
+On this fiber the divisor of the determinant section in $3H$ is exactly
+\[
+                         \operatorname{div}(\det)=2T+E.                  \tag{1}
+\]
+Indeed the four cubic sections vanish doubly at the marked points. After blowing them up their remaining common ideal along each of the disjoint centers is reduced with multiplicity one. The four cubics have the reduced complete-intersection base curve in matrix space away from the nine marks: its 45 components exhaust the B\'ezout degree $36+9\cdot5=81$, and the complete intersection has no embedded components. The common resolution removes this base factor. The residual determinant section is the pullback of the determinant coordinate on parameter space, which is a unit at $[k]$. Equivalently this is the restriction of the resolved linear system $3H-2\sum T_i-E$ to the fiber.
+
+\begin{theorem}
+Let $S$ be the minimal resolution of the normalization of the determinant triple cover over $Z$. It has $q=2$, $p_g=82$, $K_S^2=441$ and is of general type. The induced map $\operatorname{Alb}(S)\to J$ is an isomorphism, and after any isogeny $J'\to J$ the corresponding Albanese is $J'$. No such model has a nonconstant rational map to a curve of positive genus.
+\end{theorem}
+\begin{proof}
+The cover extracts the cube root of the determinant section in $3H$. It is geometrically integral and has ramification index three at the generic point of each component in (1), since its order is prime to three. For the finite normalization $V\to Z$ the eigensheaves of the pushforward of $\mathcal O_V$ are
+\[
+            \mathcal O_Z,\qquad \mathcal O_Z(-H),\qquad
+            \mathcal O_Z(-2H+T).
+\]
+Locally for an exponent $i=1,2$ one divides the $i$th power of the root by a local equation of each divisor of multiplicity $b$ to order $\lfloor ib/3\rfloor$. This gives the integral eigensheaf in codimension one and hence everywhere by normality on the finite cover and the smooth base. At a crossing the local normalization of $w^3=s^2t$ is the quotient of a smooth bidisk by $\tfrac13(1,1)$: take $s=a^3,t=b^3,w=a^2b$ and the simultaneous scalar action on $a,b$. These are rational quotient singularities; their resolution adds one $(-3)$-curve apiece and preserves structure-sheaf cohomology.
+
+Put $M=2H-T$. Then $2M\sim H+E$ by (1). Hence $M$ is nef: off $E$ both summands intersect every irreducible curve nonnegatively, and on $E_l$ the intersection with $M$ is $(H\cdot E_l-1)/2$. We get $M^2=36$ and $M\cdot E=18$. Thus $H,M$ are both nef and big. Serre duality and Kawamata--Viehweg vanishing give $H^1(-H)=H^1(-M)=0$. It follows that $q(S)=q(Z)=2$. Riemann--Roch gives
+\[
+ \chi(\mathcal O_S)=0+(27+81)/2+(36+18)/2=81,
+ \qquad p_g=82 .
+\]
+The finite-cover canonical formula gives $K_V=\pi^*(K_Z+\tfrac23(T+E))$ up to rational linear equivalence. The divisor downstairs is $H+\tfrac43E$. Resolution subtracts $\tfrac13$ of each exceptional $(-3)$-curve, by adjunction. Each crossing lies on $E$; its local equation has pullback of order one on this exceptional curve (the invariant coordinate $b^3$ in the scalar quotient). Thus $K_S$ is a big pullback of $H$ plus an effective rational divisor. Squaring gives $3(27+\tfrac83\,81-\tfrac{16}9\,45)-144/3=441$.
+
+The dominant map to $J$ now induces an isogeny from the Albanese. Its degree divides the total degree three. If it were three, the cover of $J$ would be birational over $J$ to that \'etale isogeny, contrary to its divisorial ramification at a general point of any marked boundary on $J$. This gives the isomorphism, descending with the chosen identity lift. After an isogeny base change the blowup and the normalized construction pull back \'etale-locally. Ramification persists. The pullbacks of $H,M$ are again nef and big, and the new base blowup still has irregularity two, proving the same assertion. A rational map from a smooth model to a curve of positive genus induces, by composition with an Abel map, a map to its Jacobian and hence factors through its Albanese up to translation. The image of a homomorphism from a simple abelian surface has dimension zero or two. A curve cannot contain the latter image.
+\end{proof}
+
+On the ordinary affine locus every integral curve maps finitely onto its image curve in the simple abelian surface. Its smooth completion has genus at least two: genus zero gives a constant map, and genus one would yield an elliptic subvariety. By Faltings, each fixed such curve has finitely many rational points. Consequently infinitely many rational solutions with arbitrary denominators, if they exist, must be Zariski dense in this particular surface of general type. All $S$-integral solutions for any fixed finite set of primes already form a finite set by \cite{Prym}. Neither assertion supplies their cardinality.
+
+\section{Which primes can be denominators}
+For a local affine solution define its denominator exponent as the least $e\ge0$ with $p^eX$ integral. The following criterion is exact outside finitely many primes.
+\begin{theorem}
+At a sufficiently large good unramified prime, a positive exponent occurs if and only if the Frobenius permutation on the nine marks has a one-cycle or a two-cycle. When it occurs, every positive exponent occurs locally. The set of primes prohibiting denominators has density $361/1620$. For the actual tuple, 5 prohibits denominators and 7 admits every positive exponent.
+\end{theorem}
+\begin{proof}
+Spread out the base-curve decomposition and its reduced complete intersection away from the marked points. Exclude the finitely many primes where these or the pencil coefficients have bad reduction. If $Y=p^eX$ is primitive and $e>0$, then $F(Y)=p^{3e}k$. Its reduction is a projective base point. If it is a mark, Frobenius fixes that mark. Otherwise precisely one component contains it, since the 45 strict transforms are disjoint; thus Frobenius fixes that component. The quintics are indexed by the omitted mark and the lines by unordered pairs. This gives the stated necessity.
+
+Conversely an invariant component is a geometrically rational smooth curve over the residue field, hence is a projective line there (a smooth genus-zero curve over a finite field has a point). Its $p+1$ rational points cannot all lie among the at most eight marks for large $p$. At a remaining point the four cubic equations define the smooth reduced codimension-four base curve in the projective five-space. In a normalized chart their Jacobian has rank four. Hold the remaining coordinate fixed; multivariate Hensel lifting with target $p^{3e}k$ now produces a primitive $Y$ for every $e\ge1$. The Chebotarev density is the proportion of permutations in $S_9$ with all cycles of length at least three, namely $80864/362880$.
+
+To verify the small primes directly, clear the coefficients in the three primitive projective equations $G_i$ of \cite{Directions}, and solve $(\det,G_1,G_2,G_3)=(p^{3e},0,0,0)$. There is no projective common zero modulo five. There are nine modulo seven. In the coordinate order $(x,y,z,h,j,k)$ for the diagonal and then the upper off-diagonal entries, $(1,0,0,4,0,0)$ has minor $3\bmod 7$ on columns $(y,z,h,k)$. It therefore lifts for every positive $e$, keeping $x=1,j=0$. These are local solutions.
+\end{proof}
+
+\section{Global cube classes}
+\begin{theorem}
+If $P\in J(\Q)$ has infinite order, then among the ordinary multiples $nP$ the classes $\delta(nP)$ contain an infinite linearly independent family in $\Q^*/\Q^{*3}$. Given any finite set of primes, the family can be taken to consist of cubes at those primes, with pairwise disjoint prime supports modulo three.
+\end{theorem}
+\begin{proof}
+Near $o$ in each selected $p$-adic topology, use a matrix coordinate equal to one at $o$ as projective chart. The determinant is then close to one and is a local cube, including at $p=3$, by openness of cubing near one. Choose an open subgroup of $J(\Q_p)$ contained in this neighborhood. It has finite index by compactness. A common multiple $m$ puts $\Omega=\langle mP\rangle$ in all the selected neighborhoods. Simplicity makes $\Omega$ Zariski dense.
+
+For any $a\in\Q^*$ take the normalization of $J$ in the function field of the twist extracting a cube root of $\det(X)/a$ in a rational projective chart. Changing chart multiplies by a cube. The twist is normal integral and ramified along the marked divisors by (1). On the ordinary locus its image on rational points consists precisely of the points with class $[a]$. The theorem of Corvaja, Demeio, Javanpeykar, Lombardo and Zannier \cite[Theorem 1.3]{CDJLZ} provides a finite-index coset in $\Omega$ missing the images of any finite list of such twists. That coset is Zariski dense and meets the ordinary open. Apply this with the finite span of the previously chosen classes, including the trivial class. At each successive stage add to the selected primes all earlier prime supports. The new class is nontrivial and has zero valuation modulo three at every earlier support prime. Over $\Q$ every nontrivial cube class has nonempty finite prime support, because both signs are cubes. This proves the assertions.
+\end{proof}
+
+Thus even a cyclic subgroup, if one exists, supplies genuine rational projective points that pass any fixed collection of local cube tests but fail elsewhere. This does not determine which additional multiples, if any, have trivial global class.
+
+\section{A test on the rank-descent input}
+One possible simplification of the sextic descent was to factor its large polynomial discriminant before specializing the pencil parameter $N$. Here this particular simplification fails. Replacing $N$ by an indeterminate $n$ in the displayed pencil, the recovered integral sextic has discriminant $-2^{13}$ times a primitive irreducible polynomial of degree 60 in $n$, with sign chosen for its positive leading coefficient.
+
+Here are reproduction details. For a member $C=A+tB$ set $H_C=\det(\mathrm{Hess}\,C)$ and extract the coefficients of $v,v^2$ in $\det(\mathrm{Hess}(C+vH_C))$. They equal $-576aC$ and $576a H_C+41472bC$, respectively, with $a,b$ the degree-four and degree-six invariants in the elliptic pencil of \cite{Prym}. The identities follow by expansion on $h^2z-w^3-awz^2-bz^3$, and extend by determinant-one changes and homogeneous scaling to smooth cubics, hence as polynomial identities. The unnormalized sextic is $4(-K^3-aK+b)$, $K=\Phi(C,C)(I_3)$. It has degrees at most six separately in $n,t$. The verifier interpolates on the $7\times7$ integer grid, recovers all seven archived sextic coefficients at $n=N$, takes the discriminant in $t$ and factors it over $\Q[n]$. This says nothing about primality of its specialized value. The global Selmer bound that would prove rank zero is still missing.
+
+\begin{thebibliography}{9}
+\bibitem{Angular} Cubic integer optimization project, \emph{Angular fibers of the primitive nonic}, base locus and angular regularity calculations.
+\bibitem{Prym} Cubic integer optimization project, \emph{Abelian fibers and a rational Prym model on the primitive nonic}.
+\bibitem{Directions} Cubic integer optimization project, \emph{Off-diagonal directions on the nonic identity level}.
+\bibitem{Totaro} B. Totaro, \href{https://doi.org/10.1112/S0010437X08003667}{Hilbert's 14th problem over finite fields and a conjecture on the cone of curves}, Compositio Math. 144 (2008), 1176--1198.
+\bibitem{CDJLZ} P. Corvaja, J. L. Demeio, A. Javanpeykar, D. Lombardo and U. Zannier, \href{https://doi.org/10.1112/S0010437X22007746}{On the distribution of rational points on ramified covers of abelian varieties}, Compositio Math. 158 (2022), 2109--2155.
+\end{thebibliography}
+\end{document}

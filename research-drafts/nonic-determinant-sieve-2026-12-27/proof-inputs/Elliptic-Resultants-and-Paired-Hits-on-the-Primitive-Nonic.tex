@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdftitle={Elliptic resultants and paired hits on the primitive nonic}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathcal A}\newcommand{\Res}{\operatorname{Res}}\newcommand{\Pic}{\operatorname{Pic}}
+\title{Elliptic resultants and paired hits on the primitive nonic}
+\author{Cubic integer optimization project}\date{December 1, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+On the positive rank-two stationary nonic a residual quadratic resultant gives an effective exponent twelve for incidence with the real mark, on all elliptic points over the specified imaginary quadratic field. At integral lifts this exponent is attained up to constant factors and the resultant lies in a computable finite set. Every supplied finite set of allowed primes in the kernel Chow form gives an effective cutoff, even off the tube. On the unrestricted tube we prove an effective two-hit theorem: an elliptic point and the third intersection of its tangent cannot both lift above an effective height. For the tangent map, an exact test at 227 gives effective finiteness on the entire affine level, without a real tube. On the tube the two-hit conclusion holds for any two distinct supplied flex-independent multiplications. The proof converts the two bounded resultants to a curve and uses a non-torsion divisor-class difference to force the second orbit of places at infinity required by Runge. Faltings's theorem gives finiteness of all solitary hits on the entire affine tuple, even with arbitrary powers of fixed denominator primes. An effective unrestricted single-hit cutoff remains open.
+\end{abstract}
+
+\section{Model and conventions}
+Put $N=38500001$ and
+\begin{align*}
+ A&=(N-2)e^3-2(N-1)u^3+u^2 f,\\
+ B&=N f^3+(154-3(N-1))u^3+115u^2e-20ue^2-105e^3
+       -119uef+70e^2f+70uf^2+175ef^2.
+\end{align*}
+The nine common projective marks $r_i$ form a transverse $S_9$ orbit, with no three collinear. Use the unique real one $r=(1,\alpha,2(N-1)-(N-2)\alpha^3)$ and the fixed radius tube $X=Trr^t+O(T^{-1/2})$ in integral symmetric three-by-three matrices. The level here is the observed tuple of $X_2=\operatorname{diag}(1,1,0)$, determinant zero and fixed binary Gram data
+\[
+ (a,b,d)=(K_{11},2K_{12},K_{22})
+ =(7411249923000001,17786974166500095,13340216736019586).
+\]
+Write $M=\Q(\sqrt{b^2-4ad})$, $\mu=(-b+\sqrt{b^2-4ad})/(2d)$ and $F=2d(A+\mu B)$, $G=\bar F$. The curves $E=\{F=0\}$ and $E'=\{G=0\}$ are smooth. The rational point of the restriction of scalars $\A=\operatorname{Res}_{M/\Q}E$ associated to $P\in E(M)$ is $(P,\bar P)$ on $E\times E'$ after splitting. The published witness supplies an $M$-rational origin when needed. Heights $H$ are absolute multiplicative projective heights. A normalized vector $p$ representing $P$ has integral coordinates generating one of fixed integral ideal-class representatives. It exists, is unique up to a unit once the ideal is fixed, and $H(P)\asymp\|p\|$, with effective constants, since $M$ is imaginary quadratic. We use Euclidean norms on vectors and the complex bilinear cross product.
+
+We recall the precise inputs from \emph{Angular Fibers of the Primitive Nonic} (AF) and \emph{Binary B\'ezout Forms, Kernel Lattices and Runge Slices on the Primitive Nonic} (BB). Write the rank-two matrix $X=VSV^t$ in a basis $V$ of its saturated image lattice; $S$ is symmetric integral with $|\det S|=1$ on this tuple. For $g=A\circ V,h=B\circ V$ the biform $Z(o,z)=(h(o)g(z)-g(o)h(z))/\det(o,z)$ contracted against $S$ in $z$ gives a definite integral quadratic $U(o)$ of discriminant $b^2-4ad$. Proper reduction of $U$, even off the tube, gives finitely many forms up to sign. The residual elliptic point is $p=V(c,d_0)^t$, where $[c:d_0]$ is the root of $U$ giving $P\in E(M)$. On the tube the same finiteness holds in a Euclidean reduced basis; both singular values of $V$ are $\asymp T^{1/8}$. Hence $H(P)\asymp T^{1/8}$, and
+\[
+ \kappa(P)=\frac{\|p\times\bar p\|}{\|p\|^2}\ge\eta>0,\qquad
+ \delta(P)=\frac{|r\cdot(p\times\bar p)|}{\|r\|\,\|p\times\bar p\|}\ll H(P)^{-12}.
+\]
+The first bound follows from the finite root list and the singular values. All constants are effective. No $P\in E(M)$ equals its conjugate: this would be a rational common mark. A line over $\Q$ contains no common mark. The map from a residual point to candidate integral matrices is finite and effective by BB, also off the tube if the arithmetic reduced list of $U$ is used. Indeed saturation fixes the coordinate ideal of $V(c,d_0)^t$ to $(c,d_0)$; there are only finitely many choices of a representative, and expansion of its coordinates in $c,d_0$ gives $V$. The binary B\'ezout matrix is invertible because the rational line misses the marks.
+
+\section{The exact residual integer}
+For independent coordinate vectors $p,q$ with $F(p)=G(q)=0$, put
+\[
+ F(xp+yq)=yQ_1(x,y),\qquad G(xp+yq)=xQ_2(x,y),\qquad
+ R(p,q)=\Res(Q_1,Q_2).
+\]
+Use homogeneous binary resultants, including roots at infinity. In the rational case take $q=\bar p$. Write $Q_1=i x^2+jxy+k y^2$, $Q_2=l x^2+mxy+n y^2$. Then
+\[
+ R=(in-kl)^2-(im-jl)(jn-km).
+\]
+This section has bidegree $(6,6)$ in $p,q$; reversing the variables and the two quadratic polynomials preserves their resultant. Hence $R(p,\bar p)$ is a rational integer on integral coordinates.
+
+\begin{theorem}\label{res}
+On every integral rank-two lift of the fixed tuple, $R(p,\bar p)$ belongs to an effectively computable finite set of nonzero integers in normalized coordinates, also without a real tube. There is a nonzero fixed algebraic constant $c_*$ such that
+\[
+ |c_*|\prod_{i=1}^9 |r_i\cdot(p\times q)|=|F(q)G(p) R(p,q)|.
+ \tag{1}
+\]
+The marks are normalized in the $u=1$ chart.
+\end{theorem}
+\begin{proof}
+The homogeneous cubic resultant on the line factors, up to sign, into the two removed linear factors against the opposite quadratics and the quadratic resultant; the two extra factors are $F(q)$ and $G(p)$. For arbitrary $p,q$ the full cubic resultant is a biform of bidegree $(9,9)$, vanishing whenever the line contains one of the nine marks. The nine nonproportional bilinear determinants are irreducible (each has matrix rank two), so their product gives the full resultant up to a constant. A line missing the marks gives a nonzero constant. Specialize to the elliptic factors to get (1).
+
+For the finite-value assertion choose the finite list of $U$ and its integral root representatives as above. Let $J$ have columns $(c,d_0)^t,(\bar c,\bar d_0)^t$ and $S'=J^{-1}SJ^{-t}$. In the new coordinates with pencil $F,G$, the contracted B\'ezout form is $\gamma xy$ where $\gamma$ is the mixed coefficient of $(2d)^2(\bar\mu-\mu)\det(J)U(J(x,y)^t)$. Thus each $\gamma$ is fixed and nonzero. Let $v=(i,j,k)\times(l,m,n)$ and use the symmetric-matrix convention $v\leftrightarrow\left(\begin{smallmatrix}v_1&v_2\\v_2&v_3\end{smallmatrix}\right)$. The B\'ezout coefficient matrix for $yQ_1,xQ_2$ is
+\[
+ L=\begin{pmatrix}il&jl&kl\\jl&-in+jm+kl&km\\kl&km&kn\end{pmatrix}.
+\]
+Direct expansion gives $Lv=(0,R,0)^t$, $v_1v_3-v_2^2=-R$ and $\det L=-klR$. On the rational line all factors in (1) are nonzero. Therefore $S'=\gamma v/R$ in the stated convention and
+\[
+ R=-\frac{\gamma^2(\det J)^2}{\det S}.
+ \tag{2}
+\]
+Passing from $V(c,d_0)^t$ to a fixed class-ideal representative changes it by one of finitely many scalars: both coordinate ideals are fixed and $M$ has finitely many units. The resultant is multiplied by the sixth power of the scalar norm. This proves finiteness and effectivity.
+\end{proof}
+
+\begin{theorem}\label{angular}
+There is an effective $c>0$ such that every $P\in E(M)$ satisfies $\delta(P)\ge c H(P)^{-12}$. More precisely near the real marked pencil,
+\[
+ \delta(P)\gg |R(p,\bar p)|\, H(P)^{-12}\kappa(P)^{-7}.
+ \tag{3}
+\]
+For every fixed effective lower bound $\kappa(P)\ge\eta>0$ there, one has the two-sided comparison $\delta(P)\asymp_\eta |R(p,\bar p)|H(P)^{-12}$. In particular on all sufficiently large tube hits the exponent twelve is attained up to effective constants. For any $\epsilon>0$, $\delta\le B H^{-12-\epsilon}$ gives the unrestricted elliptic bound $H\le(B/c)^{1/\epsilon}$.
+\end{theorem}
+\begin{proof}
+For a real line near the pencil through $r$, its normalized evaluations at the other eight marks are bounded below uniformly. Otherwise a limiting real line contains $r$, a different nonreal mark, and its conjugate, contrary to no three collinear. Let $b(P)=|G(p)|/\|p\|^3$. Dividing (1) by $\|p\|^{18}$ gives, uniformly in this region,
+\[
+ \delta(P)\asymp |R(p,\bar p)|\,H(P)^{-12}\, b(P)^2\kappa(P)^{-9}.
+\]
+Here $b(P)\gg\kappa(P)$. To see this, an approach to any zero of $G|_E$ in this region must approach $r$: a nonreal mark and its conjugate would again give the forbidden real secant through $r$. This assertion holds after decreasing the neighborhood. At $r$ the zero is simple by transversality, so $b(P)$ bounds below a constant times the complex projective distance to $r$. Smoothness of the cross product gives $\kappa(P)$ at most a constant times that distance. Away from these neighborhoods compactness suffices. All comparisons can be certified by real algebraic quantifier elimination in finitely many normalized charts, since the data are algebraic and the simple-zero differential is nonsingular. Finally $|R|\ge1$, $\kappa\le1$, and outside the chosen region $\delta$ itself is bounded below. On a fixed $\kappa$ sector the upper bound on $b(P)$ is immediate. Apply (2) to the lifts.
+\end{proof}
+
+\section{A finite-prime cutoff and a compulsory large prime}
+Let $w$ be the primitive normal and let $C(w)$ be the primitive integral homogeneous form proportional to $\prod_i(r_i\cdot w)$ (the norm of the linear form on the nonic field). It is computable and nonzero on all rational normals. Write $P^+(s)$ for the largest prime divisor of $|s|$, with $P^+(\pm1)=1$.
+
+\begin{theorem}\label{prime}
+Given a finite set of rational primes $S$, all integral matrices on the rank-two tuple with $C(w)$ supported on $S$ are effectively enumerable without a tube restriction. With fixed tube radius there are effective constants $c,C>0$ such that
+\[
+ P^+(C(w))\ge c\log\log T-C.
+\]
+Outside a computable fixed bad set, every prime dividing $C(w)$ splits in $M$ and has a linear mark modulo that prime, or is inert in $M$ and has a mark of exact degree two.
+\end{theorem}
+\begin{proof}
+In the arithmetic-reduced frame, $p\times\bar p$ is a fixed nonzero scalar times $w$ for each root choice, also after class-ideal normalization. Thus (1)--(2) identify the prime support of $C(w)$, outside fixed primes, with that of $\mathrm N_{M/\Q}(G(p))$. At such primes the mark intersection is reduced, the coordinates of $p$ are primitive locally and $p\times\bar p$ is primitive up to a unit, so the two reductions are distinct. If a prime ideal divides $G(p)$, the reduction of $P$ is a common mark. At split primes this point is defined over the prime field. At inert primes its Frobenius conjugate is the distinct reduction of $\bar P$, so its degree is precisely two. This also identifies the support with that of the opposite-cubic norm. The two allowed Frobenius types together have natural density $372079/725760$ among rational primes: the quadratic subfield of the nonic splitting field is real (four conjugate pairs), whereas $M$ is imaginary. Thus their Galois groups are independent. By Chebotarev the density is half the sum of the probabilities that an $S_9$ permutation has a fixed point or, respectively, a two-cycle. Inclusion--exclusion gives $28673/45360$ and $151/384$. This counts the allowed types, not the primes realized by the lifts.
+
+After adjoining one mark $r$ to $M$, take it as origin in a Weierstrass model $y^2=x^3+ax+b$ of $E$. Outside an effectively fixed bad set and the primes dividing $C(w)$, $P$ avoids that origin modulo every prime of the extension. Hence its Weierstrass $x,y$ are integral there. This can equally be seen by clearing denominators in a model of the morphism off $r$; all exceptional primes are computable. Effective $S$-integral bounds for the separable cubic hyperelliptic equation apply without Mordell--Weil generators. B\'erczes, Evertse and Gy\H{o}ry, Theorem 2.2, gives for fixed model and field
+\[
+ \log(2+h(x)+h(y))\ll 1+s\log(2s)+\log Q_S ,
+\]
+where $h$ is logarithmic height, $s$ counts the allowed places and $Q_S$ is the product of the finite prime ideal norms. Enumeration by the bound, followed by BB reconstruction, gives the first assertion. Changes of fixed projective charts bound $\log H(P)$ by $O(1+h(x)+h(y))$. Take all primes up to $Y=\max(2,P^+(C(w)))$ and the fixed primes. The elementary effective Chebyshev bounds give $s\log(2s)\ll1+Y$ and $\log Q_S\ll1+Y$ in the fixed extension. Use $H(P)\asymp T^{1/8}$ on the tube.\end{proof}
+
+\section{The nine boundary divisors detect simultaneous hits}
+On $E\times E'$ put $D_i=E\times_{\PP^1}E'$, using projection from $r_i$ on each cubic with the fixed point removed. AF verifies that at $r$ the two degree-two projections have disjoint simple branch sets; conjugacy gives the same assertion at each mark. Thus $D_i$ is smooth and geometrically irreducible of genus five (the degree-four cover has eight simple branch values, each contributing two). If $H_1,H_2$ denote the respective line sections, its bundle is the exterior product of $H_1-r_i$ and $H_2-r_i$. In particular it has degree two on each fiber and self-intersection eight. Formula (1) gives
+\[
+                   \operatorname{div} R=\sum_{i=1}^9D_i
+ \quad\hbox{on }E\times E'.
+ \tag{4}
+\]
+Indeed the determinant for $r_i$ cuts out its vertical and horizontal point fibers and the residual degree-two incidence. Dividing off the restrictions of the opposite cubics removes those point fibers exactly once, by transversality. These identities of divisors apply also at their intersections. The unordered collection and $R$ descend under conjugation.
+
+\begin{lemma}\label{pic}
+The two geometric elliptic curves $E,E'$ are nonisogenous. For $i\ne j$ the class $D_i-D_j$ is non-torsion in $\Pic^0(E\times E')$. If an irreducible curve $C$ projects nonconstantly on both elliptic factors, restriction of this class to its normalization is still non-torsion.
+\end{lemma}
+\begin{proof}
+At a split prime over 53 the two smooth reductions have respectively 60 and 58 points, hence ordinary Frobenius traces $-6,-4$. Their Frobenius quadratic fields are $\Q(\sqrt{-11})$ and $\Q(i)$. Every positive power of an ordinary Frobenius generates the same quadratic field: equality with its conjugate would contradict the distinct slopes at the characteristic prime. An isogeny over the algebraic closure in characteristic zero would specialize after finite extension to an isogeny of the good reductions, forcing equal Frobenius characteristic polynomials over some finite field extension. This is impossible here.
+
+On $E$ the differences of distinct marks are non-torsion. Otherwise double transitivity of the subgroup over $M$ (its permutation image contains $A_9$) makes all of them have one common finite order $k>1$. For a prime $l\mid k$ the nine vectors $[k/l](r_i-r_1)$ are distinct in $E[l]$. On their affine span the Galois permutations act by affine linear transformations; an affine transformation fixing all nine is the identity on the span. This realizes $A_9$ as a subgroup of the affine group in dimension at most two over $\mathbb F_l$. If $l=3$ its order is too small. If $l\ne3$, the three disjoint three-cycles give a subgroup $(\Z/3)^3$; averaging gives a fixed point, and a faithful linear representation in dimension two is impossible by simultaneous diagonalization over the algebraic closure. This contradiction proves the claim. The first-factor part of $D_i-D_j$ is precisely such a difference. Finally the map from the Jacobian of the normalization of $C$ to the product is surjective: its connected image projects onto both factors and an elliptic image would give an isogeny between them. Duality gives finite kernel on restriction of $\Pic^0$, proving the lemma.\end{proof}
+For scale, $E(M)$ itself is infinite. The point at the witness has a tangent of exact contact two modulo 53, so its third tangent intersection differs from that point. Taking the witness point as origin, the difference is non-torsion: good reductions of orders 60, 58 at 53 and 25 at 17 give trivial $M$-rational torsion by prime-to-characteristic injectivity. The companion verifies smoothness geometrically and counts points directly.
+
+For any nonzero $j\equiv1\pmod3$, choose any flex as origin and define $F_j(P)=[j]P$ in that law; use the conjugate map on $E'$. Two choices of flex differ by a three-torsion point, hence the map is independent of the choice and descends to the coefficient field. It is represented on the plane cubic by homogeneous forms of degree $j^2$ with no common zero there: the plane bundle is $3[\text{flex}]$, its pullback is its $j^2$-th power, and the restriction of plane forms is onto. These forms can be taken over $M$ (the bundle isomorphism descends by Hilbert 90) and computed by the group law and linear algebra. On $\Pic^0$ pullback acts by $j$. In particular $F_1$ is the identity and $F_{-2}$ is the third tangent intersection in the given plane model.
+
+\begin{theorem}\label{pair}
+For any two fixed distinct nonzero integers $m,n\equiv1\pmod3$, the points $P\in E(M)$ for which \emph{both} $F_m(P)$ and $F_n(P)$ are residual points of integral matrices on the fixed rank-two tuple and tube are effectively enumerable, together with all such lifts. In particular there is an unconditional effective last height for double hits at a point and its third tangent intersection. The kernels of both matrices are unrestricted.
+\end{theorem}
+\begin{proof}
+Use integral homogeneous representatives for the maps and their conjugates. If $p$ is normalized, the gcd ideal of the entries of $F_j(p)$ varies through an effective finite list. To see this, powers of each coordinate lie in the ideal of the three forms and the cubic after clearing a fixed denominator, by the homogeneous Nullstellensatz. The coordinate ideal of $p$ is in a fixed list, so these evaluations bound all common valuations. The scalar converting $F_j(p)$ to normalized coordinates therefore varies through a finite list, since the units are finite. Write $R_j$ for the pullback evaluated on these polynomial representatives. By Theorem~\ref{res}, the values $R_m,R_n$ at any double lift lie in explicit finite subsets of $\Q^*$. On the projective surface the ratio $R_n^{m^2}/R_m^{n^2}$ is an actual rational function, as the bidegrees cancel. It is nonconstant. Indeed $F_j^*D_i$ is smooth, connected and hence irreducible. It is the finite etale pullback of a smooth divisor, and connectedness follows from its bundle of positive degrees on both factors: the K\"unneth formula gives $H^1(\mathcal O(-F_j^*D_i))=0$, and the divisor exact sequence gives connectedness. Its bidegrees are $(2j^2,2j^2)$. Since $m,n$ cannot have equal absolute value, the two divisors of zeros have no common component. Thus the double lifts lie on a finite computable union of projective curves
+\[
+                       R_n^{m^2}=a R_m^{n^2},\qquad a\in\Q^* .
+ \tag{5}
+\]
+Take their reduced components and normalizations; components exchanged by Galois have only finitely many rational image points in their intersections. Include the finitely many singular points separately. A geometrically integral rationally defined component $C$ projects nonconstantly to both elliptic factors, since conjugation exchanges them. None is contained in either zero divisor, by the no-common-component observation.
+
+The punctures on its normalization are precisely the zeros of $R_m$ or $R_n$, which have the same support by (5). Ordinary integral Runge applies if the punctures have two rational Galois orbits. Here is the integral affine model: embed the product by all bidegree $(6m^2,6m^2)$ sections and use $R_m$ as the affine denominator. A descended rational basis can be obtained from products of plane monomials and their conjugates by linear algebra. Their normalized evaluations at $p,\bar p$ have uniformly bounded denominators; division by $R_m$ preserves this because its nonzero values form a fixed finite list. Multiply affine coordinates by a fixed integer to obtain honest rational integer coordinates. The bundle is very ample, so the complement of this chart on $C$ is exactly the stated boundary. This supplies the usual effective Runge enumeration on multiple-orbit components.
+
+Call a puncture pure of label $i$ if at each of its images under $F_m,F_n$ the only incidence divisor present is $D_i$. Purity with the same label at both images is a Galois-invariant property, with the labels permuted. Suppose a one-orbit component has even one such puncture. All punctures would then be pure. Restrict (5) as a divisor equality to the normalization. At a puncture of label $i$ only the summand with that label contributes at either image. Hence for every $i$ one obtains
+\[
+             m^2(F_n^*D_i)|_C=n^2(F_m^*D_i)|_C.
+\]
+Subtract the equality for another $j$. On $\Pic^0$ this annihilates the restricted class $D_i-D_j$ by $m^2n-n^2m\ne0$, contradicting Lemma~\ref{pic}. Consequently a one-orbit component has no pure puncture.
+
+Finally any sequence of double tube hits of unbounded height must approach a pure puncture. Projective heights under either morphism are comparable to $H(P)^{j^2}$, by its base-point-free homogeneous forms (or the height machine). At both images $\kappa\ge\eta$ and $\delta\to0$. At any limiting point the real joining line therefore exists and passes through $r$ and no other mark. Neither elliptic coordinate of either image is a mark: a nonreal mark would give the forbidden three collinear marks, and the real mark would force the two coordinates to coincide. Thus the image belongs to $D_r$ only. This gives exactly the excluded pure puncture. The bound on the one-orbit components is effective: on their compact real loci impose $\kappa\ge\eta$ at both images and compute a positive lower bound for the sum of their two squared incidences by real algebraic quantifier elimination (or certify the constrained set empty). Compare with the effective upper bounds in Section 1. The same procedure handles nonsingular image branches; any exceptional singular rational image point has already been separated. This completes the enumeration.\end{proof}
+
+\section{The tangent pair on the entire affine level}
+\begin{theorem}
+All pairs of integral matrices on the positive rank-two tuple whose residual points are $P$ and its third tangent intersection are effectively enumerable, with no real tube, coset or kernel restriction.
+\end{theorem}
+\begin{proof}
+The multiple-incidence points (those belonging to at least two $D_i$) are exactly the following 45 points on the geometric product. There are the nine $S_i=(r_i,r_i)$ and the 36 pairs $L_{ij}$ of third intersections of the line $r_i r_j$ on the two cubic curves. Each $D_i\cap D_j$ contains the seven $S_k$, $k\ne i,j$, and $L_{ij}$. No marked pair secant is tangent at an endpoint on either cubic: fixing the endpoint still permutes all eight other marks transitively, whereas its tangent is unique. Thus the third intersections are distinct from the two endpoints and from each other (otherwise a third mark is collinear). The eight displayed points exhaust the intersection number eight. Distinct pair secants yield distinct $L_{ij}$.
+
+Write $F_t=F_{-2}$ in this paragraph. The two finite geometric tests are
+\[
+ F_t(S_i),F_t(L_{ij})\notin\bigcup_k D_k,\qquad
+ F_t^{-1}(S_i)\cap\bigcup_kD_k=F_t^{-1}(L_{ij})\cap\bigcup_kD_k=\varnothing.
+\]
+By transitivity on ordered triples over $M$, only the index-equality patterns matter. We verify them at 227 with $\mu=54,120$ and marks $(1,35,137),(1,151,49),(1,210,214)$. The two curves are geometrically smooth and the nonic is separable at that prime. These good reductions and properness allow exclusion over the algebraic closure, using representative marks lifting the three displayed ones. The entries below are the determinant of the two tangent images and $r_k$, and the resultant for the two inverse-image direction quartics, respectively, modulo 227.
+\[
+\begin{array}{c|c|rr}
+\text{target}&k&\det&\Res\\\hline
+S_1&1&64&143\\ S_1&2&81&102\\
+L_{12}&1&23&144\\ L_{12}&2&60&135\\ L_{12}&3&25&44
+\end{array}
+\]
+For reproducibility, if $T_0$ is either component of the target in the $u=1$ chart, let $v=(0,z,1)$ and write the corresponding cubic on $T_0+t v$ as $t(a+bt+ct^2)$. The four simple branch directions $b^2-4ac=0$ give all four tangent preimages, represented by $-bT_0+2av$. The check certifies degree four, separability and $a\ne0$ there. Project these points from $r_k$ to the common direction coordinate $(e-e_k u)/(f-f_k u)$ by elimination. The four directions are finite, with denominators nonvanishing, and the two resulting degree-four forms have the nonzero resultants displayed. Thus no pair of preimages can belong to $D_k$. The forward determinant directly excludes collinearity. The same calculation checks the coordinate charts used at every step.
+
+Now use the components (5) for $m=1,n=-2$. At every real puncture both elliptic pairs are invariant under conjugation with factors exchanged. The two tests exclude multiple incidences at either image. Thus the sole label at each is fixed by complex conjugation; it must be the unique real mark at both images. Every real puncture is pure. By the Picard argument a one-orbit component has no real punctures at all. On its normalized real locus the affine coordinates are bounded effectively by compactness and real algebraic elimination. Isolated rational singular points are handled separately. The other components admit effective Runge as before. All coordinates and finite-value lists here can use arithmetic reduction of $U$, independently of the tube.\end{proof}
+
+\section{Single hits on an explicit infinite elliptic orbit}
+Take the known lift at $X_2$ as origin $O$ of $E$, and let $J$ be its third tangent intersection. This $J$ is non-torsion by Lemma~\ref{pic} and its subsequent point-count test. A good-prime sieve here concerns a \emph{single} point $kJ$, with no hypothesis on its companions. On the entire integral tuple it excludes $J$ itself and more than $99.76\%$ of all exponents $k$.
+
+Here are the exact data. The orders refer to $J$ at the two split primes. The last column counts a conservative superset of locally admissible exponents in the indicated period.
+\[
+\begin{array}{c|c|r|r}
+p &\text{orders}&\text{period}&\text{surviving residues}\\\hline
+17&(25,5)&25&11\\
+53&(10,58)&290&151\\
+61&(37,55)&2035&367\\
+67&(29,27)&783&256\\
+109&(59,103)&6077&1031
+\end{array}
+\]
+To verify, use the origin $[N-2-105\mu:-2(N-1)+(154-3(N-1))\mu:0]$ and chord arithmetic at both roots of $d\mu^2+b\mu+a$. For the two residual reductions $v,w$, retain coincident points conservatively. Otherwise compute the coefficient vectors of the two residual quadratics in the plane basis $v,w$. If their cross product is nonzero, it specifies the binary core up to a scalar, since both quadratics contract to zero. If it vanishes, retain the exponent conservatively. Test all nonzero scalars against the three Gram values and the necessary determinant square class $\pm(\mathbb F_p^*)^2$. The latter follows because any basis change squares its determinant and $|\det S|=1$ integrally. These contraction constraints specialize even on a marked line: they come from the exact residual linear factor and its orthogonal quadratic, with nonvanishing basis and smooth reduced cubics. The checker evaluates the lifted cubics by direct polarization. At 61 the tangent pair of coordinates for $J$ itself is $(1,43,59),(1,42,4)$; no scalar works.
+
+The joint period is $96\,831\,221\,850$, of which $231\,412\,074$ residues survive ($0.238985\%$ rounded). For a short exact CRT count condition on the exponent modulo the least common multiple of the pairwise period gcds, which is 145. For each such residue multiply the five compatible local counts and sum. Once this common residue is fixed each remaining prime-power extension belongs to at most one period, so the product counts distinct simultaneous extensions. This gives the claimed exclusion. There is also an exact finite interval result. For $|k|\le10^7$ the only lift on the entire affine tuple is the witness at $k=0$. On this interval the filters at $53,61,67,109,181$ leave $17457$ integers. The successive primes $349,373,397,409,457,757,769$ leave respectively $3081,522,97,18,3,2,1$. The last exponent is zero. These counts retain the conservative exceptions above and use no real-height filter. The residue zero also explains why fixed finite congruence tests alone cannot certify the infinite tail: every multiple of their common period has the same reductions as the witness.
+
+\section{Solitary points on the entire affine level}
+The two-hit argument has a consequence for a single point that does not use the tangent map. It proves global finiteness, including in the presence of denominators. We first give the inverse algebraic test on the benchmark.
+
+\begin{theorem}\label{cube}
+For a normalized representative $p$ of any $P\in E(M)$ put $q=\bar p$, $L=(p,q)$, and use the coefficient triples and cross product $v$ of Theorem~\ref{res}. Set
+\[
+ Y=L\begin{pmatrix}v_1&v_2\\v_2&v_3\end{pmatrix}L^t,\qquad
+ k_0=2K(F,G)=4d(4ad-b^2)>0 .
+\]
+The matrix $Y$ is integral, symmetric and has rank two. A rational lift of $P$ to the specified affine tuple exists exactly when $-k_0/R(p,q)^2$ is a rational cube. Its unique value is $X=\lambda Y$, where $\lambda^3=-k_0/R^2$. Integrality at every place and all archimedean requirements can then be tested on this one matrix. Equivalently, in these coordinates the affine scale is the twist $z^3=k_0 R$ with $X=-k_0Y/z^2$.
+\end{theorem}
+\begin{proof}
+Both columns are independent and their line is rational and misses the marks. Thus $R\ne0$. Conjugation exchanges the two quadratic triples and reverses their coefficients. The two sign changes in their cross product cancel; conjugation reverses $v$. Hence $Y$ has rational algebraic-integer entries. Its binary core has determinant $-R$. In the binary frame the two lifted diagonal values vanish by orthogonality. Twice the mixed lift equals $-R^2$: indeed the contracted B\'ezout quadratic is $Rxy$, and Lemma 2.1 of BB gives the square of twice the mixed value as $R^4$. The polynomial sign is fixed by $Q_1=x^2,Q_2=y^2$, for which $v=(0,-1,0)$ and twice the mixed lift is $-1$. The companion also expands all three identities symbolically. On the target tuple $K(F,G)=(2d)^2(a+(\mu+\bar\mu)b/2+d\mu\bar\mu)=2d(4ad-b^2)$. The basis change from $A,B$ to $F,G$ is invertible, so the three Gram equations are equivalent in either basis. Every lift must annihilate both residual quadratics in the binary frame, hence its direction is $Y$, since their coefficient triples are independent by $R\ne0$. Homogeneity gives precisely the asserted cube and uniqueness. Conversely the orthogonal residual quadratic identifies the prescribed elliptic point for this matrix. Finally $z=-\lambda R$ gives the stated alternative equation.\end{proof}
+
+\begin{theorem}\label{single}
+For every fixed finite set $S$ of rational primes, there are only finitely many rank-two matrices on the benchmark with entries in $\mathbb Z[1/S]$, on the whole affine level. In particular a last height exists for unrestricted solitary integral hits. The same assertion holds for the given ternary pencil at any fixed nonsingular rational Gram tuple whose two isotropic members are smooth plane cubics. There is no sign or squarefreeness requirement on that Gram tuple.
+\end{theorem}
+\begin{proof}
+First consider integral matrices at the benchmark. On the surface $E\times E'$ the section $R$ belongs to the external product of the two plane line bundles raised to the sixth power. This bundle is very ample. Its zero divisor $D$ is therefore ample and effective, and is proper since a rational lift at the witness has $R\ne0$. Theorem~\ref{res} puts $R(p,\bar p)$ in a fixed finite set of nonzero integers. In the affine chart with denominator $R$, all ratios of bidegree $(6,6)$ monomials to $R$ then have uniformly bounded denominators. This puts the residual pairs in a fixed set of integral points outside finitely many places on the complement of $D$. Over the fixed field $M$ the ambient product is an abelian surface. Faltings's finiteness theorem for integral points on the complement of an ample divisor gives finitely many pairs. Theorem~\ref{cube} gives at most one rational matrix per pair. No archimedean tube or second lift entered the argument.
+
+For arbitrary $S$ and the indicated other tuples, take a fixed number field containing the two isotropic directions and an origin for each smooth cubic. The general binary construction works on any rational image line: since the nine base points are a spanning transitive orbit, such a line contains none of them. The two binary cubics restricted to the line have disjoint zeros. The nonsingular integral binary core makes orthogonality an involution; for either isotropic member the binary triangle identity singles out its residual point over the splitting field, including repeated factors as in AF. Equivalently the two roots of $U$ give these points, one on each member. If the two residual points coincided they would be a common mark on the rational line. Denote them by $P,Q$ without assuming they are complex conjugates.
+
+Outside a fixed finite set of primes containing $S$, all coefficients, changes of pencil, and the nonzero level discriminant are integral with the required determinants units. Use a local integral basis $V$ of the saturated image plane over $\mathbb Z_p$. It has an integral left inverse, so the core $S_0$ of an integral local matrix is integral. The identity $(\det S_0)^2\operatorname{disc} U=-4\det K$ has unit right side, whence both factors are units. Over the chosen local splitting extension the two primitive linear factors of $U$ have distinct reductions, since the discriminant is a unit. Choose primitive root columns for $J$ as in Theorem~\ref{res}; its determinant and the mixed coefficient of $U\circ J$ are units. With the unit change of pencil the same holds for $\gamma$. Formula (2) now shows that $R$ is a unit on locally primitive representatives at this place. Saturation preserves primitivity under $V$, and independent unit rescalings of the two representatives preserve this claim. This argument is local and does not require global reduction of a binary form over a ring of $S$-integers.
+
+The residual pair is therefore integral away from a fixed finite set on the complement of the effective ample divisor $R=0$ in the fixed product of smooth cubics. If there is a lift, the section is nonzero by the line argument; absence of lifts gives the assertion immediately. Apply Faltings over the chosen number field. The independent residual orthogonality equations again specify a unique projective matrix, and a nonzero rational Gram entry specifies at most one rational affine scale. This proves finiteness in all cases. Faltings's theorem here supplies no computable height bound from the input equations.\end{proof}
+
+\paragraph{What the fixed resultant can supply on its own.}
+Over $\overline{\Q}$, every invertible regular function on $(E\times E')\setminus D$ is constant on the benchmark. In fact the divisor classes of the nine $D_i$ are linearly independent over $\Q$. A relation must have coefficient sum zero by intersecting with a fiber. The kernel on this sum-zero space is invariant under the Galois permutation group over $M$, which contains $A_9$. The rational sum-zero permutation representation is irreducible: double transitivity makes the endomorphism algebra of the full permutation representation two-dimensional (diagonal and off-diagonal coefficients); semisimplicity gives the assertion. The entire sum-zero space cannot be the kernel, by the non-torsion differences in Lemma~\ref{pic}. Now the divisor of a regular unit is supported on the $D_i$; independence makes it zero, and properness forces the unit to be constant. This obstruction persists on the cube cover $z^3=k_0 R$ in the total space of the bidegree $(2,2)$ bundle. Its finite projective normalization over the product has exactly one divisor over each $D_i$, since $R$ has order one there and the cover is totally ramified of degree three. The norm of a regular unit off this boundary has zero divisor downstairs, so the coefficients upstairs vanish individually. This rules out a second independent global unit from these two models. In addition, a rational regular function on the open cube cover, defined over $\Q$, which stays bounded on approaches from that open to a nonempty smooth real arc of the boundary over the real mark must be constant, if boundedness is required on an open real neighborhood on the approaching side. Indeed that arc is Zariski dense in its geometric boundary curve. A pole there diverges at its general smooth points. Galois transitivity then precludes a pole on any boundary component, and properness and normality imply constancy. This applies to a continuous region; it does not decide a bound valid only on lattice points.
+
+\paragraph{The remaining effective single-hit problem.}
+One small resultant yields one value in a finite set on integral representatives. Its bundle on the projective product has positive degree on both factors; the value depends on the choice of representative. The second hit in Theorem~\ref{pair} supplies a second bounded value with proportional bidegrees and a different action on divisor classes. A single hit supplies no such ratio. Theorem~\ref{angular} proves a lower bound at the exact necessary exponent and (2) explains why equality in its order of magnitude is compatible with integrality. Theorem~\ref{single} proves finiteness even with unrestricted kernel-norm prime support. Computing a last height for those solitary points is still open.
+
+\paragraph{Checks and sources.}
+Run \texttt{python verify\_nonic\_residual\_resultant.py} alongside the BB checker. It expands the binary identities symbolically, tests (2) in the exact quadratic field at the actual witness, proves good reduction by Jacobian ideal computations, and checks the point counts and nonflex certificate. It also checks the 227 tangent correspondence and every residue count on the explicit infinite cyclic subgroup. The global height, Picard and Runge assertions use the arguments above; the finite computations do not certify those theorems by themselves. AF, Sections 3--6, supplies the mark and projected branch data. BB, Sections 2--3, supplies the binary lattice theorem. For the qualitative finiteness input see G. Faltings, \href{https://annals.math.princeton.edu/1991/133-3/p04}{\emph{Diophantine approximation on abelian varieties}}, Ann. of Math. 133 (1991), 549--576. For the explicit prime-dependent bound see A. B\'erczes, J.-H. Evertse and K. Gy\H{o}ry, \href{https://arxiv.org/abs/1301.7168}{\emph{Effective results for hyper- and superelliptic equations over number fields}}, Theorem 2.2. For the rational integral Runge criterion see A. Levin, \href{https://doi.org/10.5802/jtnb.634}{\emph{Variations on a theme of Runge}}, Section 2.
+\end{document}

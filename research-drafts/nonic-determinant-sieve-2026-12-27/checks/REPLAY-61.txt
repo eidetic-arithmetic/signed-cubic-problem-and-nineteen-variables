@@ -1,0 +1,12 @@
+3440 (np.int64(56), np.int64(3744)) Counter({13: 1160, 47: 1116, 1: 1102, 0: 62})
+Whole slices certified: 1638
+Prime 61: 594 ambient classes, marked rank 558, combined rank 593.
+61 Kummer fibers [(1, 2), (2, 1688)] base values 57
+singletons [array([ 1, 45, 56, 44, 20,  8]), array([ 1, 46, 60, 26, 40, 56])]
+zero maps [array([[ 1,  1,  1,  0,  0,  0],
+       [ 1, 33, 47, 56, 18, 50]])]
+61 Kummer fibers [(1, 2), (2, 1688)] base values 57
+singletons [array([ 1, 14, 33, 11, 12, 29]), array([ 1, 57,  6,  4, 58, 42])]
+zero maps [array([[ 1,  1,  1,  0,  0,  0],
+       [ 1, 54, 27, 20, 10, 37]])]
+[2940, 438]

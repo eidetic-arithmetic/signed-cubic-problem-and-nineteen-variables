@@ -1,0 +1,1107 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\overline{\mathbb Q}}\newcommand{\Alb}{\operatorname{Alb}}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\NS}{\operatorname{NS}}\newcommand{\Sym}{\operatorname{Sym}}
+\setlength{\emergencystretch}{1em}
+\title{Uniqueness and prescribed finite multiplicity on twists of the nonic identity tuple}
+\author{Cubic integer optimization project}\date{December 2, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For each integer $k\ge1$ we construct a regular function field of
+transcendence degree two over $\Q$ and a scalar twist of the nonic
+identity tuple having exactly $k$ rational symmetric matrices, with
+arbitrary function denominators. For $k=1$ this is the generic
+matrix on the Jacobian itself. The construction prescribes $k$
+translates of that matrix, equates their determinant cube classes, and
+proves that no other solutions appear after the field extension. The
+inputs are the marked boundary of the determinant and the Albanese
+variety of a simultaneous cubic cover. Over $\Q$ the determinant
+classes of any finite list of distinct nonconstant rational affine
+endomorphisms of the Jacobian specialize independently on a
+finite-index coset. For the fixed rational tuple, we classify the local Smith factors and prove finiteness when the least denominator is bounded by any fixed power of the real size, allowing arbitrary denominator primes. Separating the two rank-two ends gives two ample boundary divisors and finiteness even allowing all denominator primes without a fixed mark and any fixed finite set of other primes. The addition law used in this separation supplies eight independent differences over the marked splitting field and shows that every rational line bundle on the projective matrix level is a multiple of the hyperplane. We also determine the entire geometric pro-three
+fundamental group of the smooth determinant cover. Unrestricted affine
+uniqueness for the constant identity tuple over $\Q$ remains open.
+\end{abstract}
+
+\section{The determinant and its nine branch curves}
+Use $N=38500001$, and the following ternary pencil:
+\begin{align*}
+ A&=(N-2)e^3-2(N-1)u^3+u^2f,\\
+ B&=Nf^3+(157-3N)u^3+115u^2e-20ue^2-105e^3\\
+  &\qquad-119uef+70e^2f+70uf^2+175ef^2 .
+\end{align*}
+For ternary cubic tensors (third derivatives divided by six), let
+$c_X(a)_k=\sum_{ij}a_{ijk}X_{ij}$ and
+\[
+ 2\Phi_X(a,b)=3c_X(a)^t Xc_X(b)-
+       \sum_{ijk lmn}a_{ijk}b_{lmn}X_{il}X_{jm}X_{kn}.
+\]
+Put $F(X)=(\det X,\Phi_X(A,A),\Phi_X(A,B),\Phi_X(B,B))$ and
+$k_0=F(I_3)$. The first entry of $k_0$ is one. A scalar twist with
+parameter $b\ne0$ means the four simultaneous equations $F(X)=b k_0$.
+
+We use the following geometric and arithmetic inputs from
+\cite{prym,cover,rank}. The ordinary projective fiber is an open
+$U$ of a geometrically simple abelian surface $J/\Q$ with origin
+$[I_3]$, $\operatorname{End}_{\G}J=\Z$, and $J(\Q)$ Zariski dense.
+Every point of $J(\Q)$ is ordinary. A projective representative $Y$
+defines the determinant class $[\det Y]$ modulo cubes; a change of
+representative multiplies its determinant by a cube. At the generic
+point of $J$, take the chart $Y_{11}=1$, write $K=\Q(J)$ and
+$d=\det Y\in K^*$. Other projective charts give the same class.
+For a dominant map $h$ to $J$, write $d_h=h^*d$.
+
+The branch divisor on $J$ consists of nine geometrically smooth curves
+$D_i$, each of numerical class $2\Theta$, on which $d$ has order two
+modulo three. All other orders on $J$ are zero modulo three.
+The marks have full symmetric Galois action. The nine curves meet at
+45 distinct points: one incident with precisely each pair, and one
+incident with the complement of each singleton. These statements refer
+to incidences with at least two marked curves. On blowing up the 45
+points, the strict transforms are disjoint, and meet the exceptional
+curves transversely. On this common resolution $Z$, if $T$ denotes
+the sum of the marked transforms and $E$ the sum of the exceptionals,
+the determinant section has divisor $2T+E\sim3H$, where $H$ is the
+matrix hyperplane. Both $H$ and $M=2H-T$ are nef and big, with
+$H^2=27$, $M^2=36$. These are numerical and linear-system inputs; in
+particular the function $d$ can also have chart poles of order divisible
+by three.
+
+\begin{lemma}\label{stabilizer}
+The geometric affine stabilizer of the union $D=\bigcup_i D_i$ on $J$
+is trivial.
+\end{lemma}
+\begin{proof}
+A geometric automorphism has the form $x\mapsto t\pm x$. The kernel
+of its permutation action on the nine curves fixes each of the 45
+points: the incidence sets distinguish them individually. A
+translation with a fixed point is the identity and a reflection has
+only $2^4=16$ geometric fixed points. The stabilizer therefore embeds
+in $S_9$. Its image is normal there, since the arrangement is rational
+and the Galois permutations are all of $S_9$. The stabilizer is
+solvable, as an extension of a subgroup of $\{\pm1\}$ by translations.
+The only solvable normal subgroup of $S_9$ is trivial.
+\end{proof}
+
+\section{Unrestricted uniqueness at the generic point}
+\begin{theorem}\label{generic}
+Over $K$, the unique solution to $F(X)=d k_0$ is $Y$.
+Over $\G(J)$ the only solutions are its three cube-root-of-unity
+multiples. More generally let $B$ be an abelian variety over $\Q$
+and $h:B\to J$ a nonconstant morphism over $\Q$. The tuple
+$F(X)=d_h k_0$ has the single solution $h^*Y$ over $\Q(B)$.
+\end{theorem}
+\begin{proof}
+A candidate direction gives a rational map $g:B\dashrightarrow J$;
+it extends to a morphism and is a homomorphism plus a translation.
+Simplicity makes $h$ surjective, and the same holds for any nonconstant
+$g$. Such a map in characteristic zero is smooth. Consequently its
+pullback of each marked curve is reduced, including when disconnected.
+The cube condition implies equality of the reduced pullbacks
+$h^*D=g^*D$, by comparing orders modulo three. A constant $g$ cannot
+satisfy the condition because $h^*D$ is nonempty.
+
+The numerical classes of the two pullbacks of the ample divisor $D$
+coincide. Their connected kernels coincide: on the connected kernel
+of either homomorphism its pullback is numerically trivial; a morphism
+of an abelian variety pulling an ample bundle back to a numerically
+trivial one is constant. This follows by taking a curve on which a
+nonconstant image has positive degree. Quotient by that connected
+kernel. Both resulting homomorphisms from the abelian surface quotient
+to $J$ are isogenies. Rationally their ratio is in
+$\operatorname{End}^0(J)=\Q$, and equality of numerical pullbacks
+forces its square to be one. Indeed clear its denominator and use
+$[m]^*[D]=m^2[D]$ numerically. The homomorphisms differ by a sign,
+so $g=t\pm h$. Surjectivity and the branch equality now put this
+affine automorphism in Lemma~\ref{stabilizer}. The direction is $h$.
+Its scales differ only by a cube root of unity; the constant field of
+$\Q(B)$ is $\Q$. The same proof over $\G$ gives the scalar assertion.
+\end{proof}
+
+\begin{lemma}\label{independence}
+Let $h_i(x)=n_i x+t_i$ be distinct rational affine endomorphisms of
+$J$ with $n_i\ne0$. The classes of $d_{h_i}$ in
+$\G(J)^*/\G(J)^{*3}$ are linearly independent over $\F_3$.
+\end{lemma}
+\begin{proof}
+Each $h_i^{-1}D_a$ is a smooth ample divisor. It is connected: in
+the divisor sequence the $H^1$ of its negative line bundle vanishes
+by Serre duality and Kodaira vanishing on the abelian surface. Hence
+it is geometrically irreducible. The nine components for one $h_i$
+are a single Galois orbit. If the lists for two maps share a component,
+transitivity and rationality identify the whole lists. Equality of
+numerical classes gives $n_i^2=n_j^2$; the two maps differ by an
+affine automorphism preserving $D$. Lemma~\ref{stabilizer} makes them
+equal. Thus every map has a prime divisor where its order is two
+modulo three and all the other orders vanish modulo three. Taking
+these valuations proves independence.
+\end{proof}
+
+\begin{corollary}\label{numbers}
+Fix a finite-dimensional subgroup $V\subset\Q^*/\Q^{*3}$, any finite
+list as in Lemma~\ref{independence}, and a Zariski-dense finitely
+generated subgroup $\Gamma\subset J(\Q)$. There is a finite-index
+coset in $\Gamma$ on which the determinant classes of the images under
+all the listed maps are linearly independent modulo $V$.
+\end{corollary}
+\begin{proof}
+For every nonzero exponent vector $e\in\F_3^k$ and every
+$v\in V$ use the normalization of $J$ obtained by taking a cube root of
+$\prod_i d_{h_i}^{e_i}/v$, with integer representatives for $e_i$
+and a rational representative for $v$. By Lemma~\ref{independence}
+each cover is geometrically integral and is ramified at a prime divisor.
+The simultaneous coset-avoidance theorem of Corvaja, Demeio,
+Javanpeykar, Lombardo and Zannier \cite[Theorem 1.3]{hilbert}
+applies to this finite list. At an ordinary rational point,
+projective chart changes only multiply the equation by a cube;
+a cube relation there would give a rational point of the corresponding
+cover, using local unit representatives. All $h_i(P)$ are ordinary
+for $P\in\Gamma$ by the benchmark input.
+\end{proof}
+In particular, for any $s$ and any nontorsion $Q\in J(\Q)$, there is
+an entire arithmetic progression of integers $n$ on which the $s$
+classes at $nQ,(n+1)Q,\ldots,(n+s-1)Q$ are independent. This
+is a statement about ordinary rational projective matrices on the
+original benchmark.
+
+\section{Fields with exactly a prescribed number of solutions}
+Choose translations $h_i(x)=x+t_i$, $1\le i\le k$, with $t_1=0$.
+Require the translated branch arrangements $h_i^{-1}D$ to have no
+common components, to avoid the 45 multiple points of each other, and
+to meet across distinct arrangements transversely with no triple
+intersection involving more than one arrangement. Such rational
+choices exist for every finite $k$. In fact for each additional
+translate, passage through finitely many forbidden old points, or
+translation of one of its 45 points onto the previous curves, excludes
+a proper closed subset of the translation surface. Generic translates
+of smooth curves in an abelian surface meet transversely in
+characteristic zero (Kleiman transversality, or generic smoothness
+of their difference map). Impose these open conditions for the finitely
+many curves and use Zariski density of $J(\Q)$ at each step.
+Even the multiples of the single point of infinite order in
+\cite{rank} suffice.
+
+Write $Y_i=h_i^*Y$ and $d_i=\det Y_i$. Over $K=\Q(J)$ set
+\[
+ M_k=K(\sqrt[3]{d_1},\ldots,\sqrt[3]{d_k}),\qquad
+ L_k=K(\sqrt[3]{d_2/d_1},\ldots,\sqrt[3]{d_k/d_1}).
+\]
+Choose compatible roots in a fixed algebraic closure. Independence in
+Lemma~\ref{independence} and Kummer theory over $\G(J)$ give degrees
+$3^k$ and $3^{k-1}$. These are also the degrees over $K$, since the
+defining radicals give the matching upper bounds. In particular both
+fields are regular over $\Q$. Over $\G$, the subgroup fixing $L_k$
+in $\Gal(M_k/K)$ is the diagonal $\mu_3$ (here the fields in the
+Galois group are extended by $\G$).
+
+\begin{lemma}\label{albanese}
+The Albanese morphism of a smooth projective model of $M_k$ over
+$\G$ identifies its Albanese with $J_{\G}$, up to translation.
+Consequently every $J$-valued rational map from a model of $L_k$
+or $M_k$ factors through a rational affine endomorphism of $J$
+if the map is defined over $\Q$.
+\end{lemma}
+\begin{proof}
+Over $\G$, blow up $J$ at the 45 centers of each translated
+arrangement, obtaining a common smooth surface $Z_*$. The center sets
+are disjoint. For each $i$ the two nontrivial inverse eigensheaves of
+the individual normalized cube-root cover are the negatives of
+$H_i,M_i$, pulled back to $Z_*$ from its own resolution. This follows
+from $2T_i+E_i\sim3H_i$ by dividing the square of the root by the
+local equation of $T_i$; equivalently it is the eigensheaf formula
+of \cite{cover}. Pullback to the other blowups does not change the
+formula since their centers avoid this branch locus.
+
+Normalize $Z_*$ in $M_k\G$. For a character
+$e\in\{0,1,2\}^k$ its eigensheaf is
+\[
+ \mathcal O_{Z_*}\!\left(-\sum_{e_i=1}H_i-\sum_{e_i=2}M_i\right).
+\]
+Indeed the integral generator at a prime divisor is obtained by
+removing the integer part of the sum of fractional orders. Distinct
+arrangements share no prime divisor, so the integer corrections add
+separately. The eigensheaves extend from codimension one as reflexive
+rank-one sheaves on the smooth base (equivalently, intersect their
+divisorial valuation lattices). Locally a crossing within one
+arrangement is the scalar quotient $\frac13(1,1)$, as in \cite{cover};
+the other factors are \'etale locally trivial. At a crossing from
+two different arrangements the two independent roots normalize to
+parameters $x^{1/3},y^{1/3}$ after absorbing units; the normalization
+is smooth there. The imposed incidence conditions exhaust the
+possibilities. Thus its singularities are rational and resolution
+preserves $H^1(\mathcal O)$.
+
+For any nonzero $e$ the displayed sum before negation is nef and big.
+Indeed the pullbacks remain nef and big, and adding nef divisors to a
+big nef divisor preserves these properties. By Serre duality and
+Kawamata--Viehweg vanishing the corresponding $H^1$ is zero.
+The trivial character contributes $h^1(\mathcal O_{Z_*})=2$.
+The dominant map to $J$ now gives an isogeny from the Albanese onto
+$J$. A nontrivial such isogeny would give a nontrivial \'etale
+intermediate function field in $M_k\G/\G(J)$. The group is elementary
+abelian of exponent three, and every nonzero character ramifies at
+one of its own marked divisors. There is no such intermediate field,
+so the isogeny has degree one.
+
+For the map from $L_k$, pull it up to $M_k$ and use the same
+Albanese. Factorization as $h$ composed with the projection to $J$
+is unique by dominance. A map defined over $\Q$ therefore has
+$h$ defined over $\Q$, independently of any choice of geometric
+basepoint for the Albanese.
+\end{proof}
+
+\begin{theorem}\label{multiplicity}
+For every $k\ge1$ the equation $F(X)=d_1 k_0$ over $L_k$ has
+\emph{exactly} $k$ symmetric matrices. They are
+\[
+ X_i=Y_i/\sqrt[3]{d_i/d_1}\qquad(1\le i\le k),
+\]
+with the first root chosen as one. Over $M_k$ the original
+\emph{constant} tuple $F(X)=k_0$ has exactly $k$ nonconstant
+solutions, namely $Y_i/\sqrt[3]{d_i}$. Its other solutions are
+precisely its solutions over $\Q$.
+\end{theorem}
+\begin{proof}
+The displayed candidates are distinct and solve the equations by
+cubic homogeneity. For exhaustion, a solution defines an ordinary
+projective point with values in the field. By Lemma~\ref{albanese}
+its direction is either constant or $h(x)=nx+t$ for a rational $t$
+and a nonzero integer $n$. Over $\G(J)$, the cube classes killed on
+passage to $M_k\G$ form the span of the $[d_i]$. Those killed on
+passage to $L_k\G$ form the hyperplane in that span of coefficient
+sum zero. This is the Kummer correspondence, or equivalently the
+characters trivial on the diagonal. In particular $[d_1]$ survives
+over $L_k\G$. A constant direction cannot solve the twist over $L_k$
+because its determinant becomes a constant cube over $\G$.
+For a moving direction distinct from all the $h_i$, the class
+$[d_h]$ is independent of their span by Lemma~\ref{independence}.
+Hence neither $d_h/d_1$ over $L_k$ nor $d_h$ over $M_k$ can be a cube.
+This leaves exactly the displayed moving directions and, over
+$M_k$, the constant ones. A matrix in a constant rational direction
+on the constant tuple has scalar algebraic over $\Q$, hence rational
+by regularity. Finally neither field contains a nontrivial cube root
+of unity, so every permissible direction gives exactly one scale.
+\end{proof}
+
+Even zero solutions can be prescribed: $F(X)=d^2 k_0$ has none over
+$K$. A constant determinant cannot have the branch class of $d^2$.
+A nonconstant $h$ different from the identity is excluded by
+Lemma~\ref{independence}; at the identity the orders of $d$ and $d^2$
+differ modulo three. Thus all nonnegative finite cardinalities occur
+with the same four cubic forms over regular fields of transcendence
+degree two over $\Q$.
+
+There is also a number-field consequence for the constant tuple.
+For any $k$, apply Corollary~\ref{numbers} to $k$ distinct translations
+in the cyclic subgroup generated by a nontorsion point and specialize
+at a rational $P$ on its coset. Choose rational representatives of
+the $k$ distinct projective images. Their determinants are independent
+modulo cubes, and remain so over $\Q(\zeta_3)$ since its degree is two
+(use the norm). The real field obtained by adjoining their real cube
+roots has degree exactly $3^k$, by the same degree comparison as
+above, and contains at least $k+1$ matrices on $F(X)=k_0$ including
+$I_3$. None of the selected nonidentity directions lifts over $\Q$.
+In this number-field assertion we give a lower bound on cardinality.
+
+\section{One prime can reject an arbitrarily long block}
+Let $Q$ be the nontorsion point of the benchmark. For every $s\ge1$
+there exist a single good prime $p\equiv1\pmod3$, an integer $n_0$
+and a positive integer $m$ such that, for every $n\equiv n_0\pmod m$,
+all $s$ projective matrices at
+$nQ,(n+1)Q,\ldots,(n+s-1)Q$ have noncube unit determinant in
+normalized local charts at $p$. Moreover $p$ may be required to
+split completely in any fixed number field, such as the joint
+splitting field of both the nine marks and the sextic.
+
+Indeed, enlarge that number field to a finite Galois field $B$
+containing $\zeta_3$. The kernel of
+$\Q^*/\Q^{*3}\to B^*/B^{*3}$ is finite: taking a cube root gives,
+over $\Q(\zeta_3)$, a cyclic cubic subextension of a fixed finite
+extension, and each such line has only two nonzero classes. The
+quadratic extension $\Q(\zeta_3)/\Q$ introduces no cube classes
+by the norm argument. Apply Corollary~\ref{numbers} modulo this
+finite kernel to choose $n_0$. The $s$ resulting rational determinants
+are Kummer independent over $B$. In the splitting field of their
+cubics over $B$, choose the automorphism multiplying each selected
+cube root by $\zeta_3$. This field is Galois over $\Q$ since the
+radicands are rational and $B/\Q$ is Galois. Chebotarev supplies
+infinitely many rational primes with this Frobenius conjugacy class,
+avoiding all bad primes and all zeros and poles of the selected
+representatives. These primes split in $B$, and all selected
+determinants are noncubes at each of them. At any one such prime this
+condition persists on neighborhoods of the finitely many points. An
+open subgroup of the compact group $J(\Q_p)$ sufficiently close to
+the origin translates every one of the points inside its neighborhood.
+Take $m$ so that $mQ$ is in that subgroup. This proves the assertion.
+It allows both the block and the prime to depend on $s$.
+
+\section{An exact degree-27 field on the constant tuple}
+The abstract independence result has a concrete counterpart for the
+nontorsion point $Q$ constructed in \cite{rank}.
+\begin{theorem}
+The three classes $\delta(Q),\delta(-4Q),\delta(21Q)$ are independent
+in $\Q^*/\Q^{*3}$. Their real cube roots generate a degree-27
+field. It is the smallest real field lifting all three prescribed
+projective matrices to $F(X)=k_0$. It contains at least these three
+affine matrices and $I_3$.
+\end{theorem}
+\begin{proof}
+Recall the degree-eight divisor of \cite{rank} centered at $P$.
+Its real points are $P$ and $Q-5P$. In centered coordinates its
+geometric components are $C_o=\{[2z-K_C]:z\in C\}$ and
+$\Theta_a,\Theta_b$, where $\Theta_a=\{[z-a]:z\in C\}$ and
+$a+b\sim K_C+6P-Q$. At the three centers $o,Q,-4Q$, the class
+$6P-Q$ has infinite order. The unique effective $a+b$ consists of
+a conjugate pair because $C(\mathbb R)$ is empty. Neither is
+Weierstrass, since then both would be, yielding a two-torsion class;
+they are also not hyperelliptic mates.
+
+Off the center, besides the transverse node of the two theta
+components at $Q-5P$, there are exactly two tangencies, exchanged
+by the action on $a,b$. In centered coordinates the tangency on
+$\Theta_a$ is $[K_C-2a]$. Indeed $2z+a\sim K_C+w$ implies that
+the effective divisor $2z+a$ contains $w$, since $|K_C+w|=w+|K_C|$.
+For a non-Weierstrass $z$ this forces $w=z$ and $z=\iota(a)$.
+At the center the six branches of $C_o$ meet $\Theta_a$ transversely:
+their tangent directions are the six branch values of the canonical
+map, while that of $\Theta_a$ is its value at $a$. The intersection
+number $C_o\cdot\Theta_a=8$ leaves multiplicity two at the other
+intersection, giving a tacnode. The two tangencies are distinct from
+each other and from the theta node: equality would force respectively
+$2a\sim2b$ or $a\sim b$. Each tacnode has local singular-scheme length
+three, the ordinary node length one.
+
+The verifier recovers the following normalized determinants by following
+the moving sections from $o$ through three steps:
+\[
+\begin{array}{c|rrr|rrr}
+ p&\det Q&\det(-4Q)&\det(21Q)&
+ \multicolumn{3}{c}{\text{cubic character exponents in }\F_3}\\\hline
+ 43&13&2&31&1&0&2\\
+ 79&19&55&52&1&2&0\\
+ 163&41&157&128&1&0&1
+\end{array}
+\]
+Here the generator of the cubic roots of unity in each residue field
+is the character of its first entry. At 79 the third step has 80
+ordinary octic zeros with exactly two singular candidates, the
+center and $(1,72,65,60,68,55)$. The tangent form at the center is
+squarefree and the octic has order exactly two along every one of
+the 80 points of the fixed double joining line. The same
+residue-disk argument as in \cite{rank} excludes reduction to that
+line or co-reduction of distinct singularities at the center.
+
+At 43 and 163 no rational boundary points occur. Each centered octic
+has evaluation rank 593 and squarefree degree-eight tangent form,
+and enumeration covers all 1,915 or 25,505 projective points,
+respectively. If there is only one noncentral rational singular
+candidate, it is forced. In each ambiguous case there are three;
+their local singular-scheme lengths are $1,3,3$. The degree-eight
+form then has two linear factors. The sextic of $C$ is irreducible
+modulo both primes, so the six Weierstrass directions have no rational
+residue: they form a six-cycle and have distinct residues by
+squarefreeness. The two remaining directions are those of the theta
+curves. Their simple rational reductions lift to $\Q_p$, and their
+distinct canonical directions identify the two conjugate points
+$a,b$ separately. Thus both characteristic-zero tacnodes are
+$\Q_p$-rational at this step.
+
+For precision in matching the residues, at a smooth surface point
+the local singular scheme is defined by $s,s_u,s_v$, where $s$ is
+the octic in smooth parameters. Its characteristic-zero lengths in
+a residue disk sum to at most its special-fiber length if the latter
+is finite. Indeed the quotient of the completed integral local ring
+is then a finite module over $\Z_p$: a finite set of generators
+modulo $p$ lifts by completeness (the maximal-ideal and $p$-adic
+topologies are equivalent on this quotient). Its generic rank cannot
+exceed the special length. The squarefree leading form excludes
+co-reduction at the center, by applying its partial derivatives to a
+primitive tangent direction. The two rational tacnodes must therefore
+occupy the two length-three disks separately, and the rational node
+must occupy the length-one disk. The verifier computes the lengths
+from fourth-order implicit Taylor series: the quotient dimensions
+through degrees two and three agree, which gives the true length by
+Nakayama's lemma. This resolves the ambiguous residues without
+assuming good reduction of a particular matrix-to-Jacobian formula.
+
+The three character rows have rank three over $\F_3$. The field
+degree now follows by Kummer theory over $\Q(\zeta_3)$ and its
+quadratic norm, as above. A real affine lift forces the chosen real
+cube root of its rational determinant to belong to its field of
+definition, proving minimality.
+\end{proof}
+
+\section{The two denominators of an arbitrary rational lift}
+There is a restriction on every candidate for the original rational
+tuple which uses neither a choice of subgroup nor a height bound.
+For $F(X)=k_0$ let $q>0$ be the least denominator of $X$, write
+$Y=qX$, and put $s=\gcd(\operatorname{adj}Y)$, taking the positive
+gcd of all entries. The matrix $Y$ is primitive since $\det Y=q^3$
+and $q$ was least. Its Smith factors are $1,s,q^3/s$.
+In particular $s^2\mid q^3$, $s\mid q^2$, and the least denominator
+of $X^{-1}$ is $q'=q^2/s$.
+
+\begin{theorem}\label{smith}
+At every sufficiently large good unramified prime $p$, write $e=v_p(q)>0$
+and $r=v_p(s)$, and let $\sigma$ be Frobenius on the nine marks.
+The following conditions on the profile are necessary and sufficient
+for a \emph{local} affine solution with that profile:
+\[
+\begin{array}{c|l}
+ r &\text{condition on }\sigma\\\hline
+ 0 &\text{at least one fixed mark or one two-cycle}\\
+ 0<r<3e/2 &\text{at least two fixed marks}\\
+ r=3e/2 & e\text{ even and at least one fixed mark}.
+\end{array}
+\]
+No other value of $r$ occurs. Thus a global solution can have
+$p\mid\gcd(s,q^3/s^2)$ only at a good prime with at least two fixed
+marks or at an excluded prime. In particular $v_p(q)=v_p(q')>0$
+requires at least two fixed marks at good primes. The primes permitting
+intermediate profiles have density $95887/362880$.
+\end{theorem}
+\begin{proof}
+Use the good integral model of the common resolution, excluding
+finitely many primes so that the branch components and transverse
+incidences above spread out. Use a primitive projective chart with a
+unit coordinate. At a nonmark on a boundary exceptional the reduced
+matrix has rank two: a rank-one matrix is Veronese and lies on this
+level only if its underlying ternary point is a common zero of $A,B$.
+Hence $r=0$ there. Over a mark $i$, the ideal of the two-by-two minors
+restricts on the surface resolution to the ideal of $T_i$ locally.
+Here is a verification. In a frame based at the mark write the
+first-order off-diagonal column as $v$ and the symmetric bottom block
+as $U$. Three of the minor linear terms are the entries of $U$.
+The angular equations on the exceptional divisor have the form
+$(\det U,ll^t+H)\parallel k_0$, with $H(0)=0$ and
+$l_C(v,0)=3a_C(r_i,r_i,v)$ for $C=A,B$ \cite{prym}. If $U=0$,
+the first entry forces $ll^t=0$, hence $l=0$. Transversality of
+$A,B$ at the mark forces $v=0$, impossible for a projective angular
+direction. Thus after dividing all minors by the exceptional
+parameter at least one is a unit everywhere on $T_i$, including
+its crossings. The order in the integral arc equals the order of
+that parameter. At a nonboundary reduction the determinant is a unit,
+so $e>0$ requires a boundary reduction.
+
+In these normalized charts the determinant has valuation $2r+t=3e$,
+where $t$ is the contact order with an exceptional $E_l$ on the
+abelian blowup, zero away from those exceptionals. At most one
+component of each type meets the reduction. When $r=0$, a rational
+exceptional is either a line indexed by an invariant pair or a
+quintic indexed by an omitted fixed mark. Conversely each such
+component has a rational smooth point away from its crossings for
+large $p$; it is a genus-zero curve over the finite field.
+At this point a local exceptional parameter of order $3e$ realizes
+the endpoint. When $t=0$, a rational marked curve requires a fixed
+mark. Its smooth genus-five curve has more than sixteen rational
+points for sufficiently large $p$ by the Weil bound, so one can
+avoid every crossing and choose a marked parameter of order $3e/2$.
+
+When $r,t>0$, a rational crossing requires a fixed mark $i$ and an
+exceptional incident with it. A joining pair then has a fixed second
+mark $j$. For a quintic the omitted mark $j$ must be fixed and
+distinct from $i$. Conversely two fixed marks yield a rational
+crossing with their joining line. Smooth parameters there allow one
+to prescribe the orders $r$ and $t=3e-2r$ independently. In the
+three constructions the remaining determinant unit can be made a
+cube: multiply the leading unit of the exceptional parameter (weight
+one) or the sole marked parameter (weight two) by a suitable residue
+unit. Both weights are invertible modulo three; the residual unit of
+the determinant trivialization at the chosen closed point stays
+fixed. For $p\ne3$ Hensel lifting gives a cube unit, so scaling
+the primitive matrix gives the prescribed rational $p$-adic affine
+lift. The denominator and Smith orders survive unit scaling.
+Finally exactly 95,887 permutations in $S_9$ have at least two fixed
+marks, giving the density by Chebotarev. This counts locally admissible
+primes and does not assert that global solutions realize them.
+\end{proof}
+
+\section{Real size and the escape of denominator height}
+We give two complementary restrictions on the actual rational
+identity tuple. Write $T=\max(1,\|X\|_\infty)$, using the maximum
+of the absolute values of the six entries, and keep the least
+denominator $q$ of Theorem~\ref{smith}.
+
+\begin{theorem}\label{size}
+For every $\epsilon>0$ one has $T\ll_\epsilon(1+q)^\epsilon$ on
+the entire rational identity tuple. More precisely, for every fixed
+finite set of places $S$ and every sequence of solutions on which
+the affine logarithmic height $h(X)$ tends to infinity,
+\[
+       \sum_{v\in S}\log^+\|X\|_v=o(h(X)),
+       \qquad h(X)=\log q+\log T .
+\]
+For any fixed $A,c>0$, there are only finitely many rational
+solutions with $q\le c(1+T)^A$, even when its prime support varies.
+These assertions do not give an effective list.
+\end{theorem}
+\begin{proof}
+The rational functions $f_{ij}=Y_{ij}^3/\det Y$ on $J$ are regular
+on $U$, with all their polar divisors supported on $D$. On a lift
+their values are $X_{ij}^3$. A multiple $mD$ dominates every
+polar divisor. On the normal projective $J$, multiplication by the
+canonical section of $mD$ therefore gives global sections. Boundedness
+of local norms on the compact local projective space gives
+$3\log^+\|X\|_v\le m\lambda_{D,v}(P)+O_v(1)$ (adjust the bounded
+term to account for the positive part). Faltings's approximation
+theorem \cite[Theorem 2]{faltings} gives
+$\lambda_{D,v}(P)=o(h_J(P))$ outside $D$ along rational points of
+unbounded height, for any ample logarithmic height $h_J$. One may
+apply it to each prime component over a fixed splitting field and
+sum if desired. The matrix-to-Jacobian map is rational and regular
+on $U$, whence $h_J(P)\ll 1+h([X])\ll1+h(X)$ by projective height
+functoriality for a rational map on its domain. Northcott finiteness
+and the uniqueness of the rational affine scale ensure that $h_J$
+also goes to infinity along a sequence of heights tending to
+infinity. This proves the asserted bound for a fixed finite set of
+places. The height identity follows from primitive affine
+denominators. Taking the real place and absorbing a sufficiently
+small multiple of $\log T$ gives the first assertion. Choosing
+$A\epsilon<1$ bounds both $T$ and $q$ under the displayed polynomial
+denominator condition; bounded height proves finiteness.
+\end{proof}
+
+The real locus also has a specific shape. There is exactly one real
+mark $r=(1,\alpha,2(N-1)-(N-2)\alpha^3)$, as can be verified by a
+Sturm count on the degree-nine mark polynomial. Complex conjugation
+fixes no crossing of $T_i$ with $E_l$: as in Theorem~\ref{smith} it
+would fix two distinct marks. The real boundary on $Z$ thus lies on
+the unique real marked curve or on the four lines joining conjugate
+pairs and the single quintic omitting the real mark. There are no
+intersections between the two types over the reals.
+
+Near the marked curve, normalize a projective chart at $rr^t$ by
+$Y_{11}=1$. With $u$ a local parameter of the marked divisor,
+$Y=rr^t+O(u)$ and $|\det Y|\asymp |u|^2$ since the exceptional
+curves stay away. On affine normalization this gives
+\[
+         X=\lambda rr^t+O(|\lambda|^{-1/2}),
+         \qquad |\lambda|\asymp T.
+\]
+Near a real exceptional above a section point, choose a normalized
+matrix chart, a parameter $u$ for that exceptional, and a point on
+it with the same second local coordinate. Its matrix is $Y_0$ of
+rank two; $Y=Y_0+O(u)$ and $|\det Y|\asymp|u|$. Thus for a real
+$t$ with $|t|\asymp T$,
+\[
+      X=tY_0+O(T^{-2}),\qquad
+      X^{-1}=t^2\operatorname{adj}(Y_0)+O(T^{-1}).
+\]
+All constants are uniform by compactness and finitely many charts;
+off neighborhoods of the real boundary the affine matrices stay
+bounded. The images of those five exceptionals are indefinite
+wherever real and of rank two. On a joining line this follows by
+writing a real pencil member as
+$zvv^t+\bar z\bar v\bar v^t$ for a conjugate pair of independent
+marks. On the quintic there is no real rank-one point, since its
+eight marks are nonreal. The real rational normal quintic is a
+real projective line (its odd degree ensures a real point) and its
+real locus is connected. The trace hyperplane meets it at a real
+point by odd degree unless it contains the curve. A nonzero
+trace-zero rank-two real symmetric matrix is indefinite, and
+signature type cannot change without rank drop. Consequently
+\emph{every} sufficiently large positive definite real solution
+already belongs to the half-power tube around $rr^t$, with no
+tube assumed in advance.
+
+\begin{theorem}\label{ranktwoend}
+In a sufficiently small fixed neighborhood of the five real
+exceptionals one has the sharper estimate
+\[
+                     T\ll(1+\log(2+q))^C
+\]
+on the rational identity tuple for a constant $C$. In particular,
+outside the half-power tube any unbounded rational sequence has
+this polylogarithmic bound on its real matrix size.
+\end{theorem}
+\begin{proof}
+A point near one of these exceptionals maps under blowdown to within
+$O(|u|)=O(T^{-3})$ of its fixed algebraic center $R$ on $J$. In
+regular blowup coordinates the two coordinates at $R$ are a local
+exceptional parameter times bounded functions. Use a bounded
+archimedean distance from a smooth metric on $J$.
+
+Choose a Mordell--Weil basis and express $P$ with coefficient norm
+$B=\max(2,|n_1|,\ldots,|n_s|)$. We detail the fixed-data logarithm
+bound. Choose logarithms of the generators and $R$ and a period
+basis. A shortest logarithm of $P-R$ is an integer linear combination
+of these fixed vectors, with period coefficients $O(B)$ by reduction
+in a fixed period parallelepiped. Each vector has algebraic
+exponential, including the periods. In the tangent space of the
+product of the corresponding copies of $J$, take their fixed tuple
+as logarithm, using an algebraic tangent basis. A nonzero coordinate
+of the shortest logarithm defines a linear form on that product with
+integer coefficients $O(B)$ and hyperplane height $O(1+\log B)$.
+Gaudron's complex logarithm bound \cite[Theorem 2]{gaudron} bounds
+the log-distance of the fixed logarithm from this hyperplane below
+by $-C_1(1+\log B)$. Normalizing the form changes its norm by
+at most polynomial factors. Hence the distance from $P$ to $R$,
+when small and nonzero, is at least $cB^{-C_2}$ by the local
+exponential isomorphism. Equality $P=R$ is absent on $U$.
+There are just five centers. It follows that $T\ll B^{C_3}$.
+
+The N\'{e}ron--Tate pairing gives $B^2\ll1+\hat h(P)$, while the
+rational inverse from matrix space gives
+$\hat h(P)\ll1+\log q+\log T$ as in Theorem~\ref{size}.
+Thus $T\ll(1+\log q+\log T)^{C_4}$, and absorbing the logarithm of
+$T$ proves the estimate. No generators or numerical height cutoff
+for the full rational group are asserted here.
+\end{proof}
+
+\section{All geometric unramified descents with three-group monodromy}
+For the constant tuple, write $S$ for a smooth proper model of
+$\G(J)(\sqrt[3]{d})$. We can strengthen the single-character
+obstruction of \cite{rank}.
+\begin{theorem}\label{prothree}
+The natural map on maximal geometric pro-three quotients is an
+isomorphism
+\[
+       \pi_1^{\mathrm{et}}(S)^{(3)}\ \simeq\ 
+       \pi_1^{\mathrm{et}}(J_{\G})^{(3)}
+       \ \simeq\ \Z_3^4 .
+\]
+In particular every connected finite \'etale cover of $S$ with
+three-group monodromy is pulled back from an isogeny.
+\end{theorem}
+\begin{proof}
+First recall the valuation argument after \emph{any} isogeny
+$A'\to J_{\G}$. Pull back the marked configuration and the blowup.
+The preimage of each $D_i$ stays smooth, connected and irreducible,
+by ampleness as in Lemma~\ref{independence}. Each exceptional curve
+has disjoint copies with the same incidence set. Suppose a Kummer
+extension from $g\in\G(A')^*$ becomes unramified on the smooth
+proper determinant cover after this base change. At unmarked
+divisors off the exceptionals the order of $g$ is zero modulo three.
+At a crossing of a marked transform with an exceptional, in regular
+parameters $x,y$, the determinant has class $x^2 y$ up to units and
+cubes. The blowup valuation with $v(x)=v(y)=1$ is unramified in the
+determinant extension since $v(x^2y)=3$. Hence
+$m_i+e_l=0\pmod3$, where $m_i,e_l$ are the corresponding orders of
+$g$. Other divisor contributions are multiples of three, also at this
+valuation by local factoriality. Properness gives a center on the
+smooth model, so its finite \'etale cover remains unramified at this
+valuation. Each pair of marked curves meets copies of their joining
+exceptional, forcing all nine $m_i$ equal. Subtracting the class of a
+power of $d$ leaves orders divisible by three everywhere on $A'$.
+Removing cubes of local Cartier equations gives a unit, hence an
+unramified character. Thus the only such characters from $A'$ are
+multiples of the determinant character modulo \'etale characters.
+
+Let a connected finite \'etale Galois three-group cover of $S$ be given.
+Take the normal closure of its function field over $\G(J)$, with
+group $G$. It still has three-power degree: over the determinant
+field, the Galois group of the compositum embeds in the product of
+the groups of the three conjugate covers. The compositum stays
+unramified over $S$. Indeed its conjugates are unramified at every
+divisorial valuation by properness, and one may use purity on a
+smooth model. In particular at a prime divisor of $J$ the inertia
+group in $G$ has order either one or three.
+
+Let $N\triangleleft G$ be generated by all these inertia groups.
+The field fixed by $N$ gives a finite \'etale cover of $J$ by purity.
+It is an isogeny $A'\to J$ after choosing an origin. Over $A'$ the
+group is $N$ and is still generated by inertia: unramified base
+change preserves their orders and all prime extensions are included.
+The original determinant extension is linearly disjoint from this
+isogeny because it has prime degree and is ramified. Its character
+on $N$ is nonzero. Every character of $N$ of order three gives a
+Kummer extension of $\G(A')$ which becomes unramified over the
+pulled-back determinant cover. By the first paragraph its difference
+from a multiple of the determinant character is unramified. As a
+character of $N$ this difference kills all inertia, hence is zero.
+It follows that $\dim_{\F_3}\operatorname{Hom}(N,\F_3)=1$. By the
+Burnside basis theorem the finite three-group $N$ is cyclic. As it
+is generated by elements of order three, $|N|=3$.
+
+The normal closure is consequently the compositum of the determinant
+field and the isogeny field. Every intermediate field over the
+determinant field comes from an intermediate isogeny, since these
+fields are disjoint and the isogeny is Galois with abelian group.
+Conversely every isogeny of three-power degree pulls back to a
+connected \'etale cover, again by disjointness. Passing to Galois
+closures over $S$ handles all covers with three-group monodromy.
+This proves the claimed isomorphism.
+\end{proof}
+
+\section{A descent with unrestricted denominator primes outside mixed contacts}
+Let $B$ be a fixed number field containing the marks and $\zeta_3$,
+enlarged once as follows. Since $D_i-D_9$ has class in $\Pic^0(J)$,
+over a finite extension there are divisors $L_i$ and functions $g_i$
+such that
+\[
+            \operatorname{div}g_i=D_i-D_9-3L_i
+            \qquad(1\le i\le8).
+\]
+Indeed multiplication by three on the dual abelian variety is
+surjective geometrically; the line bundles, divisor representatives
+and principal functions descend after a finite extension. At ordinary
+points the specialization modulo cubes is defined even on the support
+of $L_i$ by removing a cube of a local Cartier equation.
+
+\begin{theorem}
+Outside a fixed finite set of primes, the eight valuations of
+$g_i(P)$ modulo three, for a rational affine lift $P$, can be
+nonzero only at a mixed contact of Theorem~\ref{smith} with
+$r\not\equiv0\pmod3$. Such a prime fixes two distinct marks.
+More precisely the nine contact orders with $D_i$, modulo the
+diagonal line in $\F_3^9$, are either zero or a scalar multiple of
+$e_i-e_j$ for two fixed marks. For any prescribed finite set $S$ of
+further primes, the points with all such nonzero contacts confined
+to $S$ lift over $B$ to finitely many twists of the cover obtained
+by adjoining the cube roots of $g_1,\ldots,g_8$. Denominator
+primes with zero contact vector have unrestricted support.
+\end{theorem}
+\begin{proof}
+Work at a place of $B$ over an unramified good $p$, so its normalized
+orders agree with those on the rational arc. On $Z$ the pullback of
+$D_i$ is its strict transform plus every $E_l$ incident with it
+with multiplicity one, by smoothness of $D_i$. If only a marked
+or an exceptional order is positive, that order is a multiple of
+three. At a mixed contact with marked curve $i$ and exceptional
+with incidence set $I$, the vector of orders is $re_i+t\mathbf1_I$,
+where $t=3e-2r\equiv r\pmod3$. If $I=\{i,j\}$ its reduction
+is $r(e_j-e_i)$. If $I$ omits $j$, its reduction is
+$r(\mathbf1+e_i-e_j)$. The crossing fixes both labels over the
+residue field of the original rational point. Other choices of a
+place of $B$ simply relabel the calculation. The differences of
+the nine entries are exactly the eight valuations from the
+displayed principal divisors modulo three, after excluding vertical
+bad primes.
+
+Enlarge the fixed set of places of $B$ by those above $S$.
+Elements of $B^*/B^{*3}$ whose orders outside this set are
+multiples of three form a finite group: the ideal outside $S$
+is a cube, its cube root gives a three-torsion class in the
+$S$-ideal class group, and the kernel comes from $S$-units modulo
+cubes. Choose representatives for each of the eight classes. The
+point then lifts to the corresponding twist, using local
+trivializations at $P$. The generic degree of the untwisted cover
+over $B(J)$ is $3^8$, since its eight order vectors
+$e_i-e_9$ are independent. This descent allows a priori all primes
+with at most one fixed mark and arbitrary other primes at which
+the mixed order is divisible by three.
+\end{proof}
+
+The first simultaneous cover in this descent still has irregularity
+two. More precisely its smooth geometric model, also after an
+isogeny base change, has Albanese equal to the base abelian surface.
+Here is a computation explaining the obstruction to a curve
+quotient. The characters correspond to the weights
+$w_i\in\{0,1,2\}$ with $\sum w_i=3k$. The divisor class on $J$
+of the inverse of a normalized eigensheaf is numerically $2k\Theta$.
+On $Z$ one subtracts $b_I=\lfloor\sum_{i\in I}w_i/3\rfloor$
+on each exceptional $E_I$. Denote this corrected class by $L_w$,
+and write $r_I$ for the residue in $\{0,1,2\}$ of the same sum.
+This is the local integral-generator calculation, since all
+branch curves passing through a center have multiplicity one.
+Consequently
+\[
+  3L_w\equiv\sum w_i T_i+\sum r_I E_I.
+\]
+It is nef. It has intersection $b_I\ge0$ with $E_I$; every other
+curve outside the displayed support has nonnegative intersection.
+On $T_i$, use $T_i^2=-8$ and group its incident exceptionals by
+$j\ne i$. The two residues for $\{i,j\}$ and the complement of
+$\{j\}$ have sum congruent to $w_i$ and nonnegative, hence at least
+$w_i$. The eight pairs cancel the term $-8w_i$.
+If $m$ weights are nonzero, its square is
+\[
+ L_w^2=-k^2+m(2k-1)-\#\{i<j:w_i+w_j\ge3\}.
+\]
+Indeed among the nine omitted-singleton exceptionals the
+multiplicities are $k$ or $k-1$ according as the omitted weight
+vanishes or not. Enumerating the counts of ones and twos gives
+positive square for every nonzero character except one of each.
+The verifier checks all $3^8-1$ cases. In the exception the
+character cover over $J$ branches at just two smooth transverse
+curves, with weights one and two; its normalized eigenline classes
+on $J$ are both numerically $2\Theta$, hence ample. Its singularities
+are cyclic quotient singularities, so computing its $H^1$ on $J$
+gives vanishing of the nontrivial eigenspaces. Equivalently, on
+$Z$ every $b_I$ in this case is zero or one; in $K_Z+L_w$ the
+remaining positive exceptionals are fixed, with unchanged
+cohomology by the blowup formula (or the exact sequences with
+$\mathcal O_{E_I}(-1)$).
+For all other characters use nefness, bigness and
+Kawamata--Viehweg vanishing. The normalized simultaneous cover
+of $Z$ has quotient singularities at worst: locally a Kummer
+extension at an SNC crossing is an intermediate quotient of
+adjoining roots of the two parameters. Thus resolution preserves
+$H^1(\mathcal O)$. The calculation persists under \'etale isogeny
+pullback. Each nonzero character has nonzero divisorial inertia,
+so the Albanese isogeny has degree one by the argument of
+Lemma~\ref{albanese}. Hence the finite twists supplied here yield
+no positive-genus curve quotient over the algebraic closure.
+
+\section{Separating the two rank-two ends}\label{split}
+Write $E_L$ for the 36 joining-line exceptionals and $E_Q$ for the nine
+quintic exceptionals, each summed with coefficient one. Write $p_{ij}$
+for the point of $J$ under the exceptional indexed by $\{i,j\}$ and
+$q_i$ for that indexed by the complement of $\{i\}$. Indices are
+permuted by the full symmetric group. The following addition law is
+on the original Jacobian, with its rational origin.
+
+\begin{lemma}\label{edges}
+For distinct $i,j$ the point $v_{ij}=p_{ia}-p_{ja}$ is independent
+of $a\notin\{i,j\}$. The map from the augmentation lattice
+$\{(c_i)\in\Z^9:\sum c_i=0\}$ sending $e_i-e_j$ to $v_{ij}$
+is an injection into the Mordell--Weil group over the splitting
+field of the marks. Together with the rational nontorsion point this
+gives rank at least nine there.
+\end{lemma}
+\begin{proof}
+For $A\in\Pic^0(J)$, the sum in $J$ of the degree-zero intersection
+cycle $A\cdot D$ depends only on the numerical class of the ample
+divisor $D$. Indeed all bundles in its class are translates, $A$ is
+translation-invariant as a bundle, and translating a degree-zero
+cycle preserves its sum. We take sums under the Albanese map on
+zero-cycles, so rational equivalence preserves them.
+For $a\ne i,j$ the cycle $D_a\cdot(D_i-D_j)$ has sum
+$p_{ai}-p_{aj}+q_j-q_i$ by the transverse incidence formula.
+This proves independence; a common spare index gives
+$v_{ij}+v_{jk}=v_{ik}$. All differences are nonzero. If one had finite
+order then all would have the same order $N$ by symmetry. For a
+prime $p\mid N$, put $w_{ij}=(N/p)v_{ij}$. The seven elements
+$w_{i9}$, $1\le i\le7$, would be independent over $\F_p$: subtract
+from a putative relation its conjugate under $(i\,8)$, giving
+$c_i w_{i8}=0$. This contradicts $\dim J[p]=4$.
+Finally a relation from the augmentation lattice, conjugated by each
+transposition and subtracted from itself, gives
+$(c_i-c_j)v_{ij}=0$. Every coefficient is equal and their sum is zero.
+The rational nontorsion point is independent since the augmentation
+representation over $\Q$ has zero invariant part.
+\end{proof}
+
+Let $H=\rho^*A_H-E_L-5E_Q$; the coefficients are its degrees on the
+exceptionals. Since $H^2=27$, we have $A_H^2=288$ and
+$A_H\equiv12\Theta$. The following identity determines even the
+relative signs of the two types of section points.
+
+\begin{theorem}\label{cartier}
+There exists $b\in J(\Q)$ with
+\[
+                 p_{ij}=b-q_i-q_j\qquad(i\ne j).
+\]
+The Picard group of the rational projective matrix level $Y$ over
+$\Q$ is infinite cyclic, generated by the matrix hyperplane. Every
+rational effective divisor on $Z$ disjoint from $T$ is cut out by an
+ordinary homogeneous matrix polynomial avoiding the marked points.
+\end{theorem}
+\begin{proof}
+The matrix hyperplane is trivial on $T_i$, which is mapped to a
+single point. Thus $A_H|_{D_i}$ has divisor class
+$\sum_{k\ne i}p_{ik}+5\sum_{k\ne i}q_k$.
+Compare the Albanese sums of the restrictions for indices $i,j$;
+the two occurrences of $p_{ij}$ cancel. This gives
+$7v_{ij}+5(q_j-q_i)$. Since $A_H\equiv6D_a$ for a spare $a$,
+the same difference is $6(v_{ij}+q_j-q_i)$ by Lemma~\ref{edges}.
+Hence $v_{ij}=q_j-q_i$, so $p_{ij}+q_i+q_j$ is independent of
+both indices, and is rational by Galois invariance.
+
+More generally, take any rational bundle on $Z$ trivial on each $T_i$.
+It has the form $\rho^*A-aE_L-cE_Q$, with $A\equiv n\Theta$,
+since the exceptionals of each type form one Galois orbit. Restriction
+to $T_i$ and degrees give $4n=8(a+c)$, so $A\equiv(a+c)D_j$.
+As before compare the sums of its restrictions on $D_i,D_j$.
+The exceptional contributions give $(7a+c)v_{ij}$ and the numerical
+class gives $2(a+c)v_{ij}$. The infinite order of $v_{ij}$ forces
+$c=5a$ and $n=12a$. The degree-zero bundle $A\otimes A_H^{-a}$
+restricts trivially to $D_i$. Such a bundle $N$ is itself trivial:
+$H^1(J,N(-D_i))=0$ by Serre duality and Kodaira vanishing, so the
+nonzero constant section on $D_i$ lifts. A numerically trivial
+bundle with a nonzero section is trivial. The geometric equality
+descends over $\Q$ (or use the rational origin and rigidification).
+Thus the original bundle is $aH$. This applies to the pullback of
+every line bundle on $Y$; pullback is injective since $Y$ is normal
+and $Z\to Y$ is proper birational. It also applies to the bundle
+of any rational effective divisor disjoint from $T$. Its sections
+come from homogeneous matrix forms since $Y$ is a normal projective
+complete intersection as in \cite{rank}; a nonzero such section
+avoids all marks if its pullback divisor misses $T$.
+\end{proof}
+
+The $A_8$ lattice in Lemma~\ref{edges} specializes on this
+arithmetic fiber the rank-eight phenomenon in Totaro's generic
+fibration \cite[Theorem 6.1]{totaro}. Its height pairing is determined
+by a single constant: for the canonical height of a rational symmetric
+ample class, the height of the image of $(c_i)$ is
+$\tfrac12\widehat h(v_{12})\sum c_i^2$. Indeed the invariant
+quadratic forms on the augmentation representation are scalar
+multiples of the ordinary dot product (extend by zero on the
+constant line). The rational points are orthogonal to this
+representation. Over the fixed field of any subgroup of the marked
+Galois group the Mordell--Weil rank is therefore at least its number
+of orbits on the nine marks, counting the independent rational
+nontorsion point.
+
+\begin{theorem}\label{ampleends}
+For either choice $E_*=E_L$ or $E_Q$ and the opposite choice $E_o$,
+the divisor $B_*=2T+3E_o$ on $Z$ is ample.
+\end{theorem}
+\begin{proof}
+Every $T_i$ has square $-8$ and meets eight exceptionals of each type.
+The intersection $B_*\cdot T_i=8$. On an exceptional with incidence
+size $s=2$ or $8$ the intersection is $2s-3$ on $E_o$ and $2s$ on
+$E_*$. Thus $B_*$ has positive square (495 for $*=L$, 252 for
+$*=Q$) and nonnegative degree on every curve. A geometric irreducible
+null curve would miss its entire support. Summing its distinct
+Galois conjugates yields a nonzero rational effective divisor $C$
+missing $T$ and $E_o$. By Theorem~\ref{cartier} it is linearly
+equivalent to $aH$. Here $a>0$: the matrix map contracts only
+the marked transforms, and $C$ is disjoint from them. Yet $aH$
+has positive degree on every component of $E_o$. This contradiction
+excludes geometric null curves. Apply the surface Nakai--Moishezon
+criterion.
+\end{proof}
+
+\begin{theorem}\label{observations}
+On the affine identity surface a rational-coefficient polynomial
+bounded on the real rank-two ends of \emph{both} types is constant
+as a function. Boundedness on an approaching open arc of one component
+of each type already suffices. On either type separately there is a
+finite set of regular rational-coefficient polynomial observations
+which embeds the entire projective ordinary locus and stays bounded
+on all its real ends of that type. There are polynomial observations
+which decay as $O(\|X\|^{-3})$ on those ends and have no simultaneous
+zero anywhere on the ordinary locus.
+\end{theorem}
+\begin{proof}
+For the first assertion split the polynomial into its three homogeneous
+degree residues modulo three. Multiplying terms by powers of
+$\det X=1$ makes each summand homogeneous. At a generic exceptional
+the determinant has order one in a regular projective frame;
+on adjoining its cubic root the valuation of a summand of residue
+$j$ is $-j$ modulo three. Thus there is no cancellation of poles
+between different summands. Real boundedness on an open approaching
+arc detects the generic order (discard the finitely many leading
+coefficient zeros). Conjugacy gives nonnegative orders at all
+exceptionals. The cube of each summand is a rational function on
+$Z$, regular off the boundary, now with poles allowed only on $T$.
+The $T_i$ are disjoint with negative square, hence
+$H^0(Z,\mathcal O(mT))$ consists only of multiples of its canonical
+section: negative intersection successively forces every component
+with its full multiplicity. Thus the cubes, and the summands, are
+constant. The same argument with $T$ and $E_L+E_Q$ exchanged works
+for boundedness on an approaching real open arc of a marked boundary,
+using order two for the determinant there.
+
+For one type, $V_*=Z\setminus\operatorname{supp}(B_*)$ is affine by
+Theorem~\ref{ampleends}. A sufficiently large multiple of $B_*$
+is very ample. Ratios of a basis of sections to the corresponding
+power of its canonical section embed $V_*$ as a closed affine
+variety. Their restrictions to the projective ordinary locus give
+regular functions; pulling them back to the closed affine matrix
+level expresses them by polynomials in $X$ over $\Q$. The whole
+compact real target exceptional locus is contained in $V_*$, since
+there are no real crossings. The functions are bounded on a
+neighborhood of it. For the last assertion take generators of the
+ideal of $E_*\cap V_*$ in this affine embedding. They vanish there
+to order at least one; the transverse coordinate is of size
+$O(\|X\|^{-3})$ by the real boundary calculation. Compactness gives
+uniform constants. Their common zero set lies entirely on the
+exceptionals removed from the ordinary locus.
+\end{proof}
+
+\section{An infinite set of allowed denominator primes}\label{moving}
+Say a good prime of a rational solution is \emph{clean for $*$} if
+its proper reduction on $Z$ lies in $V_*$. Outside a fixed finite
+set all primes at which $X$ is integral are clean. The definition
+also allows nonintegral matrices reducing to an ordinary point of
+a target exceptional. It can be tested on the resolved model.
+Write $q$ for the least denominator and $q_o$ for its part at the
+nonclean primes outside a fixed finite set $S$ containing all
+model and coefficient exceptions.
+
+\begin{theorem}\label{clean}
+For either choice of type and every fixed $S$, only finitely many
+rational solutions of the original identity tuple have all primes
+outside $S$ clean for that type. More quantitatively, there are
+constants $c>0$ and $C_S$ such that
+$\log q_o\ge c h(X)-C_S$, where $h(X)$ is the logarithmic projective
+height of $[1:X]$. In particular only finitely many solutions have
+all denominator primes outside $S$ acting without a fixed mark.
+On a specified effectively compact semialgebraic subset of
+$V_*(\mathbb R)$ the solutions with all outside primes clean and
+$q$ coprime to the model exceptions and $S$ can be effectively
+enumerated.
+\end{theorem}
+\begin{proof}
+Use a closed affine embedding $g=(g_1,\ldots,g_r)$ of $V_*$ as in
+Theorem~\ref{observations}, with a projective embedding of $Z$.
+The morphism from this affine chart to matrix projective space
+gives $h([X])\ll 1+h([1:g])$: for example represent it by
+homogeneous polynomial tuples on finitely many affine principal
+opens covering the chart. On each open choose a tuple with nonzero
+value; the degree and coefficients of these finitely many tuples
+give a common height bound. Also $h(X)\ll1+h([X])$ on the
+normalized level: in a projective chart, $X_{ij}^3=Y_{ij}^3/\det Y$,
+and the heights of these cubic ratios are bounded by three times
+the projective height plus a fixed constant. Each $g_i$ is polynomial
+in $X$ of some fixed degree at most $d$. At a clean prime outside $S$
+the integral projective model and regularity on its affine chart
+give $|g_i|_p\le1$. At the remaining primes outside $S$ their total
+contribution to $h([1:g])$ is at most $d\log q_o$. At each place of
+$S\cup\{\infty\}$ the contribution is at most
+$d\log^+\|X\|_v+O_S(1)$. The Faltings proximity bound for fixed
+places proved above makes their sum $o(h(X))$ along every sequence
+of unbounded height. Absorb this term and apply Northcott's theorem.
+For $*=L$, a good denominator prime without a fixed mark can reduce
+only to a joining-line exceptional away from the crossings: any
+marked component at a rational specialization there would have to
+be fixed (the strict transforms are disjoint). This proves the
+Frobenius formulation. Among the $9!$ permutations, 52,632 have no fixed mark and at least one two-cycle. Their good primes have density $731/5040$ by Chebotarev and locally permit every positive denominator exponent. The finiteness statement thus permits infinitely many individually admissible denominator primes.
+
+For the effective assertion, clear one fixed integer from the
+$g_i$ to account for coefficients at primes in $S$, where $X$ is
+integral by hypothesis. All resulting values are integers. Compact
+real bounds for them give an enumerable finite box. The chart
+embedding recovers at most one projective point per tuple, and
+there is at most one rational determinant-one scaling. Sections,
+embedding and equations can be found by projective linear algebra
+and elimination, searching multiples until they are very ample.
+An explicit semialgebraic compact set supplies the real bounds by
+quantifier elimination. In particular the identity is the unique rational lift in an effectively constructible real neighborhood of itself under these prime conditions: require every cleared observation to differ from its value at the identity by less than one. No numerical enumeration or effective
+constant $C_S$ for the unrestricted real locus is claimed.
+\end{proof}
+
+\section{The remaining specialization}
+The generic uniqueness theorem compares divisorial orders of
+\emph{functions}. At the rational origin of the base the twisting
+function is $d(o)=1$, and those orders no longer give valuations of
+the specialized rational number. For instance every hypothetical
+second constant matrix $X_0$ satisfying $F(X_0)=k_0$ would give the
+formal local family $d^{1/3}X_0$ near $o$, choosing the cube root
+congruent to one. This is compatible with generic uniqueness: $d$
+has no cube root in $K$. Theorems~\ref{generic} and
+\ref{multiplicity} give exact cardinalities over their stated fields.
+Theorem~\ref{prothree} eliminates nonabelian unramified descents
+with three-group monodromy as a source of new geometric covers on
+the proper surface. The existence of an isolated second rational
+matrix at $b=1$ remains undecided.
+
+\begin{thebibliography}{9}
+\bibitem{prym} Cubic integer optimization project, \emph{Abelian
+fibers and a rational Prym model on the primitive nonic}, sections 2--4.
+\bibitem{cover} Cubic integer optimization project, \emph{The
+determinant-one cover of the nonic identity surface}, sections 2--4.
+\bibitem{rank} Cubic integer optimization project, \emph{Positive
+rational rank on the nonic identity fiber}, especially the marked
+incidence and unramified Kummer calculations.
+\bibitem{hilbert} P. Corvaja, J. L. Demeio, A. Javanpeykar,
+D. Lombardo, U. Zannier, \emph{On the distribution of rational points
+on ramified covers of abelian varieties}, Compos. Math. 158 (2022),
+2109--2155, doi:10.1112/S0010437X22007746.
+\bibitem{totaro} B. Totaro, \emph{Hilbert's 14th problem over finite fields and a conjecture on the cone of curves}, Compos. Math. 144 (2008), 1176--1198.
+\bibitem{faltings} G. Faltings, \emph{Diophantine approximation on
+abelian varieties}, Ann. of Math. 133 (1991), 549--576.
+\bibitem{gaudron} \'E. Gaudron, \emph{Mesures d'ind\'ependance lin\'eaire de
+logarithmes dans un groupe alg\'ebrique commutatif}, Invent. Math.
+162 (2005), 137--188, doi:10.1007/s00222-005-0440-5.
+\end{thebibliography}
+\end{document}

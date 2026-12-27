@@ -1,0 +1,315 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,hyperref,xcolor}
+\definecolor{teal}{RGB}{29,80,84}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Norm Faces and Nonic Nodes in Recession Dimension Six},pdfauthor={Jason Gray}}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\PP}{\mathbb P}\newcommand{\OO}{\mathcal O}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Nm}{\operatorname{N}}\newcommand{\Span}{\operatorname{span}}\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\begin{center}{\LARGE\bfseries Norm Faces and Nonic Nodes}\smallskip\\
+{\large Cubic integer minima in recession dimension six}\\[7pt]
+Jason Gray\\{\small Research and manuscript preparation assisted by OpenAI Codex}\\{\small November 30, 2026}
+\end{center}
+\begin{abstract}
+An anisotropic covering estimate for the lattice of a complex cubic field gives an effective local algorithm at every ternary-norm support face in recession dimension six. It permits an arbitrary quadratic field-valued coupling in the remaining variables and arbitrary simultaneous loss of normal Hessian rank. For an interior solitary node the only possible full-span orbit degrees are seven, nine and eleven, including when other singularities are allowed. In degree nine the axes are the Veronese image of a plane cubic pencil's base and the leading tensors form an explicit four-dimensional space. A pair of independent cubic radicals realizes this case with effective stopping at rationally translated centers. A second explicit realization has Galois group $S_9$ and no proper nontrivial subfield. An eleven-point orbit would be the entire singular locus and could have neither a projective eleven-cycle nor a rational surface of minimal degree through its marks. Existence in degree eleven and general stopping on nonic levels remain open.
+\end{abstract}
+\section{The boundary decision}
+We use the orthant reduction of \cite[\S1]{five}. A rational input polyhedron gives finitely many parametrizations by orthants with dimension at most the recession dimension. For each resulting rational cubic $f=C+Q+L+c$ on $\Z_{\ge0}^6$ first decide unboundedness as in that reduction. In the bounded-below case the objective values are discrete. Choose their minimum, then minimize the sum of coordinates, and then the coordinates in lexicographic order. Call the resulting point a preferred minimizer. A local exclusion always refers to this choice. Other minimizers may go to infinity.
+\begin{theorem}\label{boundary}
+Every proper support face of ternary-norm type in \cite[Prop.~5.4]{septic} admits an effective neighborhood in the full orthant in which a preferred minimizer is bounded, or lies on one of finitely many computable rational slices of recession dimension at most five. Together with the preceding face classification this decides all proper-support boundary cases in recession dimension six.
+\end{theorem}
+Write $F$ for the linear span of the support face, $W$ for the span of its local zeros and $E$ for their rational envelope. In the norm case $E=K\oplus J$ rationally, $K$ is a cubic field with one real place and a conjugate pair, and the restriction of $C$ is $\kappa\Nm(\xi)$ in suitable rational coordinates, independent of the rational radical $J$. Choose the sign so $\kappa>0$ and the physical real axis is positive. In $K_\R=\R\oplus\C$ its unit vector is $e=(1,0)$. Thus $W=\R e\oplus J_\R$, and the physical direction, up to positive scaling, is $d=(e,h)$. Its supported coordinates are strictly positive at $d$.
+   
+On the orthant $C\ge0$. Moreover $Q\ge0$ at its zeros in the relative interior of a face. To see this, round multiples of a zero inside its support. The face gradient vanishes there, so the error in $C$ is $O(t)$ and a negative $Q$ contributes order $-t^2$. Directions with $C(d)>0$, or $C(d)=0$ and $Q(d)>0$, have bounded sublevels locally by homogeneity. On the remaining directions $Q(d)=0$. For a missing coordinate $s$ let $G_s=\partial_s C|_W$. It is nonnegative on a neighborhood of $d$ in $W$ by one-sided differentiation. If $G_s(d)>0$, then $f(x)-f(x-e_s)>0$ throughout a sufficiently small cone at large height whenever $x_s\ge1$. Here $e_s$ is the integral coordinate step of the orthant. A minimizer there is on $x_s=0$. If the ambient Hessian has a negative direction, a rational approximation and integer rescaling give a fixed $v\in\Z^6$ of strictly negative second difference near $d$ at large height. The second difference of a cubic equals $v^t H_f(x)v$. At a minimizer at least one neighbor is missing, putting some coordinate in $[0,|v_i|-1]$. Both tests have effective bounds by real elimination.
+   
+\begin{lemma}\label{rad}
+Suppose $Q(d)=0$ and each $G_s(d)=0$. Either a fixed nonzero rational direction supported on the face makes $f$ affine on every line of that direction, or there is a rational ternary subspace of $F$ carrying the same norm, with the physical ray its distinguished axis and full rational envelope there.
+\end{lemma}
+\begin{proof}
+Restrict $Q$ and every $G_s$ to $W$. A quadratic form nonnegative near a zero at an interior point of its domain is positive semidefinite and kills that point. This follows by taking both signs of every increment in its Taylor expansion. In coordinates $(t,h')\in\R e\oplus J_\R$, write each as $a t^2+2t b^th'+h'^tRh'$. The symmetric matrices $R$ are rational and $b$ has entries in the physical copy of $K$, because the coordinates of the idempotent $e$ do. The equations $Rh=-b$ are consistent. Their joint solutions are $h_*+J_{0,\R}$ where $h_*\in K^j$, by elimination, and $J_0$ is the rational simultaneous kernel of the $R$. For $v\in J_0$ the quadratic restrictions vanish at $(0,v)$; positive semidefiniteness puts this vector in each full kernel. It follows that $(1,h_*)$ is also in all full kernels. If $J_0\ne0$, take a nonzero integral multiple of a rational $v$ in it. The derivatives of $C$ in the support vanish on $W$ by polynomial continuation from the open zero patch. The missing derivatives vanish at $v$ by construction. Hence $T(v,v,-)=0$ and $Q(v)=0$, with $C(x)=T(x,x,x)$. On every line parallel to $v$ the objective is affine. At large height near $d$ both unit steps along $v$ are feasible. One improves the ordered minimization criterion, even when its coordinate sum is unchanged.
+   
+If $J_0=0$, then $h=h_*$. The trace pairing gives a rational linear map $K\to J$ whose extension sends $e$ to $h_*$: in each rational coordinate use $\xi\mapsto\Tr(\beta\xi)$ with real embedding $\beta_0$ equal to the prescribed component. Its graph is the desired subspace. A rational linear form vanishing on $e$ vanishes on $K$, again by the trace pairing. This proves full rational envelope in the graph.
+\end{proof}
+After passage to the graph, write the remaining rational coordinates as $z$. For recession dimension six there are always three of them. Before the graph change $j=0,1,2$ gives respectively $3,2,1$ coordinates outside $E$, in addition to $j$ coordinates in $E$ transverse to the graph. The dimensions before this final graph change are as follows.
+\begin{center}\begin{tabular}{cccc}\toprule
+$\dim J$ & $\dim E$ & possible support dimensions & coordinates outside $E$\\\midrule
+0 & 3 & 3, 4, 5 & 3\\
+1 & 4 & 4, 5 & 2\\
+2 & 5 & 5 & 1\\\bottomrule
+\end{tabular}\end{center}
+All missing coordinates depend only on $z$, since the graph lies in $F$. Thus the feasible projected cone is given by the original missing-coordinate inequalities; the remaining face inequalities have strictly positive coefficient along the physical axis. No assumption that a Hessian kernel is spanned by lattice points occurs here.
+   
+\begin{lemma}\label{form}
+After a rational affine change in the $K$ coordinate, depending affinely on $z$, the exact objective has the form
+\begin{equation}\label{normal}
+ f(\xi,z)=\kappa\Nm\xi+\Tr(\xi\pi(z))+g(z)
+ =\kappa t|u|^2+t p(z)+2\operatorname{Re}(u v(z))+g(z).
+\end{equation}
+Here $(t,u)$ are the real and a complex embedding of $\xi$, $p,v$ are the corresponding embeddings of $\pi\in K[z]_{\le2}$, and $g\in\Q[z]_{\le3}$.
+\end{lemma}
+\begin{proof}
+All rational quadratics on $K$ vanishing at the physical axis vanish on its three conjugate axes. Over a splitting field these are precisely the three within-triple pair monomials. Differentiating the norm in a constant field direction identifies $K$ rationally and bijectively with this space. The coefficient of each $z_i$ in the leading terms quadratic in $\xi$ vanishes at the physical axis by full stationarity. The quadratic part restricted to $K$ vanishes there by $Q(d)=0$. Substitution of a rational affine shift of $\xi$ cancels these terms simultaneously. The remaining field-linear coefficient has the unique trace representation by nondegeneracy of the trace. This proves the formula including all lower terms.
+\end{proof}
+In homogeneous normal coordinates the transverse quadratic at the axis is $\kappa |u|^2+p_2(z)$ up to a common positive normalization, where $p_2$ is the homogeneous quadratic part of $p$. The indefinite case has the neighbor test. The semidefinite case allows any normal rank from zero to three subject to the input data. This formula retains the full quadratic and linear terms even along a null flag. For instance if $p_2(k)=g_3(k)=0$ on a feasible normal direction, copositivity also gives $v_2(k)=0$: keep $z=k$, take $t$ large enough for all supported coordinates, and vary $u$ near zero with both signs. On an allowed unit direction $k$ with $p_2(k)=0$, evaluating the homogeneous cubic at $(t,0,k)$ gives $g_3(k)\ge0$. If also $g_3(k)=0$, the lifted interval $(t,0,\epsilon k)$ consists of leading zeros, possibly on a larger support. Its allowable normal signs are precisely the missing-coordinate signs. The decision below works equally on these intervals and on coupled approaches to their endpoints.
+   
+One can already take bounded rational slices on a normal directional patch with either $p_2(k)>0$ or $g_3(k)>0$ and $p_2\succeq0$. To verify this, work with large $\|z\|$ and write $s=1+\|z\|$. The mixed term costs at most $(\kappa/2)t|u|^2+O(s^4/t)$ by the square inequality. In the first case $p(z)\gg\|z\|^2$ and $t p(z)$ absorbs $O(s^3+s^4/t)$ in a sufficiently narrow cone. In the second case $g(z)\gg\|z\|^3$ absorbs $O(s^4/t)$ there, and $p(z)\ge0$ on every permitted lattice fiber as proved below. A fixed sublevel bounds $\|z\|$ in either patch. Each rational projected coordinate then has finitely many possible values. On the common zero directions a uniform sublevel-width bound is unnecessary; the comparison theorem excludes preferred minimizers directly.
+   
+\section{A height comparison on one field fiber}
+Let $\mathcal L$ be the affine lattice after the rational changes of variables. For a fixed $z$ in its projection, the allowed field elements before inequalities form a coset of a fixed full lattice $\Lambda\subset K$. There is a computable positive unit $\eta$ of norm one with $\eta_0>1$ such that multiplication by $\eta^{\pm1}$ preserves every one of these cosets. In detail choose integers $D,m>0$ with all field coordinates in $D^{-1}\OO_K$ and $m\OO_K\subset\Lambda$. A power of a positive generator of the rank-one unit group is $1$ modulo $Dm\OO_K$. Its inverse has the same congruence, so all the differences from the original point lie in $\Lambda$. Such a unit can also be found by enumeration and Dirichlet's unit theorem. Its complex modulus is $\eta_0^{-1/2}$.
+   
+\begin{lemma}\label{box}
+There is an effective $A$ such that, for every nonempty lattice fiber, $T\ge1$, and $U\in\C$, some element of that fiber has $T\le t'\le2T$ and $|u'-U|\le A/\sqrt T$.
+\end{lemma}
+\begin{proof}
+A fundamental parallelepiped of $\Lambda$ bounds both errors of approximation to a prescribed point by $B\ge1$ in the original embedding chart, uniformly in the coset. Apply the same covering using its image under $\eta^n$ to approximate $(3T/2,U)$. Choose the largest integer $n$ with $B\eta_0^n\le T/2$, allowing negative $n$. The longitudinal error is at most $T/2$ and the complex error at most $B\sqrt{2B\eta_0/T}$. One may take $A=B\sqrt{2B\eta_0}$.
+\end{proof}
+For each projected $z$ satisfying the missing-coordinate inequalities, $p(z)\ge0$. Indeed fix a field element of its lattice fiber with positive real coordinate (the covering lemma supplies one). Its positive unit iterates are in the same fiber and eventually feasible, since the supported coordinates grow along $d$ while the complex coordinate tends to zero. Their norm is constant. A negative $p(z)$ would give arbitrarily negative values in \eqref{normal}.
+   
+\begin{theorem}\label{comparison}
+In the setting of \eqref{normal}, preferred minimizers are effectively excluded when $t$ is large and $(|u|+\|z\|)/t$ is sufficiently small. This holds for any number of rational normal coordinates for which the displayed form and the supported-coordinate hypotheses hold.
+\end{theorem}
+\begin{proof}
+Fix $K_1$ with $|v(z)|\le K_1s^2$, where $s=1+\|z\|$. Let $T=Ms$ with a computable large constant $M\ge1$. Compare the original feasible point to an element in the same fiber of $z$, targeting $U=-\overline{v(z)}/(2\kappa T)$ in Lemma~\ref{box}. This gives
+\[
+ f'\le g+2Tp-\frac{|v|^2}{2\kappa T}+C_0,\qquad
+ f\ge g+tp-\frac{|v|^2}{\kappa t},\qquad C_0=2\kappa A^2.
+\]
+They follow by completing the square, using $p\ge0$ and $T\le t'\le2T$. The comparison is feasible. Indeed a supported original coordinate equals $d_i t'$ plus an affine error bounded by $B_1(s+|u'|)$ for an effective uniform $B_1$. Here $|u'|\le K_1s^2/(2\kappa T)+A/\sqrt T$ and $d_i>0$. Choose $M$ large enough to make each supported coordinate positive. Missing coordinates are exactly the original ones at fixed $z$. The resulting sum of coordinates is at most a computable multiple of $T$. Near the physical ray the original sum is at least $b_1 t$ for a computable $b_1>0$.
+   
+At a minimizer $f\le f'$. For $t\ge4T$ this implies
+\[
+ (t-2T)p+\frac{|v|^2}{4\kappa T}\le C_0,
+ \qquad 0\le \Nm\pi(z)=p|v|^2\le \frac{8\kappa C_0^2T}{t}.
+\]
+Since the projected lattice has fixed denominators, compute $D_\pi\ge1$ with $D_\pi\pi(z)\in\OO_K$ on it. Thus $t/T>8\kappa C_0^2D_\pi^3$ forces $\pi(z)=0$. The same comparison now gives $\kappa t|u|^2\le C_0$. Multiply the original $\xi$ by an inverse power of the unit until $T\le t''<\eta_0 T$. The norm is preserved, the lattice fiber is unchanged, and $|u''|\le\sqrt{C_0/(\kappa T)}$. Increasing $M$ once if needed, the resulting point is feasible by the same coordinate estimate. Its objective is identical and its sum is at most a computable constant times $T$.
+   
+Choose $L$ larger than $4$, the norm cutoff, and the two sum-comparison constants divided by $b_1$. A preferred minimizer cannot have $t>LM(1+\|z\|)$ in this cone. It suffices to require $t>2LM$ and $\|z\|/t<1/(2LM)$ and to take $|u|/t$ small enough for the original sum estimate. All constants use rational linear maps, isolatable algebraic real numbers, and a lattice basis. Rational strict overestimates may be used throughout.
+\end{proof}
+Theorem~\ref{boundary} follows by the preceding alternatives. The singular test is a comparison with a distant lattice point at the same projected $z$. Positive normal cubic terms, zero normal cubics on a face, and successive kernel directions therefore require no subdivision. When pure positive two-block objectives occur, the rational two-norm algorithm of \cite[Thm.~8.1]{p22} and the compact-ratio relative test of \cite[Prop.~5.2]{septic} still apply under their respective hypotheses. Neither is an arithmetic input to Theorem~\ref{comparison}. To obtain finite data on a support, compute its zero space in its relative interior as in \cite[\S1]{five}. The kernel equations in Lemma~\ref{rad} are fixed on that support. If their common rational kernel is zero, the fully stationary, zero-$Q$ ray is unique there. Otherwise the same rational neighbor works near each direction in the indicated open patch. Effective compact covering is the one in \cite[\S1]{five}: enumerate the open strict tests with their slice bounds and use real elimination for coverage on the normalized orthant. The remaining rational and quintary faces have the cited existing procedures. The theorem is a local boundary result and does not dispose of full-support isolated rays.
+
+\section{Nine axes and their six coordinates}
+Consider an isolated, positive-transverse, full-span interior ray. Its projective point $p_0$ is an ordinary node of the leading cubic fourfold in $\PP^5$. Its real zero germ consists of the node alone, since the definite quadratic term dominates all higher terms on a transverse affine chart. Normalize all conjugate columns by one rational hyperplane coordinate, nonzero on the orbit. If $K$ is the residue field, the six coordinates span a rational six-space $H\subset K$ with $1\in H$. The space of column relations is represented over $\Q$ by $H^\perp$ for the trace pairing: the relation attached to $a\in H^\perp$ has coefficients $\sigma_i(a)$. This supplies a rational model of Gale duality by choosing a basis of $H^\perp$. Exactly one member is real, since another real node is isotropic for the definite polar at $p_0$ (the line between two nodes lies on the cubic). In particular if $q(z)=3T(p_0,z,z)$ on a real transverse complement, then $3T(p_0,z,\bar z)=q(\operatorname{Re}z)+q(\operatorname{Im}z)>0$ for every nonradial complex vector, using its projection to that complement. This gives the positive conjugate-pair contraction at every other marked axis. All degree assertions below concern distinct geometric projective points.
+   
+\begin{theorem}\label{nonic}
+For $[K:\Q]=9$, the three-dimensional relation space gives nine distinct plane points. They are the reduced complete intersection of two rational plane cubics. The original axes, up to a rational projective change of the six coordinates, are their quadratic Veronese images.
+\end{theorem}
+\begin{proof}
+Let $D$ denote the nine Gale marks in $\PP^2$. No column of the Gale matrix is zero by transitivity and rank. If marks coincide, their equivalence classes have the same size, so there are three classes of size three. Their three representatives span the plane. A row change then provides a relation supported on each original triple with every coefficient nonzero. The three corresponding projective nodes are collinear. Every gradient quadric vanishes on their entire line, contrary to ordinarity. Thus all marks are distinct.
+   
+If a rational conic contains all nine, it is geometrically integral: two conjugate lines cannot carry an odd transitive orbit away from their intersection, and a rational line carrying the entire orbit contradicts rank. On this conic the complete plane series has degree two. Goppa duality \cite[Cor.~3.2]{gale} puts the original points on a rational normal quintic (the residual degree is $-2-2+9=5$). A cubic restricted to it has degree fifteen and nine double zeros. The whole real curve would lie on the cubic through $p_0$, impossible. If any geometric conic contains the marks, the rational linear system of conic equations has a nonzero rational solution. Hence there is no conic.
+   
+The plane cubics through $D$ form a nonempty rational linear system. It has no fixed component of degree one or two if its dimension is positive: the entire fixed divisor descends, and the transitive marks are either all on it (already excluded) or all on the moving intersections, of total size at most four by B\'ezout. In the latter assertion choose two members of the residual system with no common component. Thus a pencil gives the reduced complete intersection by B\'ezout.
+   
+It remains to exclude a unique cubic $B$. It is rational. If geometrically irreducible its marked points are smooth, since an integral plane cubic has at most one singular point. If reducible, transitivity and the excluded conic leave only three distinct conjugate lines, each carrying three smooth marks. Indeed an invariant proper union of components has degree at most two, and the pairwise intersections contain at most three distinct points. Put $M=\OO_B(1)$ and $H_B=\OO_B(D)\otimes M^{-1}$. The dualizing sheaf of this plane cubic is trivial. Goppa duality identifies the original nine projective marks with the values of the complete residual series $|H_B|$. At each mark this is a nonconstant real arc at the real place. More precisely the series separates the length-two tangent jet there and has no base point on the smooth locus. For an integral $B$ this follows by duality from negative degree on subtracting a smooth jet of length at most two from degree six. In the three-line case $H_B$ has multidegree $(2,2,2)$. For a length-two jet at a smooth mark its dual after subtraction has multidegree $(0,-2,-2)$ up to permutation. A section zero on the negative-degree components is zero also on the degree-zero line by their intersection. For base points at the singularities of a three-line cubic one can instead extend the plane embedding explicitly: $H_B$ restricts to $\OO(2)$ on each line and global sections surject onto each line. Indeed the kernel of restriction to a line is $H_B$ on the residual conic twisted by the negative of its intersection with that line; on the two lines its degrees are $(1,1)$, with $H^1=0$ by duality on the plane conic. This argument includes three concurrent lines. For an integral singular $B$, subtracting a length-one scheme at a singular point imposes one independent condition: apply duality, or use that a degree-six line bundle on an integral genus-one curve is very ample (for a length-two ideal $I$ the dual of $I H_B$ has degree $-4$ and is torsion free of rank one). The construction is defined over $\Q$ by the rational trace duality, allowing the individual marks to be rescaled.
+   
+The restriction of the original cubic by this series vanishes doubly at $D$. If it vanishes on a component, it vanishes on all by transitivity of the components and gives the forbidden real arc. Otherwise its residual section belongs to $H_B^3(-2D)$ of degree zero (degree zero on each line in the reducible case). A section nonzero on each component of a reduced curve cuts an effective Cartier divisor, whose total degree here is zero. Hence $H_B^3\simeq\OO_B(2D)$, or $\OO_B(D)\simeq M^3$. A plane cubic section cutting out $D$ on $B$ lifts to the plane since $H^1(\PP^2,\OO)=0$. This gives a second independent cubic through $D$.
+   
+For the resulting complete intersection a general member of the pencil is smooth by Bertini away from the base and independence of the two gradients at every simple base point. On it $\OO_B(D)=M^3$, hence $H_B=M^2$. All six plane quadrics restrict to its full degree-six series. The Gale identification is rational: in the two evaluation spaces duality uses a nonzero functional on each residue-field line, so relative to trace it differs by multiplication by a unit of the finite \'etale algebra. This only rescales the individual columns. Choosing rational bases gives the asserted rational projectivity.
+\end{proof}
+\begin{theorem}\label{four}
+Let $A,B$ generate the plane pencil. The entire vector space of leading cubics singular at the nine original axes has dimension four. In symmetric $3\times3$ matrix coordinates $X$ it is
+\[
+ \langle\det X,\ \Phi(A),\ (\Phi(A+B)-\Phi(A)-\Phi(B))/2,\ \Phi(B)\rangle .
+\]
+For the symmetric coefficient tensor $a$ of $A$, put $a(X)_k=\sum_{ij}a_{ijk}X_{ij}$ and
+\[
+ \Phi(A)(X)=\tfrac12\left(3 a(X)^tX a(X)
+ -\sum a_{ijk}a_{lmn}X_{il}X_{jm}X_{kn}\right).
+\]
+\end{theorem}
+\begin{proof}
+At $X=rr^t$ the restriction is $A(r)^2$. Its derivative on a symmetric increment $Y$ is $3 A(r)\,r^t a(Y)$: the other three contractions with two copies of $a(rr^t)$ cancel. Thus the three lifts have the prescribed singularities. A plane sextic double at the nine marks is in $\langle A^2,AB,B^2\rangle$: replace $A$ by a smooth pencil member, restrict to it and subtract a multiple of $B^2$ by the degree-zero argument. The quotient by $A$ is a cubic through $D$, hence in the pencil. The pencil has exactly two independent generators by the complete intersection or the same restriction argument.
+   
+For a cubic $G$ in the kernel of restriction let $P(r)$ be its symmetric gradient at $rr^t$, with the trace convention for off-diagonal entries. Its entries are quartics vanishing at $D$, so $P=A L+B M$ for symmetric matrices $L,M$ of linear forms. This uses the saturated complete-intersection ideal $(A,B)$; coefficients in degree four are unique. Tangential differentiation of $G(rr^t)=0$ gives $P(r)r=0$. Coprimality and degree give $L(r)r=M(r)r=0$ separately. For a symmetric matrix of linear forms this forces every coefficient to vanish: its tensor is symmetric in the first two indices and antisymmetric in the last two, so successive interchanges identify each component with its negative. Thus $G$ is singular along the Veronese surface. It vanishes on every secant by the double roots at the endpoints, and hence on the determinant hypersurface of symmetric matrices of rank at most two. That irreducible cubic has the same degree as $G$. The determinant spans the kernel. The three independent restrictions complete the proof.
+\end{proof}
+The possible next homogeneous part can also be written without a field-extension search. A quadratic on the matrix space vanishing at the nine marks restricts under $X=rr^t$ to $A L+B M$ with $L,M$ arbitrary plane linear forms, by the complete-intersection ideal in degree four. Fix any rational linear lift of plane quartics to quadratics in the six matrix entries by splitting each degree-four monomial into two pairs. The kernel consists of the six independent entries of $\operatorname{adj}X$: they vanish on rank one, and its dimension is $21-15=6$ by surjectivity. Thus the entire quadratic part is this fixed lift of $A L+B M$ plus $\Tr(S\operatorname{adj}X)$ for a symmetric rational $S$. Linear and constant terms are unrestricted before the zero-slope test.
+   
+For a supplied reduced transitive pencil this gives an exact realizability test. At its real mark restrict the Hessians of the four cubics to any complementary five-space. Existence of a positive definite linear combination is a strict real-algebraic feasibility test. A successful test admits rational coefficients by openness; enumerate them with algebraic principal-minor tests. A positive node is copositive on a sufficiently narrow full-dimensional rational cone about its oriented ray by Taylor expansion and compactness on unit transverse directions. A rational polyhedral cone may be chosen by real elimination. Thus a positive solution supplies an actual local integer-minimization input.
+   
+\section{A realizable nonic and a height bound}
+Put $a=\sqrt[3]2$, $b=\sqrt[3]3$. The nine marks are the plane complete intersection $x^3=2h^3$, $y^3=3h^3$. Their unique real Veronese axis is
+\[
+                     p=(1,a,a^2,b,ab,b^2).
+\]
+These six coordinates are rationally independent. In fact $[\Q(a,b):\Q]=9$: the two real cubic fields differ, since 2 is totally ramified in the first and unramified in the second (the latter polynomial has discriminant $-243$). The cubic of $b$ has no root in the real field $\Q(a)$ and remains irreducible. The nine distinct projective marks are therefore conjugate. Define
+\[
+ D_m(s,x,y)=m^2s^3+mx^3+y^3-3msxy .
+\]
+In coordinates $(h,x,z,y,w,v)$ an explicit leading cubic is
+\begin{equation}\label{grid}
+ D_2(h,x,z)+D_3(h,y,v)+D_{3/2}(z,w,v).
+\end{equation}
+Indeed $D_m$ is the sum of the cubes of $(m^{2/3}s,m^{1/3}x,y)$ minus three times their product. It is half their sum times the sum of the three squared pairwise differences. On the positive orthant it is nonnegative and at positive equal entries its Hessian is positive in the two difference directions. The three kernels at $p$ intersect only in $\R p$: the first two impose $x=ah,z=a^2h,y=bh,v=b^2h$, and the third imposes $w=(b/a)z=abh$ there. This proves definiteness, full span, stationarity and zero slope for the homogeneous input. It asserts ordinarity at each marked node; possible other singularities play no role.
+   
+\begin{proposition}\label{gridheight}
+In this six-coordinate arrangement every half-power tube about a rational translate of the real axis has an effective lattice height bound. This applies to any of its positive leading tensors when the stationary center has that property.
+\end{proposition}
+\begin{proof}
+Subtract the rational translation, absorbing its denominator into the lattice. Write $h\to+\infty$. On the tube $(x,z)=(ah,a^2h)+O(h^{-1/2})$ and $(y,v)=(bh,b^2h)+O(h^{-1/2})$. In the two cubic fields form
+\[
+ \xi=h+x/a+z/a^2,\qquad \zeta=h+y/b+v/b^2 .
+\]
+Their real values equal $3h+O(h^{-1/2})$ and their complex conjugates are $O(h^{-1/2})$, using $1+\omega+\omega^2=0$. The nonzero norms have fixed denominators and an effective upper bound. In each field clear denominators, enumerate the finitely many ideals dividing one of these integral norms and principal generators, then multiply by powers of a fundamental unit and the finitely many torsion units. Equivalently generators of the bounded-norm orbits can be found by scaling the positive real size to a fixed fundamental-unit interval and enumerating in the resulting bounded Minkowski box. Thus the two real values have forms $c\epsilon^m$ and $c'\eta^n$ with $|m|+|n|\le C(1+\log h)$ for effective $C$. A nonzero logarithm of their quotient has absolute value at most $C' h^{-3/2}$ and at least $(2+\log h)^{-C''}$, up to an effective positive factor, by the explicit linear forms theorem \cite{matveev}. Increase the height bound until the former is smaller, and ensure monotonicity of their ratio thereafter by logarithmic differentiation. Equality of the two field elements places them in $\Q(a)\cap\Q(b)=\Q$. Their small conjugates would then equal their real values. This also gives an effective upper bound.
+\end{proof}
+
+\begin{proposition}\label{inverse9}
+For every full-span nonic arrangement with a rationally translated center the lattice height is effectively bounded at each specified width $O(t^{-\eta})$, $\eta>4/5$ (with an effective exponent, e.g. rational). In particular the exact level $b=f(a)$ is decided at such centers.
+\end{proposition}
+\begin{proof}
+Subtract the rational translation. Choose an algebraic nonzero linear form killing five of the nine columns; let $m\ge5$ be the number it kills. Full span gives $m<9$. In a normal splitting field of degree $s=[L:\Q]$, exactly $sm/9$ of the conjugate forms, counted with multiplicity, kill the physical direction. This is transitivity, or double counting the pairs of an embedding and a killed mark. Those factors at a rational lattice point in the tube are bounded by $C t^{-\eta}$, and all other factors by $Ct$. The product has fixed rational denominator and absolute value at most $C^s t^{s(9-m-m\eta)/9}$. The exponent is strictly negative. For effective $C\ge1$ and denominator $D_0$ increase the cutoff until this is less than $1/D_0$. A zero factor puts the rational point in the kernel of a computable nonzero rational linear form, by expanding coefficients in a field basis. This rational form is nonzero on the physical axis by full span, giving an effective height bound in the tube. The finitely many conjugates give a uniform cutoff. At the center level the exact Taylor identity yields inverse width as proved in Section~\ref{levels}.
+\end{proof}
+
+\subsection*{A primitive nonic with full symmetric Galois group}
+The second example shows that cubic subfields are a genuine extra hypothesis in Proposition~\ref{gridheight}. On the plane with coordinates $(u,x,y)$ set $N=38\,500\,001$ and
+\begin{align*}
+ A_0&=x^3-2u^3, & B_0&=y^3-3u^3,\\
+ A_1&=u^2y-x^3, &
+ B_1&=154u^3+115u^2x-20ux^2-105x^3-119uxy\\
+ &&&\hspace{15pt}+70x^2y+70uy^2+175xy^2+y^3 .
+\end{align*}
+Use $A=((N-1)A_0+A_1)/N$ and $B=((N-1)B_0+B_1)/N$. Write $\Phi(A,B)=(\Phi(A+B)-\Phi(A)-\Phi(B))/2$.
+\begin{proposition}\label{symmetric}
+The rational cubic $\frac{13}{4}\Phi(A)-3\Phi(A,B)+2\Phi(B)$ has a full-span positive-transverse node of degree nine at the Veronese image of the real base point. Its orbit field has normal closure with Galois group $S_9$ and has no proper nontrivial subfields.
+\end{proposition}
+\begin{proof}
+In the chart $u=1$ eliminate $y$ by $y(t)=2(N-1)-(N-2)t^3$, $t=x$. Put $P(t)=NB(1,t,y(t))$. There are no common points at infinity: there $A$ forces $x=0$ and $B$ forces $y=0$. Since $N=1\bmod385$, the squarefree reductions of $P$ are
+\[
+\begin{array}{c|l}
+5&t^9+t^4-1\quad\text{(irreducible)}\\
+7&t(t^8+t+3)\quad\text{(degree eight factor irreducible)}\\
+11&(t^2-t+1)\prod_{j=0}^6(t-j)\quad\text{(quadratic irreducible)} .
+\end{array}
+\]
+These give transitivity, an eight-cycle and a transposition, by the Frobenius factorization theorem. The stabilizer of the fixed point of the eight-cycle is transitive on the other letters, so the group is doubly transitive. The conjugates of the transposition then generate $S_9$. The point stabilizer $S_8$ is maximal and the field has no intermediate field. The nine base points are distinct and form a complete intersection. Their Veronese images span since no conic belongs to the ideal of the pencil. The tensor is singular at each by Theorem~\ref{four}.
+   
+For the real-place certificate put
+\[
+ l=125992105293697149418276694309712745,\qquad I=[l,l+1]/10^{35}.
+\]
+The signs of $P$ at the two endpoints are $+,-$. For $t\in I$ take $r=(1,t,y(t))$, evaluate the cubic Hessian at $rr^t$ and delete the row and column of $X_{11}$ (the first coordinate $h$). In the order $(x,z,y,w,v)$ of \eqref{grid} the five leading principal determinants lie respectively in
+\[
+  (14,16),\quad(431,433),\quad(11000,11500),\quad
+  (148000,150000),\quad(1800000,1900000).
+\]
+These bounds follow by rational interval substitution into the linear entries of a cubic Hessian and the permutation expansion of each determinant. The companions supply the integer coefficients, the arithmetic and the modular checks. Sylvester's criterion gives definiteness at a real root. A second real root would give a second real singular point, contradicting solitude. This completes the realization.
+\end{proof}
+There is a precise obstruction to using products of linear observations at the centered half-power width in this example. No three plane marks are collinear, by triple transitivity and plane span. A conic through six marks would cut exactly those six on a smooth pencil member. Since $D\sim3M$, the other three would form an effective divisor in $|M|$, hence would be collinear. A hyperplane on the six-space therefore contains at most five axes. For a nonzero linear observation vanishing on $m$ axes, the sitewise half-power bounds have total exponent $(9-m)-m/2\ge3/2$. These exponents are the actual generic radial orders, since a nonzero transverse linear form at a marked axis is nonzero on a general angular direction. Products add the orders, so no nonconstant product of homogeneous linear observations has nonpositive total weight from this count. This is a limitation of that height argument. It leaves open other arithmetic mechanisms even on this explicit pencil.
+
+\section{A binary code on the actual node orbit}
+\begin{theorem}\label{bound}
+A full-span solitary ordinary node on a rational cubic fourfold has orbit degree at most eleven. The possibilities in recession dimension six are $7,9,11$. If degree eleven occurs, the entire singular locus consists of exactly those eleven ordinary nodes. In particular degree thirteen and fifteen are excluded even when other singularities were allowed in advance.
+\end{theorem}
+We give details of the integral obstruction, since counting singularities on an otherwise smooth cubic would give a weaker conclusion.
+\begin{lemma}\label{code}
+For any selected $d$ ordinary nodes on a complex cubic fourfold, in the presence of arbitrary additional singularities, there is a doubly even binary code $B\subset\mathbb F_2^d$ with
+\[
+ d\le20,\qquad \dim B\ge d-11,\qquad \text{all nonzero words have weight at least eight}.
+\]
+On a Galois-stable selected set of a rational cubic it is invariant under the permutation action of Galois.
+\end{lemma}
+\begin{proof}
+Smooth the cubic in a general rational pencil for the descent assertion, with nonzero smoothing parameter to first order at each selected point. In disjoint Milnor balls the vanishing spheres give classes $\delta_i$ of square $+2$ and mutual intersection zero. They are orthogonal to the square of the hyperplane class, which may be represented away from the balls. The smooth primitive middle lattice $\Lambda$ is even, of signature $(20,2)$, rank 22 and determinant 3 \cite[Prop.~4.3.4]{ab}. In particular $d\le20$. Take the kernel of the map
+\[
+       \mathbb F_2^d\longrightarrow \Lambda/2\Lambda,\qquad e_i\longmapsto\delta_i\bmod2 .
+\]
+The target has a nondegenerate alternating bilinear form. The image is totally isotropic and has dimension at most eleven. A word in the kernel gives the integral half-sum of its selected spheres (signs are immaterial). Its square is half the weight, so evenness gives divisibility by four. Polarization of the weight identity gives $B\subset B^\perp$ for the standard dot product.
+   
+Here is a geometric verification that a word of weight four cannot occur, including in a nongeneric configuration. Three ordinary nodes cannot be collinear, since every gradient quadric would contain that line. Fix any four. Their span is a plane or a three-space. Inside a four-space containing them choose a cubic threefold $Y$ which has an ordinary node at each. In the three-space case take the Cayley cubic of the coordinate tetrahedron and add $u^2\ell$ in the extra coordinate, choosing $\ell$ nonzero at the four vertices. In the plane case take $uQ_1+vQ_2$ in the two extra coordinates. Choose $Q_1,Q_2$ as products of the two opposite-side lines from two different pairings of the four points. Their gradients on the plane are independent at each point. In a chart the $2\times2$ mixed block then makes the full four-variable Hessian nonsingular.
+   
+In the ambient five-space the suspension $Y+s^3$ has four $A_2$ singularities there, by the analytic Morse lemma on $Y$. Perturb by $\epsilon s^2\ell$, with $\ell$ nonzero at the four marks. For small nonzero $\epsilon$ the four distinguished points are $A_1$. In the Milnor fiber of each former $A_2$ the distinguished sphere pairs $\pm1$ with an integral cycle: the two vanishing cycles of a morsification of $A_2$ have Cartan intersection matrix, and any root in that lattice has such a partner. Take a general simultaneous smoothing small enough inside all four original $A_2$ balls. The four partners are local, so each pairs zero with the other three distinguished spheres. Their sum cannot be divisible by two.
+   
+This conclusion transports to the initial cubic. With the four points fixed, cubics singular at them are a projective linear space. Requiring nondegenerate Hessian at the four is a nonempty connected complex open subset. Along a path in this subset the divisibility of a combination of the four local spheres is constant. For detail, near each parameter choose four disjoint Milnor balls. In a sufficiently small parameter ball the four Morse critical points in affine charts persist, with their unique local vanishing lines. The complement of the global discriminant in the complex parameter ball is path connected. Parallel transport there preserves the four local lines up to signs, by the Milnor fibration and smooth proper transport of the global fibers. Overlapping balls along the fixed-node path identify the kernels modulo two. This proof places no regularity condition on the rest of a special fiber.
+   
+For descent use the integral \'etale nearby and vanishing cycle construction over $\Q[[s]]$, with the smooth geometric generic fiber and coefficients $\mathbb F_2$. In more detail, restriction from global nearby cohomology to the stalk of vanishing cohomology at each selected ordinary point is a natural map to a one-dimensional space. Under complex comparison its component is evaluation on the local vanishing sphere. Dualizing the direct sum of these restriction maps therefore gives the indicated columns in homology modulo two (equivalently primitive cohomology by the pairing). These maps can be formed by restricting the nearby complex to each stalk and then taking its map to vanishing cycles; in positive degree at a point the constant complex contributes zero. Proper base change for nearby cycles identifies the source with smooth-fiber cohomology. The construction commutes with the residue Galois permutation of the points, and $\mathbb F_2$ removes all choices of generator and twists. Equivalently one can use equivariance for the decomposition group and its surjection to the residue Galois group. The full and primitive lattices split at 2 since the hyperplane square has odd norm. These are the local quadratic and comparison constructions of \cite[Expos\'es XIII--XV]{sga}; the restriction uses only the indicated stalks, also if the remaining vanishing complex has higher-dimensional support. This proves equivariance of the kernel.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{bound}]
+An orbit of odd prime length $p$ has a $p$-cycle by Cauchy's theorem. If $2^a=-1\bmod p$, every binary cyclic self-orthogonal code of length $p$ is zero. Indeed identify it with an ideal in $\mathbb F_2[X]/(X^p-1)$ and diagonalize by evaluation at the $p$th roots over an algebraic closure. The support of the ideal is Frobenius stable; the dot product pairs opposite characters perfectly. Since inversion is a Frobenius power, every supported character would meet its opposite, contradicting self-orthogonality. For $p=11,13,17,19$ use $a=5,6,4,9$ respectively. For $p>11$ the dimension bound excludes the orbit. For eleven it gives eleven independent mod-two vanishing classes.
+   
+At $d=15$ the code has dimension $k\ge4$. Summing the weights of the nonzero words gives $8(2^k-1)\le15\,2^{k-1}$, hence $k=4$. Equality forces every nonzero word to have weight eight and every coordinate to occur. The columns of a generator matrix are precisely the fifteen distinct nonzero vectors of $\mathbb F_2^4$. Indeed their Fourier sums at nontrivial characters are $15-2\cdot8=-1$, which by character inversion determines the multiplicity function. A coordinate permutation preserving the code thus acts through $\mathrm{GL}_4(\mathbb F_2)$ on those vectors. An involution there has fixed space of dimension at least two because $(g-I)^2=0$, hence fixes at least three marks. Complex conjugation fixes precisely one. The rank bound excludes all odd degrees above nineteen. The lower bound $d\ge7$ follows from span, oddness and the unique real node.
+   
+Finally, for $d=11$ the eleven reductions span a Lagrangian in $\Lambda/2\Lambda$. There are no other nonordinary singularities. To see this, if $q$ were such a point then in an affine chart at $q$ its Hessian would have a kernel. Make an arbitrarily small perturbation within the cubics singular at $q$ with degenerate Hessian there, making its corank one and its third derivative on the kernel nonzero. Quadratic and cubic Taylor coefficients at a fixed projective point in an affine chart can be prescribed independently. Explicitly keep a chosen kernel line in the original kernel and perturb the complementary Hessian and the cubic along the line. The resulting $A_2$ supplies in a nearby smoothing two cycles of odd mutual intersection in a ball disjoint from the eleven. The eleven local Morse cycles survive in their own balls. Their mod-two independence persists on the smooth complement of the discriminant in a small parameter ball as above. Both new cycles would belong to the orthogonal of a Lagrangian, which is isotropic. This contradiction applies also to any point of a positive-dimensional singular locus.
+   
+There are at most nine further ordinary nodes by the signature bound. On the permutation set of all nodes take an element of order eleven nontrivial on the chosen orbit. This exists because the kernel on that orbit acts faithfully on fewer than eleven other points. It fixes all the extra points. Each extra sphere is orthogonal to the Lagrangian, so its reduction is a unique sum of the original eleven. It is nonzero since its square is two. Equivariance of the relation code makes this sum invariant under the eleven-cycle, so it uses all eleven. Two extra spheres would give a word of weight two. A single extra node is real, whereas a second real singular point would give a real line on the cubic through $p_0$. This finishes the proof.
+\end{proof}
+
+\section{What an eleven-point configuration would require}
+\begin{proposition}\label{cyclic}
+An eleven-point orbit as in Theorem~\ref{bound} cannot be generated by a geometric projectivity of order eleven. This excludes all monomial six-coordinate configurations of a pure eleventh radical. It imposes no linear-action assumption on arithmetic conjugation.
+\end{proposition}
+\begin{proof}
+Over $\C$ diagonalize a lift of the projectivity, scaling it to have order eleven. The cyclic span of the point has at most one dimension per eigenvalue; full span gives six distinct characters, with all six components nonzero. Rescale them so the point is $(1,\ldots,1)$. Write $A=(a_1,\ldots,a_6)\subset\mathbb F_{11}$ for the six exponents. Translation of $A$ and multiplication by a nonzero residue preserve the projective orbit problem. For each cubic monomial $m=(m_i)$, $\sum m_i=3$, form its weight $w=m\cdot A\bmod11$. Fourier inversion on the eleven nodes gives for each weight separately the six stationarity equations $\sum_{m:w(m)=w}m_i c_m=0$. The following are all possibilities up to the affine equivalence; the middle column lists weights with nonzero stationarity kernel, each of nullity one.
+\begin{center}\begin{tabular}{llr}\toprule
+Character set & Surviving residues & Total nullity\\\midrule
+$0,1,2,3,4,5$ & $6,7,8,9$ &4\\
+$0,1,2,3,4,6$ & $6,8$ &2\\
+$0,1,2,3,4,7$ & $6$ &1\\
+$0,1,2,3,5,6$ & none &0\\
+$0,1,2,3,5,9$ & none &0\\
+$0,1,2,4,5,7$ & none &0\\\bottomrule
+\end{tabular}\end{center}
+In every surviving block all coefficients on monomials of integer weight different from its representative $w\in\{0,\ldots,10\}$ vanish. Thus every block has zero gradient along the whole curve $(t^{a_1},\ldots,t^{a_6})$, obtained by factoring $t^{w-a_i}$ out of each partial derivative. This nonconstant curve of singular points contradicts an ordinary node. The exact matrices in the calculation have a column $(m_i)_{i=1}^6$ per monomial. The companions verify the six affine classes, their nullities and the integer-weight assertion.
+\end{proof}
+\begin{proposition}\label{minsurf}
+An eleven-point orbit as above cannot lie on a geometrically integral rationally defined surface of minimal degree spanning $\PP^5$.
+\end{proposition}
+\begin{proof}
+The classification of surfaces of minimal degree gives a Veronese surface or a rational normal scroll, including the cone over a rational normal quartic \cite{eh}. All marks are smooth on the surface, since the only cone vertex is intrinsic and rational. Restricting the cubic locally to the real surface at $p_0$ gives a definite ordinary plane double point. Its complex germ has two distinct conjugate branches. The restriction cannot vanish identically. At each other mark the plane-curve germ is again an ordinary node by conjugacy.
+   
+On the Veronese the restriction is a plane sextic. An eleven-cycle on the marks can be lifted so it fixes its geometric components, since there are at most six of these (use Cauchy's theorem on the joint permutation image). Each component through one mark then contains all eleven. Two distinct such components have product of degrees at most nine, contrary to B\'ezout. A single component must have eleven singularities, while an integral sextic has arithmetic genus at most ten. A repeated component through a mark is incompatible with an ordinary plane double point.
+   
+On a scroll use its smooth ruled model over $\C$ with hyperplane class $H$, fiber $F$, $H^2=4$, $HF=1$, $F^2=0$, $K=-2H+2F$. The ruling is intrinsic here: fibers are the unique covering family of lines, also for $S(2,2)$ with its specified hyperplane class. Thus $H,F$ are Galois invariant. At $p_0$ a vertical component would give a real ruling line on the cubic, impossible. All marks therefore avoid such components. At most three horizontal components occur since the total fiber degree is three. An eleven-cycle fixes them individually and the components through one mark carry all eleven. If the two branches lie on different components, these components are complex conjugate, hence have equal class $mH+nF$. Their fiber degrees force $m=1$, and $2H\cdot(H+nF)\le12$ forces $n\le2$. Their intersection number is $4+2n\le8$. If the two branches lie on one integral component of class $mH+nF$, then $1\le m\le3$ and $n\le12-4m$. Its arithmetic genus is $1+2m^2-3m+(m-1)n$, which for $m=1,2,3$ is at most $0,7,10$ respectively. Eleven nodes are impossible. The same intersection computations work on the resolution of a cone since $H$ is nef there and all marks avoid the exceptional section.
+\end{proof}
+A further test uses the actual five relations at degree eleven. Let $L_\R$ be the space of real-conjugation-equivariant relation vectors with complex entries indexed by the embeddings. Search by real elimination for $a,b,c\in L_\R$ with $a_i\ne0$, $a_ic_i=b_i^2$, and pairwise distinct $u_i=b_i/a_i$. If they exist, the orbit is impossible. Indeed the real vector polynomial
+\[
+ P(T)=\sum_i a_i p_i\prod_{j\ne i}(T-u_j)
+\]
+has degree at most seven, since its three leading coefficients vanish by the three vector relations. Its values at $u_i$ are nonzero multiples of the marked columns. The cubic $C(P(T))$ has degree at most $21$ and eleven distinct double zeros, hence vanishes identically. Its real parametrized curve passes through the real mark and is projectively nonconstant because the marks span. This contradicts solitude. Using real relation vectors here allows arbitrary real parameters in the exclusion; the projective columns are the normalized conjugate columns used in Section~3.
+   
+\section{Effective input tests and the residual level problem}\label{levels}
+For a supplied degree-eleven field and marked six-space the exact tensor test is elementary. Take rational basis coordinates $r=(r_1,\ldots,r_6)$ of $H\subset K$ including a coordinate $1$. Make a $6d\times56$ rational matrix with columns the field-basis expansions of the six partials of each cubic monomial at $r$. Its kernel is exactly the space of cubic forms singular at all conjugate marks. Test its real span for positive definite transverse Hessian by strict principal minors. If successful, rational coefficients realizing it can be found by enumeration, and a suitable small rational polyhedral cone follows as after Theorem~\ref{four}. Conversely every positive node passes the test. This decides realizability for given coordinates; existence across all degree-eleven fields and coordinate spaces is still undetermined here.
+   
+For degree nine insert the four tensors of Theorem~\ref{four} into the following exact arithmetic problem. For a surviving degree-eleven input insert its computed kernel tensor. On a rational complement to $p_0$ write $x=t p_0+a+y$, with $a$ the stationary center from completing the transverse square. At $Q(p_0)=0$ the coefficient of $t$ in the Taylor expansion is a positive quadratic in $y$ plus the effective lower slope. At zero lower slope one obtains exactly
+\[
+                t q(y)+f(a+y)=b,\qquad
+ x=t p_0+a+y\in\mathcal L,\quad t\ge t_0,\quad
+ \|y\|\le B/\sqrt{t}.
+\]
+Here $b$ ranges over a finite rational objective grid interval from a known lower bound on the tail to the supplied threshold. For completeness, in a narrow cone the positive $t q$ absorbs the cubic in the transverse displacement, first giving bounded transverse distance after accounting for its $O(t(1+\|y\|))$ lower terms. The completed identity then gives the half-power bound. All strict cone estimates and $B,t_0$ can be obtained by real elimination. On the tube $f(a+y)=f(a)+O(t^{-1/2})$; choosing the error smaller than the distance to the next grid level strictly below $f(a)$ removes those lower levels. On $b=f(a)$ the same identity gives inverse width since $f(a+y)-f(a)=O(\|y\|)$. The degree-seven scalar-circuit theorem uses its one-dimensional relation space; the relation spaces here have dimensions three and five.
+   
+There is a computable extra cut at arbitrary centers. For a rational auxiliary polynomial $G=G_3+G_2+G_1+G_0$ let $S$ be the polarization of $G_3$ and $R$ that of $G_2$. Impose at the physical site $(p,a)$ the field-linear identities on the coefficients
+\[
+ S(p,p,-)=0,\quad R(p,p)=0,\quad
+ 6S(p,a,-)+2R(p,-)=0,\quad
+ 3S(p,a,a)+2R(p,a)+G_1(p)=0 .
+\]
+They are rational linear constraints after expansion in the field basis. Then $G(tp+a+y)=3t S(p,y,y)+G(a+y)$ and is bounded effectively on the tube. On a fixed rational affine lattice its values have fixed denominators, hence a finite list of rational fibers suffices. Whenever its restriction to a current component is nonconstant this is a proper dimension cut. At a rationally translated nonic center the four independent translated homogeneous tensors all qualify. For a general algebraic center we have no proof that these cuts terminate or that every nonic pencil has the two independent cubic-field observations of Proposition~\ref{gridheight}.
+   
+The boundary theorem removes the proper faces from the dimension-six inventory. In the full-support part the known critical-plane and proper-envelope algorithms continue to apply. The remaining isolated-ray arithmetic comprises the earlier unresolved septic levels, the stated exact levels on the realized nonic pencil family, and the conditional degree-eleven case. We obtain no general stopping rule on those levels. The eleven-point restrictions have been derived without a global nodality assumption.
+
+\section{A further polar test on the septic}
+On the ordinary septic level of \cite[\S4]{septic} let $\widehat F(x,s)=s^3(f(x/s)-b)$, with symmetric polarization $U$. At one mark write $p=(e_i,0)$, $h=(a_i,1)$. Both belong to the kernel of $U(p,-,-)$. A candidate degree-fourteen curve has local representative $p+s h+V$, with $s$ of order two and $V=(v,0)$ of order three, with nonzero leading coefficient $r$ in the five chosen transverse directions. The polar kernel $P$ consists of the directions $w$ with $\partial_w\widehat F=c(w)s^2$ on the curve.
+\begin{proposition}
+If the intrinsic gradient series has projective dimension two, at each mark the four independent transverse polar jets must span the covector $df(a_i)$ on the chosen transverse space. An augmented transverse rank of five at any mark excludes that polar system.
+\end{proposition}
+\begin{proof}
+Here $\dim P=5$ and its transverse rank is at least four by \cite[\S4]{septic}. The order-three coefficients give $U(p,w,r)=0$ for every $w\in P$. Thus the rank is exactly four. The kernel direction in $P$ can be written $w=h+\lambda p$, because the full Hessian kernel is $\langle p,h\rangle$ and $P$, rational of dimension five, cannot contain a marked $p$ whose orbit spans six. The order-four coefficient gives $c(w)=3U(h,h,h)$. Subtracting that term leaves the identity
+\[
+  6s U(h,h,V)+3U(h,V,V)+3\lambda U(p,V,V)=0 .
+\]
+Its order-five coefficient forces $U(h,h,r)=0$. Since $3U(h,h,(r,0))=df(a_i)(r)$, the extra covector kills the common null line of the first four jets. It is therefore in their span. The augmented rank can be computed exactly over the field of the data. This test applies even when the point of the curve at infinity is singular in its projective embedding, because the calculation is on the normalization.
+\end{proof}
+This is an additional exclusion for specified polar data. It supplies neither a uniform exclusion of plane gradient images nor a decision method for the nonordinary levels.
+   
+\paragraph{Verification.}
+The Python companion uses exact arithmetic for the eleven-character enumeration, binary four-space involutions, the grid, the Veronese lift, and the coefficients, modular factors and real Hessian of the symmetric nonic example. Lean 4.19 checks the 462-set coverage and all 66 nullity and support computations by kernel reduction. Its integer elimination replaces a row $r$ by $e r-r_0 p$ at a nonzero pivot $e$ with pivot row $p$, then deletes the pivot column, which preserves the usual rank recursion over $\Q$. Lean also checks the rank-nullity bound for square-zero maps, the Frobenius powers, the tensor alternation, the grid kernel, and the final norm inequality from its two scalar bounds. For the symmetric nonic it checks the finite-field irreducibility certificates, signs bracketing the real root, and interval principal minors for the explicit integer tensor. Python independently derives that tensor from the displayed pencil. The field covering argument, Goppa duality applications, nearby-cycle argument, and global stopping deductions have mathematical proofs here. These theorems have no end-to-end Lean certification in this companion.
+\begin{thebibliography}{10}\small
+\bibitem{five} J. Gray, \emph{Cubic Integer Minimization in Recession Dimension Five}, 2026, \S\S1--5, 8.
+\bibitem{septic} J. Gray, \emph{Septic Boundaries and Polar Base Loci}, 2026, \S\S4--5.
+\bibitem{p22} J. Gray, \emph{Quintic Fibers and Overlapping Critical Spaces}, 2026, Theorem 8.1.
+\bibitem{gale} D. Eisenbud and S. Popescu, The projective geometry of the Gale transform, \emph{J. Algebra} \textbf{230} (2000), 127--173, Corollary 3.2. \href{https://doi.org/10.1006/jabr.1999.7940}{doi:10.1006/jabr.1999.7940}.
+\bibitem{ab} A. Auel and M. Bernardara, Cycles, derived categories, and rationality, in \emph{Rationality of Varieties}, Progress in Mathematics 342, Birkh\"auser, Proposition 4.3.4. \href{https://math.dartmouth.edu/~auel/papers/docs/AB_bookcamp.pdf}{Authors' text}.
+\bibitem{sga} P. Deligne and N. Katz (eds.), \emph{Groupes de monodromie en g\'eom\'etrie alg\'ebrique II (SGA 7 II)}, Lecture Notes in Math. 340, Springer, 1973, Expos\'es XIII--XV (nearby cycles, complex comparison and the quadratic vanishing cycle).
+\bibitem{matveev} E. M. Matveev, An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II, \emph{Izv. Math.} \textbf{64} (2000), 1217--1269. \href{https://doi.org/10.1070/IM2000v064n06ABEH000314}{doi:10.1070/IM2000v064n06ABEH000314}.
+\bibitem{eh} D. Eisenbud and J. Harris, On varieties of minimal degree (a centennial account), in \emph{Algebraic Geometry, Bowdoin 1985}, Proc. Sympos. Pure Math. \textbf{46}, Part 1 (1987), 3--13.
+\end{thebibliography}
+\end{document}

@@ -133,3 +133,6 @@ The related [curved-domain and homogeneous-guard working drafts](https://github.
 
 - [Gate-count compression](research-drafts/full-matrix-gram-obstructions/gate-columns-2026-12-27/README.md) — two coordinates per gate plus fixed overhead; fixed pair exact-image preservation. Not an unrestricted bare single cubic.
 - [Short progression matching and ordinary variation](research-drafts/three-shifts-large-primes/neighboring-primes-2026-12-26/README.md#27-december-2026-utc--artin-transfer-and-constant-accuracy-variation-criterion) — dependent on cited Artin theorem, remaining strict avoidance variation bound open.
+
+
+- [Nonic determinant sieve, fourth-prime recovery (27 December 2026)](research-drafts/nonic-determinant-sieve-2026-12-27/README.md): >98.712% canonical-height uniqueness density with stated benchmark and companion inputs, direct local certificate >91.904%; exact prior source and finite verification files. Unrestricted uniqueness remains open.

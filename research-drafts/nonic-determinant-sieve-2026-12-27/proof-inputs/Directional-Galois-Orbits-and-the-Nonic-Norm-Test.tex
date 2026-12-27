@@ -1,0 +1,589 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.93in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\NS}{\operatorname{NS}}\newcommand{\A}{\mathbb A}\newcommand{\PP}{\mathbb P}
+\newcommand{\Pic}{\operatorname{Pic}}\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\emergencystretch}{1.5em}
+\title{Directional Galois orbits and the norm test on the nonic identity level}
+\author{Cubic integer optimization project}\date{December 2, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For all but finitely many rational projective matrices on the ordinary
+nonic identity surface, the other 25 projective matrices in the same
+off-diagonal direction form one Galois orbit. This holds relative to
+every fixed number field. The proof applies Mordell--Lang on the square
+of the Jacobian to partial sums of the sheets. We certify the full
+symmetric group on these 25 matrices in the three directions of the
+known points $Q,-4Q,21Q$. In the direction $[1:2:3]$ the 78 affine
+nondiagonal matrices form one orbit, even throughout a specified
+congruence class of directions. Finally we realize the determinant
+test as a degree-three isogeny of semiabelian varieties. Modulo norms
+from the degree-nine mark field, it becomes a homomorphism and vanishes
+on every rational triple. An exhaustive $5$-adic jet test and a $3$-adic Kummer calculation give the exact minimum field degree for every higher cyclic refinement, starting at 81 for degree nine and 59,049 for degree 27. The full rational identity question remains open.
+\end{abstract}
+
+\section{The fixed rational problem}
+Set $N=38500001$ and
+\begin{align*}
+ A&=(N-2)e^3-2(N-1)u^3+u^2f,\\
+ B&=Nf^3+(157-3N)u^3+115u^2e-20ue^2-105e^3
+ -119uef+70e^2f+70uf^2+175ef^2 .
+\end{align*}
+For normalized symmetric cubic tensors put $c_X(a)_k=\sum a_{ijk}X_{ij}$
+and $2\Phi_X(a,b)=3c_X(a)^tXc_X(b)-\sum a_{ijk}b_{lmn}X_{il}X_{jm}X_{kn}$.
+Write $F(X)=(\det X,\Phi_X(A,A),\Phi_X(A,B),\Phi_X(B,B))$,
+$k_0=F(I_3)$. Write $(x,y,z)$ for diagonal entries and $(h,j,k)$ for
+off-diagonal entries in positions $(12,13,23)$. The projective surface
+$Y$ is cut by the three cubics $\Phi_X(a,b)-\det(X)\Phi_I(a,b)=0$,
+and its ordinary locus excludes $\det X=0$. We recall three benchmark
+inputs from \cite{directions,positive,twists}. The ordinary locus is
+open in a geometrically simple abelian surface $J$ with rational
+origin $o=[I_3]$ and $\operatorname{End}_{\overline\Q}J=\Z$.
+All of $J(\Q)$ is ordinary and contains a nontorsion $Q$.
+The diagonal meets $Y$ only in $o$; the direction map $[h:j:k]$
+after blowing up $o$ is finite flat of degree 26 to $\PP^2$,
+with arithmetic monodromy $S_{26}$. We use the open of the direction
+plane where these sheets are ordinary, distinct and nondiagonal.
+Its complement and its inverse image are proper algebraic subsets.
+The affine lift of an ordinary rational point $P=[V]$ exists exactly
+when $\delta(P)=[\det V]=1$ in $\Q^*/\Q^{*3}$; it is then unique.
+\section{A degree-78 calculation on the actual equations}
+\begin{theorem}\label{wreath}
+In direction $[1:2:3]$, the 78 nondiagonal affine solutions form a
+single orbit with splitting group
+\[
+ (\Z/3)^{26}\rtimes(S_{26}\times C_2).
+\]
+The last factor acts by simultaneous negation. Every such matrix has
+field of definition of degree exactly 78. The same holds for all
+directions $[1:u:v]$ with $(u,v)\equiv(2,3)$ in the localizations
+modulo $37$, $41$, and $189799^2$. The generic geometric monodromy
+is $(\Z/3)^{26}\rtimes S_{26}$.
+\end{theorem}
+\begin{proof}
+Use $x=1$, $(h,j,k)=s(1,u,v)$, and include the constant identity
+sheet. For $(u,v)=(2,3)$ the fiber at 37 has factor degrees $(1,26)$,
+at 41 degrees $(1,1,2,23)$. Over $\Q$ the residual is transitive and
+contains a transposition and a 23-cycle. A nontrivial block system
+would have blocks of size 2 or 13, impossible for a 23-cycle.
+Thus its group is $S_{26}$. Its sign field differs from $\Q(\zeta_3)$:
+37 splits in the latter and acts oddly in the former.
+
+At $p=189799$ all 27 geometric projective points are distinct and
+in the chart. Precisely one has zero determinant, with coordinates
+$(y,z,s)=(7375,68717,46940)$. At the unique lift of this point
+modulo $p^2$, the determinant divided by $p$ is $98238\pmod p$.
+Thus in the projective splitting field with $\zeta_3$ adjoined,
+at a place above $p$ one determinant has valuation one and the other
+25 are units. The extension is unramified there by the separable
+integral fiber. Conjugate that place to isolate each sheet.
+The 26 determinants are independent modulo cubes. Kummer theory gives
+the full kernel $(\Z/3)^{26}$. The arithmetic action embeds into the
+displayed group by permuting cube roots and acting on $\zeta_3$;
+the kernel and quotient orders give equality. The action on the
+78 scalings is transitive. All certificates just used persist in the
+stated congruence class.
+
+For the geometric statement the geometric projective group is a
+transitive normal subgroup of $S_{26}$, so contains $A_{26}$. Its
+sign character is nonconstant: at the same prime 37 direction
+$[1:2:6]$ gives degrees $(1,1,1,1,4,6,13)$ including the identity,
+hence even sign, whereas $[1:2:3]$ gives odd sign. A constant
+quadratic sign cover would specialize to the same square class
+at both rational points of the 'etale open (equivalently use the
+unramified sign cover of the projectively 'etale locus, irrespective
+of whether a chosen affine chart omits points). Thus the geometric
+projective group is $S_{26}$. At the rank-two residue point above,
+the Jacobian of the three primitive level equations and the
+determinant, in columns $(y,z,s,u)$, has determinant $146066\pmod p$.
+With the last column replaced by $v$ it is $72699$.
+Hensel lifting the four equations with $v=3$ gives a characteristic-zero
+point where the projective fiber is 'etale and precisely one sheet
+has transverse determinant zero. The other sheets are units by the
+separable integral fiber. These open smoothness and disjointness
+conditions give a nonempty locally closed locus over $\overline\Q$
+(by base change to $\overline{\Q}_p$ and faithful extension);
+on the ordered sheet cover a geometric divisorial valuation therefore
+isolates one determinant. Conjugating gives the full geometric Kummer
+kernel as before.
+\end{proof}
+
+For reproducibility the verifier constructs the 27-dimensional
+multiplication algebra with the original three cubics in
+$(y,z,s)$. In the stated reductions Macaulay relations through degree
+seven leave 27 monomials of degree at most six. The three resulting
+multiplication matrices commute and satisfy the original equations;
+the unit generates all 27 basis elements. This supplies a quotient
+algebra of dimension 27. The good finite fiber and absence of
+additional geometric points can also be checked directly by
+homogenizing the equations: the verifier checks that their leading
+ternary forms have no projective common zero. Hence the projective
+complete intersection has length 27. The separating multiplication
+by $y+2z+3s$ has squarefree polynomial of degree 27. These checks
+also certify the integral 'etale model used in lifting.
+
+At these rational directions the density of primes rejecting all
+nondiagonal local lifts is
+\[
+ \frac12\sum_{j=0}^{26}\frac{(-1)^j}{j!}
+ +\frac12\sum_{j=0}^{26}\frac{(-1/3)^j}{j!}.
+\]
+At primes acting by inversion on $\mu_3$, each fixed projective
+sheet has one affine lift. At split primes the independent rotations
+give a lift on a fixed sheet with probability $1/3$. Inclusion--exclusion
+on the fixed letters followed by Chebotarev gives the formula.
+
+\section{Almost every rational projective point has 25 conjugate companions}
+\begin{theorem}\label{companions}
+For every fixed number field $K$, with finitely many exceptions depending
+on $K$, each ordinary $P\in J(K)$ has precisely one $K$-rational
+nondiagonal projective matrix in its direction, namely itself. All 25
+companions form a single orbit of degree 25 over $K$.
+\end{theorem}
+\begin{proof}
+Outside a proper closed subset all 26 sheets are ordinary and distinct.
+The omitted subset in $J$ has finitely many $K$-points by
+Mordell--Lang and geometric simplicity: a proper curve cannot
+contain a translate of a positive-dimensional abelian subvariety of $J$.
+
+On the geometrically connected generic ordered sheet cover write
+$P_1,\ldots,P_{26}$ for the points in $J$. Their sum is constant,
+since it descends to a rational map $\PP^2\dashrightarrow J$.
+No other linear relation gives a constant modulo this trace. Indeed
+transposing $i,j$ in a relation and subtracting gives
+$(a_i-a_j)(P_i-P_j)=0$. No pair difference is torsion: a torsion
+difference would be a constant over the algebraically closed base
+field, and a permutation fixing $i$ but moving $j$ to a third
+letter would then identify two distinct sheets.
+
+For $1\le r\le12$, let $W_r\subset J^2$ be the closure of the image
+of $(P_1,P_2+\cdots+P_{r+1})$. It is geometrically irreducible,
+defined over $\Q$, has dimension two by its dominant first projection,
+and lies in no translate of a proper abelian subvariety of $J^2$.
+Indeed geometric simplicity and $\operatorname{End}J=\Z$ imply
+any such translate is contained in a level of $aX+bY$ for some
+nonzero $(a,b)\in\Z^2$ (use the isogeny decomposition of the
+quotient). The coefficients of a relation of this form on the sheet
+cover are $a,b,\ldots,b,0,\ldots,0$, forcing $a=b=0$.
+Every positive-dimensional abelian subvariety of $J^2$ has dimension
+at least two. Thus $W_r$ cannot even contain a translate of one,
+since that translate would exhaust $W_r$. Mordell--Lang on $J^2$
+implies $W_r(K)$ is finite. If the 25 companions split over $K$,
+a nonempty stable subset of at most twelve of them has sum in $J(K)$.
+Together with $P$ this gives a point of some $W_r(K)$. Its first
+projection belongs to a finite set. This proves the theorem.
+\end{proof}
+This argument works for a generically finite degree-$d$ rational map of
+a geometrically simple abelian variety of dimension at least two and
+geometric endomorphism ring $\Z$ to projective space of the same dimension
+with geometric monodromy $S_d$ ($d\ge3$); the finitely many exceptional
+base points are taken among $K$-points. Indeed the proper excluded
+locus contains no positive-dimensional abelian translate, and in the
+square every positive-dimensional abelian subvariety has dimension at
+least the dimension of the source. The partial-sum proof is unchanged.
+\section{Three rational projective directions without any rational affine lift}
+The points $Q,-4Q,21Q$ of \cite{positive,twists} are distinct and
+their determinant classes are nontrivial. The following assertion is
+about every projective sheet in each of their directions.
+\begin{theorem}
+For each of the three rational directions the other 25 matrices are
+one orbit with group $S_{25}$. Hence $I_3$ is the unique rational affine
+matrix on the entire linear slice allowing that direction and the
+diagonal. In each direction the least degree of a nondiagonal affine
+matrix is exactly three.
+\end{theorem}
+\begin{proof}
+Using the previously certified residues of the centers, the verifier
+removes the identity and the specified center in the separable
+multiplication algebra. Here are the companion factor degrees.
+\[
+\begin{array}{c|c|l}
+P&p&\text{degrees}\\\hline
+Q&43&1,24\\ &163&4,4,7,10\\
+-4Q&43&1,6,18\\ &163&4,21\\ &349&1,1,1,7,15\\
+21Q&43&3,6,16\\ &79&2,2,4,17\\ &163&1,1,2,21
+\end{array}
+\]
+For each $P$ the only subset sums common to its rows are 0 and 25.
+A rational factor would have a degree common to the rows. Thus the
+group is transitive. Taking powers gives an isolated 7-cycle for
+each of the first two and a 17-cycle for the third. The only possible
+nontrivial block size is five, and $S_5\wr S_5$ has neither prime
+in its order. Jordan's theorem for a prime cycle with at least three
+fixed points gives the alternating group; each example has an odd row.
+This yields $S_{25}$. The center has an affine lift in a cubic field
+and none over $\Q$ since its determinant is a noncube; a companion
+requires a field containing its degree-25 point. The diagonal rational
+solution is unique by \cite{directions}.
+
+In each case the sign field differs from $\Q(\zeta_3)$, as witnessed
+by an odd row at a prime congruent to one modulo three. The $S_{25}$
+splitting field and the $S_3$ splitting field of the center's cubic
+are disjoint, since any common nontrivial normal quotient would have
+their unique quadratic subfields in common. Thus a set of primes of
+density $(!25)/(3\cdot25!)$ simultaneously gives a noncube at the
+center and no projective companion over the residue field, where
+$!25$ denotes the number of derangements on 25 letters.
+\end{proof}
+\section{An isogeny that sees affine scaling}
+Let $K$ now denote the degree-nine field of one plane mark. Write $U$
+for the ordinary locus in $J$. Write $D$ for its marked divisor over
+$K$ corresponding to the chosen mark, $L=\mathcal O(D)$ with its
+canonical section $s$, and $D_\Sigma$ for the sum of its nine conjugates.
+The matrix hyperplane on the common resolution $Z$, blown down to
+$J$, gives a rational bundle $A_H$ with $3A_H=2D_\Sigma$ in additive
+Picard notation. The determinant section has exactly that divisor
+after pushdown, using \cite{twists}. Put $M=D_\Sigma-A_H$. Thus
+$3M=D_\Sigma$ and $2M=A_H$. Choose isomorphisms of these bundles
+rigidified at $o$. In evaluating sections divide by their values at
+$o$ in the chosen frames. This matches $\det I_3=1$ and removes every
+constant cube-class ambiguity. $L$ has numerical class $2\Theta$, and
+$M$ class $6\Theta$.
+
+\begin{theorem}\label{norm}
+There are semiabelian varieties $G',G$ over $\Q$, of dimension ten,
+and an isogeny $G'\to G$ with kernel $\mu_3$. Their abelian quotient
+is $J$ and the torus of $G$ is
+$(\operatorname{Res}_{K/\Q}\mathbb G_m)/\mathbb G_m$.
+There is a map $a:U\to G$ over $J$ such that the affine
+determinant-one cover of $U$ is its pullback under this isogeny
+(up to inversion of the $\mu_3$ action). In particular
+\[
+ P\longmapsto\overline\delta(P)\in
+ \Q^*/(N_{K/\Q}K^*\cdot\Q^{*3})
+\]
+is a group homomorphism on all of $J(\Q)$. The full determinant cube
+class on $J(\Q)$ is nonlinear even after restriction to $3J(\Q)$.
+\end{theorem}
+\begin{proof}
+Let $L_0$ be the rational centered Kummer bundle of class $2\Theta$
+on $J$ from \cite{positive}. Set $B=L\otimes L_0^{-1}$ over $K$
+and $C=M\otimes L_0^{-3}$ over $\Q$. They have degree zero in the
+sense of $\Pic^0$, and $NB\simeq C^3$, compatibly with rigidifications.
+For a rigidified bundle in $\Pic^0$, the complement of its zero
+section is an extension of the abelian variety by $\mathbb G_m$.
+This is the Barsotti--Weil description of the dual abelian variety.
+Tensor products and norm maps are compatible with the group laws,
+by uniqueness of the rigidified cubical structure.
+
+First take the Weil restriction of $B^\times$ and pull back along the
+diagonal $J\to\operatorname{Res}_{K/\Q}J_K$.
+A point above $P$ consists of $u\in B_P^\times$ over the mark algebra.
+Quotient by the diagonal scalar action $u\mapsto t u$; this gives
+$G$. For $G'$ take pairs $(u,v)$ with $v\in C_P^\times$ satisfying
+$Nu=v^3$, and quotient by $(u,v)\mapsto(tu,t^3v)$.
+These are group constructions because $NB=C^3$. Geometrically the
+kernel torus before the latter scalar quotient is connected: the
+relation on split characters is $(1,\ldots,1,-3)$, a primitive
+vector. Forgetting $v$ gives a surjection of semiabelian varieties
+with kernel $\mu_3$, as can be checked over an algebraic closure.
+In particular the cover degree is exactly three.
+
+On $U$ choose a local frame $l$ for $L_0$ and take
+$a(P)=[s(P)/l(P)]$. The scalar quotient makes this independent of
+$l$. If $m$ is a local frame of $M$, with $v_0=m/l^3$, the pullback
+is given by
+\[
+               w^3=z(P),\qquad z(P)=N s(P)/m(P)^3 .
+\]
+Here $Ns$ is viewed as a section of $M^3$. In the $A_H=M^2$ frame,
+the projective determinant section has value $z(P)^2$: both sections
+have divisor $2D_\Sigma$ and agree at the normalized origin. The
+exceptional factors on $Z$ are canonically trivial on $U$. Changing
+the projective matrix frame changes the determinant by a cube.
+Thus a scale for $z(P)^2$ and a cube root of $z(P)$ determine one
+another on $U$ (in a fixed frame use $w^{-2}$ for the normalized
+matrix scale). This identifies the covers.
+
+Every $P\in J(\Q)$ has a rational point of $G$ above it, since it lies
+in $U$ and $a$ is rationally defined. Two choices differ by
+$T(\Q)=K^*/\Q^*$ by Hilbert 90. The connecting map for the cubic
+isogeny is a homomorphism $G(\Q)\to\Q^*/\Q^{*3}$; on this torus it
+is the ordinary field norm modulo cubes, by the explicit equation for
+$G'$. Quotienting its target by that norm therefore gives a
+homomorphism on $J(\Q)$, whose square is $\overline\delta$. Equivalently
+the full multiplicative defect $\delta(P+R)/(\delta(P)\delta(R))$
+is always represented by a field norm modulo cubes.
+\end{proof}
+
+\begin{corollary}\label{barrier}
+Every point of $3J(\Q)$ passes the norm test at the identity.
+The determinant classes attained on this subgroup span an
+infinite-dimensional space over $\F_3$ inside the norm subgroup of
+$\Q^*/\Q^{*3}$. The multiplicative defects of the determinant on
+$3J(\Q)$ themselves span an infinite-dimensional space there.
+Even the norm tests for every rational affine endomorphism
+$P\mapsto nP+t$ give the same answers at all $P\in3J(\Q)$ as at $o$.
+\end{corollary}
+\begin{proof}
+The target of $\overline\delta$ has exponent three, giving the first
+and last assertions. Fix any nontorsion $R\in3J(\Q)$. For arbitrary
+$k$ use the independent-specialization theorem of \cite{twists} for
+$x\mapsto x+iR$, $0\le i\le k$, on the Zariski-dense cyclic group
+$\langle R\rangle$, modulo the single constant class $\delta(R)$.
+It supplies $P$ there for which the $k+1$ determinant classes are
+independent modulo that constant. In particular the $k$ differences
+$\delta(P+(i+1)R)/(\delta(P+iR)\delta(R))$ are independent, by
+successively checking the coefficient of the first, second, and
+subsequent classes in any relation. This proves the assertions,
+including the nonlinearity in Theorem~\ref{norm}.
+\end{proof}
+
+There is a concrete witness in the subgroup: $21Q=3(7Q)$ has
+determinant $31$ modulo 43 in its normalized chart. This finite
+place gives a stronger obstruction to a purely three-adic test.
+In every coset of $3^rJ(\Q)$, for every $r\ge0$, the determinant
+attains all three local unit cube characters at 43. Indeed the
+genus-two counts at 43 and $43^2$ are 46 and 1800, giving good
+Jacobian order 1915, prime to three. The compact group $J(\Q_{43})$
+has a pro-43 open kernel of good reduction, so every finite quotient
+has order prime to three. Take an open subgroup small enough to keep
+the local determinant character constant on its translates through
+$o,Q,21Q$. These characters are $1,6,36$ in $\F_{43}$, by raising
+the respective unit determinants $1,13,31$ to the fourteenth power.
+Multiplication by $3^r$ is invertible on the image of $J(\Q)$ in
+the finite quotient. Any prescribed coset thus reaches all three
+neighborhoods. Even on the cyclic subgroup generated by $Q$ the
+same proof realizes all three values in every three-adic progression
+of exponents.
+
+The isogeny gives a second exact limit on a Mordell--Lang argument.
+\begin{corollary}
+For any finitely generated subgroup $\Lambda\subset G(\overline\Q)$,
+only finitely many $P\in U(\overline\Q)$ satisfy $a(P)\in\Lambda$.
+The same holds for the canonical affine lifts in $G'$ with any
+finitely generated subgroup there.
+\end{corollary}
+\begin{proof}
+The closure of $a(U)$ is a surface whose ordinary part projects
+isomorphically onto $U$. A translate of a positive-dimensional
+algebraic subgroup meeting this open cannot project to a point, by
+injectivity on the open. Its projection to the simple $J$ is therefore
+surjective. Dimension forces the subgroup to be a two-dimensional
+abelian variety isogenous to $J$, since its torus would lie in the
+finite kernel. This would split the torus extension after pullback
+by that isogeny. Over the splitting field its characters include
+$e_i-e_j$, whose pushout extension is classified by
+$L_i\otimes L_j^{-1}$. These bundles have infinite order: the
+Albanese sum of $D_a\cdot(D_i-D_j)$ for a spare index equals twice
+the nontorsion point $q_j-q_i$ by \cite[Section 10]{twists}.
+A nontorsion dual point remains nontorsion under an isogeny. This
+contradicts splitting. Mordell--Lang for semiabelian varieties
+\cite{vojta} now gives the finiteness, and the isogeny sends
+finitely generated subgroups to finitely generated subgroups.
+\end{proof}
+
+\section{The exact arithmetic cost of a higher cyclic descent}
+Use $C=M-3L_0$ also for its dual-abelian point and $B_i=L_i-L_0$
+for the nine conjugates. Let $L_{\rm sp}$ be the full marked splitting
+field with group $S_9$. We refine the fixed $\mu_3$ torsor represented
+by $z$ (the inverse convention for the affine scale gives identical
+answers). A refinement of order $3^{s+1}$ is a $\mu_{3^{s+1}}$ torsor
+on the entire ordinary locus whose pushout to $\mu_3$ is the fixed
+torsor. This requires no new branch divisor on that locus.
+
+\begin{lemma}\label{primitive}
+The dual point $C=-\lambda(Q)$ is indivisible by three over $\Q_5$.
+The marked splitting field is disjoint from the entire $3$-power
+torsion field of $J$. For $k=\Q$ or $k=L_{\rm sp}$, if
+$W\in J^\vee(k)\setminus3J^\vee(k)$, then all $3^{4s}$ solutions
+of $[3^s]R=W$ are conjugate over $k$, for every $s\ge1$.
+\end{lemma}
+\begin{proof}
+In the octic construction of \cite{positive},
+$Q=-\lambda^{-1}(M(-C_o)-L_0)$ in additive bundle notation, where
+$C_o$ is the image of the genus-two curve by $z\mapsto[2z-K_C]$.
+This is a rational symmetric divisor of numerical class $4\Theta$.
+Its bundle differs from $2L_0$ by a rational symmetric element
+of $\Pic^0$, hence by rational two-torsion, which is zero. This
+identifies $C=-\lambda(Q)$.
+
+At 5 the mark polynomial is $z^9+z^4-1$, irreducible. A 9-cycle
+preserves none of the marked curves or the 45 incidence sites, so
+$J(\Q_5)$ is ordinary (away from the sites the curves are disjoint).
+The sextic has good reduction with $\#J(\F_5)=51$. Multiplication
+by two is surjective on $J(\Q_5)$ by the odd group order and the
+formal group. If $Q$ had a third over $\Q_5$, some $P\in J(\Q_5)$
+would satisfy $6P=Q$. At this center the residual octic bundle in
+centered coordinates is $L_0$, since the residual bundle is
+$L_0\otimes\lambda(6P-Q)$. Its Kummer sections give three
+independent sections with at least a double zero. Multiplication by
+the section of the translated sextuple curve gives three independent
+octics with multiplicity at least five at the marks and order at
+least eight at $P$; see \cite{positive} for the matrix realization.
+
+The following complete special-fiber calculation rules this out.
+Modulo 5 the projective solution set has 51 points, all smooth and of
+nonzero determinant; eight have $x=0$. Among 594 ambient octic
+classes the simultaneous marked jets have rank 558, leaving 36
+sections. At every one of the 51 centers these sections have
+order-below-eight jet matrix of rank 35. The verifier exhausts all
+projective residue charts, solves the three local surface equations
+in two formal parameters through degree seven, and substitutes
+all the octic monomials, with Hasse coefficients in characteristic
+five. The marked conditions are computed simultaneously in the
+degree-nine residue algebra. These give integral matrices on the
+corresponding charts over $\Z_5$ (the implicit Jacobian minors
+are units); ranks can only decrease on reduction. Equivalently the
+full marked and centered conditions have rank at least $558+35=593$
+in characteristic zero. Three sections are impossible.
+
+For the Galois assertion, point counts on the good genus-two sextic
+over the prime field and its quadratic extension are $(12,64)$ at 7
+and $(42,978)$ at 31. The characteristic polynomials on $J[3]$ are
+respectively $(t+1)^4$ and $t^4+t^3+t^2+t+1$, the latter irreducible
+over $\F_3$. Thus the representation is irreducible and its image
+contains $-I$ (raise the first Frobenius to the ninth power).
+The reductions at 31 of the nine marks have degrees $1,1,1,6$.
+Their sign is odd, while the action on $J[3]$ has order five.
+The order of $\operatorname{GL}_4(\F_3)$ is prime to seven, and the
+higher congruence kernels are 3-groups. A nontrivial common finite
+Galois quotient of the marked and torsion splitting fields would
+therefore have to be the sign quotient of $S_9$. Any quadratic
+quotient of the torsion image factors through level three. At 31
+such a character is trivial, while the mark sign is nontrivial.
+This proves disjointness in the full tower.
+
+Writing $G$ for the full $3$-adic torsion image over either $k$, it
+contains the central scalar $-I$: lift any occurrence modulo three
+and take the limit of its powers $3^n$. The central-scalar cocycle
+identity gives $H^1(G,J[3])=0$: commuting a cocycle with $-I$
+shows that $-2$ times its class vanishes. By the Kummer sequence and
+inflation--restriction the translation group on thirds of a
+nondivisible $W$ over the full torsion field is nonzero. It is
+$G$-stable and irreducibility makes it all of $J[3]$.
+Choose compatible higher division points. The image over the full
+torsion field is a closed additive subgroup of $T_3J$ surjecting
+modulo three, hence the whole lattice by Nakayama. Translation is
+therefore transitive at every level. The rational polarization
+identifies $J$ and its dual throughout.
+\end{proof}
+
+\begin{theorem}\label{degreecost}
+The least degree over $\Q$ of a number field admitting a refinement
+of order $3^{s+1}$ is exactly
+\[
+ \begin{cases}
+ 1 & s=0,\\
+ 81 & s=1,\\
+ 9\cdot 3^{4s} & s\ge2 .
+ \end{cases}
+\]
+Over $L_{\rm sp}$ the least additional degree is exactly $3^{4s}$.
+Over $\Q$ itself, after pulling back the original torsor by any
+$x\mapsto mx+t$ with $m\ne0$ and $t\in J(\Q)$, the largest
+possible order of a refinement is exactly $3^{1+v_3(m)}$.
+\end{theorem}
+\begin{proof}
+Write a representative of the cubic class as a function with divisor
+$D_\Sigma-3M_0$, where $M_0$ represents $M$. A refinement over a
+number field $F$ has generic equation $y^{3^{s+1}}=z h^3$ for a
+rational function $h$ (Kummer theory). Comparing valuations shows
+that a necessary and sufficient condition is
+\[
+       M+\sum k_i D_i\ \in\ 3^s\Pic(J_F) .                       \tag{1}
+\]
+Here the integers $k_i$ are constant on the mark orbits over $F$;
+one may choose common representatives of their residues on each
+orbit. Indeed outside the nine components all orders of $zh^3$
+must be divisible by $3^{s+1}$, and on $D_i$ they are $1+3k_i$
+modulo $3^{s+1}$. This gives (1) from $\operatorname{div}h$.
+Conversely (1) constructs $h$ by linear equivalence, and local
+frames give an 'etale torsor everywhere on $U$. The rational origin
+allows rational divisor representatives of rational bundles. The
+order-one residue modulo three makes the cover geometrically
+connected. The same criterion applies to the pulled-back bundles
+and components.
+
+Suppose $s\ge1$. Over $L_{\rm sp}$ the degree-zero point $C$ is
+still indivisible by three. Indeed the splitting field of its thirds
+is an affine extension of the mod-three torsion field by a 3-group,
+so its quadratic quotients already factor through the torsion
+image. As in Lemma~\ref{primitive} its intersection with $L_{\rm sp}$
+is trivial. In particular $C$ has no third there.
+For any integers $k_i$ with $\sum k_i\equiv0\pmod3$ the point
+\[
+                      W=C+\sum k_i B_i
+\]
+also has no third there. To see this, map the permutation module
+$\F_3^9$ to $J^\vee(L_{\rm sp})/3$ by $e_i\mapsto B_i$.
+Its kernel contains the all-ones line because $\sum B_i=3C$.
+If the kernel has any nonconstant vector, transposing two unequal
+entries gives a nonzero multiple of $e_i-e_j$, and the kernel then
+contains the full augmentation space. Otherwise it is the constant
+line. In this latter case an invariant class of the augmentation
+space modulo the constant line is zero: its difference under a
+transposition is supported on two coordinates, and can be constant
+only when zero. In both cases the augmentation image contains no
+nonzero invariant vector. The nonzero invariant class of $C$ cannot
+be canceled by that image.
+
+Numerically (1) forces $3^s\mid 3+\sum k_i$, since $L_0$ has
+class $2\Theta$ and $\NS(J_{\overline\Q})=\Z\Theta$. Subtract the
+corresponding divisible multiple of $L_0$. Then $W$ must have a
+$3^s$-division point over $F L_{\rm sp}$. Lemma~\ref{primitive}
+implies $3^{4s}\mid[F L_{\rm sp}:L_{\rm sp}]$. For $s\ge2$ the
+marks cannot be transitive over $F$: equal $k_i$ give
+$3+9k_i\not\equiv0\pmod9$. The subgroup of $S_9$ acting over $F$
+preserves a proper subset, so its index is at least nine. Since
+$L_{\rm sp}/\Q$ is Galois, this index equals $[F\cap L_{\rm sp}:\Q]$;
+multiplying the bounds gives the stated lower bounds.
+
+For $s=1$, adjoin a third of $C$; then $M=3L_0+C$ is divisible by
+three. For $s\ge2$ adjoin a single mark and then a $3^s$-division
+point of $C-3B_i$. In (1) take $k_i=-3$ at that mark and zero
+elsewhere. This costs at most $9\cdot3^{4s}$, proving sharpness.
+Over $L_{\rm sp}$ the same construction costs at most $3^{4s}$.
+
+Finally let $h(x)=mx+t$ over $\Q$. Each $h^{-1}D_i$ is smooth,
+ample and connected by Kodaira vanishing, hence geometrically
+irreducible. The nine remain transitive and the pulled-back criterion
+is $h^*M\in3^s\Pic(J)$ (the common weight contributes a multiple
+of $3h^*M$, with coefficient $1+3k$ invertible modulo $3^s$).
+Writing $r=v_3(m)$ and using symmetry of $L_0$ gives
+\[
+ h^*M=3m^2 L_0+m(C+6\lambda(t)).
+\]
+This is divisible by $3^r$. The term in parentheses is indivisible
+by three. Applying $1-[-1]^*$ kills the symmetric term and doubles
+the degree-zero term; torsion-freeness of $J^\vee(\Q)$ rules out
+divisibility by $3^{r+1}$. This gives the exact maximum.
+\end{proof}
+
+On the actual rational octics this proves that the two real centers $P,Q-5P$ are distinct for every $P\in J(\Q)$. Indeed equality would give $6P=Q$. The partner map cycles the three classes of $J(\Q_5)/3J(\Q_5)$: this cyclic quotient has order three by good reduction of order 51, multiplication by $-5$ is the identity on it, and $Q$ generates it.
+
+This cost concerns an isogeny or cyclic torsor on the whole ordinary
+locus. At a single rational point the original test only asks for
+one cube root. A rational solution supplies no higher root on a
+neighborhood as a rational function on the surface. In particular
+the rational identity itself coexists with the degree-81 obstruction.
+
+\section{What this leaves at the identity}
+The projective companion theorem controls the other sheets. The
+condition on the distinguished sheet remains $z(P)\in\Q^{*3}$,
+with no bound on the primes occurring in the torus coordinate.
+The semiabelian construction retains this condition exactly; its
+projection to the abelian group $J(\Q)$ forgets actual norm classes
+of unbounded independent rank by Corollary~\ref{barrier}. Neither
+Mordell--Lang finiteness assertion lists the possible exceptional
+points or implies that only $P=o$ lifts. On the three certified
+directions the pointwise calculation settles this question completely.
+\begin{thebibliography}{9}
+\bibitem{directions} Cubic integer optimization project,
+\emph{Off-diagonal directions on the nonic identity level}.
+\bibitem{positive} Cubic integer optimization project,
+\emph{Positive rational rank on the nonic identity fiber}.
+\bibitem{twists} Cubic integer optimization project,
+\emph{Uniqueness and prescribed finite multiplicity on twists of the
+nonic identity tuple}, especially Sections 2, 5, 10.
+\bibitem{faltings} G. Faltings, \emph{The general case of S. Lang's
+conjecture}, in Barsotti Symposium in Algebraic Geometry (1994), 175--182.
+\bibitem{vojta} P. Vojta, \emph{Integral points on subvarieties of
+semiabelian varieties, I}, Invent. Math. 126 (1996), 133--181.
+\bibitem{jordan} G. A. Jones, \emph{Primitive permutation groups
+containing a cycle}, Bull. Aust. Math. Soc. 89 (2014), 159--165.
+\end{thebibliography}
+\end{document}

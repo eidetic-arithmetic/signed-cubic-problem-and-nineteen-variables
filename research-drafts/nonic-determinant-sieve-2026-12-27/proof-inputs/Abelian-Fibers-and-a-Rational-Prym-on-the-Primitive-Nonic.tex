@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdftitle={Abelian fibers and a rational Prym model on the primitive nonic}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\PP}{\mathbb P}
+\newcommand{\Jac}{\operatorname{Jac}}\newcommand{\Pic}{\operatorname{Pic}}
+\title{Abelian fibers and a rational Prym model on the primitive nonic}
+\author{Cubic integer optimization project}\date{December 2, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For the original six-coordinate stationary nonic, smoothness of one marked angular curve certifies good reduction of the whole projective abelian fiber in parameter space. This proves finiteness of the entire affine full-rank identity tuple over the integers and over every fixed ring of $S$-integers, without a slice or a tube. Its projective abelian model, based at the identity matrix, is the Jacobian of an explicit genus-two curve over $\Q$. The sextic has group $S_6$, the geometric endomorphism ring is $\Z$, and the rational torsion is zero. Every rational pencil of Mumford quadratics gives a genus-two equation. Three complete residue classes of pencils at 19 exclude all nonzero rational classes, with arbitrary denominators. On the separate rank-two benchmark we compute the signed sextic cover that carries the simultaneous affine coordinates $(X,w)$. It excludes a fixed growing-anchor norm cut made from regular polynomial observations in these coordinates. Unrestricted effective stopping remains open on both tuples.
+\end{abstract}
+
+\section{The numerical fiber}
+We use the primitive ternary pencil of \emph{Angular Fibers of the Primitive Nonic} (AF) with its normalization $A=A_0/N$, $B=B_0/N$, $N=38500001$, where
+\begin{align*}
+ A_0&=(N-2)e^3-2(N-1)u^3+u^2 f,\\
+ B_0&=N f^3+(154-3(N-1))u^3+115u^2e-20ue^2-105e^3
+       -119uef+70e^2f+70uf^2+175ef^2 .
+\end{align*}
+For a ternary cubic $C$ let $a_{ijk}$ be its symmetric coefficient tensor and set $c_k=\sum_{ij}a_{ijk}X_{ij}$. The cubic observation on symmetric matrices is
+\[
+ \Phi(C)(X)=\tfrac12\left(3c^t Xc-\sum_{ijk,lmn} a_{ijk}a_{lmn}X_{il}X_{jm}X_{kn}\right).
+\]
+Polarize in $C$ with the factor $1/2$. Write $F=(\det,\Phi(A),\Phi(A,B),\Phi(B))$ and $k=(d,K_{11},K_{12},K_{22})$. For $k=F(I_3)$ the determinant is one and
+\[
+ (K_{11},K_{12},K_{22})=N^{-2}
+ \big(7411249923000001,\ 53360926657499833/6,\ 177869537076205483/12\big).
+\]
+The integer problem fixes the four actual values, not only their ratios. We distinguish the affine matrix level $F(X)=k$ from the projective level $[F(X)]=[k]$ and its smooth compactification.
+
+The common ternary marks of $A,B$ form a transverse orbit of length nine with group $S_9$. No three are collinear. Blow up their nine Veronese images in $\PP^5$, and perform Totaro's 45 modifications to obtain $f:W\to\PP^3$ for the four cubics. We use his Theorem 6.1 and the dimension and pencil verifications for this configuration in AF: after splitting the marks, $W$ is smooth and projective, $K_W=f^*\mathcal O(-2)$, and the generic fiber is a principally polarized abelian surface with a section. Each marked exceptional divisor meets the generic fiber in an ample curve of genus five of class twice the principal polarization. Outside the base locus the maps identify the ordinary projective level with an open of the modified fiber. All modifications descend as a collection: the blowup centers, the linear systems and the union of the disjoint flipping centers are Galois stable. An individual marked divisor is defined over its mark field. The arithmetic assertions are unchanged by an initial finite splitting extension when only finiteness is concerned. \cite{Totaro,AF}
+
+For clarity about the angular family, at a mark $r$ use a determinant-one frame $(r,e_1,e_2)$ and write a transverse matrix in block coordinates $(s,U)$, with top left entry zero, $s$ a two-column and $U$ symmetric of size two. Put $D(U)=\det U$. For $C$ in the pencil set
+\[
+ L_i=a_C(r,r,e_i),\quad M_{ij}=a_C(r,e_i,e_j),\quad n_h=\sum_{ij}a_C(e_i,e_j,e_h)U_{ij},
+\]
+\[
+ l_C=3 L^ts+\tfrac32\operatorname{tr}(MU),\qquad
+ H_C=3L^tUn-\tfrac94\operatorname{tr}(MU)^2+3\det(M)D(U).
+\]
+With $l=(l_A,l_B)^t$ and $H$ the polarization of $C\mapsto H_C$, the four angular quadrics are $q=(D,ll^t+H)$. The projective angular curve $T$ at $[k]$ is $[q]=[k]$ with the common base points included, i.e. the intersection of the three quadrics perpendicular to $k$ in $\PP^4$. On its smooth open in parameter space it is a smooth proper genus-five family. The sixteen simple base points are regular on every member. For $d\ne0$ there is an unramified double cover
+\[
+  T\longrightarrow C_3:\quad \det(DK/d-H)=0,qquad ll^t=DK/d-H,
+\]
+with $C_3$ a smooth plane quartic. These facts are AF's angular equations and regularity test. The identity tuple passes this test at a marked prime above seven, checked again below.
+
+\section{A smooth boundary curve certifies the whole fiber}
+\begin{lemma}\label{ext}
+Work over a field of characteristic zero. Let $f:W\to U$ be projective and surjective, with smooth integral total space and smooth integral base. Suppose $K_W$ is a pullback from $U$, and the generic fiber is an abelian variety with a chosen origin. Suppose a smooth proper family of geometrically connected curves $T\to U$ has generic Jacobian mapping onto that generic abelian variety. Then $W$ is an abelian scheme over $U$ extending the chosen generic group law.
+\end{lemma}
+\begin{proof}
+Let $J=\Pic^0(T/U)$. By Poincar\'e reducibility the generic abelian variety is isogenous to an abelian subvariety of $J_\eta$. This subvariety extends over $U$. Here are the details to avoid assuming good reduction of $W$. A rational projector on $J_\eta$ onto the factor, multiplied by an integer $n>0$, gives an endomorphism $e$ with $e^2=ne$. It extends to $J$: in characteristic zero a rational map from a smooth total space to an abelian scheme over the same base extends if it respects the base. Resolve its indeterminacy by smooth blowups. The fibers of the composition of blowups are rationally chain connected (inductively lift rational curves and join lifts in the projective-space fibers). Their images in the proper abelian fibers are points. The graph then has proper quasi-finite birational projection to the normal source, hence gives a morphism. Group identities extend by density. Equivalently one can use the relative Weil extension theorem for $J/U$.
+
+For additional detail, the relative kernel of a homomorphism of abelian schemes of constant fiber rank has a smooth identity component in characteristic zero. Here the ranks of $e$ and $n-e$ are constant on the rational local system $H_1$ after embedding the data in $\mathbb C$, or on the rational Tate local system. Thus $e(J)=\ker(n-e)^0$ is an abelian subscheme. This also follows locally by splitting the rational projector on the period lattices. These arguments apply by spreading out the finite data over a finitely generated characteristic-zero subfield. Take an isogeny from this generic factor to $W_\eta$. Its kernel extends to a finite \'etale subgroup: it is a Galois-stable union of generic points of a fixed finite \'etale torsion scheme over the normal base. Quotienting by the extended subgroup gives an abelian scheme $A_U$ with generic fiber isomorphic to $W_\eta$.
+
+The generic isomorphism gives a birational map $g:W\dashrightarrow A_U$. The same smooth-total-space graph argument extends it to a proper birational morphism, with no assumption of smoothness of $W/U$. Its Jacobian determinant is a nonzero section of $K_W\otimes g^*K_{A_U}^{-1}$. Both canonical bundles come from the base, the latter by invariant differentials. Since $f_*\mathcal O_W=\mathcal O_U$ by properness, geometric integrality of the generic fiber and normality of $U$, the determinant is the pullback of a section on $U$. If this section vanished, its zero set would contain a divisor $B$ on $U$. The proper birational morphism to the smooth target is an isomorphism near the generic point of its divisor $A_B$ (a proper birational morphism to a normal variety is an isomorphism over codimension-one generic points). This contradicts vanishing there. Consequently $g$ is everywhere \'etale and proper, hence finite, and birationality makes it an isomorphism.
+\end{proof}
+
+\begin{theorem}\label{finite}
+On the open of regular angular parameters of any one mark, the modified fiber is geometrically an abelian surface. For every nonzero rational tuple with such a mark, all matrices $X\in\operatorname{Sym}_3(\Z[1/S])$ satisfying $F(X)=k$ form a finite set for each fixed finite $S$. In particular this holds on the full-rank identity tuple without any kernel, curve, radius, or second-hit restriction.
+\end{theorem}
+\begin{proof}
+Over the splitting field apply Lemma~\ref{ext} on the open where the marked $T$ is smooth. Its generic image is the ample exceptional curve in Totaro's generic fiber, so the map from its Jacobian is onto: an ample curve on an abelian surface cannot lie in a translate of a proper abelian subvariety. The homomorphism can also be defined as the dual of restriction of line bundles, using a polarization if needed.
+
+The marked divisor restricts on each of these fibers to an effective divisor of square eight. To see it contains no whole fiber, before the flips the exceptional $\PP^4$ carries the angular map by the four quadrics with sixteen transverse base points. Away from them its fiber is contained in the curve $T$. Each flip adds at most one point over a given parameter, since the replacement $\PP^3$ is a section. Thus the intersection has dimension at most one. The square is constant in the smooth projective family, with generic value eight. An effective divisor of positive square on an abelian surface is ample: it is nef by translation; an orthogonal curve would have negative square by Hodge index, impossible on an abelian surface. The graph of the angular map on the marked $\PP^4$ is its blowup at the sixteen transverse points. Its smooth curve fibers are identified with $T$ by blowing up Cartier points on a smooth curve. This gives the generic marked inclusion used above and a morphism $j:T\to W$ on the smooth open (alternatively extend the generic map into the abelian scheme as in the lemma).
+
+For an affine solution, projectivization misses the common zero locus of the four cubics. The map to $W$ on this open misses the marked divisor as well. These open immersions and morphisms spread out away from finitely many primes. Enlarge the exceptional set to clear coefficients and make some nonzero entry of $k$ a unit. At every remaining place the coordinates of an $S$-integral solution reduce to a nonbase projective point, since the same nonzero entry of $F(X)$ is a unit. Thus its image is integral outside a fixed finite set on the complement of that ample divisor, over the splitting number field. Faltings's theorem gives finitely many such points \cite{Faltings}. A projective point gives at most one rational affine scale, since it prescribes a nonzero rational cube. This is a finiteness proof; it supplies no unconditional height bound.
+\end{proof}
+
+\section{The genus-two model}
+For a full-rank regular fiber define $Q_1,Q_2,Q_3$ as the two diagonal entries and mixed entry of $DK/d-H$, in the order $11,12,22$, and use the same letters for their symmetric matrices on the three coordinates of $U$. Bruin's explicit formula for the Prym of the displayed double cover is \cite{Bruin}
+\[
+              J_2=\Jac\big(y^2=-\det(Q_1+2tQ_2+t^2Q_3)\big).
+                                                               \tag{1}
+\]
+We next identify which abelian factor occurs in the matrix problem.
+
+\begin{lemma}\label{simple}
+For the identity parameter the plane quartic $C_3$ has geometrically simple Jacobian.
+\end{lemma}
+\begin{proof}
+At the marked residue $r=(1,0,0)$ over seven, put $U=\left(\begin{smallmatrix}z&w\\w&v\end{smallmatrix}\right)$ and $D=zv-w^2$. In the normalized pencil AF's angular calculation gives
+\[
+ Q_1=D+zw,\qquad Q_2=6D-4v^2-2z^2,\qquad Q_3=D-3vw-5z^2 .
+\]
+The three chart Jacobian ideals for $Q_1Q_3-Q_2^2$ are unit ideals modulo seven. Its projective counts over the fields of orders $7,49,343$ are $10,70,328$. Newton identities give the irreducible Frobenius polynomial
+\[
+ P(x)=x^6+2x^5+12x^4+16x^3+84x^2+98x+343.
+\]
+Besides $(y-1)^6$, the ratio resultant $\operatorname{Res}_x(P(x),P(yx))$ has primitive irreducible factors of degrees six and twelve (the latter squared), each with leading coefficient 343. Neither can be cyclotomic. Hence distinct Frobenius roots have distinct powers for every positive exponent. Their $m$th powers are still a transitive orbit of size six, so every extension-field Frobenius polynomial is irreducible. A proper geometric abelian factor, defined over a finite extension, would contradict this. A characteristic-zero splitting would specialize at good reduction, for instance by extending its isogeny factors after finite extension, or by specialization of a nontrivial rational endomorphism projector. The verifier checks the field counts, factorizations and smoothness exactly.
+\end{proof}
+
+\begin{theorem}\label{prym}
+Over the field of any chosen mark the connected Picard variety of the full-rank identity fiber is the Prym (1). The same identification holds over the marked full-rank angular-regular parameter open. At the identity this Jacobian has a rational sextic model, and the abelian model of the projective matrix level, with $[I_3]$ as origin, is isomorphic to that Jacobian over $\Q$.
+\end{theorem}
+\begin{proof}
+Restriction $j^*:\Pic^0(W_k)\to\Jac(T_k)$ is injective throughout the regular family. Generically this follows from the integral weak Lefschetz surjection on $H_1$ for a smooth ample curve on a smooth projective surface. The injectivity with trivial geometric kernel persists: the dual map on integral homology is a surjection of lattices on the generic smooth locus and is locally constant in the families of complex tori over the connected smooth base. Equivalently use the integral Tate modules at every prime. All these maps are defined over the mark field since the marked angular map and restriction are. One may first extend the generic inclusion into the abelian model after splitting the marks and then descend this map by uniqueness.
+
+Compose $j^*$ with the norm $\Jac(T_k)\to\Jac(C_{3,k})$. At the identity this is zero by Lemma~\ref{simple}: its image has dimension at most two, whereas the target is a simple threefold. As a homomorphism of abelian schemes it must vanish on the entire connected full-rank smooth open by rigidity (or by the local system). The image of $j^*$ is therefore in the connected norm kernel. Both have dimension two, giving the desired isomorphism with the Prym. Only the identity specialization is needed for the arithmetic below.
+
+Here is a frame-independent reason for rational coefficients. For a ternary pencil member $C=A+tB$ choose any nonsingular marked point on $C$, working first over the generic $t$. For a fixed transverse matrix $Y$ modulo $rr^t$, $l_C=3a_C(r,Y)/2$ is intrinsic, and $H_C=q_C-l_C^2$ on the induced binary normal coordinate. Scaling $r$ by $s$ scales both $q_C$ and $l_C^2$ by $s^2$. In changing determinant-one frames the complementary two-dimensional basis change $B_1$ has determinant $s^{-1}$. Consequently the quadratic form $(K_{CC}/d)D-H_C$ in the new frame is $s^2$ times the old form evaluated at $B_1 U B_1^t$; complementary shears by the marked vector affect only the discarded tangent coordinates. Its ternary determinant is unchanged since $s^6(\det B_1)^6=1$. At points of the smooth cubic one can choose such frames locally regularly after scaling the projective mark on a chart. The determinant is thus a regular function on the complete geometrically integral cubic and is constant there. This gives the same coefficients at every base mark; conjugation fixes them for rational $k$. The computation below independently proves rationality at the identity without the frame argument.
+
+Write $g(t)$ for $16N^6$ times the right-hand sextic in (1); the multiplier is a rational square. Its integral coefficients from leading to constant are
+\begin{center}\small\ttfamily
+-13026297048447604222384657507776157061850400820588\\
+-46894728086752577092809486065473636949250947363696\\
+-76604593701490850719613811933439752165113554518807\\
+-70459514803083894769134385135343374532105343452498\\
+-38258431688457051031107610801760399949146406198595\\
+-11723742522571543800381988883657261467890197998636\\
+-1628299793693110742665118227878160082999076000004
+\end{center}
+One obtains them by evaluating the ternary determinant at $t=0,\dots,6$ in the actual degree-nine field and interpolating its degree at most six. The verifier also computes the identity Gram directly from the ternary tensors.
+The squarefree factor degrees at $7,3,107$ are $(6),(1,5),(1,1,1,1,2)$ respectively. The transitive group containing a five-cycle is doubly transitive; conjugating the transposition yields every transposition. Hence the group is $S_6$. By Zarhin's theorem the geometric endomorphism ring of $J=\Jac(y^2=g(t))$ is $\Z$ \cite{Zarhin}. Its group automorphisms are just $\{1,-1\}$. The rational abelian variety $\Pic^0(W_k)$ becomes isomorphic to $J$ over the degree-nine mark field. Its group twist is quadratic and a nontrivial quadratic character cannot become trivial over an odd-degree extension. This descends the isomorphism. Dualize using the rational principal polarization of $J$ and use the rational point $[I_3]$ as origin on $W_k$.
+\end{proof}
+
+\section{One elliptic pencil behind the sextics}
+There is a useful form of (1) that removes the chosen mark from the equation. Put $C_t=A+tB$, $K(t)=K_{11}+2tK_{12}+t^2K_{22}$. Write $D$ also for the symmetric ternary matrix of $zv-w^2$.
+\begin{theorem}
+There are rational polynomials $a_4(t),b_6(t)$ of degrees at most four and six, intrinsic to the normalized ternary pencil, such that all regular full-rank Prym equations above have the form
+\[
+             (2y)^2=\xi^3+a_4(t)\xi+b_6(t),
+       \qquad \xi=-K(t)/d.                                      \tag{2}
+\]
+Over the algebraic closure of the generic pencil field the Weierstrass cubic on the right is the Jacobian of $C_t$. Clearing $d^3$ in the branch polynomial and setting $d=0$ gives $-K(t)^3$. Thus a nonsingular binary Gram form at determinant zero gives exactly two triple branch roots in this equation.
+\end{theorem}
+\begin{proof}
+Compute $4\det(sD-H_{C_t})$ with a free scalar $s$. Its leading coefficient is one and its coefficients are mark-independent by the frame argument above (with $s$ in place of $K_{CC}/d$). Over the algebraic closure, put any smooth cubic in short Weierstrass form up to a scalar and a determinant-one change of variables. At the flex choose determinant-one coordinates so that its polynomial is $h^2 v_1-v_2^3-a v_2v_1^2-b v_1^3$. Then $H=-bz^2-azw-wv$, giving
+\[
+ 4\det\begin{pmatrix} b&a/2&s/2\\a/2&-s&1/2\\s/2&1/2&0\end{pmatrix}
+       =s^3+as-b.
+\]
+Scaling the ternary cubic by $c$ multiplies $H$ by $c^2$ and replaces $a,b$ by $c^4 a,c^6 b$, preserving the geometric Weierstrass isomorphism class. The determinant is therefore depressed for every smooth cubic and equals $s^3+a_4(t)s-b_6(t)$. The degrees follow from quadratic dependence of $H$ on $C_t$. Substitution gives (2) and the stated specialization of the branch polynomial. This describes the equation at $d=0$; the singular sextic itself is not a smooth genus-two model there.
+\end{proof}
+
+\section{Arithmetic consequences on the identity level}
+Put $J=\Jac(y^2=g(t))$. At $5$ the genus-two curve has $9,31$ points over $\mathbb F_5,\mathbb F_{25}$. At $7$ the counts are $12,64$. Both reductions are good. The resulting Jacobian orders are $51$ and $97$. By prime-to-residue-characteristic torsion injection this gives
+\[
+                         J(\Q)_{\rm tors}=0.
+\]
+For the possible primes $5,7$ use the other reduction. Thus a proof that the rational Mordell--Weil rank is zero would imply that $I_3$ is the only rational matrix on the full affine identity tuple. If the rank is positive the rational points on the projective abelian model are Zariski dense, since $\operatorname{End}_{\overline\Q}J=\Z$ implies simplicity and the connected component of the closure of an infinite subgroup has positive dimension. Affine lifting additionally requires the prescribed cube scale. The two reductions do not determine the rank.
+
+There is a smaller rational problem even if the rank is unknown. A Sturm count gives no real zeros of $g$, whose leading coefficient is negative, so the genus-two curve has no real points, including at infinity. For any nonzero $P\in J(\Q)$ the class $P+K_{C_2}$ has a unique effective divisor of degree two by Riemann--Roch, where $C_2:y^2=g(t)$. That divisor is defined over $\Q$. It is a pair of imaginary quadratic conjugates. It has two distinct finite $t$-coordinates: the pair of infinities or any complete hyperelliptic fiber would represent zero, and any rational $t$ would force just such a fiber. Consequently its Mumford quadratic $u$ is an irreducible rational quadratic of negative discriminant. Its ordinate interpolant $v$ is rational linear or constant and $u\mid(g-v^2)$. Conversely these data give the corresponding class. The two possible group identifications fixing $[I_3]$ differ by sign and have the same $u$. Maps from the ordinary projective matrix chart to this Jacobian and back are computable in principle: enumerate rational descriptions of mutually inverse birational maps with the specified origin, verify the identities in the two function fields and the origin by graph closure on the smooth models. Existence above ensures termination; local graph evaluation deals with exceptional charts. The numerical verifier does not compute these maps.
+
+\begin{corollary}
+For every supplied rational line in the projective plane of binary quadratics $u$, there are finitely many rational projective abelian points on the identity fiber with nonzero class and $u$ on the line. In any fixed rational parameter chart on the line they are effectively enumerable if the parameter is integral outside a supplied finite set of primes. The imaginary quadratic field of the divisor may vary freely.
+\end{corollary}
+\begin{proof}
+Write $u=u_0+h u_1$ in a rational affine chart of the pencil, allowing separately its omitted point. Use homogeneous binary resultants and integral representatives for $u_0,u_1,g$. At a rational divisor pair the resultant $\operatorname{Res}(u,g)$ is a rational square: it is the norm of the ordinate squared times the sixth power of the leading coefficient of $u$. Therefore
+\[
+                 Y^2=\operatorname{Res}(u_0+h u_1,g).
+\]
+This is a squarefree degree-six polynomial in $h$. Neither $u_j$ can vanish at a root of the irreducible sextic. The six numbers $-u_0(\alpha)/u_1(\alpha)$ are distinct: equality for one pair would, by double transitivity, give equality for all, and then a nonzero quadratic in the pencil would vanish at six roots. A change of scale of $u$ multiplies its resultant by a sixth power. The curve is thus smooth of genus two after projective completion. Mordell--Faltings gives finiteness of rational parameters. At fixed denominator support effective bounds for hyperelliptic $S$-integral solutions apply after clearing the fixed coefficients; the equation makes $Y$ integral at all other places. For each $u$ there are finitely many choices of square roots for $g$ at its two roots, and rational interpolation tests them exactly. This includes the omitted parameter by direct computation. \cite{Mordell,BEG}
+\end{proof}
+
+\begin{theorem}\label{p19}
+Write $u=a t^2+b t+c$ homogeneously. On every rational pencil whose primitive line equation reduces modulo 19 to one of
+\[
+ a+2b+13c=0,\qquad a+6b+9c=0,\qquad a+7b+8c=0,
+\]
+there is no nonzero rational Jacobian class whatsoever. These are exactly the three lines out of the 381 residue lines at 19 on which the homogeneous resultant square test alone rejects every point. Including the zero class by convention, the only rational affine matrix on each such slice is $I_3$. There is no denominator restriction on the parameter.
+\end{theorem}
+\begin{proof}
+For the line $a+jb+kc=0$ put $[b:c]=[h:1]$. The three resultants over $\mathbb F_{19}$ factor respectively as
+\[
+ 3(h^3+6h^2-3h+3)^2,\quad
+ 14(h^3+6h^2-h-7)^2,\quad
+ 2(h^3+6h^2+9h-5)^2.
+\]
+The cubics have no residue root and the three multipliers are nonsquares. The coefficients at infinity are the same nonsquares. At a rational point, a primitive integral representative for $u$ has a square integral binary resultant, including at all primes dividing a parameter denominator. Its reduction is never the zero quadratic. This proves exclusion. For exhaustiveness enumerate the 381 projective quadratics and retain those with square or zero resultant; there are 173. Testing incidence with all residue lines leaves exactly the three displayed disjoint lines. The origin has no Mumford quadratic in this description and has the unique affine lift $I_3$.
+\end{proof}
+This sieve has a geometric explanation. At an odd prime of good binary-sextic reduction with $p\ge17$, an entire residue line can fail the square test only if the restricted sextic is a nonsquare times a square with no rational zero. Otherwise either there is a rational zero or the normalized geometrically integral double cover, of genus at most two, has a rational point by $p+1>4\sqrt p$. The image of that point passes the homogeneous square test. A basepoint-free pencil gives a degree-two map of the branch projective line. The square restriction pairs the six distinct branch roots in its fibers, so the deck involution permutes the roots in three pairs. A pencil with a base point either gives identically zero resultant or reduces to a degree-one map on the roots and cannot pair them. Thus an accidental symmetry of the reduced branch set is necessary. In characteristic zero a nonidentity projective involution preserving the roots would lift over $\overline\Q$ to an automorphism of $C_2$ distinct from the identity and hyperelliptic involution, impossible since its Jacobian has endomorphism ring $\Z$. There are only finitely many candidate primes for this whole-line phenomenon and a computable containing list: exclude the leading coefficient and discriminant, then take the fifteen partitions of the six roots into pairs. For each partition, form the three coefficient rows of its monic quadratic factors. Their determinant vanishes exactly when the three quadratics lie in a pencil. In characteristic zero it is nonzero: such a pencil is basepoint-free and would pair the roots as above. The product of the squares of the determinants is symmetric and nonzero; clear powers of the leading coefficient. Outside its prime divisors none of the pairings can occur in good reduction. This last finite containing list was not factored for the numerical sextic.
+
+\section{The signed kernel on the separate rank-two benchmark}
+Here use the rank-two tuple $F(\operatorname{diag}(1,1,0))$ and the \emph{integral} pencil $A_0,B_0$ in the normalization of \emph{Elliptic Resultants} (ER). We test the growing-anchor proposal in the v3 taxonomy with the affine primitive kernel adjoined. Recall ER's verified model: $V=\operatorname{Res}_{M/\Q}E$, geometrically $E\times E'$, for an imaginary quadratic $M=\Q(\sqrt\Delta)$ with $\Delta=b^2-4ac<0$ for the Gram triple $(a,b,c)=(K_{11},2K_{12},K_{22})$ in this normalization. Write $p,q$ for the respective plane representatives, $q=\bar p$ at rational points. The resultant $R$ is a section of $L^6$, $L=\mathcal O(1,1)$, with divisor $\sum_{i=1}^9D_i$ reduced and transitive. The nine classes $[D_i]$ are linearly independent over $\Q$ in $\Pic(V_{\overline\Q})\otimes\Q$ by ER, Section 7. The matrix direction is $Y=(p,q) S_0(p,q)^t$ with $\det S_0=-R$ and $Y$ has bidegree $(4,4)$. The scalar cover is $z^3=k_0 R$, $X=-k_0Y/z^2$, $k_0=4c(4ac-b^2)$.
+
+\begin{theorem}\label{signed}
+Fix $\sigma=\pm1$. The cover on which $\operatorname{adj}X=\sigma w w^t$ has the following dense model for the signed affine kernel:
+\[
+ t^6=-\frac{\sigma R}{k_0^2\Delta^3},\qquad
+ z=-\sigma k_0\Delta t^2,\qquad
+ w=\frac{p\times q}{\sqrt\Delta\,t}.
+\]
+Here $t$ is a coordinate in $L$. Every integral benchmark hit lifts for its appropriate sign and primitive $w$. On the finite projective normalization of this cover, write $v_i$ for the nine divisorial orders above the $D_i$. Every nonconstant geometric regular function $h$ on the complement of this boundary satisfies the strict inequality
+\[
+                              \sum_{i=1}^9 v_i(h)<0.                 \tag{3}
+\]
+In particular a nonconstant fixed polynomial in $(X,w)$, even with algebraic coefficients, cannot have a product over its coefficient conjugates which is bounded on an open real approach to a general point of the physical boundary divisor. A growing-anchor certificate obtained by summing the actual divisorial orders at these nine sites cannot force a new cut on this model in any degree.
+\end{theorem}
+\begin{proof}
+The adjugate of $Y$ is $-R(p\times q)(p\times q)^t$ by the two-by-two minors. Thus $\operatorname{adj}X=-(k_0/z)(p\times q)(p\times q)^t$. Division by $\sqrt\Delta$ descends the cross product (factor exchange negates it), and substitution proves all the identities. Conversely the two signed square roots of the adjugate each determine $t$ at the generic point and at rational hits, in any trivialization of $L$. The saturated rank-two core is unimodular on this tuple, so an integral hit has precisely the required primitive kernel with one of the signs. The formulae are regular off $R=0$; the change of representatives cancels by their bidegrees.
+
+The valuation of $R$ at each $D_i$ is one. The root cover is geometrically integral, and there is a single prime over each $D_i$, of ramification index six and unchanged residue field. Pull back a rational ample class from $V$. Its intersection with each boundary curve is the same positive number by conjugacy and the projection formula. All other coefficients of $\operatorname{div} h$ are nonnegative. Its intersection with the ample class is zero, giving $\sum v_i(h)\le0$. Equality forces the divisor to be supported on the boundary. Pushing forward then gives the principal divisor of the norm, $\sum v_i(h)D_i$. Class independence forces all coefficients to vanish; properness and normality imply constancy. For a normal coefficient field the product of conjugates has equal orders at all nine sites, each proportional to the sum in (3). A negative order diverges along approaches at general points of an open real boundary arc. This proof concerns uniform boundary orders. An estimate that uses divisibility only at individual lattice points, moving auxiliary functions, or a smaller set of real phases requires a separate argument.
+\end{proof}
+
+\paragraph{Scope.}
+The unsliced full-rank finiteness theorem applies even though the real identity surface has points at all sufficiently large heights. Its arithmetic conclusion permits fixed denominator primes; it makes no assertion of a numerical last height. The rational Jacobian and its two-variable divisibility presentation give a concrete rank and integral-point problem. The rank-two signed-cover calculation explains precisely why adjoining the primitive normal still leaves the fixed regular norm test short of a stopping rule. Neither finite-field torsion checks nor qualitative finiteness resolve unrestricted effectivity.
+
+\begin{thebibliography}{10}
+\bibitem{AF} Cubic integer optimization project, \emph{Angular Fibers of the Primitive Nonic}, Sections 2--7; \emph{Binary B\'ezout Forms, Kernel Lattices and Runge Slices on the Primitive Nonic}; \emph{Elliptic Resultants and Paired Hits on the Primitive Nonic}, Sections 1, 4 and 7. Companion manuscripts.
+\bibitem{Totaro} B. Totaro, \href{https://www.math.ucla.edu/~totaro/papers/public_html/hilbert14.pdf}{Hilbert's 14th problem over finite fields and a conjecture on the cone of curves}, Compos. Math. 144 (2008), Theorem 6.1.
+\bibitem{Faltings} G. Faltings, \href{https://annals.math.princeton.edu/1991/133-3/p04}{Diophantine approximation on abelian varieties}, Ann. of Math. 133 (1991), 549--576.
+\bibitem{Bruin} N. Bruin, \href{https://doi.org/10.1112/S0010437X07003314}{The arithmetic of Prym varieties in genus 3}, Compos. Math. 144 (2008), 317--338.
+\bibitem{Zarhin} Y. G. Zarhin, \href{https://doi.org/10.4310/MRL.2000.v7.n1.a11}{Hyperelliptic Jacobians without complex multiplication}, Math. Res. Lett. 7 (2000), 123--132.
+\bibitem{Mordell} G. Faltings, Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern, Invent. Math. 73 (1983), 349--366.
+\bibitem{BEG} A. B\'erczes, J.-H. Evertse and K. Gy\H{o}ry, \href{https://arxiv.org/abs/1301.7168}{Effective results for hyper- and superelliptic equations over number fields}, Theorem 2.2.
+\end{thebibliography}
+\end{document}

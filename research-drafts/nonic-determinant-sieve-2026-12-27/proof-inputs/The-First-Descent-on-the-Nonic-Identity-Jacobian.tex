@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdftitle={The first descent on the nonic identity Jacobian}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Sha}{\mathrm{\mathop{Sha}}}\newcommand{\Sel}{\operatorname{Sel}}
+\title{The first descent on the nonic identity Jacobian}
+\author{Cubic integer optimization project}\date{December 2, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The genus-two curve of the nonic identity level has a point over every finite completion of $\Q$ and none over $\mathbb R$. Its degree-one Picard torsor supplies an explicit Selmer class with Cassels--Tate self-pairing $1/2$. This is the entire kernel of restriction on two-torsion cohomology to the branch splitting field. Every rational point indivisible by two therefore has sixteen conjugate halves and full affine group of order $11520$ on them. The rank-zero target is reduced to the remaining arithmetic part of descent. We also exclude all nonzero classes with primitive Mumford quadratic of coefficient height at most $256$. We do not determine the Mordell--Weil rank.
+\end{abstract}
+
+\section{The curve and the rank question}
+Let $C:y^2=g(x)$ be the smooth projective curve with the following coefficients of $g$, in descending order:
+\begin{center}\small\ttfamily
+-13026297048447604222384657507776157061850400820588\\
+-46894728086752577092809486065473636949250947363696\\
+-76604593701490850719613811933439752165113554518807\\
+-70459514803083894769134385135343374532105343452498\\
+-38258431688457051031107610801760399949146406198595\\
+-11723742522571543800381988883657261467890197998636\\
+-1628299793693110742665118227878160082999076000004
+\end{center}
+Write $J=\operatorname{Jac}(C)$ and $L$ for the splitting field of $g$. The full-rank projective identity fiber of the primitive nonic, on its abelian model with origin $[I_3]$, is $J$ over $\Q$ \cite{Prym}. The earlier verifier recovers this sextic from the matrix tuple. Its exact Sturm count gives no real root, and the leading coefficient is negative. The factor degrees at $7,3,107$ are $(6),(1,5),(1,1,1,1,2)$ at good primes. Hence the group is transitive, doubly transitive by the five-cycle, and $S_6$ by the transposition. The Jacobian orders at the good primes $5,7$ are $51,97$ respectively. Prime-to-characteristic torsion injection gives $J(\Q)_{\mathrm{tors}}=0$.
+
+The rank therefore satisfies $r=\dim_{\F_2}J(\Q)/2J(\Q)$. If $r=0$, $I_3$ is the only rational matrix with its actual affine tuple: the projective point is fixed and its rational scale has prescribed nonzero cube. The argument below gives
+\[
+      r\le \dim_{\F_2}\Sel^{(2)}(J/\Q)-1.
+\]
+The subtraction of one is unconditional for this particular sextic. No value for the Selmer dimension is assumed.
+
+\section{The local calculation and the missing Selmer dimension}
+\begin{lemma}\label{local}
+$C(\Q_p)$ is nonempty for every prime $p$. The only place of $\Q$ at which $C$ lacks a rational divisor of degree one is the real place.
+\end{lemma}
+\begin{proof}
+For $p=2$, $g(-1)\equiv4\pmod{32}$, so its valuation is two and its unit part is a square. For the odd primes below 43 the following pairs $(x,y)$ have $y^2=g(x)\bmod p$, $y\ne0\bmod p$. Each lifts by Hensel.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+p&3&5&7&11&13&17&19&23&29&31&37&41\\
+x&-1&0&1&2&-1&0&0&1&0&0&1&-1\\
+y&1&1&1&5&1&3&3&2&6&15&14&20
+\end{array}
+\]
+For larger primes we need a good argument even when $p$ divides the discriminant. For a sextic with coefficients $a,b,c,d,e,f,h$ from the leading term, match its four top coefficients to $a(x^3+m x^2+n x+l)^2$. This forces
+\[
+ m=b/(2a),\qquad n=(c/a-m^2)/2,\qquad l=(d/a-2mn)/2.
+\]
+The gcd of the numerators in lowest terms of
+\[
+ e-a(n^2+2ml),\quad f-2anl,\quad h-al^2
+\]
+is exactly 17, for $g$ and also for the reversed sextic. The two leading coefficients in those charts have gcd 52. Thus at every prime $p\ge43$ one chart is of degree six and its reduction is not a scalar times a square over the algebraic closure. Indeed a square up to scalar would have its unique monic square root after dividing by the leading coefficient, with the displayed coefficients modulo $p$.
+
+Normalize the reduced double cover over $\F_p$ in this chart. It is geometrically integral of genus at most two, by removing square factors. At most fourteen geometric points lie above the six possible roots and infinity. Hasse--Weil supplies at least $p+1-4\sqrt p>14$ rational points for $p\ge43$. A remaining point maps to an affine nonsingular point with nonzero ordinate, hence lifts. Over $\mathbb R$ there is no point, including at infinity. All closed real points have degree two, so every real divisor has even degree.
+\end{proof}
+
+\begin{theorem}\label{sha}
+The degree-one Picard torsor $c=[\operatorname{Pic}^1_{C/\Q}]$ belongs to $\Sha(J/\Q)[2]$ and $\langle c,c\rangle=1/2$. Its order-two subgroup is a direct summand of $\Sha$ and $c\notin2\Sha$. In particular a two-Selmer dimension of one would prove $J(\Q)=0$.
+\end{theorem}
+\begin{proof}
+The canonical class $K$ has degree two, giving $2c=0$. Lemma~\ref{local} gives local solubility of $\operatorname{Pic}^1$ at every finite place. At the real place, choose one branch point from each conjugate pair, with sum $D$. Each branch point $W$ satisfies $2W\sim K$ and the divisor of the six branch points is linearly equivalent to $3K$. Thus $2D\sim3K$ and $\bar D\sim3K-D\sim D$. The invariant class $D-K$ gives a real point of the Picard scheme of degree one. This assertion about a class is compatible with the failure of a real divisor of odd degree.
+
+Poonen--Stoll's Corollary 12 identifies the self-pairing of this torsor with half the number of deficient places modulo $\Z$, which is $1/2$ here \cite{PS}. Pairing with $c$ gives a retraction onto its order-two subgroup after identifying $1/2$ with $c$. Bilinearity and $2c=0$ exclude divisibility by two. The exact Kummer sequence gives
+\[
+ 0\longrightarrow J(\Q)/2J(\Q)\longrightarrow \Sel^{(2)}(J/\Q)
+   \longrightarrow \Sha(J/\Q)[2]\longrightarrow0 .
+\]
+Apply torsion-freeness. There is no finiteness hypothesis on $\Sha$.
+\end{proof}
+
+\section{Exactly what splitting the sextic can remove}
+Number the branch points $W_1,\ldots,W_6$ and put $G=S_6$. Realize $V=J[2]$ as even subsets of six letters modulo complements, with addition by symmetric difference. Write $v_i=e_i+e_{i+1}$ for $1\le i\le5$ and use the dot product induced on the even subquotient. This alternating pairing is nondegenerate. Its only linear relation among the five $v_i$ is $v_1+v_3+v_5=0$.
+
+\begin{theorem}\label{halves}
+The kernel of $H^1(\Q,V)\to H^1(L,V)$ has dimension one, generated by the Selmer cocycle $\xi(\sigma)=[W_{\sigma(1)}-W_1]$. Its image in $H^1(\Q,J)$ is $c$. Consequently $J(\Q)\cap2J(L)=2J(\Q)$. If $P\in J(\Q)\setminus 2J(\Q)$, each half of $P$ has degree exactly 16 over $\Q$, and their joint splitting field has group $V\rtimes S_6$ of order $11520$.
+\end{theorem}
+\begin{proof}
+For the adjacent transposition $s_i$, the action is $s_i x=x+(x,v_i)v_i$. Write $a_i$ for the value of a cocycle on $s_i$. The relations $s_i^2=1$ and $s_i s_j=s_j s_i$ for $|i-j|>1$ yield $(a_i,v_i)=0$ and $(a_i,v_j)=0$ for those nonneighbors. In the latter case $v_i,v_j$ are independent. For $i=1,2,4,5$ the imposed directions span a three-space, so $a_i$ is a multiple of $v_i$. The braid relation for 2 and 3, read modulo the span of $v_2,v_3$, gives $a_2=a_3$ in that quotient. Orthogonality to $v_3$ now gives $a_3\in\langle v_3\rangle$ as well. Conversely, arbitrary $a_i=\alpha_i v_i$ satisfy all the Coxeter relations: the two sides of an adjacent braid both have cocycle value $(\alpha_i+\alpha_{i+1})(v_i+v_{i+1})$. Thus the cocycle dimension is five. Coboundaries have dimension four since $V^G=0$; equivalently their coefficients have $\alpha_1+\alpha_3+\alpha_5=0$. The branch cocycle has $a_1=v_1$ and the other values zero. Inflation--restriction proves the kernel assertion. Trivializing $\operatorname{Pic}^1$ over $L$ at $W_1$ gives exactly this cocycle in $J$; its values lie in $V$. The local Kummer sequence and local triviality of $c$ put $\xi$ in the Selmer group. By Theorem~\ref{sha}, $\xi$ cannot be the Kummer class of a rational point.
+
+For any rational point, choose one half and label its translates by $V$. The affine Galois action takes values in $V\rtimes S_6$ and projects onto $S_6$. If the point is indivisible over $\Q$, its Kummer class has nonzero restriction to $L$ by the preceding paragraph. Over $L$ that restriction is a homomorphism to $V$ with nonzero $G$-stable image. The fifteen two-letter subsets represent all nonzero elements of $V$, in one $S_6$ orbit. The image is therefore all of $V$. The full affine image follows by counting, and acts transitively and faithfully on the sixteen halves. The same argument shows that any Selmer class outside $\langle\xi\rangle$ has full affine image, even though some such classes might represent other elements of $\Sha[2]$.
+\end{proof}
+
+For comparison, put $U=\F_2^6/\langle(1,1,1,1,1,1)\rangle$. The exact sequence $0\to V\to U\xrightarrow{\sum}\F_2\to0$ gives the same single kernel $\langle\xi\rangle$ on mapping $H^1(\Q,V)\to H^1(\Q,U)$: the connecting class of $1$ is represented using the lift $e_1$. Thus it would suffice to prove that the image of the global two-Selmer group in $H^1(\Q,U)$ vanishes. Computing the permutation-module kernel does not compute this image. Explicit descent for even-degree models is discussed in \cite{Stoll}.
+
+\section{A finite check on rational points}
+For nonzero $P\in J(\Q)$, Riemann--Roch gives a unique effective quadratic divisor in $P+K$. Its two points are nonreal conjugates. The two abscissas are distinct and finite, as an entire hyperelliptic fiber would give $P=0$. Write $at^2+bt+c$ for their primitive quadratic with $a>0$. Then $c>0$ and $b^2<4ac$. The following test uses the actual genus-two equation; it places no bound on denominators of the ordinate interpolant.
+
+\begin{lemma}
+No nonzero rational class has $\max(a,|b|,c)\le256$.
+\end{lemma}
+\begin{proof}
+There are $25\,155\,868$ triples satisfying the sign, height and strict discriminant conditions before primitivity. At an odd test prime with leading quadratic coefficient a unit, divide by that coefficient. The norm of $g$ in the resulting quadratic algebra must be a square. When the two roots are distinct in the prime field, each ordinate must exist there: both roots lift separately over $\Q_p$ and the two lifted points of the rational quadratic divisor then have rational $p$-adic ordinates. For one simple root and one at infinity use the leading coefficient of $g$ for the infinity square test, from the reciprocal chart. Double roots and nonprimitive reductions may be retained conservatively. For an irreducible quadratic reduction, a square in the residue extension has square norm, which is all that this filter needs. Integrality of the ordinates in the appropriate local chart follows from their square equation.
+
+At the successive primes $19,7,5,37,43,61,83,101,113,127,139,151,163,173,179,191$ these necessary tests and primitivity leave five triples. For each compute $Ut+V\equiv a^6g(t)\bmod(at^2+bt+c)$. The integer $a^2V^2-abUV+acU^2$ is $a^2$ times the quadratic norm of $a^6g(t)$, which would be a square. None of the five integers is a square. The companion implements the modular tests by arrays and the final squares with unbounded integers. This is a coefficient bound on the intrinsic quadratic only and gives no bound on an arbitrary matrix.
+\end{proof}
+
+\paragraph{Conclusion.}
+The established unrestricted assertion is finiteness of the identity affine tuple. The stronger assertion that it consists solely of $I_3$ would follow from a rank-zero proof. Here the canonical Selmer line is completely accounted for, including its nonzero self-pairing. A global upper bound of one on the Selmer dimension has not been established, and the bounded quadratic search cannot supply it.
+
+\begin{thebibliography}{9}
+\bibitem{Prym} Cubic integer optimization project, \emph{Abelian Fibers and a Rational Prym Model on the Primitive Nonic}, especially Sections 2--3 and 5, with \texttt{verify\_nonic\_prym.py}.
+\bibitem{PS} B. Poonen and M. Stoll, \href{https://arxiv.org/abs/math/9911267}{The Cassels--Tate pairing on polarized abelian varieties}, Ann. of Math. 150 (1999), 1109--1149, Corollary 12.
+\bibitem{Stoll} M. Stoll, \href{https://doi.org/10.4064/aa98-3-4}{Implementing 2-descent for Jacobians of hyperelliptic curves}, Acta Arith. 98 (2001), 245--277.
+\end{thebibliography}\end{document}

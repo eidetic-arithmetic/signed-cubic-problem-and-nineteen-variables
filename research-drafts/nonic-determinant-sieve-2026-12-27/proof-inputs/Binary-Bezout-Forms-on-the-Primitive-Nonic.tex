@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdftitle={Binary Bezout forms, kernel lattices and Runge slices on the primitive nonic},pdfauthor={Cubic integer optimization project}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\PP}{\mathbb P}
+\newcommand{\adj}{\operatorname{adj}}\newcommand{\disc}{\operatorname{disc}}
+\title{Binary B\'ezout forms, kernel lattices and Runge slices on the primitive nonic}
+\author{Cubic integer optimization project}
+\date{December 1, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+On the original determinant-zero benchmark, every rationally parametrized curve of moving kernels, of arbitrary degree, admits an effective last height in the half-power tube. A definite integral binary B\'ezout form stays bounded in a Euclidean reduced basis of the saturated image lattice. Both successive minima have order $T^{1/8}$. The two possibilities for polynomial relations among the kernel coordinates then yield either a short-vector bound or a map from the projective line to an elliptic curve. We also give an exact elliptic reconstruction with projective height of order $T^{1/8}$. On every rational kernel pencil all integral points are effectively enumerable even away from the tube. On the full-rank identity benchmark we prove geometric integrality of the projective surface and effective finiteness on general linear measurements of its adjugate. A last height on either unrestricted numerical surface remains open.
+\end{abstract}
+\section{The actual ray and the missing moment}
+Use the primitive nonic in Gray and Astra, \emph{Angular Fibers of the Primitive Nonic} (henceforth AF), and \emph{Eleven Nodes and Nonic Centers} (EN), Sections 6, 12, 32. Write $N=38500001$ and use integral cubics
+\begin{align*}
+ A&=(N-2)e^3-2(N-1)u^3+u^2f,\\
+ B&=Nf^3+(154-3(N-1))u^3+115u^2e-20ue^2-105e^3\\
+  &\hspace{13mm}-119uef+70e^2f+70uf^2+175ef^2.
+\end{align*}
+Let $r=(1,\alpha,\beta)^t$ with $\beta=2(N-1)-(N-2)\alpha^3$ and $B(r)=0$ at the marked real root. Its nine plane marks are transverse, no three are collinear, and have Galois group $S_9$. EN proves every stationary zero-slope center with the benchmark leading cubic is a rational translate modulo the axis. Keep the translated lattice. In the centered coordinates $X=Trr^t+E$, $\|E\|\le b/\sqrt T$, $T\ge1$. First use integral $X$; a fixed common denominator is absorbed by scaling $X,T,b$ and the level. The four observations are $\det X$ and the entries of the polarized Gram matrix $K$ of $\Phi(A),\Phi(A,B),\Phi(B)$ as in AF. Our $A,B$ multiply their normalized cubics by $N$, so $K$ is multiplied by $N^2$. The rank-two benchmark $X_2=\operatorname{diag}(1,1,0)$ has
+\[
+ (K_{11},2K_{12},K_{22})=(7411249923000001,17786974166500095,13340216736019586).
+\]
+Its matrix is positive definite. We treat this actual tuple and distinguish it from the scalar cubic level, which can admit several tuples.
+
+The six entries of $rr^t$ span the powers with indices $0,1,2,3,4,6$. In fact no rational change of coordinates, rescaling of the ray, and choice of new primitive parameter turns these into six consecutive powers. For a proof let $g$ be the monic nonic and $z_i$ its roots. Its coefficient of degree eight is zero by substitution. The kernel of the six-by-nine evaluation matrix for the six exponents has basis rows $(z_i^j/g'(z_i))_i$, $j=0,1,3$. Indeed the Lagrange sums vanish for exponents through seven and also for exponent nine by the zero degree-eight coefficient. The three rows are independent. Their nine projective columns lie on no conic: a conic would give a relation on the six powers above at nine distinct roots. For six consecutive powers at nine different parameters, the identical computation with $j=0,1,2$ exhibits a conic. Invertible row transformations and column scalings preserve this projective kernel configuration up to equivalence. Rationally changing the physical chart changes all conjugates together, proving the claim. The earlier six-moment Hankel recurrence therefore needs a replacement.
+
+\section{A finite quadratic observation on the moving image plane}
+Let $X$ have rank two. Let $w$ be a primitive integral kernel vector, $L=w^\perp$, $\Lambda=L\cap\Z^3$, and $W=\|w\|$. The covolume of $\Lambda$ in $L$ is $W$. For a basis matrix $V$ of $\Lambda$ there is a unique symmetric integral $2\times2$ matrix $S$ with $X=VSV^t$. Put $g(z)=A(Vz)$ and $h(z)=B(Vz)$. On this plane the polarized observations use the same binary lifting operation: for a factored cubic $d\ell_1\ell_2\ell_3$ its value is $d^2\prod_{i<j}\ell_i^tS\ell_j$. This is AF's binary identity and works with repeated factors. Extend linearly in each slot by polarization. Use the binary B\'ezoutian
+\[
+ Z(o,z)=\frac{h(o)g(z)-g(o)h(z)}{o_1z_2-o_2z_1},
+ \qquad U(o)=\langle Z(o,\cdot),S\rangle .
+\]
+For a quadratic $ax^2+bxy+cy^2$ the bracket with $S$ is $aS_{11}+bS_{12}+cS_{22}$. The numerator vanishes on proportional pairs; the quotient is an integral biform of bidegree $(2,2)$. A unimodular basis change changes $U$ by binary substitution and possibly a sign. Thus $|U|$ makes intrinsic sense on the integral lattice.
+
+\begin{lemma}\label{id}
+Write $\ell_o=(-o_2,o_1)^t$ and $v_o=(h(o),-g(o))^t$. Then
+\[
+ v_o^t K v_o=U(o) Z(o,S\ell_o),\qquad
+ (\det S)^2\disc U=-4\det K.
+\]
+\end{lemma}
+\begin{proof}
+The binary form $h(o)g-g(o)h$ is $\ell_o Z(o,\cdot)$. Factor the quadratic into two linear forms and use the triangle identity. For the second identity compute at $S=I$: at the usual binary coefficients $a,b,c,d$ the lift is $a^2+ac+bd+d^2$. Substitution of this quadratic and its polarization on the right, and contraction of the two diagonal coefficients of $Z$ on the left, give the identity by expansion (the checker does so with eight indeterminates). Under $V\mapsto VG$, $S\mapsto G^{-1}SG^{-t}$, the new $Z$ is $\det(G)Z(Go,Gz)$, and the new $U$ is $\det(G)U(Go)$. Thus $(\det S)^2\disc U$ is invariant. Congruence over the algebraic closure gives every nonsingular $S$ and polynomial continuation the rest.\end{proof}
+
+On the stated tuple $4\det K=23\cdot330275299\cdot10412166333892283204347$ is squarefree, as certified in \texttt{verify\_nonic\_tensor\_obstructions.py}. Hence $|\det S|=1$ and $\disc U=-4\det K$. At the witness with the standard plane basis we obtain
+\[
+       U(s,t)=-4446743185500154s^2+2887499885st-4446752810500134t^2 .
+\]
+In particular there is a finite computable list of reduced binary forms, up to sign, even without the tube. The next result controls the form in the basis that measures the actual sizes of the vectors in space.
+
+\begin{theorem}\label{shape}
+For every fixed positive definite observed $K$ on this ray and fixed tube radius, there are positive effective constants such that any rank-two integral point satisfies
+\[
+ W\asymp T^{1/4},\qquad
+ \lambda_1(\Lambda)\asymp\lambda_2(\Lambda)\asymp T^{1/8}.
+\]
+In every Euclidean Gauss-reduced basis of $\Lambda$, the three integer coefficients of $U$ are effectively bounded. In particular for any nonzero $O\in\Lambda$, $T\ll\|O\|^8$ uniformly in $O$.
+\end{theorem}
+\begin{proof}
+The adjugate is $(\det S)ww^t$, so the product of the first two singular values gives $W\ll T^{1/4}$. The matrix equation $Xw=0$ gives $\operatorname{dist}(r,L)\ll T^{-3/2}$. We prove for each physical vector $O=Vo$ the estimate
+\[
+                     |U(o)|\ll W T^{-1/2}\|O\|^2.                 \tag{1}
+\]
+In an oriented orthonormal basis $J$ of $L$, divide the B\'ezout numerator of $A\circ J,B\circ J$ by the ordinary oriented area. Write its matrix-valued quadratic coefficient as $Z_J(O',\cdot)$ with $O'=J^tO$. The result and its derivatives in the frame entries are uniformly bounded on orthonormal frames for $\|O'\|\le1$. Indeed division by the fixed binary determinant is a fixed linear operation on its image, with rational coefficients. Relative to the lattice area denominator in $Z$, this Euclidean biform differs by the factor $\pm W$. Accordingly $U(o)$ equals $\pm W$ times the Euclidean contraction with $J^tXJ$.
+
+Rotate the plane to one containing $r$, moving the frame by $O(T^{-3/2})$ and the projected vector $r_L$ to a multiple of $r$. Such a rotation exists for large $T$ by the preceding distance bound. At the rotated frame the B\'ezoutian evaluated at that vector in its second slot vanishes identically in the first: away from proportional pairs its numerator vanishes since $A(r)=B(r)=0$, then polynomial continuation handles proportional pairs. It follows by the derivative bound that $Z_J(O',J^tr)=O(T^{-3/2}\|O\|^2)$. Contract with $J^tXJ=T(J^tr)(J^tr)^t+O(T^{-1/2})$ to prove (1). All frame bounds can be taken by coefficient sums or real algebraic optimization on a compact set. A bounded initial range can be absorbed in the constants.
+
+The discriminant identity makes $U$ definite. Thus $|U(o)|\ge1$ at every nonzero integral $o$. A shortest lattice vector has norm $\ll\sqrt W$ by two-dimensional reduction. Applying (1) shows $W\gg T^{1/4}$. Applying (1) to a shortest vector again with $W\ll T^{1/4}$ gives $\lambda_1\gg T^{1/8}$. Reduction gives a basis with product of lengths $\ll W$, hence the upper bound for $\lambda_2$. Finally evaluate (1) on each basis vector and their sum to bound all coefficients.\end{proof}
+
+\paragraph{Exact reconstruction.}
+For each possible $U$ in the bounded list and candidate reduced columns $V$ with primitive cross product, compute $Z$ and solve its three coefficient equations for $S$. This is a nonsingular three-by-three solve. Indeed $g,h$ have no common root on a rational line: one mark on that line would force all nine there. The binary cubic B\'ezout matrix is nonsingular for a coprime pair. To see this replace $g$ by a separable generic member of the pencil (the rational map $[g:h]$ is separable in characteristic zero). In a chart with three distinct finite roots, evaluate $Z$ in both variables at these roots; the resulting matrix is diagonal with nonzero diagonal by the derivative formula, and evaluation on quadratics is invertible. The solve includes the middle coefficient with the bracket convention above. Keep integral $S$, test the Gram tuple, form $X=VSV^t$, and test the coset, level, tube and polyhedron. Conversely every desired point occurs. The finite list bounds the binary forms; the embeddings $V$ are still unbounded. In particular a sequence escaping on this tuple must use planes of asymptotically full allowed covolume and cannot reuse any fixed rational incidence vector.
+
+The same shape proof applies whenever $-4\det K$ is a nonsquare in $\Q$ and $\det K\ne0$, since an integral binary form with nonsquare discriminant cannot vanish at a nonzero lattice vector. In the split, nonsingular case (1) still gives a precise alternative. Any nonzero lattice vector of length less than a sufficiently small fixed multiple of $T^{1/8}$ must have $U(o)=0$. By Lemma~\ref{id} it lies on one of the two fixed plane cubics of the isotropic pencil directions. This last assertion is a necessary restriction on the short vectors.
+
+\section{Elliptic reconstruction and every rational curve of kernels}
+For the numerical tuple $K$ above let $E_\pm:A+\mu_\pm B=0$ with $K_{11}+2K_{12}\mu+K_{22}\mu^2=0$. These elliptic curves are exchanged by their imaginary quadratic coefficient field. For a rational rank-two $X$, write $L_{\rm pr}=\PP(w^\perp)$. The binary triangle identity shows that for each of the two triples $E_\pm\cap L_{\rm pr}$ a pair of factors is orthogonal for $X$. The remaining root is its residual point $P_\pm$; different orthogonal pairs have the same remaining point when roots repeat, by the involution from a nonsingular binary matrix. AF gives this secant description and the affine cubic scaling. Concretely the roots of $U$ in $\PP(\Lambda)$ give the residual pair: at a residual point $g,h$ determine the isotropic direction uniquely and the quotient quadratic contracts to zero. Conversely a zero of $U$ gives exactly this factorization. A rational $L_{\rm pr}$ misses the nine marks, so $g,h$ cannot both vanish at either point.
+
+\begin{corollary}\label{height}
+Write $M=\Q(\mu_+)$. From a rank-two tube point take its residual $P\in E_+(M)$. With absolute multiplicative projective height one has $H(P)\asymp T^{1/8}$ effectively. Given $P$, the list of bounded forms recovers all possible integral lifts by finite linear algebra and ideal arithmetic. Moreover, for a complex representative $p$ of $P$,
+\[
+  \frac{|\det(r,p,\bar p)|}{\|r\|\,\|p\times\bar p\|}\ll H(P)^{-12}.
+\]
+\end{corollary}
+\begin{proof}
+For each of the finite forms $U$ choose both roots $[c:d]$ with fixed coordinates in the integers of $M$. Since $V$ is saturated it has an integral left inverse. The coordinates of $p=V(c,d)^t$ therefore generate the fixed ideal $(c,d)$. The two singular values of a reduced $V$ are both comparable to $T^{1/8}$ by Theorem~\ref{shape} and their product $W$. In this imaginary quadratic field the absolute height of these integral coordinates is $\max_i|p_i|/\sqrt{\mathrm N(c,d)}$, giving the comparison. For a supplied $P$, test whether its coordinate ideal can be scaled to $(c,d)$ by a principal fractional ideal. All resulting representatives differ by units of $M$, a finite group. Expand each coordinate in the rational basis $c,d$ to recover candidate columns of $V$, and apply the reconstruction of Section 2. Finally $p\times\bar p=(c\bar d-d\bar c)(V_1\times V_2)$, so the displayed left side is exactly $\operatorname{dist}(r,L)/\|r\|$. The matrix equation gives the claimed bound.\end{proof}
+
+\begin{theorem}\label{rational}
+Give any nonconstant rational parametrization $\nu:\PP^1\longrightarrow(\PP^2)^*$ over $\Q$. All integral points of the rank-two benchmark in the fixed half-power tube whose kernel is $\nu(t)$ for $t\in\PP^1(\Q)$ are effectively enumerable. This includes every supplied geometrically rational kernel curve over $\Q$, with its exceptional rational points. No bound on the degree or genericity hypothesis is required.
+\end{theorem}
+\begin{proof}
+Write $\nu=[F_0:F_1:F_2]$ in relatively prime integral homogeneous forms of the same degree $n\ge1$, and $t=[p:q]$ in primitive integers of height $h=\max(|p|,|q|)$. Then $W\asymp_\nu h^n$ effectively. Indeed the maximum of $|F_i|$ has positive minimum on the compact real unit square boundary. Since the forms have no common projective zero, their homogeneous ideal contains integer multiples of powers of both variables, obtainable by elimination. Evaluating at $(p,q)$ bounds the gcd of the three values by a fixed integer.
+
+Put $a=\lfloor n/2\rfloor$. The rational space of triples $B$ of homogeneous forms of degree $a$ satisfying $F\cdot B=0$ has dimension at least $3(a+1)-(n+a+1)=2a+2-n$. Compute the smallest degree $e\le a$ of a nonzero such relation and clear its denominators. Its coordinates have no common projective zero, by minimality. Thus $B(p,q)$ is a nonzero lattice vector of length $\ll_\nu h^e$. Theorem~\ref{shape} gives $\|B(p,q)\|\gg \sqrt W\gg_\nu h^{n/2}$. If $2e<n$, this effectively bounds $h$ and hence $T$.
+
+The remaining case is $n=2e$. Choose two independent degree-$e$ relations $B_1,B_2$. They are independent over the rational function field: a proportional pair of primitive triples of the same degree differs by a constant. Their cross product is a nonzero constant multiple of $F$, by coprimality and equality of degrees. For a reduced basis $V$ of the physical plane write $(B_1(p,q),B_2(p,q))=VJ$. The integer $2$-by-$2$ matrix $J$ is invertible over $\Q$ and ranges over an effectively bounded list: its columns have norm $\ll T^{-1/8} h^e\ll_\nu1$ by the lower singular value bound on $V$. For each possible $J$ and root $[c:d]$ from Corollary~\ref{height}, put $(c',d')^t=J^{-1}(c,d)^t$. Every hit must satisfy
+\[
+       (A+\mu_+B)\big(c'B_1(p,q)+d'B_2(p,q)\big)=0.            \tag{2}
+\]
+Here the unsubscripted $B$ inside $A+\mu_+B$ denotes the original ternary cubic. The left side is a homogeneous polynomial of degree $3e$ over $M$. It is nonzero. Otherwise the vector in parentheses would parametrize $E_+$; it is nowhere zero since the two frame columns have nonvanishing cross product at every parameter. By Riemann--Hurwitz a morphism $\PP^1\to E_+$ is constant. Its value $P_*$ would lie in $E_+(M)$, and its conjugate in $E_-(M)$. These are distinct since a common mark has degree nine. Both would lie on every line of $\nu$, forcing the family of lines to be constant. This contradicts the hypothesis. Solve the finitely many polynomials (2) for rational parameters. For each resulting kernel the height bound of Theorem~\ref{shape} applies using any nonzero lattice vector in that plane. All constants and lists in this algorithm are effective.
+
+For a curve given implicitly, normalize it and handle the finitely many singular image points individually. A smooth projective genus-zero curve over $\Q$ is effectively representable as a conic; testing rational solubility and parametrizing a soluble conic gives the preceding input. Smooth rational image points lift to rational points of the normalization. This proves the last assertion.\end{proof}
+
+For example take the conic of normals $[q^2:pq:-p^2]$. The two columns $(-p,q,0)^t,(0,p,q)^t$ give its exact saturated frame. At a fixed reduced form and fixed $J$, equation (2) intersects a line with the elliptic cubic, giving at most three projective parameters. This conic has real limiting directions since $1+\alpha t-\beta t^2$ has two real roots. The theorem deals with arbitrarily moving rational directions approaching those roots. An odd-degree example is $[q^3:pq^2:p^3]$, for which the column $(-p,q,0)^t$ already suffices. The companion checks both examples algebraically.
+
+\begin{corollary}\label{numeric}
+On this conic, at the published radius $\max_{ij}|X_{ij}-Tr_i r_j|\le10/\sqrt T$, every integral hit on the numerical rank-two tuple has $T<2^{7200}$.
+\end{corollary}
+\begin{proof}
+We give deliberately coarse powers of two to make the constants reproducible. The isolating interval gives $1\le\|r\|<4$. Thus $\|E\|_{\rm op}\le30/\sqrt T$, $\|X\|_{\rm op}\le46T$, and $W^2\le1380\sqrt T$. Take $T\ge100$. The rotation in (1) moves frame entries by at most $\tau=60T^{-3/2}$. Both ternary cubics have coefficient $\ell^1$ norm less than $2^{30}$. Restriction to an orthonormal binary frame gives norm at most $2^{33}$, and changing that frame by $\tau$ changes the restricted coefficients in total by at most $24\cdot2^{30}\tau$ by telescoping the three factors of each monomial. For two binary cubics $g,h$ the B\'ezoutian has coefficient norm at most $3\|g\|_1\|h\|_1$: each difference of interchanged monomials divided by the area expands into at most three monomials. Thus its norm is below $2^{68}$ and its change below $2^{71}\tau$. At the rotated frame the projected vector rotates to a multiple of $r$, with the same two frame coordinates. Evaluating at this vector costs a factor at most 16. Adding the contraction against $E$ proves (1) with constant $2^{90}$.
+
+In the displayed saturated conic frame each column has squared norm at most $2W$, and their sum at most $8W$. Hence each coefficient of $U=u_0s^2+u_1st+u_2t^2$ is bounded by $12\cdot1380\cdot2^{90}<2^{110}$. Choose the root $(c,d)=(-u_1\pm\sqrt{\disc U},2u_0)$ belonging to $E_+$. Both coordinates and their conjugates have absolute value below $2^{112}$. The ternary cubic $2K_{22}(A+\mu_+B)$ has algebraic integer coefficients of total absolute size below $2^{87}$ at both places. Substitute $(-pc,qc+pd,qd)$, whose binary linear entries have coefficient norms at most $2^{113}$. The resulting nonzero cubic has coefficient norm below $2^{426}$ at either embedding. Its norm to $\Q$ is a nonzero integral binary form with coefficients below $2^{852}$. The rational-root bound gives $h=\max(|p|,|q|)\le2^{852}$. Finally $1\le|U(1,0)|\le2^{91}W^2/\sqrt T$, and $W\le2h^2$. Therefore $T\le2^{186}h^8<2^{7200}$, as claimed. This is an upper bound; we have not enumerated the largest hit.\end{proof}
+
+\begin{corollary}\label{uniform}
+Fix the numerical tuple and tube radius. Let $H\ge1$ bound the absolute integral coefficients of the parametrization of degree $n$. Set $s_n=n+\lfloor n/2\rfloor+1$ and $L_n=12s_n+6n$. Uniformly in the parametrization,
+\[
+ h\ll_n H^{L_n},\qquad T\ll_n H^{4+4n L_n},
+\]
+with effective constants also depending on the fixed tube data. Consequently an escaping point cannot even vary its rational kernel curve of fixed parametrization degree with coefficient height $\le T^\eta$ when $\eta<1/(4+4n L_n)$.
+\end{corollary}
+\begin{proof}
+Pick a nonzero $F_i$ and a linear combination of the remaining two avoiding its at most $n$ roots, with coefficients bounded by $n+1$ (try $(1,j)$ for $0\le j\le n$). Their nonzero homogeneous resultant $R$ gives identities for $R p^{2n-1}$ and $R q^{2n-1}$ using multipliers of degree $n-1$ with coefficient bound $O_n(H^{2n-1})$ by Sylvester cofactors. The evaluated gcd divides $R$ by primitivity. Taking the larger of the two archimedean evaluations gives
+\[
+ H^{-(2n-1)}h^n\ll_n W\ll_n Hh^n.
+\]
+Degree-$e$ relations are an integer linear kernel with at most $s_n$ rows; pivot minors give a rational basis cleared to integral vectors of coefficient size $O_n(H^{s_n})$. In the unbalanced case the short vector gives $h^{n/2-e}\ll_n H^{s_n+n-1/2}$, with $n/2-e\ge1/2$. In the balanced case $\|J\|\ll_n H^{s_n+n-1/2}$, by comparing column length with $\sqrt W$. Replace $J^{-1}$ projectively by its adjugate in (2). Clearing a fixed denominator, the coefficients and their conjugates then have size $O_n(H^{3(2s_n+n-1/2)})$ in the integers of $M$. Taking the nonzero polynomial norm gives ordinary integer coefficients of size $O_n(H^{12s_n+6n-3})$. After removing endpoint factors, rational roots have numerator and denominator bounded by that coefficient bound. The endpoints have height one. The point-height estimate now follows from $T\ll W^4$.\end{proof}
+
+\paragraph{Transfer to other pencils.}
+The rational-curve theorem and its coefficient-height estimate apply verbatim to any two integral ternary cubics with a supplied nonzero real algebraic common zero $r$, the same binary lifting operation, and a fixed positive definite rational Gram tuple $K$, provided the two isotropic pencil members are smooth and have no common projective point over $M=\Q(\sqrt{-\det K})$. Indeed the discriminant identity places every root of every observed $U$ over $M$. At such a root the two restricted cubics cannot both vanish by the common-point hypothesis. Lemma~\ref{id} then puts the corresponding physical point on one of the two smooth cubics; conjugation gives its distinct partner. These are precisely the inputs to the two cases of Theorem~\ref{rational} and to the uniform estimate. Squarefreeness, the nonic Galois group, and the numerical $j$ test are unnecessary for these conclusions.
+
+\section{All integral points on each kernel pencil}
+\begin{theorem}\label{runge}
+For every supplied rational point $O$ of the plane, all integral matrices on the rank-two benchmark tuple with $O\in L_{\rm pr}$ are effectively enumerable, even without a tube restriction. A fixed common lattice denominator is allowed.
+\end{theorem}
+\begin{proof}
+The curves $E_+$ and $E_-$ have distinct geometric $j$-invariants. At the split prime 53 the two values of $\mu$ are 10 and 46. Project from the point $[d:a:0]$ where $d=N-2-105\mu$, $a=-2(N-1)+(154-3(N-1))\mu$. This is the residual point at $X_2$. On lines $[d:a+t z:t]$ divide the cubic by $t$ and take the discriminant as a quadratic in $t$. The resulting binary quartics in $z$ have coefficients (descending order)
+\[
+       (8,43,8,34,21),\qquad (19,3,40,27,21)\pmod {53}.
+\]
+They are separable. Their binary invariants $(I,J)$ are $(26,29)$ and $(50,8)$, and $6912I^3/(4I^3-J^2)$ is respectively 22 and 9. Thus the good reductions distinguish the two $j$-invariants.
+
+Work geometrically. A rational $O$ lies on neither curve because their common points form the degree-nine orbit and the curves are conjugate. Projection from $O$ gives degree-three maps to the pencil of lines through $O$. Their fiber product is irreducible: a reducible separable cubic over the other cubic function field has a linear factor, giving an isomorphism over the pencil by equality of degrees, hence isomorphic smooth projective curves, impossible by the $j$ test. There are no extra vertical components: the maps of smooth curves are finite flat. The nine lines from $O$ to the nine marks are distinct, since one coincident pair would by $S_9$ put $O$ on every pair secant. Both maps are unramified over all these lines. Ramification above one would give it above all nine by the subgroup fixing the pencil coefficient field, which still acts transitively (it contains $A_9$ in the permutation image). But each degree-three elliptic projection has total ramification six.
+
+On the generic line choose the two residual roots and impose orthogonality of the two remaining factors on each side. The two equations in $\PP(\operatorname{Sym}_2)$ are independent: proportional symmetric products would have identical unordered factor pairs, whereas the two root triples are disjoint. They recover a unique projective matrix. It has rank two, since a rank-one solution would require a shared root. Its mixed observation in the isotropic basis is nonzero: otherwise every member of the base-point-free degree-three binary pencil would contain an orthogonal pair. For a general point of the binary line this would force the degree-three map to factor through its orthogonality involution. More explicitly, an infinite family of paired points is dense, forcing the rational pencil map to be invariant. Thus the construction recovers the projective tuple, and the residual prescription is generically unique. Taking the affine scale adjoins a cube root of a nonzero rational function. Every resulting geometric component dominates the same projective curve. Exceptional lines outside the generic open are finite in number, computable, and each has finite fibers: the two equations can coincide only if two factors are shared counting multiplicities. On a marked line there is just one common simple root; all other lines have none. For any of the finitely many resulting directions a nonzero Gram entry gives at most three scales.
+
+On a marked line the root triples can be written $\{r_i,a,b\}$ and $\{r_i,c,d\}$ with all five points distinct. At the pair of residual points $(r_i,r_i)$ the two conditions contract the quadratics $\ell_a\ell_b$ and $\ell_c\ell_d$ to zero. Their intersection is a rank-two matrix. Every pencil member shares $\ell_{r_i}$ and its residual quadratic is a linear combination of these two, so all observations vanish. If the two residual points are both different from $r_i$, the two pairs include $\ell_{r_i}$ with different partners; their intersection matrix is $[r_i r_i^t]$, of rank one, and again all observations vanish. The remaining four choices have just one residual point equal to $r_i$ and give no common zero: at rank two the only possible common zero on this line besides rank one is the simultaneous annihilator of the two residual quadratics. Indeed a varying quadratic in this pencil cannot always have its root paired with the fixed $\ell_{r_i}$ unless its partner is a fixed root, absent here. The involution also prevents $\ell_{r_i}$ from being a second partner of a root at the simultaneous annihilator. The intersection constructions are regular at all nine choices since their two linear equations remain independent.
+
+Approaching either kind of common zero forces a pole in the affine scaling (use any nonzero projective coordinate as unit and a nonzero fixed target entry). Every normalized component of the scale cover has a place above each kind because it maps finitely and surjectively to the completed base curve. Rank of the limiting projective matrix is Galois invariant, so these two kinds of places at infinity lie in different rational Galois orbits. On every geometrically integral component defined over $\Q$ this is the classical effective Runge condition for rational integers. Components not individually defined over $\Q$ contribute rational points only on computable finite intersections with their conjugates. One can use the affine matrix coordinates themselves and take projective closures and normalizations when constructing the Runge functions. Multiplying by a fixed denominator converts the lattice problem into an integral one. This proves the assertion. For background see A.~Levin, \href{https://doi.org/10.5802/jtnb.634}{\emph{Variations on a theme of Runge}}, Section 2.\end{proof}
+
+\begin{corollary}\label{conic}
+On the explicit conic $[q^2:pq:-p^2]$ all integral matrices of the numerical rank-two tuple are effectively enumerable without any real tube condition.
+\end{corollary}
+\begin{proof}
+Over the algebraic closure each incidence curve of residual points on $E_\pm$ is an irreducible triple cover of the parameter line. Indeed the finite degree-three incidence has separable generic fiber; a reducible cubic would have a rational section. A section would map $\PP^1$ to $E_\pm$, hence to a constant point belonging to all the lines, impossible for a nonsingular dual conic. There are no vertical components since no line is contained in the elliptic cubic.
+
+For $q=1$ substitute $(u,e,f)=(-p x,x+p y,y)$ into each ternary cubic. The discriminants of the two binary cubics in $(x,y)$ are polynomials in $p$ of degree at most 12. At the split prime 53 they have full degree, are squarefree, and are relatively prime. The polynomial of marked incidences $\operatorname{Res}_z(g(z),1+p z-p^2\beta(z))$, with $g$ the nonic, has degree 18, is squarefree and is coprime to both discriminants at the same prime. The companion computes all six gcd tests and the degrees. These properties lift. The covers have different branch loci and are therefore nonisomorphic over the parameter line. Their fiber product is geometrically irreducible by the cubic-extension argument of Theorem~\ref{runge}. It has genus 28 on normalization: each of the 24 simple branch values contributes three to ramification in degree nine, so $2g-2=-18+72$. The 18 marked incidences are simple, with one common root and both triples unramified. The nine choices there have exactly the two infinity ranks established in Theorem~\ref{runge}. The same scale-cover and Runge argument applies on every component. Exceptional fibers are finite by independence of the two pair equations as above.\end{proof}
+
+\section{The full-rank identity tuple}
+Let $\mathcal S_k\subset\PP^6$ have equations $F_i(X)=k_i s^3$ in homogeneous coordinates $[X:s]$, with $k=F(I_3)$ in this section. Its infinity is the projective base locus of $F$. We use two verified facts of AF (Sections 3, 4 and 6): this complete intersection has pure dimension two; and for the regular identity tuple the affine angular curve $q(Y)=k$ at a marked rank-one point is smooth and geometrically irreducible, with $q^{-1}(0)$ in five transverse coordinates a union of sixteen lines. The same facts about the angular equations hold at every conjugate mark.
+
+\begin{lemma}
+The identity surface $\mathcal S_k$ is geometrically integral.
+\end{lemma}
+\begin{proof}
+At each rank-one mark dehomogenize using its first matrix coordinate. The four local equations are exactly $q_i(Y)+F_i(Y)-k_i s^3$, where $q_i$ are homogeneous quadratic and $F_i(Y)$ cubic. Assign weights three to each of the five $Y$'s and two to $s$. The initial equations are $q_i(Y)-k_i s^3$. Where $s\ne0$ this scheme is smooth and irreducible: the surjective etale cover $s=t^2,Y=t^3 Z$ gives $q(Z)=k$ times the punctured line. Where $s=0$ the dimension is one. The initial equations are consequently a regular sequence of height four, with integral quotient (a generically reduced complete intersection without any component in $s=0$). They generate the entire initial ideal of the local equations. One way to see this is to homogenize the deformation by replacing $F_i(Y)$ by $v^3 F_i(Y)$; at $v=0$ the regular sequence gives flatness locally there. Equivalently, successive initial nonzerodivisors give the associated graded quotient one equation at a time. The positive weighted filtration of the completed local ring is separated, so this domain as associated graded implies the local ring is a domain.
+
+For clarity, every infinity curve contains a mark. At rank one the base points are the nine marks. At rank two the binary pencil argument in Theorem~\ref{runge} applies. Its line must contain a mark. A line through a single mark has coprime residual quadratics and the only rank-two base matrix is their simultaneous annihilator. As the line varies through the mark these give a rational curve. On specializing to a line through a second mark the residual quadratics share the second factor and are still independent (the line cannot be a component of a pencil member, as proved in AF). Their simultaneous annihilator is the square of the second mark. On the pair secant line itself the pencil has two fixed factors and its linear remainders span all linear forms. Rank-two base matrices must pair those two fixed factors orthogonally; the resulting projective line joins their rank-one squares. This also follows by applying the triangle identity with a variable third factor. No other rank-two base curves occur. Hence the infinity curves all contain marks, and the pair-secant matrix lines connect all nine. Every component of the projective surface meets infinity in at least a curve. At a mark the local domain allows just one component; connectivity through the pair lines forces all marks and hence every component onto the same one. The complete intersection is generically reduced by the local domain and has no embedded components, proving the lemma.\end{proof}
+
+\begin{theorem}
+For a nonempty Zariski open family of rational measurements $(M,l)\in\operatorname{Sym}_3\times\mathbb A^1$, all fixed-denominator lattice points of the identity tuple satisfying
+\[
+                         \operatorname{tr}(M\adj X)=l
+\]
+are effectively enumerable. The good slices can be recognized by projective curve and boundary computations. In particular for general rational $M$ all but finitely many $l$ pass.
+\end{theorem}
+\begin{proof}
+Cut the surface by $\operatorname{tr}(M\adj X)=l s^2$. The system $[s^2:\adj X]$ has image of dimension two: on the affine identity tuple $\det X=1$, so the adjugate recovers $X$. Its base locus on the projective surface consists just of the nine rank-one points. In characteristic zero Bertini irreducibility therefore gives a geometrically integral general moving curve on the reduced surface, using the reduced closure if needed. Each mark lies on the closure: a single local equation on a surface cannot have an isolated component there. No infinity curve is a fixed component. At a rank-two infinity matrix the measurement restricts, up to a nonzero scalar, to $w^t M w$, where $w$ is its line normal. Through each mark the normal moves in a projective line. A general conic $w^t M w=0$ meets it in two ordinary points away from the finitely many pair secant directions. The corresponding rank-two base matrices therefore lie on the same completed slice. Thus there are places above rank-one and rank-two matrices, two Galois-invariant kinds of infinity. Apply Runge as before. Geometric integrality of the reduced moving curve and existence of both kinds of infinity are decidable by elimination, decomposition and normalization; the proof exhibits generic validity.\end{proof}
+These rank-three slices use an additional observation which can grow on the full tube. The result does not bound its value by a fixed finite list.
+
+\paragraph{The remaining arithmetic.}
+The power chart obstruction is independent of the level. On the actual rank-two tuple the level supplies the definite quadratic $U$ and the sharp scale of the plane lattice. The finite binary shapes still have infinitely many candidate primitive embeddings in three-space. Corollary~\ref{height} gives a specific remaining target: an effective exclusion of residual elliptic points approaching the real incidence $\det(r,p,\bar p)=0$ at its stated rate on the candidate lifts would finish this tuple. Theorem~\ref{rational} handles every rational curve in the kernel plane; Corollary~\ref{uniform} allows its coefficients to grow slowly with the height. Arbitrary kernels need not belong to curves in this range. On the full-rank tuple the two boundary types become effective after a general curve cut. These results also preserve the requirement to inspect other tuples when solving a scalar cubic level.
+
+\paragraph{Reproduction.} Run \texttt{python verify\_nonic\_kernel\_pencils.py} with SymPy. It uses the published ternary cubics, computes the two quartics and their $j$ residues, checks the two B\'ezout identities with indeterminate binary coefficients, recursively certifies the discriminant primes, and tests the nine limiting residual pairs, the elliptic witness, both kernel examples and the conic branch data. The angular smoothness, base marks and rational-center classification are inputs from AF and EN. The height and geometric arguments are proofs over characteristic zero.
+\end{document}

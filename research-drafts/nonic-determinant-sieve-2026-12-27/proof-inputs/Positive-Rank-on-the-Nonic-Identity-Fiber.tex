@@ -1,0 +1,359 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\title{Positive rational rank on the nonic identity fiber}
+\author{Cubic integer optimization project}\date{December 2, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The genus-two Jacobian of the primitive nonic identity tuple has positive rational rank. A rational line bundle of class six times the principal polarization differs from the canonical centered class by a nontorsion point. We detect it by an order-eight jet at the identity: the centered class would supply three sections, while a rank-593 computation leaves exactly one. The corresponding nonidentity rational projective matrix has determinant a noncube modulo 163. The real points of the octic consist of precisely the identity and this projective point, proving affine uniqueness on the whole divisor. Moving the center produces the pair $P,Q-5P$. At the second center both real points fail the cube test modulo 79. Every nonconstant rational self-map of the affine surface over $\Q$ is the identity. Positive rank eliminates the proposed rank-zero proof of unrestricted affine uniqueness.
+\end{abstract}
+
+\section{The matrix model and the line bundle}
+Write $N=38500001$ and take the unnormalized ternary cubics
+\begin{align*}
+ A&=(N-2)e^3-2(N-1)u^3+u^2f,\\
+ B&=Nf^3+(157-3N)u^3+115u^2e-20ue^2-105e^3\\
+  &\qquad -119uef+70e^2f+70uf^2+175ef^2.
+\end{align*}
+For symmetric cubic tensors put $c(a)_k=\sum_{ij}a_{ijk}X_{ij}$ and
+\[2\Phi(a,b)=3c(a)^tXc(b)-\sum a_{ijk}b_{lmn}X_{il}X_{jm}X_{kn}\]
+with entries of a cubic tensor given by the third derivatives divided by six. Put
+\[F=(\det,\Phi(A,A),\Phi(A,B),\Phi(B,B)),\qquad o=[I_3].\] The projective complete intersection $Y\subset\PP^5$ is defined by the three primitive cubics $G_i$ proportional to $\Phi(X)-\Phi(I_3)\det X$. Use coordinate order $(x,y,z,h,j,k)$ with diagonal $(x,y,z)$ and off-diagonal entries $(X_{12},X_{13},X_{23})=(h,j,k)$. On the ordinary locus $U=Y\cap\{\det X\ne0\}$ the determinant gives a well-defined class $\delta([X])\in\Q^*/\Q^{*3}$ on rational points. The class is trivial precisely when the prescribed affine tuple $F(X)=F(I_3)$ has a rational lift at that point.
+
+We use the previously established identifications in \cite{Prym,Cover}. The ordinary surface is an open in the genus-two Jacobian $J$ with origin $o$, with rational principal polarization $\lambda=\phi_\Theta$, geometric endomorphism ring $\Z$ and trivial rational torsion. The common resolution $Z$ maps to $Y$ and is the blowup $\rho:Z\to J$ at 45 distinct section points. Let $E$ be the sum of the exceptional curves of $\rho$. Let $H$ be the matrix hyperplane pulled back from $Y$ and $T$ the sum of the nine strict transforms of the marked boundary curves. The relation $3H\sim2T+E$ holds. On a joining-line exceptional curve $E_l$ the pair $(H\cdot E_l,T\cdot E_l)$ is $(1,2)$; on a quintic exceptional it is $(5,8)$. The nine disjoint components of $T$ map onto curves of class $2\Theta$ on $J$. The ordinary complement in $J$ is contained in their images and the 45 section points, all of which lie on the boundary. A rational point on any one marked boundary would lie on all nine by Galois transitivity. At a section point at most eight meet, and elsewhere they are disjoint. Thus $U(\Q)=J(\Q)$.
+
+Set $D=\rho_*T$, $H_J=\rho_*H$ (as divisor classes), and $\mathcal L=\OO_J(D-H_J)$. These classes are rational, $3H_J\sim2D$, and the numerical class of $\mathcal L$ is $6\Theta$. For each $E_l$ put $m_l=T\cdot E_l$, $e_l=H\cdot E_l$. The two pullback corrections are $\sum m_lE_l$ and $\sum e_lE_l$, respectively, as follows by intersection with the disjoint $(-1)$-curves. Consequently
+\[
+ 8H-5T\sim \rho^*\mathcal L+2\!\sum_{l\text{ a joining line}} E_l.             \tag{1}
+\]
+Indeed $9H-6T\sim3E$, and $3-m_l+e_l$ is two on the lines and zero on the quintics. Every effective representative on the right contains the displayed exceptional curves with their indicated multiplicities, by negative intersection, first before and then after subtracting one copy. Thus (1) identifies section spaces, respecting vanishing at $o$.
+
+\section{The rank certificate}
+Let $C$ be the smooth genus-two curve giving $J$. Write $K_C$ for its canonical class. The geometrically integral curve defined over $\Q$ $C_o\subset J$ given by $P\mapsto[2P-K_C]$ has class $4\Theta$ and multiplicity six at $o$. Over a splitting field it is the image of the Abel theta curve based at a Weierstrass point under multiplication by two. The map is generically one-to-one: if $2P\sim2P'$ for distinct points, both belong to the ramification of the unique degree-two pencil. There are six distinct smooth branches at $o$, since doubling is \'etale and their canonical tangent directions are the six distinct branch values. The class follows by pushforward under doubling (or by intersecting its pullback of $\Theta$). This construction of the sextuple point is classical \cite{KL}.
+
+There is a rational canonical class of line bundles $\mathcal K$ of numerical class $2\Theta$: use $\OO(2\Theta_W)$ for the Abel image based at any Weierstrass point $W$. Changing $W$ translates by a two-torsion point and preserves the bundle class. The invariant class descends since $J$ has a rational origin. Its four-dimensional, base-point-free section space defines the Kummer map, which factors through $P\mapsto\{P,-P\}$ \cite{BL}. This map has zero differential at $o$ since inversion acts as $-1$ on the tangent space. Thus three independent sections vanish to order at least two there. Any bundle of numerical class $2\Theta$ over the algebraic closure is a translate of $\mathcal K$ and also has four independent sections.
+
+\begin{lemma}\label{jets}
+Over $\Q$, $h^0(J,\mathcal L\otimes\mathcal I_o^8)=1$.
+\end{lemma}
+\begin{proof}
+Put $\mathcal N=\mathcal L(-C_o)$. Its numerical class is $2\Theta$. Vanishing to order two on the smooth surface imposes at most three linear conditions on its four sections. Multiplication by the section defining $C_o$ gives the lower bound one.
+
+For the upper bound use (1). Every section gives an octic on $Y$. Indeed $Y$ is normal: its ordinary locus is smooth, its base curves away from the nine marks have four independent defining gradients for the full base ideal (hence three for the $G_i$), and it is a complete intersection. The resolution therefore pushes its structure sheaf to $\OO_Y$. All degree-eight sections on $Y$ come from ambient forms by the complete-intersection resolution. At each mark the required multiplicity of the ambient class on $Y$ is at least five. To justify this jet condition, the graded tangent ring there is cut out by the three initial angular quadrics: these form a regular sequence and their projectivization is the smooth geometrically integral genus-five angular curve \cite{Prym}. Successive initial nonzerodivisors give the graded quotient. A nonzero leading term in the local ring cannot vanish at the generic point of that angular curve. Hence its order on the marked exceptional divisor equals its maximal-ideal order. The octic must also vanish to order eight in the smooth local ring at $o$.
+
+Here is the full linear-algebra check, performed independently in characteristics 11, 43, and 163. All nine marks have $x=1$. Work in the other five affine variables. The 1,287 monomials of degree at most eight modulo the three cubic multiples have dimension
+\[
+ 1287-3\binom{10}{5}+3\binom{7}{5}=594 .
+\]
+Use the marked \'etale algebra of degree nine: if $a=e/u$, then $b=f/u=2(N-1)-(N-2)a^3$, and the algebra is defined by $B(1,a,b)=0$. The mark coordinates other than $x$ are $(a^2,b^2,a,b,ab)$. Translate every monomial to those coordinates, keep total Taylor degree below five, and quotient by multiples of the three translated equations. There are 126 local monomials; the quotient has dimension 66 at each mark. At the smooth identity use terms of degree below eight, obtaining dimension 36. The verifier expands the marked algebra into its nine scalar coordinates and uses only prime-field row operations. At all three primes it finds marked evaluation rank 558, and combined evaluation rank 593.
+
+For the specialization inequality, the marked polynomial retains degree nine and is separable at each test prime. The local relation spaces have exactly their characteristic-zero dimensions, as checked in the reduction: at the marks use the three quadratic initial forms and at $o$ smoothness. Likewise the ambient cubic-multiple space has the expected rank. Unit pivot minors therefore give integral quotient bases locally at each test prime. A nonzero reduced evaluation minor of size 593 lifts to characteristic zero. This proves the upper bound one.
+\end{proof}
+
+\begin{theorem}\label{positive}
+The rational point
+\[
+              Q=-\lambda^{-1}\!\left(\mathcal N\otimes\mathcal K^{-1}\right)
+                     \in J(\Q)
+\]
+has infinite order. In particular the Mordell--Weil rank is positive and the ordinary rational projective matrices on the identity tuple are Zariski dense.
+\end{theorem}
+\begin{proof}
+Use the convention $\phi_L(t)=t_t^*L\otimes L^{-1}$ for translation $t_t$. If $Q=o$ then $\mathcal N\simeq\mathcal K$. Its three sections vanishing to order two at $o$, multiplied by $C_o$, would give three independent sections in Lemma~\ref{jets}. Thus $Q\ne o$. Torsion-freeness implies infinite order, and geometric simplicity implies density of its cyclic subgroup. This also gives $\dim_{\F_2}\operatorname{Sel}^{(2)}(J/\Q)\ge2$, using the already established nonzero degree-one Picard class in $\operatorname{Sha}(J)[2]$ \cite{Descent}.
+\end{proof}
+
+\section{Does the constructed point lift?}
+Let $S$ be the divisor of the unique section of Lemma~\ref{jets}. It is the sum of $C_o$ and a divisor $S'$ of $\mathcal N$ vanishing at least twice at the identity. Choose $b$ geometrically with $2b=-Q$. Then $\mathcal N\simeq t_b^*\mathcal K$. Every divisor in $|\mathcal N|$ is preserved by $P\mapsto -P-2b=Q-P$, by the Kummer map. Thus $S'$ vanishes to order at least two also at $Q$. In particular $Q$ is a second rational singular point of $S$ on the ordinary matrix surface.
+
+\begin{theorem}\label{scale}
+The matrix direction of $Q$ has projective reduction $[1:134:128:55:92:137]$ at 163 in the stated coordinate order, and $\delta(Q)\ne1$. The identity is the unique rational affine lift among the singular points of $S$ on the ordinary locus.
+\end{theorem}
+\begin{proof}
+Choose a primitive 163-integral representative of the global section in the octic quotient basis of the verifier. Its reduction is the unique nonzero kernel line from Lemma~\ref{jets}. On the ordinary chart $S$ and that octic agree as divisors since the marked and exceptional factors are absent. Any rational singular point in this chart reduces projectively to a solution of the three cubics and the octic at which their four-by-six homogeneous derivative matrix has rank at most three. This necessary condition remains valid even at a possibly bad reduction point.
+
+There are 25,505 projective solutions of the three cubic equations over $\F_{163}$; 158 of them satisfy the octic. Exactly two pass the derivative rank condition, namely $o$ and the point in the theorem. The program enumerates all projective charts. For speed, fix $(x,y,h,j)$ up to the first nonzero coordinate. The first cubic is linear in $z$ with coefficient independent of $k$, and its constant term has degree at most two in $k$. If the coefficient is nonzero, substitute for $z$, test the second cubic as a polynomial of degree at most six in $k$ by exact seven-node interpolation, and test the third at every root. If the coefficient vanishes, include every free $z$ at each root of the constant term. The residual chart $x=y=h=j=0$ is enumerated separately.
+
+No second rational point of the octic can reduce to $o$. On the chart $x=1$ three independent Jacobian columns give integral formal parameters on the smooth surface at $o$ over $\Z_{163}$. The global octic has zero terms below degree eight in these parameters, by its vanishing at the characteristic-zero identity. In the two free parameters its leading binary form, evaluated at $(1,t)$ and up to a unit, has ascending coefficients
+\[
+             (101,65,11,101,46,145,22,118,80)\pmod {163}.
+\]
+It factors in degrees two and six, each once, and has nonzero value at $(0,1)$. The verifier obtains the form by implicit substitution to order eight. At any distinct local point reducing to $o$, divide both parameters by their largest common power of 163. Reduction of the octic after dividing by the eighth power of that same scalar would give a projective root of this binary form. There is none. Both parameters zero give $o$ by the local implicit function theorem.
+
+It follows that $Q$ reduces to the other point. Its determinant is $41$ modulo 163, with $41^{54}\equiv104\pmod{163}$. This unit is a noncube. For any rational projective representative a change of scale multiplies its determinant by a cube, so no rational lift exists. This excludes every other rational singular point from the affine tuple by the same reduction. The identity has its given lift.
+\end{proof}
+
+\section{All real points of the octic and its translates}
+The sextic defining $C$ is negative on the entire real projective line
+\cite{Prym,Descent}. Thus $C(\mathbb R)$ is empty, including at infinity.
+This determines the real points of the whole divisor considered above.
+
+\begin{theorem}\label{realpair}
+For every $P\in J(\Q)$ there is a rational section of $\mathcal L$ of
+order at least eight at $P$ whose zero divisor $S_P$ satisfies
+\[
+               S_P(\mathbb R)=\{P,Q-5P\}.
+\]
+When $6P\ne Q$ the construction below specifies the divisor uniquely,
+without a choice of effective quadratic divisor. At $P=o$ it gives the
+unique octic of Lemma~\ref{jets}. Consequently $I_3$ is the only rational
+affine matrix over the entire octic $S_o$.
+\end{theorem}
+
+\begin{proof}
+Write $t_P$ for translation by $P$. In coordinates centered at $P$, the
+bundle left after removing the sextuple curve is
+\[
+ (t_P^*\mathcal L)(-C_o)\simeq
+       \mathcal K\otimes\lambda(6P-Q).
+\]
+Indeed $t_P^*\mathcal L\otimes\mathcal L^{-1}=\lambda(6P)$.
+Choose an effective divisor $a+b$ in the degree-two class
+$K_C+6P-Q$. If $6P\ne Q$, Riemann--Roch gives exactly one effective
+representative over the algebraic closure, so it descends to $\Q$.
+If $6P=Q$, choose the fiber of the hyperelliptic map over any rational
+abscissa. In either case $a,b$ are distinct and exchanged by complex
+conjugation, since $C$ has no real points.
+
+Put $\Theta_a=\{[z-a]:z\in C\}$. For a geometric Weierstrass point $W$
+the translate formula gives
+$\OO(\Theta_a)=t_{a-W}^*\OO(\Theta_W)$. Multiplying the two bundles and
+using $2W\sim K_C$ shows that $\Theta_a+\Theta_b$ has exactly the
+residual bundle displayed above. Both curves contain the origin. The two
+are distinct since the stabilizer of a principal polarization is trivial
+and $a\ne b$. The sum is rational because the unordered pair descends.
+Consequently
+\[
+             S_P=t_P(C_o+\Theta_a+\Theta_b)\in|\mathcal L|
+\]
+has multiplicity at least $6+1+1=8$ at $P$.
+
+The normalization of $C_o$ is $C$, and the only fiber containing more
+than one geometric point lies over $o$: if $2z\sim2z'$ with $z\ne z'$,
+then $2z$ and $2z'$ are canonical divisors. Thus $C_o(\mathbb R)=\{o\}$.
+The two theta curves are complex conjugates, so their real union has real
+points only in their intersection. A point in the intersection has the
+form $[z-a]=[z'-b]$, or $z+b\sim z'+a$. If the two effective divisors
+agree, $a\ne b$ forces $z=a$ and $z'=b$, yielding $o$. Distinct
+linearly equivalent effective quadratics are fibers of the hyperelliptic
+map, so $z=\iota(b)$ and $z'=\iota(a)$, where $\iota$ denotes the
+hyperelliptic involution. This gives $K_C-a-b=Q-6P$. Both displayed
+points actually occur and are rational. Translating gives the asserted
+set, including when its two entries agree. Apply Theorem~\ref{scale} at
+the identity to conclude.
+\end{proof}
+
+\begin{theorem}\label{secondcenter}
+On the entire octic centered at $Q$ there is no rational matrix lifting
+to the affine tuple. The two real points $Q$ and $-4Q$ have projective
+determinants $19$ and $55$, respectively, in the normalized chart
+$x=1$ modulo $79$. Both are noncubes.
+\end{theorem}
+\begin{proof}
+We track $o,Q,-4Q$ through two successive moving sections. At each step
+the rational partner is a singular point, being the intersection of the
+two theta components. Since $Q$ has infinite order, the centers in
+these two steps are distinct from their partners.
+
+There are 6,463 points on the projective three-cubic intersection
+over $\F_{79}$. Exactly 80 lie on the determinant boundary. All 80
+belong to the joining line of the conjugate pair in the degree-two
+factor of the mark polynomial; its other factors have degrees three and
+four. The verifier identifies the line by reducing the six Veronese
+coordinates modulo that quadratic factor. Its two coefficient vectors
+span the row space of the 80 boundary points. The marked pair lifts over
+the unramified quadratic extension by Hensel's lemma, and its joining
+line descends to $\Z_{79}$.
+
+Beginning with the origin, solve the same marked and centered jet
+system as before. Given the reduction of a rational center, its
+order-eight jet matrix reduces to the one at this center over the prime
+field. The resulting ranks are 558 and 593 at both steps, so the section
+constructed in Theorem~\ref{realpair} reduces to the computed kernel
+line. Of the 160 octic zeros at each step, 80 are on the boundary and
+80 are ordinary. The only ordinary singular candidates at each step
+are the consecutive entries in the following sequence:
+\[
+ (1,1,1,0,0,0),\qquad (1,25,25,60,46,17),\qquad
+ (1,16,31,37,31,32).
+\]
+
+Two local checks make the inference global. First, the degree-eight
+binary tangent form at either center has degree eight on the affine
+slope chart and is squarefree modulo 79. A second singular point
+cannot reduce to the center. Take relative smooth parameters at the
+exact $79$-adic center and write the section as a series beginning in
+degree eight. At a distinct singular point in that residue disk, divide
+the two parameters by their maximal common power of 79. In the two
+first partial derivatives, the terms of degree seven would yield a
+common projective zero of the two derivatives of the tangent form,
+impossible for a squarefree binary form of degree eight in
+characteristic 79.
+
+Second, at each of the 80 boundary reductions the gradients of the three
+cubics and the determinant are independent. Take $t=\det X$ as one
+surface parameter in a normalized chart, lifting the point on the
+integral joining line. Locally $t=0$ is that line by smoothness. An
+octic from (1) contains the line twice in characteristic zero, so in
+the completed local ring its equation is $t^2h$ with $h$ integral.
+Indeed the coefficients of $t^0,t^1$ vanish after extension to
+$\Q_{79}$, hence already over $\Z_{79}$. At every one of the 80
+points the intrinsic quadratic term of the reduced octic is nonzero.
+The verifier computes it by restricting the Hessian of the octic,
+after subtracting the linear combination of the three equations that
+kills its gradient, to the two surface tangent parameters. Thus $h$
+is a unit on each residue disk. No ordinary zero can specialize there.
+
+This leaves precisely the stated partner at each step. The two
+nonidentity determinants have $26$th powers $55$ and $23$ modulo 79.
+Theorem~\ref{realpair} exhausts the real points of $S_Q$, proving the
+assertion.
+\end{proof}
+
+The same calculation excludes the next partner $21Q$ and hence all
+affine lifts on $S_{-4Q}$. At 349 there are 132,145 projective points
+and no determinant boundary points over the prime field. Starting at
+$o$, the first two centered sections each have 380 zeros and give the
+unique noncentral singular candidates
+\[
+ (1,317,334,259,171,227),\qquad (1,20,216,319,249,273).
+\]
+The third section has 1,130 zeros and three noncentral singular
+candidates, with determinants $188,77,334$. Their $116$th powers
+modulo 349 are $122,226,226$, respectively. At all three centers
+the jet rank is 593 and the degree-eight tangent form is squarefree.
+The residue-disk argument in Theorem~\ref{secondcenter} therefore
+applies at each step. Every possible reduction of $21Q$ has noncube
+determinant; identifying its individual residue is unnecessary.
+
+There is an arithmetic restriction on iteration of the real two-point
+construction. Write $T(P)=Q-5P$. Its image on the entire Mordell--Weil
+group is the single coset $Q+5J(\Q)$, one of $5^r\ge5$ cosets, where $r$ is the rank. Even allowing
+finitely many initial centers, all their positive iterates lie in this
+one coset. In particular an induction along these orbits cannot exhaust
+the rational points. Starting at $o$, its exponents are exactly
+$(1-(-5)^n)/6$ for $n\ge0$.
+
+\section{Rational self-maps of the affine level}
+Let $V$ denote the ordinary determinant-one surface with the prescribed
+three observations. Its smooth projective model has Albanese $J$, is
+of general type and admits no nonconstant rational map to a curve of
+positive genus \cite{Cover}.
+
+\begin{theorem}\label{selfmaps}
+Every nonconstant rational self-map of $V$ defined over $\Q$ is the
+identity.
+\end{theorem}
+\begin{proof}
+A curve in $V$ maps finitely onto a curve in $J$. Its smooth completion
+has genus at least two since $J$ is simple. An image of dimension one
+would give a rational map from the smooth projective model of $V$ to
+this completion, excluded by its Albanese. A dominant self-map of a
+smooth projective variety of general type is birational: pullback is
+injective, hence bijective, on each space of pluricanonical forms.
+This pullback can be taken on a resolution of the graph using birational
+invariance of pluricanonical sections. For a sufficiently divisible
+pluricanonical system giving a birational image, the map is induced by
+a projective linear automorphism of that image.
+
+The birational map induces an affine automorphism of the Albanese $J$,
+necessarily $x\mapsto t+x$ or $x\mapsto t-x$ since its geometric
+endomorphism ring is $\Z$. It preserves the divisorial branch locus of
+the degree-three function-field extension, which on $J$ consists of
+the nine marked curves. Indeed on $Z$ the determinant has multiplicity
+two at each mark and one on each exceptional, and the exceptionals
+contract to points on $J$ \cite{Cover}. The action of a rational
+automorphism on the nine curves commutes with their full symmetric
+Galois action and therefore fixes each curve. This forces it to fix each
+of the nine points incident with eight curves, each determined by its
+omitted mark. For each of the 36 pairs it also fixes the unique point
+incident with exactly that pair, the image of their joining-line
+exceptional. These are 45 distinct fixed points. A translation with a
+fixed point is the identity. A reflection $x\mapsto t-x$ has exactly
+$2^4=16$ geometric fixed points on an abelian surface. The induced
+automorphism of $J$ is therefore the identity.
+
+Over $\Q(J)$ the cubic extension is generated by a cube root. A
+nontrivial automorphism would put a primitive cube root of unity in
+$\Q(V)$ by taking the ratio of two distinct roots. Geometric
+integrality of $V$ implies that $\Q$ is algebraically closed in
+$\Q(V)$, ruling this out. Hence the self-map is the identity.
+\end{proof}
+
+\section{Which cubic descents from the Jacobian can be unramified?}
+Work over an algebraically closed field of characteristic zero.
+Put $K=\overline\Q(J)$ and let $d$ be the determinant in any rational
+matrix chart. Thus the determinant cover has function field
+$K(\sqrt[3]{d})$. Let $S$ now denote its smooth projective model.
+
+\begin{theorem}
+Suppose adjoining $\sqrt[3]{g}$, for $g\in K^*$, gives an everywhere
+unramified extension of the function field of $S$ (the trivial extension
+is allowed). Then $g=d^a u$ for some $a\in\{0,1,2\}$ and $u\in K^*$
+such that adjoining $\sqrt[3]{u}$ is already unramified over $J$.
+Conversely all such functions give unramified extensions over $S$.
+Hence this construction yields only pullbacks of finite \'etale
+covers of the abelian surface.
+\end{theorem}
+\begin{proof}
+Compute orders modulo three. On $Z$ write $m_i$ for the order of $g$
+on the $i$th strict marked transform, and $e_l$ for its order on
+the $l$th exceptional. Its other orders are zero modulo three: the
+determinant cover is unramified at the generic point of each of those
+divisors, so an order prime to three would survive upstairs.
+At an intersection of a marked curve $x=0$ with an exceptional
+$y=0$ the determinant has local class $x^2 y$, up to a cube in the
+completed fraction field. Here and below regular local coordinates
+and a local trivialization of the hyperplane bundle remove multiples
+of three. Units at a geometric closed point of the completed local
+ring have cube roots. Local factoriality also removes the divisors of
+$g$ with order divisible by three. Thus locally $g$ has class
+$x^{m_i}y^{e_l}$.
+
+The ordinary blowup of the crossing on $Z$ gives the valuation with
+$v(x)=v(y)=1$. It is unramified in the determinant extension:
+$v(x^2y)=3$ and, after removing a cube, one is extracting a cube
+root of a unit in residue characteristic zero. At any extending
+valuation the two orders of $x,y$ remain one. Since the extension
+from $g$ is everywhere unramified on the smooth proper model $S$,
+it is unramified also at this valuation: pull back the finite
+\'etale cover to its valuation ring by properness. Consequently
+\[
+                       m_i+e_l=0\pmod 3
+\]
+at every one of the 144 incidences. The same joining line meets the
+two curves of each pair, forcing all $m_i$ to equal a common $c$.
+Then all $e_l=-c$. The incidence matrix on the nine marked and 45
+exceptional orders has rank 53 over $\mathbb F_3$, as also checked
+in the verifier. Its kernel is generated by the boundary orders of
+$d$, namely $(2,1)$ on the two types of divisors.
+
+Choose $a$ with $2a=c$ modulo three. Now every order of
+$u=g/d^a$ on $J$ is divisible by three. The normalization in
+$\sqrt[3]{u}$ is finite \'etale there: locally the divisor of $u$
+is three times a Cartier divisor, and removing a local cube leaves a
+unit. Pullback to $S$ proves the converse, since $d$ becomes a cube
+on $S$. A connected finite \'etale cover of an abelian variety over
+the algebraic closure is an isogeny after choosing an origin.
+\end{proof}
+
+The real calculation decides the affine question on a divisor and
+gives an intrinsic rule for producing projective partners. The
+self-map theorem rules out producing an affine partner by any
+nonconstant rational self-map of the whole level. Finite collections
+of local cube tests also allow infinitely many nonidentity projective
+points: multiples of $Q$ in a sufficiently deep finite-index subgroup
+are arbitrarily close to $o$ at all the chosen places. Determining
+whether there is any second rational affine matrix requires
+controlling the global cube class outside $S_o\cup S_Q\cup S_{-4Q}$.
+
+\begin{thebibliography}{9}
+\bibitem{Prym} Cubic integer optimization project, \emph{Abelian fibers and a rational Prym model on the primitive nonic}.
+\bibitem{Cover} Cubic integer optimization project, \emph{The determinant-one cover of the nonic identity surface}.
+\bibitem{Descent} Cubic integer optimization project, \emph{The first descent on the nonic identity Jacobian}.
+\bibitem{BL} C. Birkenhake and H. Lange, \emph{Complex Abelian Varieties}, second edition, Springer, 2004, Chapter 10.
+\bibitem{KL} A. L. Knutsen and M. Lelli-Chiesa, \emph{Genus two curves on abelian surfaces}, arXiv:1901.07603.
+\end{thebibliography}
+\end{document}
