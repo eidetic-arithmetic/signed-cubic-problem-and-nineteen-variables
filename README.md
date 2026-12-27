@@ -114,3 +114,8 @@ These check identities and finite examples. They cannot certify the global arith
 ## December 27, 2026 UTC — latest research draft continuation
 
 [Growing path and prime-cycle reductions](research-drafts/three-shifts-large-primes/neighboring-primes-2026-12-26/README.md) — the actual strict simultaneous three-shift lower bound remains open.
+
+## December 27, 2026 UTC — further research draft continuations
+
+- [Common-table and finite-witness arithmetic](research-drafts/full-matrix-gram-obstructions/README.md): c.e.-complete pair constructions, totally real finite-fold quartic definitions under precise arithmetic conditions; not a single-cubic decision theorem.
+- [Forecasting kernels for three shifts](research-drafts/three-shifts-large-primes/neighboring-primes-2026-12-26/README.md): strict simultaneous positivity remains open.
