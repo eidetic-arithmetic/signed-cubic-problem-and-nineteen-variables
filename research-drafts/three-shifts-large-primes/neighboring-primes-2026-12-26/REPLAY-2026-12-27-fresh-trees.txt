@@ -1,0 +1,17 @@
+Pinned Math snapshot 52a29c14fca93c0aeaef5ff135ef8358aecc6e00
+27 December 2026 UTC
+Fresh executions of the original scripts from standard input with python3 -B (no file writes):
+
+check_fresh_prime_trees.py — exit 0
+825 nonzero path determinants
+144 lcm patterns
+8320 charging patterns
+64 threshold triples
+
+
+check_spacing_cubes.py — exit 0
+768 doubling inequalities
+1680 partition samples
+18144 common-prime tests
+
+Finite diagnostics only; no full proof or Lean audit.
