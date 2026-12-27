@@ -1,5 +1,7 @@
 # Moving off a definite node
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 ## Decision theorem
 
 Let $A(X)$ be a rational quadratic polynomial whose homogeneous

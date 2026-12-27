@@ -1,5 +1,7 @@
 # Which shared variables keep the Gram condition?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [The two fixed cubics](shadows.md#the-two-cubics) · [Independent observations](independent.md#the-dichotomy) · [Checks](check_coupled.py)
 
 ## Losing even one linear reading

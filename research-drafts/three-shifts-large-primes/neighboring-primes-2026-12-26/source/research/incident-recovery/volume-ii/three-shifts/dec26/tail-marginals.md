@@ -1,5 +1,7 @@
 # A sufficient test on one neighbor at a time below the square root
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Split primes and two neighboring tails](Split-Prefix.tex#L445) · [Prime lists and the original two scores](prime-forecast.md) · [Rational checks](check_tail_marginals.py)
 
 The strict lower bound follows from a lower estimate for the sum of two **single-site means** on a common sieve population of order $X/\log X$. There is no mixed pair of large primes in the test. All three sites are read through a fixed power strictly below the square root. In one version, cubic labels are needed only through $X^{.406}$. The key is to certify the sign of a remaining prime by the sign of a product of smaller primes, then bound the exceptional two-prime contributions on the actual integers.

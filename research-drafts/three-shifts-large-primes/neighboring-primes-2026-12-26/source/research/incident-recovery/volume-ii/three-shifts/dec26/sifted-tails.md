@@ -1,5 +1,7 @@
 # Two complete large-prime parts on the three-site sieve
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Ordinary comparison for all sites](affine-tails.md) · [Two complete avoidance tests](pair-asymptotic.md) · [Conditional law for clean partitions](pair-partitions.md) · [A count on all three sites](band-survival.md) · [Finite checks](check_sifted_tails.py)
 
 The error in this comparison is relative to the mass of the **joint three-site sieve**. At two of the sites all the prime names and powers above a fixed positive exponent can be tested separately. At the opposite site of a conditional mean one can retain much more, including all of its inert primes at every scale.

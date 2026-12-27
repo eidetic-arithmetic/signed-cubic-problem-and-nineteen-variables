@@ -1,5 +1,7 @@
 # The same centered sum for the third tail and the avoidance atom
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Actual sieve](sifted-tails.md) · [Smooth approximation](smooth-atom.md) · [Adaptive tables](short-tables.md) · [Modulus differencing](band-differencing.md) · [Finite checks](check_joint_remainder.py)
 
 There are two different normalizations. The third large-prime test asks for cancellation relative to the population left by the three small sieves. Exact avoidance needs cancellation, or a one-sided bound, on a smaller scale. Both questions reduce to *the same family of centered trilinear sums*. One can remove all lower-dimensional terms, all short neighboring pairs, and some products beyond the length of the interval. This reduction is uniform even if the divisor coefficients on each site are chosen after seeing the three small-prime profiles.

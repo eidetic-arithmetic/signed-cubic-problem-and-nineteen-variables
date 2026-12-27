@@ -1,5 +1,7 @@
 # A third sieve through $X^{\exp(-C\sqrt{\log\log X})}$
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Two clean sites](pair-asymptotic.md) · [Labeled partitions](pair-partitions.md) · [Finite checks](check_third_centers.py)
 
 Use $X<t\le 2X$, $t\equiv3\bmod108$. For a permutation $i,j,l$ of $0,1,2$ put $w=t-i$, $v=t-j=w+k$, $u=t-l=w+c$. As in the [pair asymptotic](pair-asymptotic.md), let $I$ consist of inert primes outside $6$ in $\mathbb Q(\sqrt[3]2)$, $\rho_Z$ test their avoidance through $Z$, $\rho$ test complete avoidance and $V(Z)=\prod_{p\in I,\ p\le Z}(1-1/p)$. Write

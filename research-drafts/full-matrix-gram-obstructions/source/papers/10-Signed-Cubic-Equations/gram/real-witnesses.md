@@ -1,5 +1,7 @@
 # Finite witnesses for the rational integers in totally real rings of integers
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [The scale family](scale.md#the-two-levels) · [Approximation](approximation.md#the-arithmetic-contrast) · [Checks](check_real_witnesses.py)
 
 ## One polynomial for a fixed totally real field

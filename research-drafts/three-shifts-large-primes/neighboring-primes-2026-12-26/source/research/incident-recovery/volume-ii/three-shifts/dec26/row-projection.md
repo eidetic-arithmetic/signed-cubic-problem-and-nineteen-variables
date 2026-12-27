@@ -1,5 +1,7 @@
 # What survives an opposite multiplicative twist on one row
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The logarithmic rows](inert-ratios.md#the-test-and-its-scale) · [Four distinct affine factors](rough-rows.md#the-variance) · [Pure twists on moving intervals](row-pell.md#pure-twists-on-moving-intervals) · [Finite checks](check_row_projection.py)
 
 There is an unconditional mean-square cancellation theorem on the rows, including **arbitrary subsets of their entries**, after adding a phase at the inert primes. Even a single sign at each inert prime suffices. The only term left is the actual number of clean pairs in each row. Consequently the centered variance of this twist agrees to leading order with the centered variance of those numbers. The proof needs no hypothesis about clean triples.

@@ -1,5 +1,7 @@
 # A finite-fold definition along infinite totally real towers
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Every fixed totally real field](real-witnesses.md#one-polynomial-for-a-fixed-totally-real-field) · [The scale family](scale.md#the-two-levels) · [Checks](check_stable_witnesses.py)
 
 ## Uniformity from a rank-one curve

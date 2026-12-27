@@ -1,5 +1,7 @@
 # A single opposite twist at logarithmic multipliers
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Variance on rough rows](rough-rows.md#the-variance) · [Clean pairs on the exact profiles](giant.md#two-completely-clean-sites-with-a-prescribed-site-carrying-a-prime-above-the-square-root) · [Finite checks](check_inert_ratios.py)
 
 Write $D(n)=\prod_{r\in I} r^{v_r(n)}$ for the inert part, including $D(n)=1$ when $n$ is clean. The completely multiplicative function used here is

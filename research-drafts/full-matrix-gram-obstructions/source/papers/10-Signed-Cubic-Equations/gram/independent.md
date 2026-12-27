@@ -1,5 +1,7 @@
 # Classifying every linear observation of independent cubic blocks
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [One fixed pair](shadows.md#the-two-cubics) · [The orbit construction](orbit.md#eight-commuting-words-and-one-hyperplane) · [Exact checks](check_independent.py)
 
 ## The dichotomy

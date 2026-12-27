@@ -1,5 +1,7 @@
 # The factorization at one clean site given almost all of the other
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Clean-pair asymptotics](pair-asymptotic.md) · [The divisor comparison](pair-transfer.md#the-comparison) · [Earlier single-site partition law](full-inert-parts.md#the-mass-of-inert-primes-and-the-largest-one) · [Finite checks](check_pair_partitions.py)
 
 Choose $t$ uniformly among the parameters counted in (1) or (2) of the [pair theorem](pair-asymptotic.md). Thus $X<t\le2X$, $t\equiv3\bmod108$, $w=t-i$ and $v=t-j$ have no inert prime factors, and the remaining $u=t-l$ may be required to have none through $B=(\log X)^D$ for any fixed $D>0$. Put $B=1$ if this last condition is absent. Use $L=\log X$.

@@ -1,5 +1,7 @@
 # The three inert parts near zero and the two marginal scores
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The affine comparison](affine-tails.md) · [The exact sufficient test and its constants](tail-marginals.md) · [Earlier simultaneous bound on the inert parts](full-inert-parts.md) · [Finite checks](check_relaxed_marginals.py)
 
 Take $t$ uniform on $X<t\le2X$, $t\equiv3\bmod108$. Write $n_i=(t-i)/(3-i)$, $L=\log X$, $\alpha=1/3$, and

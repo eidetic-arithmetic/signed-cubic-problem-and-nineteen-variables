@@ -1,5 +1,7 @@
 # Clean pairs with prescribed factors and the determinant after squaring
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Four tests](Four-tests.md) · [Thread](../README.md) · [Pair sieve](../Three-Consecutive-Cubic-Norms.tex#L6836)
 
 There is a positive result for sharing **proper factors** of the three shifted integers. One can prescribe small products of allowed primes on all three sites, even in separate intervals with bounded prime reciprocal sums, and retain a fully clean pair and a third sieve. The estimate allows arbitrary selections of the tuples of products. We use it to produce the exact determinant equation with many different large obstructing primes at a common cofactor if the clean triple is missing. Retaining one *fixed* large obstruction through the Cauchy step has a different effect. It forces the two marks to be identical.

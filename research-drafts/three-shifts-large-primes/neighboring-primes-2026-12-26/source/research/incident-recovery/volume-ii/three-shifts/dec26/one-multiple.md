@@ -1,5 +1,7 @@
 # One sampled multiple per prime suffices
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Two remaining prime labels](prime-forecast.md#two-primes-to-decide-on-three-integers) · [The two scores](prime-forecast.md#a-one-sided-test-on-prime-names) · [Finite checks](check_one_multiple.py)
 
 Use the notation and the fixed rational $\gamma>0$ of the [two-prime theorem](prime-forecast.md). Under failure one can select the primes in its inverse conclusion by a single test per prime. Even the number of cubic labels needed above an arbitrarily small fixed power of the height is bounded. The names queried can be specified together before seeing any of those labels.

@@ -1,5 +1,7 @@
 # A Pell equation for near equalities of opposite inert ratios
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The logarithmic rows](inert-ratios.md#the-test-and-its-scale) · [A fixed twist at ordinary frequencies](row-projection.md#projection-onto-the-clean-entries) · [Finite checks](check_row_pell.py)
 
 An interval of frequencies of length $X^{1/2+\epsilon}$, anywhere on the real line, suffices to remove every nonclean contribution from the row mean in mean square for the **pure** twist $D(n)^{i\tau}$. Here $D$ is the entire inert part in $\mathbb Q(\sqrt[3]2)$, omitting two and three. The key is a bound for near equalities of the ratios at distinct multipliers. Comparing two integral matrices of determinant $-2$ produces a second determinant and a binary quadratic equation with nonzero right side.

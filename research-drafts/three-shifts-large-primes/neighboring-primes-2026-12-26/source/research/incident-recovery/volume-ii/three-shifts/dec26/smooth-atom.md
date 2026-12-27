@@ -1,5 +1,7 @@
 # Smooth divisor sums at the product-one event
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Three shifts](HANDOFF.md) · [Pair truncation](pair-asymptotic.md#approximating-the-clean-test) · [Why weak limits lose the atom](relaxed-marginals.md#what-remains-at-the-atom) · [Checks](check_smooth_atom.py)
 
 Smooth the Möbius sum at the **same** level $X^{1-a}$ on all three sites. The product approximates strict avoidance with absolute error $O(a^{1/3}X/\log X)$ summed over actual rows. There is no preliminary small-prime sieve. The approximation allows every additional bounded weight, including a joint reading of all the factorizations.

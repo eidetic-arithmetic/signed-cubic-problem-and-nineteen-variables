@@ -1,5 +1,7 @@
 # Coupling the displacements across every group
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Fixed cubics](shadows.md#the-two-cubics) · [Groupwise linear test](coupled.md#the-general-classification) · [Exact checks](check_common_table.py)
 
 ## The common table theorem

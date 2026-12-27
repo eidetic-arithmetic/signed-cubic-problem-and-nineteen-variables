@@ -1,5 +1,7 @@
 # The walk length paid by a raw dilation graph
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The third-sieve estimate](third-centers.md#averaging-the-root) · [The localized pairing](third-centers.md#returning-to-the-original-shifts) · [The different signed comparison family](pair-transfer.md#the-physical-pairing) · [Finite checks](check_third_length.py)
 
 The third-sieve argument uses a walk of length $2R$ with $R=\exp(O(\sqrt{\log\log X}))$. A matching lower bound on this scale holds for a step in the proof. We give it relative to the **actual unsigned mass** of the bilinear form. It does not depend on the sizes of the endpoint norms or on upper bounds for the number of walks.

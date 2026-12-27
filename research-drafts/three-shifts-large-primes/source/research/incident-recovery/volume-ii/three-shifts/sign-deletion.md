@@ -1,5 +1,7 @@
 # Which sign information can a hidden failure retain?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Three shifts](HANDOFF-2026-12-26.md) · [Weighted labels](Weighted-labels.md#hiding-a-bad-label-on-one-list) · [Large primes in the integers](cofactor-moments.md)
 
 For a prime outside $6$, write $S,I,T$ for split, inert and transposition. The reference probabilities are $1/6,2/6,3/6$. Only $I$ fails. The quadratic character modulo three is $+1$ on $S,I$ and $-1$ on $T$. In the regular progression each normalized shift is $1\bmod3$.

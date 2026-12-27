@@ -1,5 +1,7 @@
 # How many rows can a quadratic projection see?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The character chain](fixed.md#a-chain-of-quadratic-characters) · [Handoff](HANDOFF-2026-12-26.md)
 
 ## A projection theorem including division

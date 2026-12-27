@@ -1,5 +1,7 @@
 # One false system defeats every cubic vanishing on its rational solutions
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Gram guide](README.md) · [Earlier score theorem](fixed.md#statement)
 
 ## The theorem

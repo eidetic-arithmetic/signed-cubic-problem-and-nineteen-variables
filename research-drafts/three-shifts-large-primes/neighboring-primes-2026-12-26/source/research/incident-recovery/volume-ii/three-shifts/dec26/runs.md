@@ -1,5 +1,7 @@
 # Arbitrarily long runs of single-prime repairs in a finite family
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Fixed-depth repairs](refresh.md#histories-with-changes-of-sign) · [Permanent block repairs](core.md#statement)
 
 Fix a positive integer $d$. If the triple lower bound fails, one can make **$d$ consecutive single-prime repairs, one block repair, then repeat indefinitely at that same $X$**. Every single-prime step permits any inert prime present, including one below the square root. At the block step any failed site may be chosen, and there are several choices of an actual large factor to retain there. The proof allows $d$ to be as large as desired before choosing the small powers and taking $X$ large.

@@ -1,5 +1,7 @@
 # Inert divisor tests to level one at a neighboring site
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Application to the clean pair and a third sieve](pair-asymptotic.md) · [Earlier level $.53$](full-pascadi.md#a-trilinear-comparison) · [Finite checks](check_pair_transfer.py)
 
 The new comparison can read arbitrary weights on inert divisors of one integer up to $X^{1-\epsilon}$ against a full clean test on its neighbor. It uses a weight between zero and one which can be removed on the populations needed for the application. A third divisor of logarithmic size is permitted. The proof chooses dilation primes preserving the clean conditions and the progression, writes the third-site test using opposite character twists, and uses the length of the free integer left over after taking a long divisor.

@@ -1,5 +1,7 @@
 # Removing the extra test on the quinary block
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Decision with the critical point test](rank-one.md#the-decision) · [Short divisor estimate](strip.md#the-estimate)
 
 ## The full rank-one coupling

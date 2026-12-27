@@ -1,5 +1,7 @@
 # Which mixed moments can lose the top coefficient?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The common count and first inert hit](band-survival.md) · [Two large-prime parts after the three sieves](sifted-tails.md) · [One prime left free](Split-Prefix.tex#L216) · [Finite checks](check_band_mixed.py)
 
 Use all notation from [the band test](band-survival.md#the-two-intervals), in particular $k\ge2$, sufficiently small fixed $\delta>0$, $Y=X^\delta$, $D=X/108$, $V=V_3$ and $v=V_1$. For $0\le r_i\le k$ put

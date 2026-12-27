@@ -1,5 +1,7 @@
 # Singular values of the list matrix and a prime kernel by partial trace
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [The arithmetic matrix](subpower-forecast.md#the-matrix) · [Its quadratic estimate](subpower-forecast.md#the-quadratic-bound) · [Short-family criterion](short-forecast.md) · [Finite checks](check_spectral_forecast.py)
 
 An upper bound for squares of separated sums controls the singular values of a positive matrix after a small deletion. The argument normalizes the singular vectors by the square root of their **joint** pointwise length. The resulting two Gram matrices have bounded Hilbert–Schmidt norms even for singular vectors of arbitrarily large supremum.

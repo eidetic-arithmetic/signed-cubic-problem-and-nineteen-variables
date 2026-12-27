@@ -1,5 +1,10 @@
 # Prime repairs and multiplicative tests beyond the square root
 
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
+Attribution-only edition: mathematical text unchanged; original source identities and original public edition retained at [`6079e4d5f9dd`](https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/tree/6079e4d5f9ddc035b46cb32cdacf6b58131fb474). The [credit-edition register](../../../CREDIT-EDITION-2026-12-27.tsv) maps original and credited public files. Existing source registers identify the original, not the edited credit line.
+
 **Dated research draft — 26 December 2026.** Jason Gray mathematics programme.
 
 Under the stated failed-triple-lower-bound hypothesis, an exact finite family in a single interval allows arbitrarily repeated repairs: arbitrarily long prescribed runs of single-prime moves alternating with block moves. The signed dispersion comparison extends to one neighboring prime above sqrt(2X) through X^.503, or two separately named neighboring primes with joint product above sqrt(X). The final result gives a uniform total-variation error O_A(zeta^A X/log X), in the stated limiting sense, for a bounded multiplicative function on the whole tested integer; the function may be complete inert-prime avoidance. The cofactor can also be read after erasing one transposition prime in the range stated in the manuscript. This does not prove unrestricted cleanliness on all three shifts. Two original finite regression checkers supplied, not a verification of the analytic argument; no independent specialist or Lean audit.

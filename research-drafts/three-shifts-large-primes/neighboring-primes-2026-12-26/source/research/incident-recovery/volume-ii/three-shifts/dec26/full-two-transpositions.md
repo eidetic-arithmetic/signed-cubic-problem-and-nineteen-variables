@@ -1,5 +1,7 @@
 # Prescribing two transposition primes above the square root
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The single transposition identity](full-transposition.md#detecting-a-single-transposition) · [Two allowed classes among three large primes](../cofactor-moments.md) · [Rough divisor comparison](cubic-trace.md#rough-complementary-divisors)
 
 Keep the [notation of the single-site result](full-transposition.md), in particular $t\equiv3\pmod{108}$, $X<t\le2X$, $n_l=(t-l)/(3-l)$, $y=X^\zeta$, and $T$ the transposition primes. Choose two sites $j,k$ in advance. Let $b_l$ be the entire part of $n_l$ supported through $y$ and $z_l=n_l/b_l$.

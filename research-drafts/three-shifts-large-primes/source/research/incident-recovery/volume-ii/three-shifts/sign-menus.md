@@ -1,5 +1,7 @@
 # The last inert prime after revealing every small factor
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Exact profiles](sign-profile.md) · [The earlier adaptive estimate](../Three-Consecutive-Cubic-Norms.tex#L3024) · [Three shifts](HANDOFF-2026-12-26.md)
 
 Use the notation of [the profile theorem](sign-profile.md). At site $i$ let $S_i(\mathbf m,p)$ count the parameters with exact profile $\mathbf m$, one inert factor $p>w=X^{1/4}$ at $i$, of exponent one, and none elsewhere. Write $u_p=\log p/L$.

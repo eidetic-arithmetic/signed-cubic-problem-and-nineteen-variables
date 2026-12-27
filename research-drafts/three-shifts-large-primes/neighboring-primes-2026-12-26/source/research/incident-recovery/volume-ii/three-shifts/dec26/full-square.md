@@ -1,5 +1,7 @@
 # A sharp single-site limit for the common Selberg square
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The marked estimate](../../Arithmetic-Records.tex#L715) · [A successful asymmetric use of two sieves](full-pascadi.md) · [An obstruction for abstract labels](../Weighted-labels.md)
 
 Use $X<t\le2X$ with $t\equiv3\bmod108$, $n_i=(t-i)/(3-i)$ and $I$ the inert primes above three in $\mathbb Q(\sqrt[3]2)$. Write $K_i$ for the indicator that $n_i$ has no inert prime factor. Fix $0<\epsilon<1/4$. Consider

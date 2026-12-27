@@ -1,5 +1,7 @@
 # Changing a large prime while prescribing both neighboring factorizations
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Three shifts](../HANDOFF-2026-12-26.md) · [Earlier replacement theorem](../../Three-Consecutive-Cubic-Norms.tex#L3217) · [Earlier adaptive estimate](../sign-menus.md#summing-the-discrepancies)
 
 At one site leave **one prime** free. Read the entire rest of that integer, and the exact small parts of both other integers. The following estimates allow an arbitrary table on these data. They let us keep the two small parts unchanged while replacing an inert prime by a split one. Alternatively we can prescribe new parts on either or both neighbors. In particular the prime replaced in a second move can be on a site whose residual sign was chosen in the first.

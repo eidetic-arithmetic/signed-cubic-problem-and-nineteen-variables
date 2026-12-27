@@ -1,5 +1,7 @@
 # Integral specialization after discarding one row
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Projection with division](forget.md#a-projection-theorem-including-division) · [The original chain](fixed.md#a-chain-of-quadratic-characters)
 
 ## One omitted character

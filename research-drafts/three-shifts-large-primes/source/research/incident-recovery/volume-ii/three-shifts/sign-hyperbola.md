@@ -1,5 +1,7 @@
 # A quadratic divisor test at the half level
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Three-shift handoff](HANDOFF-2026-12-26.md) · [Prime log weights](cofactor-moments.md) · [The fixed-list model](Weighted-labels.md)
 
 Let $\chi$ be the nonprincipal quadratic character modulo three and $r=1*\chi$. The function $r$ is nonnegative. Its value at a prime outside $6$ is two for a split or inert prime in $\mathbb Q(\sqrt[3]2)$ and zero for a transposition. The character thus distinguishes a class the inert-prime sieve does not reject.

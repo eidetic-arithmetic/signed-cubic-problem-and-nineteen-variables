@@ -1,5 +1,7 @@
 # Two clean sites with a transposition above the square root and a split cofactor
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Prime of unspecified allowed class](giant.md) · [Transposition with unrestricted positive-sign cofactor](full-transposition.md) · [Pascadi, Corollary 4.10](https://arxiv.org/pdf/2611.34917#page=45)
 
 Use $X<t\le2X$, $t\equiv3\pmod{108}$, $g_l=3-l$, $n_l=(t-l)/g_l$, $Q_l=108/g_l$, and permute $i,j,k$ arbitrarily. Use $I,S,T$ for inert, split and transposition primes above three in $\mathbb Q(\sqrt[3]2)$. Write $G=S\cup T$, $\chi$ for the quadratic character modulo three, $\rho$ for complete avoidance of $I$ and $L=\log X$.

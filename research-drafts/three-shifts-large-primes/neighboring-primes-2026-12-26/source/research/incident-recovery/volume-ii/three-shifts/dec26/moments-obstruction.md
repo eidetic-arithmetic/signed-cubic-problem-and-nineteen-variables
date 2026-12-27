@@ -1,5 +1,7 @@
 # A coupling preserving the signed moments at the available levels
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 Normalize the positive one-site measure of the inert list in [the projection calculation](inert-projection.md#the-one-site-conditional-expectation) to total mass one at sufficiently small fixed $\delta$. Write $p$ for its normalized empty-list mass. Only ratios to that mass enter the construction. Give a monomial in the three actual signed polynomials $P_1,P_2,P_3$ cost $\sum_j a_j e_j$ for exponents $e_j$.
 
 **Theorem.** There exists a positive coupling of three copies of this law with zero mass at the triple of empty lists. Every pair has exactly the product law. The following means are identical to their values under the independent product law.

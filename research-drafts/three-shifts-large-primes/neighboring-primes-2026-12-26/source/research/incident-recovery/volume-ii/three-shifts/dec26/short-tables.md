@@ -1,5 +1,7 @@
 # One unrestricted tail against two short divisor tests
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 An arbitrary complete large-prime part can be read together with two divisor prescriptions on the other sites. Their **combined** product may reach $X^{1/2-\epsilon}$. The [stronger form](#joint-inert-profiles-arbitrary-short-tables-and-absolute-variation) allows the two prescriptions to be selected jointly after seeing every small inert hit at all three sites.
 
 Use $\mathcal A_y,w,v,u,L,Y$ from [the two-site theorem](sifted-tails.md#statement), and write $v=w+k,u=w+c$ with $k,c,c-k$ nonzero of absolute value at most two. Fix $\eta,\epsilon>0$. Choose $D,E\ge1$ with $DE\le X^{1/2-\epsilon}$, and let

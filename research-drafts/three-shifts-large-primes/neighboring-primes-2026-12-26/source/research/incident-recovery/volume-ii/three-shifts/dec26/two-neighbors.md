@@ -1,5 +1,7 @@
 # Two simultaneous prime divisors beyond the half level
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December · [One large neighboring prime](beyond-half.md) · [Periodic shifts in the three-modulus problem](../../Simultaneous-Cubic-Fibres/balanced/balanced-ranges.tex#L87)
 
 Let $X<t\le2X$, $t\equiv3\pmod{108}$, $n_i=(t-i)/g_i$ with $g_i=3-i$, and permute $i,j,k$. Use $I,S,T$ for the inert, split and transposition classes in $\mathbb Q(\sqrt[3]2)$. Call a positive integer clean if it has no inert prime factor. Put $L=\log X$.

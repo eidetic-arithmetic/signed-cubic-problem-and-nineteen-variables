@@ -1,5 +1,7 @@
 # One quadratic test of the cubic labels on large primes
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [List matrix and quadratic estimate](subpower-forecast.md#the-quadratic-bound) · [The forecast with vanishing split fraction](subpower-forecast.md#the-theorem) · [Finite checks](check_short_forecast.py)
 
 A single positive semidefinite kernel of rank $(\log X)^{o(1)}$ suffices for the strict lower bound. It is specified by the ordinary factorizations and the cubic table through an arbitrarily small fixed power of $X$. The two primes it tests exceed $X^{.39}$. Any fixed inverse log power bound for the off-diagonal sum below suffices. This uses a weaker prediction than the [vanishing split fraction](subpower-forecast.md#the-theorem) and reduces the **number of tests** to the scale of the earlier number of bits.

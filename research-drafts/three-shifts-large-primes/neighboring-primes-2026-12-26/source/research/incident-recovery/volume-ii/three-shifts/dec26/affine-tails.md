@@ -1,5 +1,7 @@
 # Independent large prime factors at any fixed number of affine forms
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The three shifts and their scores](tail-marginals.md) · [Consequence for the means](relaxed-marginals.md) · [Two full clean sites](pair-asymptotic.md)
 
 For $Y\ge 1$ put $R_Y(m)=\prod_{p>Y}p^{v_p(m)}$. Fix pairwise nonproportional integer affine forms $L_i(n)=a_i n+b_i$ with $a_i>0$, $1\le i\le k$. Fix $\eta>0$ and a bounded periodic function $c$. Write $\mathbb E_X$ for the uniform average over integers in $(X,2X]$.

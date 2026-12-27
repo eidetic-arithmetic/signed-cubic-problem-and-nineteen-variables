@@ -1,5 +1,7 @@
 # A full matrix cannot remove the Gram guard
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 25 December 2026
 
 ## The question

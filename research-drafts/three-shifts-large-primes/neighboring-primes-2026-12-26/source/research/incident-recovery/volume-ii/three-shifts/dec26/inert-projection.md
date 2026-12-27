@@ -1,5 +1,7 @@
 # A missing clean triple must change the inert partitions at fixed total mass
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The three shifts](HANDOFF.md) · [A one-site beta law](relaxed-marginals.md) · [One free prime](Split-Prefix.tex#L216) · [Rational certificate](check_inert_projection.py)
 
 A test of the *internal partition* of the inert part suffices, even if the joint law of its three total sizes is left completely free. On the sparse population below, truncated Möbius sums have computable mixed means. Replace each sum by its one-site conditional mean given the logarithm of the entire inert part. If the strict lower bound fails, this operation changes at least one of the mixed means by more than $.0003$ in the indicated normalization.

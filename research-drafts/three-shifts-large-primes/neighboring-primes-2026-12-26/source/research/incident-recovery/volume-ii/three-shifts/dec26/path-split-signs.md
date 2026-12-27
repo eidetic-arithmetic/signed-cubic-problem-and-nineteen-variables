@@ -1,5 +1,7 @@
 # A sign on the split primes at a logarithmic modulus
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Alternating paths](free-paths.md#the-moment) · [The larger characters on individual primes](path-characters.md#the-joint-sign-law) · [Checks](check_path_split_signs.py)
 
 For the growing path criterion we can use **one quadratic character of logarithmic conductor**, applied only to the completely split part above the free factors. Center at its own ordinary mean on the chosen population. Every tested position uses the same sign. The selection of the population above the small sieve needs just the products of primes **one modulo three**, without any splitting distinction. No inert test above the small sieve is used in selecting the paths or centering the signs.

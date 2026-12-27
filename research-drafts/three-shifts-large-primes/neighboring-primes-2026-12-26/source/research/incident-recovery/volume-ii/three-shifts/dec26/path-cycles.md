@@ -1,5 +1,7 @@
 # Closed paths with no endpoint readings and no repeated large primes
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Entire-part changes](path-mean-bound.md) · [Open paths](free-paths.md) · [Checks](check_path_cycles.py)
 
 A trace removes **both endpoint readings**. The only test beyond a fixed small power of the height is at the same site $C$ at every step. The path closes at the starting integer and has length comparable to $\log X$. All tested integers and all changing divisors have pairwise disjoint supports above $\exp((\log X)^{3/4})$. Every step is nontrivial.

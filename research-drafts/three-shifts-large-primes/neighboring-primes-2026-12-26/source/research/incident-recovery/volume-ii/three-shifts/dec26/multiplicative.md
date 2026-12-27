@@ -1,5 +1,7 @@
 # An unrestricted multiplicative test against neighboring primes past the square root
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December · [One neighboring prime](beyond-half.md) · [Two separate neighboring primes](two-neighbors.md) · [One-prime deletion](refresh.md)
 
 The comparison here takes **all** parameters in the small-prime sieve. There is no prime-size hypothesis, factorization hypothesis or special choice of cofactor at the site being tested. The multiplicative function may vary with $X$ and need not have a computable mean.

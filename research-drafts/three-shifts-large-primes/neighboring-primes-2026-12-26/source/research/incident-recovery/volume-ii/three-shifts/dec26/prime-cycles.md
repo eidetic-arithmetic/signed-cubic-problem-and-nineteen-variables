@@ -1,5 +1,7 @@
 # A signed cycle of ordinary primes, with the cubic test below any prescribed power
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Closed trace](path-cycles.md) · [Simple cycles](path-cycle-cofactors.md) · [Named giant factors](pair-partitions.md) · [One band](band-survival.md) · [Checks](check_prime_cycles.py)
 
 The retained cofactors of a closed path can all be **ordinary primes two modulo three above $X^{1-\epsilon}$**. They can even belong to prescribed sets of prime names. The transient integer labels are below $X^\epsilon$. The reading at the third site is a centered function of a small initial sieve and the count of ordinary primes two modulo three in a single interval below $X^\epsilon$. No cubic splitting test above the initial sieve is used anywhere.

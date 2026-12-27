@@ -1,5 +1,7 @@
 # Strong approximation away from each finite place and failure at infinity
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [The scale family](scale.md#the-two-levels) · [Checks](check_approximation.py)
 
 ## The arithmetic contrast

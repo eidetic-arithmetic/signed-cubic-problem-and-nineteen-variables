@@ -1,5 +1,7 @@
 # A bound for the frequency mean of the growing signed moments
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [The unsieved frequency test](path-frequencies.md) · [The alternating changes](free-paths.md) · [Checks](check_path_mean_bound.py)
 
 We give an **upper bound** for the growing signed moments on paths with no repeated large prime. At length $2s$, $s=\lfloor(\log X)^{1/4}\rfloor$, the $2s$-th root of the frequency mean is

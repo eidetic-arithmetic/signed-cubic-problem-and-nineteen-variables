@@ -1,5 +1,7 @@
 # How little probability must move to erase the clean triple?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The complete-list construction](inert-hiding.md) · [The half-weight lemma](../Weighted-labels.md#hiding-a-bad-label-on-one-list) · [Three signed columns](moments-obstruction.md) · [The arithmetic sum](joint-remainder.md#the-exact-atom) · [Exact checks](check_inert_localization.py)
 
 There is a law on the **unconditioned** one-site inert lists, with all pair laws correct, which erases the clean triple at the cost of moving only a constant times its own mass. It preserves arbitrary sublist tests through any fixed weight below a half on two sites, even against the entire remaining site. All the changes can be made inside one fixed, much sparser joint sieve. The same change works consistently at every smaller cutoff.

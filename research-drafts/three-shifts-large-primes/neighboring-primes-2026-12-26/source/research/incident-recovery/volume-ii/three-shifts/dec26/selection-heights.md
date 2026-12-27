@@ -1,5 +1,7 @@
 # Counting integral values over the coefficient curves
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The theorem and the coefficient surface](cubic-selections.md#what-is-counted)
 
 Keep [the notation of (1)–(5)](cubic-selections.md#measuring-coincident-roots). A base point is denoted by $y\in B(\mathbf Q)$, with $s(y)\ne0$. Use the same primitive integral scaling for all six entries and $x$, and put

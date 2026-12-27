@@ -1,5 +1,7 @@
 # A unique transposition above the square root next to a clean integer
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Quadratic divisor comparison](cubic-trace.md#rough-complementary-divisors) · [A large prime on a clean pair](giant.md) · [Small parts](../sign-profile.md)
 
 Write $X<t\le2X$, $t\equiv3\pmod {108}$, $g_i=3-i$, $n_i=(t-i)/g_i$, $Q_i=108/g_i$, $L=\log X$. Permute $i,j,k$ arbitrarily. Use $I,S,T$ for the inert, split and transposition primes of $\mathbb Q(\sqrt[3]2)$ above three, and $G=S\cup T$. Thus the character $\chi$ modulo three is negative exactly on $T$. Write $\rho$ for complete avoidance of $I$ and $R=1*\chi$.

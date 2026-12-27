@@ -1,5 +1,7 @@
 # Two completely clean sites with a prescribed site carrying a prime above the square root
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [One-exception profile inequality](../sign-profile.md) · [Earlier lower bound for a clean pair](../../Arithmetic-Records.tex#L856) · [Cubic trace and parity](cubic-trace.md)
 
 Fix any permutation $i,j,k$ of the three positions. Write $X<t\le2X$, $t\equiv3\pmod{108}$, $g_i=3-i$, $n_i=(t-i)/g_i$, $L=\log X$. Write $I$ for the inert primes of $\mathbb Q(\sqrt[3]2)$ and $G$ for the other primes above three. An integer is clean if it has **no** inert prime divisor.

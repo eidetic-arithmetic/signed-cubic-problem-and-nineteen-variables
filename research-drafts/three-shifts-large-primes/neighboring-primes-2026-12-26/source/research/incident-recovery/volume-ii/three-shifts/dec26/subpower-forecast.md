@@ -1,5 +1,7 @@
 # Predicting large inert primes from a subpower table
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Two earlier scores](prime-forecast.md) · [A certified first site](tail-marginals.md#a-certified-prime-at-the-first-site) · [Comparison at two sites](pair-transfer.md#the-comparison) · [A third sieve](third-centers.md#centering-an-arbitrary-test) · [Finite checks](check_subpower_forecast.py)
 
 A failure of the strict bound forces predictions of inert primes above $X^{.39}$ from the ordinary prime factorizations and a cubic table through $X^{o(1)}$. The extra information specifying which prediction to use costs $(\log X)^{o(1)}$ bits. The predictions cover positive reciprocal mass with vanishing split mass. We can keep the same predictions on all the dyadic intervals at once.

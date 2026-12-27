@@ -1,5 +1,7 @@
 # A finite family closed under repeated repairs
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [One-prime estimates](refresh.md#counts-after-deleting-one-prime) · [The earlier fixed-depth trees](../../Iterating-Prime-Replacement.md#1-the-state-that-survives)
 
 Suppose strict successes have negligible mass. The following result gives a set of integers in a **single finite interval** in which repairs can continue forever. One can keep a chosen divisor of size below the square root at the site being repaired. The repair replaces the whole remaining rough part there by one prime. When the inert prime exceeds the square root by a fixed power one can replace just that prime, keeping everything else at its site.

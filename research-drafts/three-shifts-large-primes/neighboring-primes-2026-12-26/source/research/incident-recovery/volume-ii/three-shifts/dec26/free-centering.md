@@ -1,5 +1,7 @@
 # A joint local law after fixing all but one factor
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Free integer factors](free-factors.md#the-sums) · [The two long tests](two-power-tails.md#statement) · [Checks](check_free_centering.py)
 
 All small prime hits on both neighbors can be resampled jointly, retaining the hits at the given site. One can also prescribe a moving residue outside those primes, summed over moduli almost as large as the guaranteed length of the free factor. This works on individual summands with arbitrary bounded weights on the other factors. After summing these factors, a relative estimate at the sparse masks allows **all three sites to be centered simultaneously**.

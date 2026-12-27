@@ -1,5 +1,7 @@
 # Four prime poles on the same rational cubic surface
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 ## An integral comparison
 
 Write $S$ for a smooth cubic surface over $\mathbb Q$ defined by the homogenization of an integral ternary cubic $f$, and $D$ for a smooth section by the plane at infinity. Call a rational affine point a prime pole if its least common denominator is a prime. At a prime of good reduction of the pair use the given integral coordinates.

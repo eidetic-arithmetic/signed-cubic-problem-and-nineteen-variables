@@ -1,5 +1,7 @@
 # Cubic trace cancellation with a fully clean neighbor and a third sieve
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December · [The nonabelian term in the inert indicator](../../A-Taxonomy-of-Approaches-to-Three-Cubic-Norms.md#L205) · [Integral Eisenstein action](../../Three-Consecutive-Cubic-Norms.tex#L213) · [Erasing one transposition](multiplicative.md)
 
 Put $X<t\le2X$, $t\equiv3\pmod{108}$, $n_i=(t-i)/g_i$ with $g_i=3-i$. Permute $i,j,k$ arbitrarily. Use $I,S,T$ for inert, completely split and transposition primes of $\mathbb Q(\sqrt[3]2)$ outside six. Write $\rho$ for complete avoidance of inert primes. Fix

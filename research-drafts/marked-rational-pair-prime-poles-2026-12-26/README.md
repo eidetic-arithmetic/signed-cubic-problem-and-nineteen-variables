@@ -1,5 +1,10 @@
 # Four prime poles on the same rational cubic surface — research draft
 
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
+Attribution-only edition: mathematical text unchanged; original source identities and original public edition retained at [`6079e4d5f9dd`](https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/tree/6079e4d5f9ddc035b46cb32cdacf6b58131fb474). The [credit-edition register](../../CREDIT-EDITION-2026-12-27.tsv) maps original and credited public files. Existing source registers identify the original, not the edited credit line.
+
 **Written-proof research draft — December 26, 2026 (UTC).** Companion to the [eight-variable frontier](../eight-variable-frontier/README.md), not a revision of the earlier manuscript. [Read the exact proof note](same-pair.md).
 
 The original note was committed on **December 26 at 06:05:20 UTC** in Math commit `00631fe9ac7cdd6dd71d7530d6c5b2d1e1114122`. This copy is pinned at `191b2824f37144f0df3b63ff707944ffa0c1eb50`; source Git and SHA-256 identities appear in [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv). The native source format is Markdown; no separate PDF or TeX manuscript or dedicated finite checker accompanied this note.

@@ -1,5 +1,7 @@
 # What two complete opposite tails determine
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 Separate tests of the two opposite tails are an essential restriction in the three-shift question. A single joint **bit** of those tails can almost always predict the answer at the remaining site when the lower exponent is small. The last section gives a rank bound for writing this lookup as a sum of products.
 
 Use the notation of [the two-site theorem](sifted-tails.md#statement). In particular, $X<t\le 2X$, $t\equiv3\bmod108$, $w,v,u$ is any ordering of $t,t-1,t-2$, $L=\log X$, and $\mathcal A_y$ is the joint three-site sieve. Write $\mathbb P_y$ for its uniform law. Fix small $\eta>0$ and put $R(n)=\prod_{p>X^\eta}p^{v_p(n)}$. All assertions with $o_X(1)$ below are uniform for $1\le y\le Y$ and take $X\to\infty$ at fixed $\eta$. Constants in the exponent $O(1/\eta)$ are absolute unless otherwise indicated.

@@ -1,5 +1,7 @@
 # An arbitrary frequency interval on the unsieved progression
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Alternating paths](free-paths.md) · [One quadratic sign](path-characters.md) · [Checks](check_path_frequencies.py)
 
 One can remove **all prime restrictions from the path law**, including the initial sieve. Even a path entering a row with an inert factor of its moving divisor is allowed. The price is a short phase on that divisor. The interior still reads just one large integer per row. One fixed completely multiplicative function suffices, chosen from any prescribed open interval of frequencies. This gives a necessary discrepancy at fixed frequencies as small as desired, on the original height scale.

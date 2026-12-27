@@ -1,5 +1,7 @@
 # All three inert parts inside the elementary counting range
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [One exceptional prime](../sign-profile.md) · [Three marked primes](../cofactor-moments.md) · [Integer certificate](full-check-inert-parts.py)
 
 Take $X<t\le 2X$, $t\equiv3\bmod108$ and $n_i=(t-i)/(3-i)$ for $i=0,1,2$. Let $I,S,T$ denote the inert, split and transposition primes above three in $\mathbb Q(\sqrt[3]2)$. Write

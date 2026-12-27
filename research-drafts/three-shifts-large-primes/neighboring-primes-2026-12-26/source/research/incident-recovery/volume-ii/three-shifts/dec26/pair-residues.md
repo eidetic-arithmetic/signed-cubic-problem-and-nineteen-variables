@@ -1,5 +1,7 @@
 # Power residues of the ratio of two clean integers
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The pair comparison](pair-transfer.md) · [The third sieve](third-centers.md) · [Conditional profiles](third-profiles.md) · [Finite checks](check_pair_residues.py)
 
 Use the population of the [third-sieve theorem](third-centers.md#two-clean-sites-with-a-larger-third-sieve). Thus $X<t\le2X$, $t\equiv3\bmod108$, $w=t-i$ and $v=t-j$ are clean, and $u=t-l$ is clean through $Z$. Keep its notation

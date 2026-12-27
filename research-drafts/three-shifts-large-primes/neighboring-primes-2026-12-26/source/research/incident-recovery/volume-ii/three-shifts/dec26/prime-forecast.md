@@ -1,5 +1,7 @@
 # A test for inert primes using only smaller primes
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Single exceptions](../../Three-Consecutive-Cubic-Norms.tex#L2934) · [Prime tables at fixed profiles](../sign-menus.md) · [Finite checks](check_prime_forecast.py)
 
 Suppose the lower bound for three clean shifts fails. Then on many dyadic intervals one can select a positive fraction of the primes congruent to one modulo three, with a vanishing proportion of split primes among the selected ones. The rule uses the factorizations of shifted multiples. **Every cubic label read by the rule lies below the interval by a fixed power of the height.** On each multiple only one label above the fourth root of the height can be read.

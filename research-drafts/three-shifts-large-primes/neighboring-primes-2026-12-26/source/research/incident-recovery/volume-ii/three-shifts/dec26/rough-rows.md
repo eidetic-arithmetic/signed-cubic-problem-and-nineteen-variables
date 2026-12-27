@@ -1,5 +1,7 @@
 # Two readings of a multiplicative function on one rough row
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Clean pairs on prescribed profiles](giant.md#two-completely-clean-sites-with-a-prescribed-site-carrying-a-prime-above-the-square-root) · [Four-corner criterion](prime-rectangles.md#the-criterion) · [Finite checks](check_rough_rows.py)
 
 There is a test for the unrestricted lower bound with **no marked prime conditions**. It uses a long rough integer $m$ and two short ordinary integers $b,b'$ at the same $m$. The two tested values of $4b^2m^2-1$ have disjoint sets of prime factors above the sieve limit. No large-prime labels at $m$ enter the test. One may take any fixed arc of frequencies, however short, including an arbitrarily small neighborhood of the inert parity frequency.

@@ -1,5 +1,7 @@
 # One exception with complete small factors at all three sites
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Three shifts](HANDOFF-2026-12-26.md) · [The last-exception inequality](../Three-Consecutive-Cubic-Norms.tex#L2939) · [Prescribed divisors](Prescribed-factors.md#a-lower-bound-with-three-prescribed-divisors)
 
 This result keeps the exact powers of every sufficiently small prime at every site. In particular we can prescribe the signs of all three remaining cofactors modulo three. This forces further prime factors even on the site of the possible last obstruction.

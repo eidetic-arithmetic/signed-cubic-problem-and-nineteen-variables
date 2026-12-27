@@ -1,5 +1,7 @@
 # A divisor weight on one shift and prime factors on another
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Three shifts](HANDOFF-2026-12-26.md) · [Central strip](sign-hyperbola.md#restoring-a-central-divisor-strip) · [Bilinear estimate](../Arithmetic-Records.tex#L715)
 
 Write $L=\log X$, $n_i=(t-i)/(3-i)$ on $X<t\le2X$, $t\equiv3\pmod{108}$, and use uniform expectation over this progression. Write $\chi$ for the quadratic character modulo three, $r=1*\chi$ and

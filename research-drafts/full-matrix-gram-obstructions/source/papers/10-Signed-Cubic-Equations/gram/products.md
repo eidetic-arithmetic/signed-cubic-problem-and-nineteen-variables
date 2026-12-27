@@ -1,5 +1,7 @@
 # How the missing character comes back
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Fixed-degree obstruction](tensors.md#the-result-and-the-quantifiers) · [The system](partial.md#one-omitted-character)
 
 [Finite checks](check_products.py) expand the telescoping identity and the square-class action through fourteen rows, and verify the derivative interpolation determinants through reading degree eight.

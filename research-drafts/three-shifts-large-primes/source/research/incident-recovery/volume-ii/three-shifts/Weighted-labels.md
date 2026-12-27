@@ -1,5 +1,7 @@
 # A missing triple with all divisor readings below half weight
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Thread](../README.md) · [Proof of the arithmetic estimates](../Arithmetic-Records.tex#L715) · [Integer check](check_prefix.py)
 
 ## The question and the scope of the model

@@ -1,5 +1,7 @@
 # A fixed cubic at one and a moving quadric at zero
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Earlier two cubics](shadows.md#the-two-cubics) · [Checks](check_scale.py)
 
 ## The two levels

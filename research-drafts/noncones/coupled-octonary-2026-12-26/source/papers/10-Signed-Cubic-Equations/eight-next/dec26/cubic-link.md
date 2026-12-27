@@ -1,5 +1,7 @@
 # A cubic in both linking coordinates
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Quinary collision estimate](gauss.md#the-full-rank-one-coupling) · [Comparison with independent valuations](strip.md#comparing-the-short-divisor-intervals)
 
 ## The decision

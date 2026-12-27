@@ -1,5 +1,7 @@
 # Two exact complete marginals still allow a missing triple
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The sparse projection and its five labels](inert-projection.md) · [The fixed-list half-weight lemma](../Weighted-labels.md#hiding-a-bad-label-on-one-list) · [The role of the quadratic sign](../sign-deletion.md) · [Exact checks](check_inert_hiding.py)
 
 In the experiment below **every pair of complete labeled lists is independent with the correct law**, and every reading on at most one heavy site has the correct law even given the sizes at all three sites. Yet the probability of three clean lists is zero. In particular the projected tests of the sparse certificate cannot be justified just by the corresponding divisor readings, even with the pair law added. The example concerns normalized prime sizes and labels. It does not assign prime names or counts of integers.

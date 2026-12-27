@@ -1,5 +1,7 @@
 # Arbitrarily many free integer factors at all three sites
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Short and long divisor tests](short-long.md) · [Smooth approximation at the clean atom](smooth-atom.md) · [The marked-prime question](band-survival.md) · [Exact checks](check_free_factors.py)
 
 For a prescribed number of factors at each site, one can replace the strict indicator by a finite linear combination of sums with **all those factors running over ordinary integers**. Each is between fixed positive powers of the height. Their ranges can be separated by arbitrarily large ratios of exponents, even across the three sites. The residual coefficient is explicit and multiplicative. The combined approximation has arbitrarily small **absolute** error at the scale of the clean count.

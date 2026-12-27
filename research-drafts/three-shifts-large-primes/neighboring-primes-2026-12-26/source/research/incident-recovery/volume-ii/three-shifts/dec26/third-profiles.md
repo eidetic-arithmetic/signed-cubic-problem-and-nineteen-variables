@@ -1,5 +1,7 @@
 # The third factorization given both small factorizations
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The centered graph and its parameters](third-centers.md#centering-an-arbitrary-test) · [Finite residue checks](check_third_profiles.py)
 
 Take $t$ uniformly from $X<t\le 2X$, $t\equiv3\bmod108$, with $w=t-i$, $v=t-j=w+k$ both completely clean and $u=t-l=w+c$ clean through $Z$. Use the constants of the [third-sieve theorem](third-centers.md#two-clean-sites-with-a-larger-third-sieve),

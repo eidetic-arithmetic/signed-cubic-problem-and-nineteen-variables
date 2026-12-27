@@ -1,5 +1,7 @@
 # A four-test inequality and its exact limit under dilation
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The fixed-progression obstruction](Weighted-labels.md) · [The local tests](../Simultaneous-Cubic-Fibres.tex#L62)
 
 ## A compatible four-test configuration

@@ -1,5 +1,10 @@
 # The Signed Cubic Problem: Nineteen Variables and the Cubic Wall
 
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
+[Current research-draft credit edition](CREDIT-EDITION-2026-12-27.tsv); original public source snapshot [`6079e4d5f9dd`](https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/tree/6079e4d5f9ddc035b46cb32cdacf6b58131fb474) remains accessible. Earlier published papers and existing acknowledgments unchanged.
+
 Jason Gray.
 
 **Conditional research draft.** [Nineteen variables for the signed cubic problem](drafts/Nineteen-Variables-for-the-Signed-Cubic-Problem.pdf) studies a single cubic over the signed integers. The proposed reduction either decides the input or returns an equivalent input in at most nineteen variables. Feasibility for arbitrary cubics in nineteen variables remains open.

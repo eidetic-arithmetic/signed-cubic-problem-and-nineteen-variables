@@ -1,5 +1,7 @@
 # A fixed period and almost every fixed multiplicative function
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Long frequency means](path-mean-bound.md) · [Checking the isolated coefficient](path-frequencies.md) · [Checks](check_path_fixed_phases.py)
 
 For the growing paths one can replace the long frequency interval by **one fixed circle**. There is also an almost-everywhere statement for a single fixed completely multiplicative function. At all sufficiently large real heights its complex one-row discrepancy differs from the strict clean coefficient by little-oh of the natural scale. The bound uses a higher moment in which every row must have a hit and no prime can hit just once. It gives a power saving in that comparison, without a bound for the strict coefficient itself.

@@ -1,5 +1,7 @@
 # Rank one at a critical point of the quinary block
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Bilinear link](gauss.md#the-full-rank-one-coupling) · [Cubic link](cubic-link.md#the-decision)
 
 ## Both decisions with one more rank allowed

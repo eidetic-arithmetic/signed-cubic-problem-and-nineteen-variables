@@ -1,5 +1,7 @@
 # How far past the two arithmetic levels can the missing atom remain hidden?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The centered arithmetic sum](joint-remainder.md) · [The one-site law and sharp distance](inert-localization.md) · [Checker](check_inert_packing.py) · [Packing](inert-packing-lower.txt) · [Cover](inert-packing-upper.txt)
 
 Here the two budgets are coupled as in the arithmetic. A total sublist weight up to $r$ is allowed on the three sites, or up to $r/2$ on two sites with the third site completely unrestricted. The latter is a **combined** budget, different from the two separate budgets in [the localization theorem](inert-localization.md#the-exact-minimum-at-small-budgets-and-a-uniform-gap-above-it).

@@ -1,5 +1,10 @@
 # Two structured coupled eight-variable decisions
 
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
+Attribution-only edition: mathematical text unchanged; original source identities and original public edition retained at [`6079e4d5f9dd`](https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/tree/6079e4d5f9ddc035b46cb32cdacf6b58131fb474). The [credit-edition register](../../../CREDIT-EDITION-2026-12-27.tsv) maps original and credited public files. Existing source registers identify the original, not the edited credit line.
+
 **Dated research draft — 26 December 2026.** Jason Gray mathematics programme.
 
 The claims concern G(x,u)+auv+H(v,w) and G(x,u)+R(u,v)+D(w), with four x variables, two w variables, smooth quaternary top, nonzero critical Hessians, and squarefree private binary top. Under the stated assumptions the notes claim integral decisions on full rational lattice cosets. The nonsingular coupled cases give weighted P^5 counts with a fixed power of logarithmic saving when smooth local integral points exist everywhere. The rank-drop note extends the earlier rank-two threshold to rank one, excluding the translated quaternary top. The separate spacing note explains why termwise square-root bounds do not suffice on prime moduli. These are structured subclasses, not a general octonary decision or the eight-to-seven reduction. No independent analytic or Lean audit is claimed. Source-only proof notes; no PDF or new checker was supplied for this package.

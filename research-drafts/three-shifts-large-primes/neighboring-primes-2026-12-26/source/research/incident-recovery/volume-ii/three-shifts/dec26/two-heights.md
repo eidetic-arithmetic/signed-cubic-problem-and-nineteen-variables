@@ -1,5 +1,7 @@
 # Cycles made entirely of individual prime replacements
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The earlier block step](runs.md#the-theorem) · [The one-prime estimate](refresh.md#counts-after-deleting-one-prime) · [The two-cofactor upper sieve](core.md#contamination-from-a-different-site) · [Exponent and local checks](check_two_heights.py)
 
 Suppose the strictly clean triples have negligible mass along a sequence of dyadic intervals. In a finite family one can then continue **replacing one inert prime by one completely split prime forever**. Every step keeps the entire cofactor of that prime. The three small factorizations stay fixed. The cost is an excursion to a second height. We only assume failure at the original height.

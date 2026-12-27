@@ -1,5 +1,7 @@
 # The leading term after pooling every cubic substitution
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The theorem](cubic-selections.md#what-is-counted) · [Heights and the exceptional curves](selection-heights.md#what-about-the-exceptional-curves)
 
 ## The series

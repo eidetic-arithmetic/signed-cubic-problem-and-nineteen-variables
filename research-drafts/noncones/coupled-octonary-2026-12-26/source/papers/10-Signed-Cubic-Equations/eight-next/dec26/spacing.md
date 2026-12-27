@@ -1,5 +1,7 @@
 # Which denominators can a smooth delta identity omit?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The question about three factors](../../../../research/cubic-transfers/Handoff-2026-12-26.md#what-a-negative-input-must-accomplish) · [Classical kernel and Fourier bound](../../nonary/circle.tex#L62-L106)
 
 At the usual scale, **every reduced fraction up to a sufficiently small constant times the full denominator range is compulsory**. This holds even for numerator-dependent kernels, and there is a version for one-sided tests. The prime part alone retains the entire power loss of the ordinary termwise estimate in eight variables.

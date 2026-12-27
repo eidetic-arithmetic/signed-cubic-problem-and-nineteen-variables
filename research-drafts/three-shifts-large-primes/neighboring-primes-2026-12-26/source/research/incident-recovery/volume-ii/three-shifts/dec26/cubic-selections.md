@@ -1,5 +1,7 @@
 # All cubic polynomial selections together still have exponent one third
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Polynomial criterion](../../Simultaneous-Cubic-Fibres.tex#L378-L405) · [Affine norm obstruction](../../Three-Consecutive-Cubic-Norms.tex#L155-L181) · [Height proof](selection-heights.md)
 
 ## What is counted

@@ -1,5 +1,10 @@
 # Prescribed divisors and large prime factors for three fixed shifts
 
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
+Attribution-only edition: mathematical text unchanged; original source identities and original public edition retained at [`6079e4d5f9dd`](https://github.com/eidetic-arithmetic/signed-cubic-problem-and-nineteen-variables/tree/6079e4d5f9ddc035b46cb32cdacf6b58131fb474). The [credit-edition register](../../CREDIT-EDITION-2026-12-27.tsv) maps original and credited public files. Existing source registers identify the original, not the edited credit line.
+
 **Research drafts · original research 26 December 2026 UTC · public release 26 December 2026 UTC.** Extends the [weighted three-shift failure law](../weighted-three-shift-failure-law/README.md) and [simultaneous cubic fibres](../simultaneous-cubic-fibres/README.md).
 
 The new arithmetic proofs retain the small-prime sieve at all three sites while producing large factors: a positive fraction have a prime above sqrt(2X) at each site with at least two allowed; alternatively an allowed prime above X^(5/14) at each site. They permit specified small allowed factors and give a lower bound for a clean pair and third partial sieve under stated modulus/size conditions. The four-test comparison and abstract sign deletion/label models record obstructions to using marginal information. The target of a matching lower bound with all three fixed shifts simultaneously clean remains open; no claim of unconditional global simultaneous cleanliness. Original weighted-label result dated 00:24 UTC is included for dependency completeness, not promoted as new.

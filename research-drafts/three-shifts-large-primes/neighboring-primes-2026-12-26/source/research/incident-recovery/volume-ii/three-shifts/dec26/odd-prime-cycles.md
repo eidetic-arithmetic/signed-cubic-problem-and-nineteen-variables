@@ -1,5 +1,7 @@
 # A negative moment on odd cycles of three prime sets
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Ordinary prime vertices](prime-cycles.md) · [Two-site comparison](pair-partitions.md#the-conditional-law) · [Simple cycles](path-cycle-cofactors.md) · [Checks](check_odd_prime_cycles.py)
 
 Use three vertex sets, visiting them in the order $0,1,2,0,\ldots$. A row joining two vertices reads the remaining site. There is a probability law on simple cycles that uses just the two clean sites of each row. If the strict lower bound fails, the centered readings around a long odd cycle have a **negative** product in expectation, with signed root tending to $-1$. This gives a sign criterion in place of an absolute upper bound for an even moment. It also fixes the sign of a high Fourier coefficient when the readings count ordinary prime factors with weights arbitrarily close to one.

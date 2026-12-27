@@ -1,5 +1,7 @@
 # Computing the finite-witness definition and shortening every tuple
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [The fixed-field proof](real-witnesses.md#one-polynomial-for-a-fixed-totally-real-field) · [The tower version](stable-witnesses.md#uniformity-from-a-rank-one-curve) · [Finite checks](check_effective_witnesses.py)
 
 ## Effective choice and a prescribed exponent

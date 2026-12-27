@@ -1,5 +1,7 @@
 # A signed comparison across the square root with the third shift retained
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The fixed-spacing signed comparison](../../Arithmetic-Records.tex#L1930) · [Bettin–Chandee and the three-residue calculation](../../Simultaneous-Cubic-Fibres/sd/signed-dispersion.tex#L240) · [Prime replacement](refresh.md)
 
 Write $L=\log X$. As usual take $X<t\le2X$, $t\equiv3\pmod{108}$ and $n_i=(t-i)/g_i$, $g_i=3-i$. Permute $i,j,k$ arbitrarily. We compare a split and an inert prime at $i$ **after naming a prime larger than the square root at $j$**, with inert avoidance to a fixed power at both $j,k$. The prime at $j$ can have any Frobenius type, or be selected using the data. Its range extends to $X^{.503}$.

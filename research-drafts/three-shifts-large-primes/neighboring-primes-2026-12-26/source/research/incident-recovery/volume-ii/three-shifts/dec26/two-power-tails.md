@@ -1,5 +1,7 @@
 # Complete large-prime tests on two sites after sieving both to fixed powers
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The smooth approximation](smooth-atom.md) · [The pair graph](pair-transfer.md#the-comparison) · [The third graph](third-centers.md#centering-an-arbitrary-test) · [Three subpower sieves](sifted-tails.md) · [Checks](check_power_tails.py)
 
 At two sites impose avoidance of inert primes up to **any fixed powers**, possibly complete avoidance. Even at this density the entire parts above $X^\eta$ on both sites admit arbitrary separate bounded tests of the prime names and their powers. At the third site one can retain all the inert hit indicators through the subpower limit of the third graph. There is also a uniform version conditioning the first test on almost the whole second integer.

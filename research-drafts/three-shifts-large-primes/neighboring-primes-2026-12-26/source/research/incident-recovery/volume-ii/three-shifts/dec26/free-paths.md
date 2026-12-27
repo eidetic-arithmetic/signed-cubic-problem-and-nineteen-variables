@@ -1,5 +1,7 @@
 # Alternating changes of ordinary integer factors
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Free sums](free-factors.md) · [Joint centering](free-centering.md) · [Clean pairs on exact profiles](giant.md) · [Checks](check_free_paths.py)
 
 An open path can remove one complete site from the test of three consecutive cubic norms. Only one site has a large-prime test at every row. A second has one at the two ends. Every interior step preserves a whole cofactor exactly, alternating between the two sites other than the one being tested. All the changing factors are ordinary integers. The path law uses only prime factors through a small fixed power.

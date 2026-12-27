@@ -1,5 +1,7 @@
 # Absolute control of balanced band moments beyond order k
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 Use the notation of [the band test](band-survival.md#the-two-intervals) and [the mixed moments](band-mixed.md#absolute-variation-with-one-heavily-marked-site). Write $r=\sum r_i$.
 
 **Theorem.** For $k=2$ or $k\ge4$, let $0\le r_i\le k$ and

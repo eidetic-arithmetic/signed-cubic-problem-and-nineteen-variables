@@ -1,5 +1,7 @@
 # A rank-one bilinear term with a general ternary summand
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The earlier separated theorem](../noncones/mixed-proof.md#the-theorem) · [The short divisor estimate](strip.md#the-estimate)
 
 ## The decision

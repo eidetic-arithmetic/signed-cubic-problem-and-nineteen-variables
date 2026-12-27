@@ -1,5 +1,7 @@
 # An entire small-prime profile with one shift fully clean
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Three shifts](HANDOFF-2026-12-26.md) · [Quadratic divisor transfer](sign-transfer.md) · [Central divisor strip](sign-hyperbola.md#restoring-a-central-divisor-strip)
 
 ## The law

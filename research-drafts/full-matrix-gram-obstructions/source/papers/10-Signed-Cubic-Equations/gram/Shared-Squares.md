@@ -1,5 +1,7 @@
 # Shared squares in cubic Gram images
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 *An audit of the common-table theorem, a classification by overlap and a universality theorem*
 
 The [common-table theorem](common-table.md) at [008ce397](https://github.com/Jason1649/Math/commit/008ce397b3fd287634edcf25c6f2aca2378d3b98) survives the identification of one correcting variable in a pair of scores, even across groups. It survives deletion of that variable altogether. Identifying the entire tuple changes the problem. We give a decision boundary for two scores with arbitrary linear height shifts and arbitrary observations, and for any number of such scores observed in full. **There is no effective decision boundary for arbitrary observations of arbitrarily many fully shared scores.** Even with fixed dimensions, one group and height shifts alone, the images realize every computably enumerable Turing degree.

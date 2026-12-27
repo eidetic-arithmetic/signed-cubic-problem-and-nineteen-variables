@@ -1,5 +1,7 @@
 # One quadratic character on every reading of a growing path
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [The alternating paths and their signed moment](free-paths.md#the-moment) · [Opposite twists on a single row](row-projection.md) · [Checks](check_path_characters.py)
 
 There is a cancellation estimate for the growing moment with a quadratic twist. It isolates the term still needed for the three-shift problem. Take a single prime $q$ near $\exp(\sqrt{\log X})$. For almost every such $q$, the signs $(p/q)$ on the individual primes $p>Z$ at **all the tested sites together** behave as independent fair signs, even given the counts and types of those prime factors. One may fix a bounded weight of the actual path before choosing $q$. All the sites use the same character.

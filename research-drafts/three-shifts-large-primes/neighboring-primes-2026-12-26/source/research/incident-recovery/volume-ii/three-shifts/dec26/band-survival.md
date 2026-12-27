@@ -1,5 +1,7 @@
 # Where a common transposition-prime count would have to change
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The strict problem](HANDOFF.md) · [Pouly on the initial distribution](affine-tails.md#direct-deduction-from-pouly) · [A different test below the square root](tail-marginals.md) · [Finite checks](check_band_survival.py)
 
 Choose an arbitrarily small positive exponent. One can test the strict lower bound using a **single count of ordinary primes in one interval below that power**, summed over all three shifts. The count needs only the class two modulo three. The cubic tests occur on a separate, arbitrarily shorter initial interval. All three multiplicative weights can be identical and arbitrarily close to one on the sifted rows.

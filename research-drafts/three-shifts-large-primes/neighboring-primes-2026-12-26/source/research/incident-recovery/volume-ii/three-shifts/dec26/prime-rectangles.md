@@ -1,5 +1,7 @@
 # A four-cycle test with disjoint large prime factors
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Two clean sites with a third sieve](third-centers.md#two-clean-sites-with-a-larger-third-sieve) · [The obstruction for a common dilation](third-length.md#how-many-positions-can-reach-one-target) · [Finite checks](check_prime_rectangles.py)
 
 Divide the first and last shifts by **different** marked primes. In the resulting graph the two endpoint variables can be removed by a trace of length four. There is no growing walk length. The marks have different sizes for a reason. For fixed columns of a rectangle, the two rows can be counted on independent progressions of power length. This gives an upper bound for the absolute sum at precisely the scale required for the signed sum. The test below asks for cancellation on that scale.

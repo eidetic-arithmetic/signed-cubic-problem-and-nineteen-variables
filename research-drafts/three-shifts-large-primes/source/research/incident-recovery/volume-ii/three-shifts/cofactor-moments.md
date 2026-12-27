@@ -1,5 +1,7 @@
 # Three large primes and the classes of two of them
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Thread](../README.md) · [Three-shift handoff](HANDOFF-2026-12-26.md) · [Marked distribution estimate](../Arithmetic-Records.tex#L715)
 
 Use $X<t\le 2X$, $t\equiv3\pmod{108}$ and $n_i=(t-i)/(3-i)$, $0\le i\le2$. A prime outside $6$ is allowed if it is not inert in $\mathbb Q(\sqrt[3]2)$. Write $S_\delta$ for the parameters avoiding all inert divisors through $X^\delta$ at all three sites. For every fixed sufficiently small $\delta>0$, the linear sieve gives $|S_\delta|\asymp_\delta X/\log X$.

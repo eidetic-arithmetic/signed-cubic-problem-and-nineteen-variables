@@ -1,5 +1,7 @@
 # Arbitrary fixed degree in the honest readings
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The cubic theorem for quadratic readings](faithful.md#the-theorem) · [The elementary matrix projection argument](forget.md)
 
 ## The result and the quantifiers

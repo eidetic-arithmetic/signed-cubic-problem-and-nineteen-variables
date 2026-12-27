@@ -1,5 +1,7 @@
 # The ternary second moment with an arbitrary third variable
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [The earlier restriction](../noncones/mixed-next.md#limits) · [Application to a rank-one coupling](rank-one.md#the-decision)
 
 The congruence in the [separated argument](../noncones/mixed-proof.md#the-ternary-second-moment-without-a-power-loss) still contains the third coordinate when it occurs inside the binary polynomial. We remove one copy of that coordinate by a positive Fourier majorant before using the congruence. This leaves the number of divisors in a short interval, at values of a polynomial in a thin real region.

@@ -1,5 +1,7 @@
 # One false instance for every honest cubic
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 25 December 2026
 
 ## Statement

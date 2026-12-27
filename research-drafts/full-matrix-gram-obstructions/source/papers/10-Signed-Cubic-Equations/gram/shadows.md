@@ -1,5 +1,7 @@
 # Every arithmetic line can pass while one point remains undecidable
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [The fixed pair on a reflection orbit](orbit.md#two-fixed-cubics-and-only-one-moving-value) · [The Gram identity](active.md#the-question) · [Checks](check_shadows.py)
 
 ## A fixed image in the integer plane

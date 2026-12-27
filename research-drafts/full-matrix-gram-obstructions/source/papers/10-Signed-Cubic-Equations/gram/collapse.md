@@ -1,5 +1,7 @@
 # Low rank on a whole divisor
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 26 December 2026 · [Projection with division](forget.md) · [Choosing an omitted row](partial.md)
 
 ## The case of a common affine factor

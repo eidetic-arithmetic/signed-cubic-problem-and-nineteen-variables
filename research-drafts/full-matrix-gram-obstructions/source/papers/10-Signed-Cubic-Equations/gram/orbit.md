@@ -1,5 +1,7 @@
 # One orbit for every signed cubic
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [The orbit question](../../../research/cubic-transfers/Handoff-2026-12-26.md#put-the-computation-in-an-orbit) · [The Gram equation](active.md#the-question) · [Exact checks](check_orbit.py)
 
 ## Two equivalent tests and a change at two readings

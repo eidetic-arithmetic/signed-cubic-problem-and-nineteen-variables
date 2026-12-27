@@ -1,5 +1,7 @@
 # A sign test supported entirely on rows failing strict avoidance
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [Quadratic characters](path-characters.md#quadratic-cancellation) · [Earlier split signs on a sifted population](path-split-signs.md#the-population-and-the-sign) · [Odd cycles](odd-prime-cycles.md) · [Checks](check_negative_signs.py)
 
 There is an unweighted count on all the original rows, using a single quadratic character of logarithmic conductor, for which an upper bound below $1/4$ by $c/\log X$ is **equivalent** to the strict lower bound. Every row counted by the new test has at least one inert prime. Five auxiliary progressions of length three give the test. They use just nine translates of the original integer. The five signs satisfy an exact identity coming from two different partitions into progressions.

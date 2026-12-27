@@ -1,5 +1,7 @@
 # An arbitrarily short divisor and its long partner for the clean atom
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [The three shifts](HANDOFF.md) · [Smooth Möbius approximation](smooth-atom.md) · [The complementary sign](full-transposition.md#detecting-a-single-transposition) · [Exact checks](check_short_long.py)
 
 There is a signed divisor test for strict avoidance with the following features.

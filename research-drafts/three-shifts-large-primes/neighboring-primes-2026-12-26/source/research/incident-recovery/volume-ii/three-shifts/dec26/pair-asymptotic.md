@@ -1,5 +1,7 @@
 # The asymptotic for two clean sites with a third sieve
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 [Divisor comparison and the graph proof](pair-transfer.md) · [Earlier positive lower bound with a power cutoff on the third site](../Prescribed-factors.md#a-lower-bound-with-three-prescribed-divisors)
 
 Use $X<t\le2X$, $t\equiv3\bmod108$ and any permutation $i,j,l$ of $0,1,2$. Write $w=t-i$, $v=t-j=w+k$, $u=t-l=w+c$. Let $I$ be the inert primes outside 6 of $\mathbb Q(\sqrt[3]2)$, $\rho_R$ their avoidance through $R$, $\rho$ complete avoidance. These tests on the three integers agree with those on the normalized shifts since the removed factors are 3, 2 and 1. Write

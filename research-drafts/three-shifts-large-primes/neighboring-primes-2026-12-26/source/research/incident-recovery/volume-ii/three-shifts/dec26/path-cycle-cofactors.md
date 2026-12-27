@@ -1,5 +1,7 @@
 # Simple cycles on both cofactor sets, with all prime repetitions removed above a log power
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme.**
+
 27 December 2026 · [The signed trace and its two projections](path-cycles.md) · [Checks](check_cycle_cofactors.py)
 
 In the [closed path test](path-cycles.md#statement) one can include **the retained cofactors themselves** in the disjointness condition. The same argument reduces the cutoff for repeated primes to a fixed power of the logarithm. In particular the cycle is simple on the bipartite graph of cofactors. No proper segment of its affine maps can carry one of the three sites to another, except a single step fixing its own pivot.
