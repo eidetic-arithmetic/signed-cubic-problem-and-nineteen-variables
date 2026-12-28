@@ -141,3 +141,7 @@ The related [curved-domain and homogeneous-guard working drafts](https://github.
 
 - [One cubic per item: finite compatibility complexes](research-drafts/cubic-compatibility-complexes-2026-12-27/README.md). Prescribed simultaneous integral-solubility family, not a general single-cubic decision result.
 - [Divisor separation and many anchor spacings](research-drafts/three-shifts-large-primes/neighboring-primes-2026-12-26/README.md#27-december-2026-utc--divisor-separation-and-many-anchor-spacings). Retained sparse-population one-anchor resampling; strict three-shift positivity remains open.
+
+## December 28, 2026 — prescribed arithmetic holes in eight variables
+
+- [One missing local ball and prescribed residue exclusions](research-drafts/noncones/one-ball-and-residue-exclusions-2026-12-28/README.md): exact rational-value classification and explicitly constructed split affine cubics whose integral image excludes one prescribed residue class per selected prime. Includes exact source/checkers and a scope-limited quadratic-window excerpt; no general integral feasibility decision or reduction to seven. Dated research draft, with earlier public proof inputs and formalization limits stated.

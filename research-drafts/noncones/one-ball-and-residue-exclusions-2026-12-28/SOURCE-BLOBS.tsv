@@ -1,0 +1,7 @@
+public_path	upstream_path	original_git_blob	live_git_blob	scope
+source/papers/10-Signed-Cubic-Equations/eight-next/noncones/one-ball.md	papers/10-Signed-Cubic-Equations/eight-next/noncones/one-ball.md	e7104e82754f414c97f252901391caf6b8386908	e7104e82754f414c97f252901391caf6b8386908	exact
+source/papers/10-Signed-Cubic-Equations/eight-next/noncones/MissingCoefficient.lean	papers/10-Signed-Cubic-Equations/eight-next/noncones/MissingCoefficient.lean	6e5ee8a228b58ad421d5c1d195189a3c6a53ea2a	6e5ee8a228b58ad421d5c1d195189a3c6a53ea2a	exact
+source/papers/10-Signed-Cubic-Equations/eight-next/noncones/OneBall.lean	papers/10-Signed-Cubic-Equations/eight-next/noncones/OneBall.lean	2bca7c6f0fa7f12691b7467242f9b88667c1cc9f	2bca7c6f0fa7f12691b7467242f9b88667c1cc9f	exact
+source/papers/10-Signed-Cubic-Equations/eight-next/noncones/check_quadratic_window.py	papers/10-Signed-Cubic-Equations/eight-next/noncones/check_quadratic_window.py	26439c992cba98922a39540d3ce957ba4f2c93bb	26439c992cba98922a39540d3ce957ba4f2c93bb	exact
+source/papers/10-Signed-Cubic-Equations/eight-next/noncones/check_one_ball.py	papers/10-Signed-Cubic-Equations/eight-next/noncones/check_one_ball.py	95c740bbf7807c2dc0438285647d0c94fae1bbc0	95c740bbf7807c2dc0438285647d0c94fae1bbc0	exact
+source/papers/10-Signed-Cubic-Equations/eight-next/noncones/quadratic-window.md	papers/10-Signed-Cubic-Equations/eight-next/noncones/quadratic-window.md	c6711ca7f3b54e4e7df0bff344b7c44d41fc2992	059f8c4c5bdd6996cc6eafd244efbd9ced44595b	scope-limited excerpt; final global decision section omitted
